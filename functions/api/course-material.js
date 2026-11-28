@@ -1,8 +1,9 @@
 /* AIMT paid-course delivery boundary — private Supabase course assets.
    Storage migration has completed. The release still requires owner approval. No content is loaded from public
    Pages assets or GitHub. All responses are fail-closed and non-cacheable.
-   Required Cloudflare env: PAID_ASSETS_BUCKET (non-public Supabase bucket),
-   SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (existing).
+   Required Cloudflare env: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
+   PAID_ASSETS_BUCKET is an optional override; when absent, use the
+   independently verified private aimt-paid-content bucket.
 */
 import { hasSupabaseEnv, isEntitled, resolveUser } from '../_lib/certification/auth.mjs';
 
