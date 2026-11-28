@@ -6,6 +6,8 @@ const FBC = /^fb\.1\.\d{10,13}\.[A-Za-z0-9_.-]{1,255}$/;
 const FBP = /^fb\.1\.\d{10,13}\.[A-Za-z0-9_.-]{1,255}$/;
 
 export function buildMetaPurchase(session, env, now = Date.now()) {
+  // Mirror the browser Pixel release gate. Secrets alone never enable CAPI.
+  if (!env || env.META_TRACKING_ENABLED !== 'true') return null;
   const m = session && session.metadata || {};
   const pixel = String(env && env.META_PIXEL_ID || '').trim();
   const amount = Number(session && session.amount_total);
