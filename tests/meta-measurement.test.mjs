@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildMetaPurchase, sendMetaPurchase } from '../functions/_lib/meta/conversions.mjs';
 
-const settings = { META_PIXEL_ID: '123456789012345', META_ACCESS_TOKEN: 'fake_unit_test_token' };
+const settings = { META_PIXEL_ID: '123456789012345', META_ACCESS_TOKEN: 'fake_unit_test_token', META_TRACKING_ENABLED: 'true' };
 const paid = () => ({
   id: 'cs_live_meta_purchase_1',
   payment_status: 'paid',
@@ -15,6 +15,28 @@ const paid = () => ({
     aimt_meta_fbp: 'fb.1.1795000000000.987654321',
     aimt_meta_user_agent: 'Mock browser/1'
   }
+});
+
+test('Meta browser configuration defaults disabled even when secrets are provisioned', async () => {
+  const { onRequestGet } = await import('../functions/api/meta-config.js');
+  const request = new Request('https://aimtrichology.com/api/meta-config');
+  const env = { META_PIXEL_ID: '123456789012345', META_ACCESS_TOKEN: 'fake_unit_test_token' };
+  const disabled = await onRequestGet({ request, env });
+  assert.deepEqual(await disabled.json(), { pixelId: null });
+  const enabled = await onRequestGet({ request, env: { ...env, META_TRACKING_ENABLED: 'true' } });
+  assert.deepEqual(await enabled.json(), { pixelId: '123456789012345' });
+  const preview = await onRequestGet({
+    request: new Request('https://review-aimt-security-meta-20.aimt-site.pages.dev/api/meta-config'),
+    env: { ...env, META_TRACKING_ENABLED: 'true' }
+  });
+  assert.deepEqual(await preview.json(), { pixelId: null }, 'preview still needs a separate explicit opt-in');
+});
+
+test('Meta CAPI defaults off unless release flag is explicitly enabled', () => {
+  const { META_TRACKING_ENABLED, ...withoutFlag } = settings;
+  assert.equal(META_TRACKING_ENABLED, 'true');
+  assert.equal(buildMetaPurchase(paid(), withoutFlag), null);
+  assert.equal(buildMetaPurchase(paid(), { ...settings, META_TRACKING_ENABLED: 'false' }), null);
 });
 
 test('CAPI Purchase matches browser Stripe-session eventID and reports verified amount', () => {
