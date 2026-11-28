@@ -10,9 +10,19 @@ assert.equal(origin.hostname, 'review-aimt-security-meta-20.aimt-site.pages.dev'
 const paths = [
   { path: '/head-spa-certification', expected: 200, type: 'sales' },
   { path: '/api/course-material?resource=course-app', expected: 401, type: 'private-course' },
-  { path: '/api/course-material?resource=module-09-enhancement-guide', expected: 401, type: 'private-download' },
+  { path: '/api/course-material?resource=module-02-intake', expected: 401, type: 'private-download-intake' },
+  { path: '/api/course-material?resource=module-08-core-map', expected: 401, type: 'private-download-core-map' },
+  { path: '/api/course-material?resource=module-08-extended-map', expected: 401, type: 'private-download-extended-map' },
+  { path: '/api/course-material?resource=module-09-enhancement-guide', expected: 401, type: 'private-download-enhancement-guide' },
+  { path: '/api/course-material?resource=module-10-reset', expected: 401, type: 'private-download-reset' },
+  { path: '/api/course-material?resource=module-11-toolkit', expected: 401, type: 'private-download-toolkit' },
+  { path: '/assets/images/course/module-02/module-02-head-spa-intake-service-plan-fillable.pdf', expected: 401, type: 'private-original-pdf' },
   { path: '/assets/images/course/module-08/module-08-core-format-service-map.png', expected: 401, type: 'private-image' },
+  { path: '/assets/images/course/module-09/AIMT-Head-Spa-Enhancement-Strategy-Guide.pdf', expected: 401, type: 'private-original-enhancement-pdf' },
   { path: '/assets/audio/listen/headspa-mastery/module-08/m8-01.mp3', expected: 401, type: 'private-audio' },
+  { path: '/assets/audio/listen/headspa-mastery/module-12/m12-01.mp3', expected: 401, type: 'private-audio-exam' },
+  { path: '/docs/security/paid-content-cutover.md', expected: 404, type: 'internal-doc' },
+  { path: '/supabase/migrations/20261119_aimt_private_paid_content_bucket.sql', expected: 404, type: 'internal-migration' },
   { path: '/assets/images/course/module-06/module-06-dry-scalp-vs-dandruff-illustration.webp', expected: 302, type: 'approved-education-alias' },
   { path: '/assets/images/education/dry-scalp-vs-dandruff-illustration.webp', expected: 200, type: 'public-education' }
 ];
@@ -49,4 +59,4 @@ for (const item of paths) {
   }
   console.log(`PASS ${item.type}: HTTP ${response.status}`);
 }
-console.log('Preview anonymous access smoke: all 7 checks passed; no credential was used.');
+console.log(`Preview anonymous access smoke: all ${paths.length} checks passed; no credential was used.`);
