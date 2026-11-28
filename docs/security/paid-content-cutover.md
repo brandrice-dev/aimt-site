@@ -44,7 +44,7 @@ The **AIMT Growth Funnel Validation** workflow contains a **manual-dispatch-only
 
 If GitHub Actions cannot provide this environment secret without unacceptable credential exposure, **stop** and use the existing trusted CLI migration in a secure execution environment instead. Neither method should copy the source bundle to a new public URL.
 
-## Manual release path — in order
+## Original pre-cutover release path (archived reference only; not current instructions)
 
 1. Have an independent technical reviewer assess this high-risk architecture, especially the sale/course separation, iframe-free `document.write` bootstrap, course progress and certificate behavior, short-lived cookie routing and original media paths. Confirm no protected curriculum leaks in linked public scripts or deployment artifacts.
 
@@ -56,7 +56,7 @@ If GitHub Actions cannot provide this environment secret without unacceptable cr
 6. Connect Stripe Sandbox, complete a full $697-equivalent test checkout and entitlement claim, and verify Admin → Growth and Meta Test Events (only after privacy and Meta configuration review). Preserve historic unattributed $1 test as historic, not proof of full revenue attribution.
 7. Present evidence, cost/usage receipts, rollback plan and exact preview to Brandon for explicit approval before merge or production deployment. Purge obsolete CDN cache and inspect residual old URLs only as part of a controlled release.
 
-## Acceptance criteria (NOT YET VERIFIED)
+## Acceptance criteria (partially verified; current remaining gates in release closeout)
 
 - No full paid lesson or assessment exists in public HTML/JS or new raw Git trees.
 - Old premium static media paths are intercepted by Functions and deny anonymous/unenrolled access, even with direct URLs.
