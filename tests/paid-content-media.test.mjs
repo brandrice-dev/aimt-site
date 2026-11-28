@@ -72,6 +72,18 @@ test('enrolled image request is private, exact-path and service-role-only upstre
   assert.ok(calls.some(c => c.path.endsWith('/headspa-mastery/media/assets/images/course/module-08/module-08-core-format-service-map.png')));
 });
 
+test('missing Cloudflare bucket override selects only the known private storage bucket', async t => {
+  const calls = fakeFetch(t);
+  const { PAID_ASSETS_BUCKET, ...withoutBucketBinding } = env;
+  assert.ok(PAID_ASSETS_BUCKET);
+  const response = await servePaidMedia({
+    request: new Request(mediaURL, { headers: { Cookie: '__Secure-aimt-paid-media=' + token } }),
+    env: withoutBucketBinding
+  });
+  assert.equal(response.status, 200);
+  assert.ok(calls.some(c => c.path.includes('/storage/v1/object/authenticated/aimt-paid-content/headspa-mastery/media/')));
+});
+
 test('unset storage configuration fails closed', async t => {
   const calls = fakeFetch(t);
   const r = await servePaidMedia({
