@@ -51,7 +51,10 @@ export async function servePaidMedia({ request, env }) {
   const media = privateMediaPath(new URL(request.url).pathname);
   if (!media) return error(404, 'Not found.');
   if (request.method !== 'GET' && request.method !== 'HEAD') return error(405, 'Method not allowed.');
-  if (!hasSupabaseEnv(env) || !/^[a-z0-9][a-z0-9_-]{2,62}$/.test(String(env.PAID_ASSETS_BUCKET || ''))) return error(503, 'Course media unavailable.');
+  // Cloudflare's bucket override is optional after the SHA-verified private
+  // migration; explicitly blank/invalid values remain a fail-closed kill switch.
+  const bucket = env.PAID_ASSETS_BUCKET === undefined ? 'aimt-paid-content' : env.PAID_ASSETS_BUCKET;
+  if (!hasSupabaseEnv(env) || !/^[a-z0-9][a-z0-9_-]{2,62}$/.test(String(bucket || ''))) return error(503, 'Course media unavailable.');
   const token = cookieToken(request);
   if (!token) return error(401, 'Sign in required.');
   let identity, entitled;
@@ -63,7 +66,7 @@ export async function servePaidMedia({ request, env }) {
   if (!entitled) return error(403, 'Enrollment required.');
 
   const url = env.SUPABASE_URL + '/storage/v1/object/authenticated/' +
-    encodeURIComponent(env.PAID_ASSETS_BUCKET) + '/' +
+    encodeURIComponent(bucket) + '/' +
     media.storagePath.split('/').map(encodeURIComponent).join('/');
   const headers = {
     apikey: env.SUPABASE_SERVICE_ROLE_KEY,
