@@ -1,5 +1,5 @@
-/* AIMT paid-course delivery boundary — dormant until the private asset
-   migration is completed and approved. No content is loaded from public
+/* AIMT paid-course delivery boundary — private Supabase course assets.
+   Storage migration has completed. The release still requires owner approval. No content is loaded from public
    Pages assets or GitHub. All responses are fail-closed and non-cacheable.
    Required Cloudflare env: PAID_ASSETS_BUCKET (non-public Supabase bucket),
    SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (existing).
@@ -26,7 +26,11 @@ function denied(message, status) {
 }
 
 export async function onRequestGet({ request, env }) {
-  if (!hasSupabaseEnv(env) || !/^[a-z0-9][a-z0-9_-]{2,62}$/.test(String(env.PAID_ASSETS_BUCKET || ''))) {
+  // The only provisioned production paid-content bucket is verified private.
+  // Default to it if Cloudflare Production lacks the optional override, but
+  // preserve an explicitly empty/invalid override as a fail-closed kill switch.
+  const bucket = env.PAID_ASSETS_BUCKET === undefined ? 'aimt-paid-content' : env.PAID_ASSETS_BUCKET;
+  if (!hasSupabaseEnv(env) || !/^[a-z0-9][a-z0-9_-]{2,62}$/.test(String(bucket || ''))) {
     return denied('Course materials are temporarily unavailable.', 503);
   }
   const key = new URL(request.url).searchParams.get('resource');
@@ -47,7 +51,7 @@ export async function onRequestGet({ request, env }) {
 
   const resource = RESOURCES[key];
   const encodedPath = resource.path.split('/').map(encodeURIComponent).join('/');
-  const url = env.SUPABASE_URL + '/storage/v1/object/authenticated/' + encodeURIComponent(env.PAID_ASSETS_BUCKET) + '/' + encodedPath;
+  const url = env.SUPABASE_URL + '/storage/v1/object/authenticated/' + encodeURIComponent(bucket) + '/' + encodedPath;
   try {
     const response = await fetch(url, {
       headers: {
