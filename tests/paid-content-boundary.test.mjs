@@ -71,6 +71,16 @@ test('unknown resource names cannot reach storage or allow arbitrary paths', asy
   assert.deepEqual(seen, []);
 });
 
+test('absent bucket override uses the verified private course bucket, never a public static file', async t => {
+  const seen = setup(t);
+  const { PAID_ASSETS_BUCKET, ...withoutBucketBinding } = env;
+  assert.ok(PAID_ASSETS_BUCKET);
+  const response = await onRequestGet({ request: request(), env: withoutBucketBinding });
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), '%PDF test object');
+  assert.ok(seen.some(x => x.includes('/storage/v1/object/authenticated/aimt-paid-content/')));
+});
+
 test('unset private storage config fails closed, never falls back to static Pages assets', async t => {
   const seen = setup(t);
   const response = await onRequestGet({ request: request(), env: { ...env, PAID_ASSETS_BUCKET: '' } });
