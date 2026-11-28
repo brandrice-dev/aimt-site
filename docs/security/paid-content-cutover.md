@@ -1,6 +1,6 @@
 # AIMT paid-content protection — controlled cutover
 
-**Status: DRAFT REVIEW, NOT APPROVED FOR PRODUCTION.** PR #170 remains unmerged. Its Cloudflare branch Preview is active; `main` and production remain unchanged. Private Storage staging and anonymous-access smoke tests passed, but Stripe Sandbox checkout and its enrollment/attribution chain remain unverified. Owner approval is required for any release.
+**Status: PRIVATE STORAGE VERIFIED; RELEASE PREPARED, NOT APPROVED FOR PRODUCTION (Nov 28, 2026).** PR #170 remains unmerged. Supabase private bucket and anonymous-access smoke checks passed. Stripe Sandbox checkout and its enrollment/attribution chain remain unverified due to a Preview-only account-key mismatch. **Current go/no-go and rollback authority: [release-closeout-pr170.md](./release-closeout-pr170.md).**
 
 ## November 20, 2026 — Sandbox checkout price mismatch (open release blocker)
 
@@ -34,11 +34,11 @@
 
 The **AIMT Growth Funnel Validation** workflow contains a **manual-dispatch-only** job named `Manually stage paid assets in private Supabase Storage`, guarded to run only on the exact review branch. It completed successfully on November 19 (run `44665172045`): **251 objects, 294,176,692 bytes**, SHA-verified on upload and an independent verify-only pass. No student database rows were modified. The following instructions describe the completed setup for audit, not a request to repeat migration.
 
-Required owner-controlled setup, **before** intentionally dispatching the job:
+**Historical setup record only — the SHA-verified 251-object migration already completed successfully. Do not repeat the upload.**
 
 1. In GitHub repo `brandrice-dev/aimt-site`, open **Settings → Environments** and create `aimt-private-course-staging` (exact name).
 2. Under that environment's **Environment secrets**, add **`SUPABASE_SERVICE_ROLE_KEY`** using the **new Supabase Secret key (`sb_secret_...`)**, **not** the Publishable key. The migration utility accepts this modern secret using only the `apikey` header and also supports the older legacy `service_role` JWT when needed. The GitHub environment variable name remains `SUPABASE_SERVICE_ROLE_KEY` for compatibility with the existing workflow. Do not put the key in a GitHub repository file, PR comment, issue, command line or chat. Prefer environment-scoped secret rather than a repository-wide secret. Do not modify Cloudflare's existing key.
-3. Verify that the Cloudflare **Preview** environment (not Production) has Text variable `PAID_ASSETS_BUCKET=aimt-paid-content` and still has its existing `SUPABASE_URL` and encrypted `SUPABASE_SERVICE_ROLE_KEY`. The owner reported Preview configuration; it has not been independently inspected through a Cloudflare management connection.
+3. Preview is already configured. Production's `PAID_ASSETS_BUCKET` override is now **optional**: if absent, the runtime uses the one verified private bucket `aimt-paid-content`; an explicitly blank or invalid override remains fail-closed. The existing `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are still required.
 4. When ready to stage, open **Actions → AIMT Growth Funnel Validation → Run workflow**, select branch `review/aimt-security-meta-2026-11-19` and run. The private migration job first verifies source and exact byte cap, uploads **only** missing objects into bucket `aimt-paid-content` and verifies every object's SHA-256. If one object differs it refuses to overwrite it.
 5. Check the named job's exit status and no-secret logs; use Supabase's `storage.objects` count and bucket `public=false` as an independent follow-up check. Do not merge this PR or mark release complete based on that run alone.
 
@@ -47,6 +47,8 @@ If GitHub Actions cannot provide this environment secret without unacceptable cr
 ## Manual release path — in order
 
 1. Have an independent technical reviewer assess this high-risk architecture, especially the sale/course separation, iframe-free `document.write` bootstrap, course progress and certificate behavior, short-lived cookie routing and original media paths. Confirm no protected curriculum leaks in linked public scripts or deployment artifacts.
+
+**For release-day ordering, use the current [release closeout checklist](./release-closeout-pr170.md), not the historical staging steps below.**
 2. After explicit owner release approval, **manually** apply the private-bucket SQL migration. Verify `public=false` and service-role access; configure Cloudflare Pages `PAID_ASSETS_BUCKET=aimt-paid-content` and confirm existing `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` are present without exposing values.
 3. From an authorized checkout of the exact repository commit, run `node scripts/paid-course-cutover.mjs --inventory` first. Review object count and total bytes, authorize a bounded migration size, then run `--upload` and `--verify` with credentials supplied **only through trusted environment variables**. Inspect SHA-256 verification receipts and verify non-public bucket access.
 4. Verify the Cloudflare preview's Functions fail-closed setting and routes. A direct anonymous/unenrolled request to every prior paid media URL must deny; an enrolled student must retrieve the exact content. Check the document source and public JS for absent paid lessons and leaked credentials.
