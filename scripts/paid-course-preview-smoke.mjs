@@ -22,6 +22,7 @@ const paths = [
   { path: '/assets/audio/listen/headspa-mastery/module-08/m8-01.mp3', expected: 401, type: 'private-audio' },
   { path: '/assets/audio/listen/headspa-mastery/module-12/m12-01.mp3', expected: 401, type: 'private-audio-exam' },
   { path: '/docs/security/paid-content-cutover.md', expected: 404, type: 'internal-doc' },
+  { path: '/api/preview-stripe-diagnostic', expected: 404, type: 'removed-diagnostic' },
   { path: '/supabase/migrations/20261119_aimt_private_paid_content_bucket.sql', expected: 404, type: 'internal-migration' },
   { path: '/assets/images/course/module-06/module-06-dry-scalp-vs-dandruff-illustration.webp', expected: 302, type: 'approved-education-alias' },
   { path: '/assets/images/education/dry-scalp-vs-dandruff-illustration.webp', expected: 200, type: 'public-education' }
