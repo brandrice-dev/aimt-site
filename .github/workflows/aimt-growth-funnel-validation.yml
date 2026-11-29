@@ -27,8 +27,6 @@ on:
       - 'supabase/migrations/20261105133743_founder_review_offer.sql'
       - 'functions/_lib/enrollment/paid-enrollment-email.mjs'
       - 'functions/api/create-checkout-session.js'
-      - 'functions/api/preview-stripe-diagnostic.js'
-      - 'tests/preview-stripe-diagnostic.test.mjs'
       - 'scripts/paid-course-preview-smoke.mjs'
       - 'functions/api/stripe-webhook.js'
       - 'functions/api/meta-config.js'
@@ -115,7 +113,6 @@ jobs:
             tests/growth-funnel-repair.test.mjs \
             tests/growth-measurement.test.mjs \
             tests/meta-measurement.test.mjs \
-            tests/preview-stripe-diagnostic.test.mjs \
             tests/paid-content-boundary.test.mjs \
             tests/paid-content-media.test.mjs \
             tests/growth-client.test.mjs \
