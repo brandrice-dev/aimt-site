@@ -316,3 +316,18 @@ test('success.html still claims via the session_id Stripe appends to return_url,
   assert.match(successSrc, /fetch\('\/api\/claim-course-access'/);
   assert.match(successSrc, /const COURSE_SIGNIN_URL = 'student-access\.html'/);
 });
+
+test('postlaunch experience keeps My AIMT at the right and reuses Student Access photo on checkout success', () => {
+  const polished = read('assets/css/aimt-public-polish.css');
+  const studentAccess = read('student-access.html');
+  const success = read('success.html');
+  assert.match(polished, /#courseHome \.ch-topbar > \.brand-dash-link\{margin-left:auto/);
+  assert.match(polished, /student-access-suds\.webp/);
+  assert.match(studentAccess, /aimt-public-polish\.css/);
+  assert.match(success, /\.card-intro-col\s*\{[^}]*student-access-suds\.webp/s);
+  assert.match(success, /function isDifferentPurchaseAccount\(error\)/);
+  assert.match(success, /This checkout session does not belong to your account\./);
+  assert.match(success, /if \(isDifferentPurchaseAccount\(claim\.error\)\)/);
+  assert.match(success, /Open My AIMT to sign out/);
+  assert.match(success, /showNextStep\('Access still syncing\?'/, 'transient failures keep the existing recovery path');
+});
