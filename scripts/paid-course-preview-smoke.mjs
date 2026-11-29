@@ -60,33 +60,3 @@ for (const item of paths) {
   console.log(`PASS ${item.type}: HTTP ${response.status}`);
 }
 console.log(`Preview anonymous access smoke: all ${paths.length} checks passed; no credential was used.`);
-
-// TEMPORARY PR #170 Preview-only read-only diagnostic. This checks which
-// Stripe account the *deployed* secret key reaches; it cannot charge a card.
-// Poll briefly because GitHub CI and Cloudflare's Preview deployment run
-// independently on the same pull request.
-let diagnostic = null;
-for (let attempt = 0; attempt < 13; attempt++) {
-  const result = await fetch(origin.origin + '/api/preview-stripe-diagnostic', {
-    cache: 'no-store', redirect: 'manual',
-    signal: AbortSignal.timeout(12000),
-    headers: { 'Cache-Control': 'no-cache', Accept: 'application/json' }
-  });
-  if (result.status === 404) {
-    if (attempt === 12) throw Error('Preview diagnostic has not been deployed after 60 seconds');
-    await new Promise(resolve => setTimeout(resolve, 5000));
-    continue;
-  }
-  assert.equal(result.status, 200, 'Preview diagnostic HTTP status');
-  diagnostic = await result.json();
-  break;
-}
-assert.equal(diagnostic.previewOnly, true);
-console.log('Preview Stripe account diagnostic (no keys/account IDs): ' + JSON.stringify(diagnostic));
-assert.equal(diagnostic.secretMode, 'test', 'Preview Stripe secret key must be a TEST key');
-assert.equal(diagnostic.publishableMode, 'test', 'Preview Stripe publishable key must be a TEST key');
-assert.equal(diagnostic.priceBindingCorrect, true, 'Preview $697 Price binding');
-assert.equal(diagnostic.accountMatchesSandbox, true, 'Preview Stripe secret must authenticate to AIMT sandbox account');
-assert.equal(diagnostic.priceAccessible, true, 'Preview Stripe secret must be allowed to read configured $697 Sandbox Price');
-console.log('PASS: Preview Stripe secret, account, publishable key mode, and $697 price are aligned.');
-
