@@ -32,6 +32,8 @@ The reported category was **hair loss**. It does not mean every event was diagno
 
 ### 2.2 · How could treatment connect to the hair cycle?
 
+Renée started treatment, lost weight quickly and later noticed more shedding. Those details belong to the same history. The next task is to understand how they might be connected.
+
 Semaglutide acts at GLP-1 receptors; tirzepatide acts at both GIP and GLP-1 receptors. Their effects include changes in appetite and reduced calorie intake.[S4, S5] You do not need to teach Renée receptor biology to explain the next part.
 
 During treatment, someone may feel less hungry and eat less. For some people, gastrointestinal effects also make usual eating more difficult. Significant changes in intake can make nutritional needs harder to meet.[S7]
@@ -61,7 +63,7 @@ Her answer gives the possible pathway relevance to her history. You can now expl
 
 > “Yes, treatment could be connected. Hair loss has been reported in studies of some of these medicines. One possible link is the change in appetite, eating and weight during treatment. Those changes can affect the growing cycle, which brings us back to why the shedding may show up later.”
 
-That answers her original question and gives her something understandable to work with. There is still more to learn about her individual hair change. Medication decisions belong with the prescribing clinician; your task here is to explain the connection and help clarify what has changed.
+You have answered her question with an explanation she can follow. Questions about changing medication belong with her prescriber; you can keep exploring what the timing and hair observations add.
 
 ### Put it into practice
 
@@ -70,6 +72,8 @@ That answers her original question and gives her something understandable to wor
 **Think it through:** Separate the event reported in a study from the mechanism in one person. Then reconnect to the cycle rather than ending with uncertainty.
 
 > “The studies tell us that hair loss was reported during treatment, more often than with placebo. They don’t tell us that the medicine directly damaged everyone’s follicles. Changes in appetite, intake and weight are one possible route to a change in cycling—and the delayed shedding we just discussed.”
+
+Your wording can be different. Keep two things clear: what the studies reported and one possible explanation for the connection.
 
 You have moved from recognizing a symptom to explaining a relationship. **Broader hair and scalp education develops this kind of reasoning across other histories and patterns.** It is a skill to build, not a script to memorize.
 
@@ -92,7 +96,7 @@ Renée has another question:
 
 ## Reviewer handoff — not learner-facing
 
-This replaces the preceding nutrition-heavy Lesson 2 edit in response to the owner’s explicit four-module structure. The original LESSON_2_DRAFT.md remains unchanged, and earlier edits remain in Git history.
+This excerpt follows the combined complete draft and the owner’s four-module structure. It preserves the scoped data and biological explanation while incorporating clearer transitions and practice feedback from the comparison. The original LESSON_2_DRAFT.md remains unchanged, and earlier edits remain in Git history.
 
 Renée’s case continues from Module 1. Her medication brand and dose are not specified; the figures describe trial populations, not her personal risk. Module 2 introduces her reduced appetite, smaller meals and sometimes skipping lunch, then her rougher-feeling hair as the transition to Module 3.
 
