@@ -16,6 +16,7 @@
 | 3 | [COURSE_DIRECTION.md](COURSE_DIRECTION.md) | The free course's promise, four-lesson plan and place in AIMT. Strategic suggestions and naming remain proposals. |
 | 4 | [EVIDENCE_NOTES.md](EVIDENCE_NOTES.md) | How to use the supplied research records without overstating their current verification or approval. |
 | 5 | [LESSON_2_HANDOFF.md](LESSON_2_HANDOFF.md) | The exact next drafting task, boundaries and output requirements. |
+| 6 | [LESSON_2_EDIT.md](LESSON_2_EDIT.md) | The edited Lesson 2 copy requested for owner review; the original draft is retained for comparison. |
 
 Read the repository's current `AGENTS.md`, `CLAUDE.md` and owner-approved delivery standard as usual. This folder supplies course-specific authoring guidance within those rules; it does not replace them.
 
@@ -27,11 +28,13 @@ Preserve the helpful explanation and professional vocabulary. Use realistic dial
 
 The owner has requested this authoring package so Claude can use it for Lesson 2. This is authorization to prepare the shared reference materials, not a claim that the lesson has passed the existing scientific or publication review.
 
-## Exact next task
+## Current Lesson 2 review
 
-Draft **Lesson 2 of this free GLP-1 course**, working title **“Is It My Medication?”**, following [LESSON_2_HANDOFF.md](LESSON_2_HANDOFF.md). If the owner calls it “Module 2,” they mean the second lesson of this free course—not Module 2 of Head Spa Certification or the paid Hair Loss & Scalp program.
+Read [LESSON_2_EDIT.md](LESSON_2_EDIT.md) for the edited version of **“Is It My Medication?”**, prepared at the owner's request. It keeps the warmer voice and applied practice, tightens the research wording, and shortens repeated explanations. [LESSON_2_DRAFT.md](LESSON_2_DRAFT.md) remains unchanged for comparison.
 
-Use `LESSON_2_DRAFT.md` in this folder for the next draft. If that file already exists by the time work begins, read it first and preserve any intervening owner edits. Do not create competing “final” files in a new folder.
+The edit is pending owner feedback and the existing scientific/publication review. Lesson 1 remains the working voice reference. Before further authoring, read the latest owner feedback and preserve intervening edits; keep work in this folder.
+
+[LESSON_2_HANDOFF.md](LESSON_2_HANDOFF.md) records the assignment and its boundaries. If the owner calls it “Module 2,” they mean the second lesson of this free course—not Module 2 of Head Spa Certification or the paid Hair Loss & Scalp program.
 
 ## Which source controls what
 
