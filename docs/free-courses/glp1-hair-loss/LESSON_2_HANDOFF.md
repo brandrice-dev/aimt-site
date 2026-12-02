@@ -2,14 +2,16 @@
 
 **Course:** The GLP-1 Hair Shift (working title)  
 **Position:** Second lesson of the free course  
-**Output:** `LESSON_2_DRAFT.md` in this folder  
+**Current review copy:** `LESSON_2_EDIT.md` in this folder; preserve the original `LESSON_2_DRAFT.md` for comparison.  
 **Status:** Authoring task; clinical and publication approval are not implied.
 
 ## The assignment
 
 Write the next useful part of Renée's conversation. She has learned why some shedding can appear after a delay, but her question is still understandable: “Is the medication making my hair fall out?”
 
-Teach the stylist how to answer that question thoughtfully, explain what can and cannot be concluded from the history, and offer a useful next step. The lesson should feel like an AIMT educator helping a working professional through a real conversation.
+Teach the stylist a useful explanation of the weight-change and nutrition context, what temporary shedding can mean for recovery, and the practical work of supporting the client. The lesson should feel like an AIMT educator helping a working professional build a clear consultation and support plan.
+
+The owner’s latest feedback is that the lesson must demonstrate the value of trained hair/scalp practitioners and lead toward deeper AIMT education. Referral should serve a defined need rather than replace the teaching. Use the updated writing guide and course direction; their earlier end-only restriction on mentioning the paid course is superseded.
 
 Read the [README](README.md), [writing guide](WRITING_GUIDE.md), [latest warm Lesson 1](LESSON_1_REFERENCE.md), [course direction](COURSE_DIRECTION.md) and [evidence notes](EVIDENCE_NOTES.md) before drafting. Consult the retained source records for the particular scientific statements you intend to use.
 
@@ -19,9 +21,9 @@ Draft only this lesson. Do not rewrite Lesson 1, change the course name, build t
 
 By the end, the learner can:
 
-1. Explain that reports of hair change during treatment do not, by themselves, identify the cause in an individual client.
-2. Use a client's medication and weight-change timeline as relevant context while leaving room for other contributing factors.
-3. Give a brief, natural response that acknowledges the concern and helps the client discuss it with the appropriate clinician.
+1. Explain a plausible hair-cycle response and the relevance of weight and intake changes without assuming malnutrition or a specific deficiency.
+2. Give a conditional explanation of temporary shedding and recovery without making an individual prediction.
+3. Clarify the concern, describe observations, plan appropriate hair-care support and follow-up, and identify when additional expertise would help.
 
 This is a complete communication task. The learner does not need to determine a diagnosis or recommend a medication change to succeed.
 
@@ -35,13 +37,13 @@ Continue with Renée, who reports using a weekly weight-loss medication and noti
 
 ### 2. Explain the distinction that matters
 
-Help the learner distinguish “this happened during treatment” from “we know what caused this person's change.” Explain why asking about timing and other changes is useful. Do not retell all of the hair-cycle lesson.
+Explain how the changes around treatment may be relevant to the hair cycle, then teach useful questions about timing, appetite and eating. Distinguish this explanation from a confirmed cause in one client. Keep the physiology concise and connect it to something the practitioner can do.
 
 ### 3. Give a careful, understandable account of the evidence
 
 Use only wording that can be traced to the available approved evidence or clearly flagged for review under the existing drafting process. Preserve the important limitation that hair-loss subtypes were not consistently classified in the cited GLP-1 review. Do not translate a finding among classified reports into “most cases are telogen effluvium.”
 
-The research should support the teaching without making the body read like a literature review. Specific drug percentages, sex comparisons, dose relationships and a brand-to-generic chart are optional details. Leave them out unless they directly improve the learner's decision and the appropriate current claim record is available.
+The research should support the teaching without making the body read like a literature review. Give a source-supported general recovery explanation with the conditions that make it meaningful. Follow it with observation, care and follow-up tasks. Specific drug percentages, sex comparisons, dose relationships and a brand-to-generic chart are optional details. Leave them out unless they directly improve the learner's decision and the appropriate current claim record is available.
 
 ### 4. Let the learner answer
 
@@ -54,7 +56,7 @@ Ask for a one- or two-sentence reply before presenting the model response. Expla
 
 ### 5. Close with something usable
 
-Give a short model response the stylist could adapt in the chair. End by previewing Lesson 3, **The Conversation in the Chair**, where listening, observation and a next step become a fuller conversation. Save the paid-course invitation for the course ending.
+Give the stylist a compact support plan they could adapt in the chair. Include a purposeful bridge to Hair Loss & Scalp Certification and the wider field of trichology, grounded in the capabilities demonstrated. End by previewing Lesson 3, **The Conversation in the Chair**. Keep the full offer at course completion; a useful explanation of the professional pathway belongs within the teaching too.
 
 ## Voice target
 
@@ -75,13 +77,13 @@ See [EVIDENCE_NOTES.md](EVIDENCE_NOTES.md) for the current authoring map. In par
 - Do not give a GLP-1-specific onset, recovery or regrowth schedule without a verified and cleared supporting claim.
 - Do not advise stopping, reducing or switching medication, or recommend a supplement regimen.
 - Do not convert general weight-loss/TE evidence into a proven drug-specific mechanism.
-- Keep treatment questions with the prescriber and evaluation questions with an appropriate clinician, phrased as a useful next step.
+- Teach observation, consultation, hair-care support and follow-through as substantive practitioner work. Direct medication decisions, suspected health/nutrition problems and concerning findings to the appropriate expertise without delaying needed assessment.
 
 Where an optional claim is unresolved, omit it. Where an essential claim is unresolved, identify the exact wording and evidence needed in the reviewer section. Produce the useful supported draft rather than inventing a source or declaring the whole writing task impossible.
 
 ## Deliverable format
 
-Target approximately **550–750 learner-facing words**, plus concise applied feedback. Approximately six minutes is a design target to check with the complete course, not a measured guarantee. Keep the explanation complete if it needs a little more space; flag the timing impact rather than cutting the reasoning.
+Target approximately **1,100–1,300 learner-facing words including practice and feedback** for the expanded task. The current 8–9 minute estimate needs checking with the complete course. Keep the explanation and practical support complete; reduce repeated cautions and study-method detail before cutting the useful reasoning.
 
 The file should contain:
 
@@ -95,6 +97,8 @@ Do not place production instructions, claim IDs or `[NEEDS RICK]` placeholders i
 
 - Does the opening sound like the warm Lesson 1 reference?
 - Does the learner gain a useful answer, rather than only a list of things they cannot say?
+- Does the practitioner have a concrete support role, with additional expertise used for a defined purpose?
+- Does the education bridge make a real next capability attractive without inventing clinical authority or product availability?
 - Are scientific statements traceable, with uncertainty preserved?
 - Does practice ask the learner to respond before revealing feedback?
 - Can the learner complete the professional task without buying the next course?

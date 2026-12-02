@@ -24,13 +24,15 @@ Read the repository's current `AGENTS.md`, `CLAUDE.md` and owner-approved delive
 
 The owner liked the original lesson's practical help and analogies, requested more academic polish, then found the first polished version too cold. The requested balance is **human, conversational teaching with precise scientific meaning**. The latest warm Lesson 1 is the reference for that balance.
 
+The owner's subsequent Lesson 2 feedback adds a commercial and instructional requirement: make the value of trained hair/scalp practitioners visible. Teach the useful explanation, questions, hair-care decisions and follow-through before making referral the focus. Connect that competence to Hair Loss & Scalp Certification and deeper study in trichology. Medical assessment remains available for a defined need and is not delayed to sell a service. See the updated writing guide for how to apply this direction.
+
 Preserve the helpful explanation and professional vocabulary. Use realistic dialogue, natural contractions and useful analogies. Keep the science accurate and the practitioner task clear. Do not copy the same opening, metaphor or heading pattern into every lesson merely to imitate the reference.
 
 The owner has requested this authoring package so Claude can use it for Lesson 2. This is authorization to prepare the shared reference materials, not a claim that the lesson has passed the existing scientific or publication review.
 
 ## Current Lesson 2 review
 
-Read [LESSON_2_EDIT.md](LESSON_2_EDIT.md) for the edited version of **“Is It My Medication?”**, prepared at the owner's request. It keeps the warmer voice and applied practice, tightens the research wording, and shortens repeated explanations. [LESSON_2_DRAFT.md](LESSON_2_DRAFT.md) remains unchanged for comparison.
+Read [LESSON_2_EDIT.md](LESSON_2_EDIT.md) for the current version of **“Is It My Medication?”**. Following the owner's feedback, it now explains the nutrition and weight-change context, conditional recovery, the practitioner's practical contribution and the next step into deeper hair/scalp training. [LESSON_2_DRAFT.md](LESSON_2_DRAFT.md) remains unchanged; the first edit is preserved in Git history.
 
 The edit is pending owner feedback and the existing scientific/publication review. Lesson 1 remains the working voice reference. Before further authoring, read the latest owner feedback and preserve intervening edits; keep work in this folder.
 

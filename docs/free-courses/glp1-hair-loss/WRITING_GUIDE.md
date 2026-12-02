@@ -10,6 +10,16 @@ Write as a knowledgeable AIMT educator speaking to a capable working stylist. Th
 
 The first polished version became too clinical. The current reference restores contractions, direct questions and a measured analogy while keeping its uncertainty. Preserve that balance. Do not return to either a detached report or a string of playful comparisons.
 
+### Current owner direction: make the practitioner's value visible
+
+The owner found the first Lesson 2 edit too focused on uncertainty and referral. The free course is intended to sell the value of Hair Loss & Scalp Certification and build interest in deeper trichology education. Demonstrate that value through useful explanation and professional work: questions that uncover relevant history, careful observation, informed hair-care choices, documentation and follow-through.
+
+Give the learner a supported explanation they can use, then show what it changes in the appointment. Put a limit where it affects the decision and continue teaching. Do not make “we cannot know” or “ask a dermatologist” the default payoff.
+
+Introduce further expertise for a defined question or concern. Necessary medical assessment can happen alongside practitioner support; it is not a final step held back until after paid services. Hair/scalp education deepens skills within the learner's existing professional scope and does not itself grant medical or nutrition-treatment authority.
+
+Use a purposeful bridge to the next capabilities the learner needs. Hair Loss & Scalp Certification may be named within a lesson when its relevance is concrete. Describe trichology as the wider field and longer learning direction; do not imply that a trichology course, credential or enrollment route already exists.
+
 ## 2. Begin with a situation the learner recognizes
 
 Show what the client says and why the practitioner needs to respond. Keep the detail purposeful: a familiar client, a change between appointments, a question before the service. Let concern appear through the conversation; avoid adding dramatic thoughts or sentimental narration.
@@ -25,6 +35,8 @@ Introduce the real term with its plain meaning, then use both naturally. The ref
 Preserve the exact strength and scope of every supported claim. “Can,” “may” and “sometimes” carry meaning. Do not turn an association into a cause, a general explanation into an individual diagnosis, or a possible course into a promised recovery. A friendlier paraphrase still needs the same evidence support.
 
 Keep observations, client reports and conclusions distinct. Place uncertainty where it changes the decision, then continue teaching. Repeating a disclaimer after every paragraph makes the lesson harder to follow. Offer concrete support without claiming certainty.
+
+An institutional point of view should express sound professional judgment: take the concern seriously, understand the changes behind it, give useful support and review progress. It should not manufacture a medical finding. For example, discuss the nutrition and weight-change context directly without labeling a client malnourished, vitamin-depleted or in “starvation mode” from shedding alone. Use the source boundaries in EVIDENCE_NOTES.md for the actual science.
 
 Use an analogy to clarify one relationship after explaining the underlying idea. The current direction permits measured analogies; an older “no analogies” drafting preference does not require removing them. The lightning/thunder comparison illustrates delay. It must not imply that a medication has been established as the cause. Avoid stacking several metaphors or introducing unverified mechanisms through a comparison.
 
@@ -45,7 +57,7 @@ Build toward one useful professional task. Present the explanation, connect it t
 
 Ask learners to pause before showing a model response. Feedback should explain the reasoning and provide a useful next step. Allow different wording when the meaning is sound. Avoid requiring a diagnosis or leaving an essential professional decision unresolved to create interest in paid education.
 
-Keep technical notes and claim-review flags outside learner copy. Close each lesson with its takeaway and the next lesson’s purpose. Reserve the course invitation for completion; do not repeat a sales pitch at every transition.
+Keep technical notes and claim-review flags outside learner copy. Close each lesson with its takeaway and the next lesson’s purpose. A short bridge to deeper hair/scalp education is appropriate where the lesson demonstrates that value. Reserve the full offer and enrollment invitation for completion, while making the professional pathway visible throughout. This replaces the earlier rule against naming the paid course within Lessons 1–3.
 
 ## 6. Final editorial checklist
 
@@ -54,4 +66,7 @@ Keep technical notes and claim-review flags outside learner copy. Close each les
 - [ ] Does every factual paraphrase preserve its evidence, scope and uncertainty?
 - [ ] Does each analogy clarify one idea without adding a claim?
 - [ ] Can learners answer the task before seeing explanatory feedback?
-- [ ] Are repeated disclaimers, pep talk, review notes and sales pitches removed from learner copy?
+- [ ] Does the learner have useful professional work to do, with support and follow-through made concrete?
+- [ ] Is additional expertise connected to a specific need without delaying indicated assessment?
+- [ ] Does the education bridge explain a real next capability without inventing product features or clinical authority?
+- [ ] Are repeated disclaimers, pep talk, review notes and sales pitches without a teaching purpose removed from learner copy?

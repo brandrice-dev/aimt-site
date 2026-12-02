@@ -13,7 +13,7 @@
 **Course label:** Free AIMT Short Course  
 **Audience:** Licensed stylists, cosmetologists and barbers; no prior head spa training assumed.  
 **Length target:** Approximately 30 minutes, including applied practice.  
-**Core promise:** Understand why some shedding appears later, respond thoughtfully when a client asks about their medication, and choose a useful professional next step.
+**Core promise:** Understand a plausible explanation for shedding during weight-loss treatment, ask useful questions, support the client’s hair and follow the change over time.
 
 ### Suggested landing-page copy
 
@@ -87,9 +87,11 @@ This resolves the curriculum need without assuming a separate paid product is co
 
 Reduce the breadth of the problem; preserve the standard of teaching.
 
-The free learner should complete one useful professional task: **respond to a client who reports hair change while using a weight-loss medication, clarify the timeline, offer appropriate service support and help them pursue assessment when needed.**
+The free learner should complete one useful professional task: **explain the relevant hair-cycle and nutrition context, clarify the client’s history, offer appropriate hair-care support, document changes and plan follow-up, involving additional expertise where the findings call for it.**
 
 That is a complete outcome. The medical cause can remain unresolved while the stylist’s next professional action is clear.
+
+**Owner’s updated direction:** This free class should actively demonstrate the value of hair loss and scalp expertise and lead toward Hair Loss & Scalp Certification and deeper trichology education. The practitioner’s contribution must be visible before referral becomes the focus. A useful lesson has a clear professional point of view and practical actions; scientific uncertainty should refine that work, not replace it.
 
 | Include in the free course | Reserve for the fuller education |
 |---|---|
@@ -108,7 +110,7 @@ The timings below are design targets, not measured completion times.
 | Lesson | Target time | Competency | Applied task |
 |---|---:|---|---|
 | **1. Why Shedding Shows Up Later** | 9 minutes | Explain delayed shedding and use a timeline without assigning a cause | Compare three histories, then explain the delay in one or two sentences |
-| **2. “Is It My Medication?”** | 6 minutes | Distinguish a reported association from an established cause | Respond to two client statements with careful, useful wording |
+| **2. “Is It My Medication?”** | 8–9 minutes | Explain relevant weight/intake changes, conditional recovery and the practitioner’s support role | Respond to two client statements with an explanation, a useful question and a support plan |
 | **3. The Conversation in the Chair** | 6 minutes | Listen, clarify, explain and offer a next step | Rewrite one unhelpful response; deliver a brief response to Renée |
 | **4. Supporting the Client Through Hair Change** | 6 minutes | Choose appropriate service support and know when assessment is needed | Adapt a plan for two hair-care contexts and explain the decision |
 | **Completion and guide** | 3 minutes | Integrate the conversation and service decision | One compact final case with three response prompts, feedback and the download |
@@ -117,7 +119,9 @@ The timings below are design targets, not measured completion times.
 
 Preserve the case, the individual-schedules idea, and the lightning/thunder analogy. Teach anagen, catagen, telogen and exogen with precise plain-language meanings. Remove peripheral numbers and competing analogies. Ask learners to reason before they read the feedback.
 
-### Lesson 2 — correct the central evidence statement
+### Lesson 2 — explain the change and demonstrate practitioner value
+
+The current revision in LESSON_2_EDIT.md responds to the owner’s latest feedback. Teach the nutrition and weight-change context directly, show what the history makes worth investigating, explain the general course of temporary shedding, and give the practitioner work to do. See that file’s references and EVIDENCE_NOTES.md for exact scientific boundaries and new source-review dependencies.
 
 Do not retain the outline’s claim that hair changes during these medicines “usually” look like the delayed shedding in Lesson 1. The cited review reports that subtypes were often unclassified; its predominant named patterns cannot establish what most clients experience.[S1]
 
@@ -125,7 +129,7 @@ Do not retain the outline’s claim that hair changes during these medicines “
 
 > Hair changes have been reported during treatment. Where reports identified the type of hair loss, increased shedding and pattern thinning were among the patterns described. Weight loss may contribute in some cases, but the history alone cannot establish what explains an individual client’s change.
 
-Keep this lesson focused on what the stylist can communicate. A product-by-product table, trial percentages, sex differences and detailed class distinctions are optional, not prerequisites for a useful conversation. If retained, they need the current verified label and claim records already requested in the supplied evidence check. Use “GLP-1 and related weight-loss medicines” where a broad category is needed; do not casually classify every medicine as identical.
+Keep the research summary short enough to serve the professional task. The learner should leave able to clarify the concern, ask about meaningful changes, describe observations, adapt hair care and follow up. Medical input should answer a defined question or address concerning findings, and may occur alongside practitioner support. A product-by-product table, trial percentages, sex differences and detailed class distinctions are optional. If retained, they need the current verified label and claim records already requested in the supplied evidence check. Use “GLP-1 and related weight-loss medicines” where a broad category is needed; do not casually classify every medicine as identical.
 
 ### Lesson 3 — teach a reusable conversation
 
@@ -135,7 +139,7 @@ Use the course’s strongest reasoning framework:
 2. What the practitioner observes.
 3. What remains to be established.
 
-Teach listening, a short explanation and an actionable next step. Keep Renée’s situation continuous. Let the learner produce wording before comparing it with a model. Keep prescriber/dermatologist involvement confident and practical.
+Teach listening, a short explanation and an actionable support plan. Keep Renée’s situation continuous. Let the learner produce wording before comparing it with a model. Show the practitioner’s useful contribution and follow-through; involve other professionals for defined needs without delaying appropriate assessment.
 
 ### Lesson 4 — teach support with a clear purpose
 
@@ -163,7 +167,11 @@ Include a small space for a general timeline prompt rather than asking learners 
 
 ## 7. The bridge into paid education
 
-Use one invitation at the end. Lessons 1–3 should preview the next lesson instead of repeatedly naming the paid certification.
+Make the professional pathway visible throughout the course. A short bridge inside a lesson should connect the skill just demonstrated with what fuller education adds: more complete consultation, careful observation, service decisions, documentation and judgment across varied cases. The owner’s latest feedback replaces the earlier restriction against naming the paid certification within Lessons 1–3.
+
+Use one full offer and enrollment invitation at completion. Earlier mentions should help the learner understand the value of deeper training and stay tied to the teaching. Describe trichology as the wider field and a longer learning direction; do not imply an existing AIMT trichology course, credential or enrollment route.
+
+Demonstrate competence through a useful free result. Do not withhold needed guidance or make a paid service a step the client must complete before medical assessment. Further education expands professional knowledge within the learner’s existing scope; it does not itself grant clinical authority.
 
 ### Proposed completion copy
 
