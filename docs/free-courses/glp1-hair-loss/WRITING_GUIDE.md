@@ -1,102 +1,109 @@
-# Writing Guide — GLP-1 Free Course
+# Writing Guide — The GLP-1 Hair Shift
 
-**Status:** Working editorial guidance. This guide and its reference lesson are not scientific approval or authorization to publish. Use them alongside the repository’s governing instructions and evidence-review process; neither is changed here.
+**Status:** Working authoring guidance. Scientific approval and publication remain separate. This guide records the owner’s current four-module direction and supersedes earlier lesson allocations.
 
-## 1. The voice to aim for
+## 1. The course we are writing
 
-Use [LESSON_1_REFERENCE.md](LESSON_1_REFERENCE.md) as the working voice reference, especially its opening, explanations, client questions and “Think it through” feedback.
+Read [COURSE_DRAFT.md](COURSE_DRAFT.md) first. It is the canonical complete draft: one consultation with Renée, developed through four modules.
 
-Write as a knowledgeable AIMT educator speaking to a capable working stylist. The learner should feel that someone understands their appointments and can explain the science clearly. Academic credibility comes from precise meaning, useful distinctions and sound reasoning. Warmth comes from recognizable situations, natural wording and attention to the client’s concern.
+| Module | Teaching job | What the learner can do afterward |
+|---|---|---|
+| 1. Why Shedding Shows Up Later | Explain the cycle, delayed release and the timeline | Explain why a change can become visible later and ask a useful timing question |
+| 2. “Is It My Medication?” | Teach actual GLP-1 evidence and a plausible body-to-hair pathway | Connect reported trial events, appetite/intake/weight changes and altered cycling without assigning an individual cause |
+| 3. What the Hair Can Tell You | Connect nutrients, observations and daily life; prepare purposeful clinical questions | Describe a change, relate it to the history and explain relevant nutrient/food connections |
+| 4. The Whole Conversation | Play the complete consultation, including support, patience and follow-through | Combine the science with listening, kindness and a clear next step |
 
-The first polished version became too clinical. The current reference restores contractions, direct questions and a measured analogy while keeping its uncertainty. Preserve that balance. Do not return to either a detached report or a string of playful comparisons.
+The prior structure put a dietary-history task into Module 2, the full conversation into Lesson 3 and hair care into Lesson 4. The owner explicitly replaced that structure. Do not restore it.
 
-### Current owner direction: make the practitioner's value visible
+Module 2 must actually explain the evidence and biological connection. A statement that “we cannot know” followed by a nutrition question is not a substitute for that teaching. Module 3 uses food to make hair science understandable; it does not conduct a full dietary assessment. Module 4 must contain the actual conversation, not instructions for a future author to assemble it.
 
-The owner found the first Lesson 2 edit too focused on uncertainty and referral. The free course is intended to sell the value of Hair Loss & Scalp Certification and build interest in deeper trichology education. Demonstrate that value through useful explanation and professional work: questions that uncover relevant history, careful observation, informed hair-care choices, documentation and follow-through.
+## 2. Warm, academically precise teaching
 
-Give the learner a supported explanation they can use, then show what it changes in the appointment. Put a limit where it affects the decision and continue teaching. Do not make “we cannot know” or “ask a dermatologist” the default payoff.
+Write as an informed AIMT educator speaking to a capable working stylist. Use real terms with plain meanings. Academic credibility comes from explaining the relationship accurately and showing how it changes a decision. Warmth comes from recognizing the client’s concern and using language a person would actually say.
 
-Introduce further expertise for a defined question or concern. Necessary medical assessment can happen alongside practitioner support; it is not a final step held back until after paid services. Hair/scalp education deepens skills within the learner's existing professional scope and does not itself grant medical or nutrition-treatment authority.
+Use contractions, connected prose and purposeful questions. Avoid a string of slogans, clinical warnings, exaggerated reassurance or praise for ordinary actions. Put a limit where it affects the interpretation, then continue teaching.
 
-Use a purposeful bridge to the next capabilities the learner needs. Hair Loss & Scalp Certification may be named within a lesson when its relevance is concrete. Describe trichology as the wider field and longer learning direction; do not imply that a trichology course, credential or enrollment route already exists.
+The earlier [LESSON_1_REFERENCE.md](LESSON_1_REFERENCE.md) remains a voice reference and source-history record. Its old sequencing and referral emphasis do not control this complete draft.
 
-### Current owner direction: build one cumulative course
+Do not shame the client about weight, medication, appetite or what they did not know. In dialogue, respond to the actual feeling expressed. “I feel like I should have known” calls for understanding, not a scripted apology response.
 
-Each lesson must use what the learner already knows, add a distinct capability and hand a concrete next task to the following lesson. The owner rejected the expanded Lesson 2 because it restarted TE teaching and absorbed the later consultation and care lessons. Preserve the practitioner value and commercial direction through the sequence; do not put the whole course into every lesson.
+## 3. Make every module advance the same consultation
 
-Before writing or revising, read the preceding learner lesson in full and the next lesson’s scope. Identify the existing knowledge, the new information or decision this lesson adds, and what the next lesson receives. Use a brief callback when needed, then apply the prior learning. Do not redefine established terms, repeat a mechanism or add a fresh analogy merely to make a lesson stand alone.
+Before revising, read the preceding module’s ending and the following module’s opening. Identify what is already known, what new information becomes available and what question comes next.
 
-Renée’s conversation continues within the same appointment unless an explicit time transition is taught. A new lesson is not automatically a return visit. Introduce new fictional details when she supplies them and carry them forward consistently. Do not turn an earlier hypothetical observation into a confirmed finding.
+Renée is at the same appointment throughout. The final full dialogue is a rehearsal of that encounter, not a second visit. The current case develops as follows:
 
-| Lesson | Distinct job |
-|---|---|
-| 1 | Establish the hair cycle, delayed shedding, TE and the timeline. |
-| 2 | Connect the timeline, reported hair changes and eating history; explain relevant nutrient/food roles and answer recovery questions. |
-| 3 | Organize the accumulated information into a natural consultation. |
-| 4 | Use the consultation to choose hair-care support, follow-up and additional expertise. |
+- Module 1: regular client with relaxed hair; weekly medication began four months ago; rapid weight loss; extra shedding in recent weeks.
+- Module 2: reduced appetite, smaller meals and sometimes skipping lunch; she mentions rougher feel at the transition.
+- Module 3: with permission, the practitioner finds roughness most noticeable through her processed ends.
+- Module 4: the complete exchange uses these reports and the observed finding, addresses her feelings and recovery question, and agrees on next steps.
 
-### Current owner direction: teach observation as a practical reasoning skill
+The widening-part example is hypothetical. Neither a medication brand/dose, nutrient deficiency, TE diagnosis, confirmed breakage nor a scalp disorder is established. Introduce any future fictional finding explicitly and carry it consistently.
 
-Give learners the language to describe a change and use it: **specific observation → daily-life history → possible explanations → useful next question**. Connect hair and scalp observations with the client’s routines, including eating, appetite, chemical services and home care. A report of rougher hair should lead to more precise questions, not a label such as “unhealthy hair.”
+Use a short callback to activate prior knowledge. Do not restart the hair cycle in Module 2 or recite the entire evidence table in Module 4.
 
-Teach what selected nutrients contribute and name familiar foods. In this GLP-1 case, help the learner connect reduced appetite with what has changed in the client’s usual meals. Explaining protein, minerals and vitamins is useful professional education even when nutrient status is unknown. Do not let a repeated disclaimer take the place of that teaching.
+## 4. Explain the science before qualifying it
 
-Keep the evidence distinction precise: hair feel can help identify a change to investigate; it cannot identify which nutrient is deficient. Do not invent mappings such as brittle hair equals low iron, stretchy hair equals dietary protein deficiency, or flaking equals low zinc. Compare with the client’s own baseline; natural texture is not a deficiency sign. Clinical assessment may use targeted tests where indicated, rather than a universal blood panel. Distinguish nutrient function from evidence that taking more improves hair.
+For a supported explanation, make the relationship clear first. Then distinguish established evidence, a plausible mechanism and the individual case.
 
-Apply this skill within the current case and lesson. The food reference is not a standalone nutrition chapter, a meal prescription or an invitation to repeat the hair cycle. Keep detailed hair-care decisions and supplement guidance in their assigned later lesson.
+For Module 2, keep these layers visible:
 
-## 2. Begin with a situation the learner recognizes
+1. **Observed data:** the event reported in the specified trial population.
+2. **Established treatment effects:** relevant appetite and intake effects.
+3. **Possible hair pathway:** weight/intake changes may contribute to altered cycling and later release.
+4. **Client interpretation:** Renée’s timeline and reports make the pathway worth exploring without proving it.
 
-Show what the client says and why the practitioner needs to respond. Keep the detail purposeful: a familiar client, a change between appointments, a question before the service. Let concern appear through the conversation; avoid adding dramatic thoughts or sentimental narration.
+Use the exact dose, formulation, population and comparator for any numerical finding. Separate study programs cannot rank medicines. Do not label every reported hair-loss event TE or promise an onset/recovery schedule after a medication change.
 
-Speak directly to the learner. Use “you’ll,” “it’s” and “doesn’t” where they sound natural. An opening such as “You’ve been seeing Renée…” belongs to her introduction in Lesson 1. Later lessons continue the established scene, for example: “Renée considers what you’ve just explained.” Vary sentence length and connect ideas instead of making every line a slogan.
+Use an analogy to clarify one relationship. The lightning/thunder comparison helps explain delay. Do not introduce “starvation mode,” resource-diversion stories or damaged-follicle metaphors as established physiology.
 
-Follow an explanation with its practical meaning: what does this help the stylist understand, ask or notice? Give a usable question when it helps. Avoid vague reassurance, praise for ordinary actions, or promises that the lesson will transform their practice.
+## 5. Teach observation as something the learner actually does
 
-## 3. Keep the science intact
+Use **specific observation → relevant history → possible explanations → useful next question**.
 
-On first introduction, give the real term with its plain meaning, then use it naturally. The reference teaches anagen, catagen, telogen and exogen without telling learners that terminology does not matter. Later lessons should apply those terms, not define them again. Explain genuinely new wording where it becomes necessary.
+Demonstrate a finding in the case, not an endless sequence of unanswered questions. In the current draft, roughness is located at Renée’s processed ends. That adds a question about the existing lengths alongside the question about increased shedding.
 
-Preserve the exact strength and scope of every supported claim. “Can,” “may” and “sometimes” carry meaning. Do not turn an association into a cause, a general explanation into an individual diagnosis, or a possible course into a promised recovery. A friendlier paraphrase still needs the same evidence support.
+Keep reports, observed findings and conclusions distinct. Compare with the client’s own baseline; natural texture is not a deficiency sign. A meaningful clue may have several explanations. Do not invent roughness-to-iron, brittleness-to-zinc or elasticity-to-dietary-protein rules.
 
-Keep observations, client reports and conclusions distinct. Place uncertainty where it changes the decision, then continue teaching. Repeating a disclaimer after every paragraph makes the lesson harder to follow. Offer concrete support without claiming certainty.
+Nutrient teaching should explain why the body–hair connection matters. Use a small number of familiar food examples, with optional easy ways they could fit ordinary routines. Avoid meal records, calorie/protein targets, personalized nutrition plans, supplement regimens or a list of prohibited foods.
 
-An institutional point of view should express sound professional judgment: take the concern seriously, understand the changes behind it, give useful support and review progress. It should not manufacture a medical finding. For example, discuss the nutrition and weight-change context directly without labeling a client malnourished, vitamin-depleted or in “starvation mode” from shedding alone. Use the source boundaries in EVIDENCE_NOTES.md for the actual science.
+Clinical questions should have a purpose: pattern, relevant investigation, treatment-related appetite issues and follow-up. Appropriate assessment can happen alongside practitioner support. Necessary care is not a prerequisite purchase or an advanced-course secret.
 
-Use an analogy to clarify one relationship after explaining the underlying idea. The current direction permits measured analogies; an older “no analogies” drafting preference does not require removing them. The lightning/thunder comparison illustrates delay. It must not imply that a medication has been established as the cause. Avoid stacking several metaphors or introducing unverified mechanisms through a comparison.
+## 6. Demonstrate value and create curiosity
 
-## 4. Wording examples
+The free course should produce a complete, useful result for this one consultation. Learners should leave able to understand and explain more than they could before.
 
-| Stiff wording | Target voice from the reference |
-|---|---|
-| “These terms describe the process.” | “There are a few terms worth getting comfortable with.” |
-| “Compare with the client’s usual experience.” | “Start with what’s different for this client.” |
-| “This sequence is compatible with delayed shedding…” | “The timing could fit the delay you’ve just learned about.” |
-| “Your response begins by understanding the timeline.” | “A useful question is: ‘When did you first notice the extra hair, and what had been happening in the months before?’” |
+Create the next learning gap through **breadth and depth**:
 
-Use these as examples of register, not phrases to repeat in every lesson.
+- How would a different distribution change the reasoning?
+- What could closer scalp observation add?
+- How do overlapping changes complicate the history?
+- What would consistent observation across visits show?
 
-## 5. Teach before asking; let the learner reason before feedback
+Each module may include a brief bridge to that larger field. Tie it to the skill just used; avoid repeating the same sales line four times.
 
-Build toward the current lesson’s distinct professional task. Teach the new idea, connect it to the existing case, and ask the learner to apply both new and prior knowledge. A task may rely on preceding lessons; do not repeat their teaching to make every exercise self-contained.
+Name **Hair Loss & Scalp Certification**, currently in development, where it fits. Position deeper trichology education as the longer learning direction. Do not invent an available course, clinical authority, accreditation, features, enrollment destination, price or date.
 
-Ask learners to pause before showing a model response. Feedback should explain the reasoning and provide a useful next step. Allow different wording when the meaning is sound. Avoid requiring a diagnosis or leaving an essential professional decision unresolved to create interest in paid education.
+Keep the fuller invitation at the close. The paid value is wider knowledge, harder cases and more developed practice—not a missing answer that the free learner needs to finish Renée’s consultation.
 
-Keep technical notes and claim-review flags outside learner copy. Close each lesson with its takeaway and the next lesson’s purpose. A short bridge to deeper hair/scalp education is appropriate where the lesson demonstrates that value. Reserve the full offer and enrollment invitation for completion, while making the professional pathway visible throughout. This replaces the earlier rule against naming the paid course within Lessons 1–3.
+## 7. Practice and feedback
 
-## 6. Final editorial checklist
+Teach the needed idea before asking for its application. Let the learner respond before showing feedback. Feedback should explain what information mattered and how it changes the next step.
 
-- [ ] Does the opening continue from the preceding lesson’s ending and case state?
-- [ ] Is prior learning applied rather than taught again, with genuinely new information or a new decision added?
-- [ ] Does the close hand a specific task and the established case facts to the next lesson?
-- [ ] Does this sound natural when read aloud to a working stylist?
-- [ ] Are new technical terms defined without unnecessarily redefining established ones?
-- [ ] Does every factual paraphrase preserve its evidence, scope and uncertainty?
-- [ ] Does each analogy clarify one idea without adding a claim?
-- [ ] Can learners answer the task before seeing explanatory feedback?
-- [ ] Does the learner have useful professional work to do, with support and follow-through made concrete?
-- [ ] Do observations lead to relevant questions about daily life, with nutrient roles and food examples made useful where appropriate?
-- [ ] Are client reports, observed findings and possible explanations distinct, without invented texture-to-deficiency rules?
-- [ ] Is additional expertise connected to a specific need without delaying indicated assessment?
-- [ ] Does the education bridge explain a real next capability without inventing product features or clinical authority?
-- [ ] Are repeated disclaimers, pep talk, review notes and sales pitches without a teaching purpose removed from learner copy?
+The final practice asks for a complete consultation in the learner’s own voice. Completing the page is not certification or demonstrated professional competence.
+
+Keep author instructions, claim-review flags and publication status outside learner delivery. Sources remain available without interrupting every sentence.
+
+## 8. Final check
+
+- [ ] Does each module perform its assigned job and advance the same case?
+- [ ] Does Module 2 explain actual evidence and a possible mechanism connected to Module 1?
+- [ ] Does Module 3 connect nutrients to hair while keeping food examples brief and useful?
+- [ ] Does a real case observation change the next question?
+- [ ] Are fictional reports, observations and conclusions distinct?
+- [ ] Does Module 4 play the complete conversation and answer the recovery concern?
+- [ ] Does the client receive understanding, useful support and a clear next step?
+- [ ] Are analogies accurate and uncertainties attached to relevant decisions?
+- [ ] Does every practice prompt precede its feedback?
+- [ ] Does each education bridge make deeper study desirable without inventing product promises?
+- [ ] Are sources traceable, new claims unpromoted and internal review notes separate?
