@@ -1,5 +1,7 @@
 # Lesson 1 — Why Shedding Shows Up Later
 
+> **Reference status:** This earlier warm version is preserved for voice and source history. The current Module 1, full consultation and four-module sequence are in [COURSE_DRAFT.md](COURSE_DRAFT.md). Use the complete draft for further authoring.
+
 *Why the hair your client notices today may tell you something about the months before.*
 
 **AIMT free short course · Lesson 01 of 04**  
