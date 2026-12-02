@@ -31,14 +31,15 @@ Do not shame the client about weight, medication, appetite or what they did not 
 
 Before revising, read the preceding module’s ending and the following module’s opening. Identify what is already known, what new information becomes available and what question comes next.
 
-Renée is at the same appointment throughout. The final full dialogue is a rehearsal of that encounter, not a second visit. The current case develops as follows:
+The main consultation takes place within one appointment. The final full dialogue is a rehearsal of that encounter. A clearly introduced later appointment is used only for the final practice in Module 4. The current case develops as follows:
 
 - Module 1: regular client with relaxed hair; weekly medication began four months ago; rapid weight loss; extra shedding in recent weeks.
 - Module 2: reduced appetite, smaller meals and sometimes skipping lunch; she mentions rougher feel at the transition.
 - Module 3: with permission, the practitioner finds roughness most noticeable through her processed ends.
 - Module 4: the complete exchange uses these reports and the observed finding, addresses her feelings and recovery question, and agrees on next steps.
+- Final practice within Module 4: a later appointment adds continued shedding and a wider-appearing part in comparison photographs. The exercise explicitly supplies permission and the photograph context; it does not invent an exact total duration or a waiting threshold.
 
-The widening-part example is hypothetical. Neither a medication brand/dose, nutrient deficiency, TE diagnosis, confirmed breakage nor a scalp disorder is established. Introduce any future fictional finding explicitly and carry it consistently.
+The widening-part example is hypothetical in the main consultation and becomes an observation only in the later exercise. Neither a medication brand/dose, nutrient deficiency, TE diagnosis, confirmed breakage nor a scalp disorder is established. Introduce any future fictional finding explicitly and carry it consistently.
 
 Use a short callback to activate prior knowledge. Do not restart the hair cycle in Module 2 or recite the entire evidence table in Module 4.
 
@@ -65,6 +66,8 @@ Demonstrate a finding in the case, not an endless sequence of unanswered questio
 
 Keep reports, observed findings and conclusions distinct. Compare with the client’s own baseline; natural texture is not a deficiency sign. A meaningful clue may have several explanations. Do not invent roughness-to-iron, brittleness-to-zinc or elasticity-to-dietary-protein rules.
 
+The combined draft makes this explicit with three kinds of information: client reports, practitioner observations and what still needs to be established. Use the framework to organize the case, not to end the practitioner’s contribution. Ask what worries the client before launching into an explanation.
+
 Nutrient teaching should explain why the body–hair connection matters. Use a small number of familiar food examples, with optional easy ways they could fit ordinary routines. Avoid meal records, calorie/protein targets, personalized nutrition plans, supplement regimens or a list of prohibited foods.
 
 Clinical questions should have a purpose: pattern, relevant investigation, treatment-related appetite issues and follow-up. Appropriate assessment can happen alongside practitioner support. Necessary care is not a prerequisite purchase or an advanced-course secret.
@@ -90,7 +93,9 @@ Keep the fuller invitation at the close. The paid value is wider knowledge, hard
 
 Teach the needed idea before asking for its application. Let the learner respond before showing feedback. Feedback should explain what information mattered and how it changes the next step.
 
-The final practice asks for a complete consultation in the learner’s own voice. Completing the page is not certification or demonstrated professional competence.
+The complete dialogue models the consultation. The final practice then asks the learner to respond to new information at a later appointment: separate reports from observations, give a brief response and choose care plus follow-through. The feedback must assess the task actually asked. Completing the page is not certification or demonstrated professional competence.
+
+Keep the [Client Conversation Guide](CLIENT_CONVERSATION_GUIDE.md) aligned with the course. It is a usable Markdown companion, not a verified one-page PDF. The [synthesis notes](SYNTHESIS_NOTES.md) record what was retained from each full draft; archived source instructions do not supersede the current owner direction.
 
 Keep author instructions, claim-review flags and publication status outside learner delivery. Sources remain available without interrupting every sentence.
 
@@ -105,5 +110,6 @@ Keep author instructions, claim-review flags and publication status outside lear
 - [ ] Does the client receive understanding, useful support and a clear next step?
 - [ ] Are analogies accurate and uncertainties attached to relevant decisions?
 - [ ] Does every practice prompt precede its feedback?
+- [ ] Does the feedback match the requested task, and does the final case test a changed decision rather than recall alone?
 - [ ] Does each education bridge make deeper study desirable without inventing product promises?
 - [ ] Are sources traceable, new claims unpromoted and internal review notes separate?
