@@ -30,7 +30,7 @@ Trial rates, sex differences, dose comparisons, current label wording, and new b
 
 The owner requested stronger nutrition teaching, a substantive practitioner role and a clearer bridge to deeper education. The following public-source checks support the draft revision. These additions have not been reconciled against the current external evidence register, and no new claim IDs or approval statuses have been assigned.
 
-The subsequent continuity revision uses only the subset needed for Lesson 2’s new task: intake context, interpretation and conditional recovery. The source checks below remain available for later drafting; their presence does not mean every topic belongs in Lesson 2. Hair-cycle teaching is already in Lesson 1, and the practical care material belongs in Lesson 4. Renée’s new eating disclosure is fictional case development, not clinical evidence of a deficiency.
+The continuity revision retained intake context, interpretation and conditional recovery. The latest observation and food-literacy revision adds the bounded nutrient roles and food examples documented below, while continuing the same case. The source checks remain available for later drafting; their presence does not mean every topic belongs in Lesson 2. Hair-cycle teaching is already in Lesson 1, and the practical care material belongs in Lesson 4. Renée’s eating and roughness disclosures are fictional case development, not clinical evidence of a deficiency.
 
 | Source | Use and limit |
 |---|---|
@@ -44,6 +44,28 @@ The subsequent continuity revision uses only the subset needed for Lesson 2’s 
 Teaching should give a supported explanation and a useful action together. Avoid inferring malnutrition, depleted vitamins or “starvation mode” from shedding, and avoid describing unverified nutrient diversion as established physiology. A careful explanation can be confident without being an individual diagnosis.
 
 The practitioner’s consultation, observation, records and follow-through are AIMT teaching synthesis. Medical assessment should address a defined need and can occur alongside that support; it must not be delayed to sell a consultation or course. Keep any product or educational capability claims tied to the actual approved offering.
+
+## Observation and food literacy added to Lesson 2
+
+The owner asked for practical language and investigative skill: connect what the client notices in the hair and scalp with daily-life changes, then explain relevant nutrients and foods. The added teaching sequence is **specific observation → daily-life history → possible explanations → useful next question**. This is AIMT instructional synthesis, not a validated diagnostic algorithm.
+
+The following official sources were checked for the current edit. They support proposed draft wording and still require the existing register reconciliation; no claim IDs or AIMT approval have been created.
+
+| Source | Supported teaching | Boundary |
+|---|---|---|
+| [MedlinePlus: Trichorrhexis nodosa](https://medlineplus.gov/ency/article/001449.htm) | Heat, chemical processing and handling can contribute to shaft damage and breakage; clinical assessment may include examination and selected tests. | The case does not diagnose this shaft disorder. Texture and fragility do not establish a nutrient cause. |
+| [MedlinePlus: Kwashiorkor](https://medlineplus.gov/ency/article/001604.htm) | Hair texture and color changes can occur in severe protein malnutrition. | This severe syndrome is not a model for ordinary roughness, skipped lunch or typical GLP-1 use. Do not turn this connection into a tactile screen or hair-pull procedure. |
+| [MedlinePlus: Protein in diet](https://medlineplus.gov/ency/article/002467.htm) and [KRT83 normal function](https://medlineplus.gov/genetics/gene/krt83/) | Dietary protein supplies amino acids; familiar protein foods and keratins as structural hair proteins. | No inference from elasticity, roughness or breakage to protein intake; no food-based repair claim for an already damaged shaft. |
+| [NIH ODS: Iron](https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/) and [MedlinePlus: Iron deficiency anemia](https://medlineplus.gov/ency/article/000584.htm) | Oxygen transport, food examples, vitamin C and nonheme iron absorption; hair loss can accompany iron-deficiency anemia. | No distinctive iron-deficient hair feel, individual diagnosis, lab cutoff or supplement advice. |
+| [NIH ODS: Zinc](https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/) | Protein production, cell division, wound healing and familiar food sources. | No diagnosis from scalp flaking or claim that extra zinc improves this client’s hair. |
+| [NIH ODS: Vitamin C](https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/) | Collagen formation, plant-food iron absorption and familiar food sources; the pepper/lentil example applies these facts. | Not a regrowth claim or hair-feel test. Do not use naturally coiled hair as evidence of vitamin C deficiency. |
+| [NIH ODS: Biotin](https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/) | Nutrient metabolism, familiar food sources, rare deficiency and its possible hair findings; evidence limits for supplementation. | Food literacy does not become a supplement recommendation. Laboratory interference and supplement guidance remain separate later-review items. |
+
+The observation table teaches what to describe and ask next. Roughness is Renée’s reported change; the table does not establish breakage, uneven lengths, scalp symptoms or a deficiency in her. Compare with each client’s usual texture and routines. Chemical, mechanical and nutrition history can all matter without being interchangeable explanations.
+
+Do not create a texture-to-nutrient chart. The sources do not provide a reliable rule that rough, brittle, stretchy, limp or tangled hair identifies a specific deficiency. Severe clinical signs require their clinical context. Clinical assessment can include targeted bloodwork; a universal panel is not the sole way to assess all nutrient problems, and normal results must be interpreted in context.
+
+The food table names examples, not an exhaustive diet, intake target or personalized meal plan. It does not establish that the nutrients are deficient in GLP-1 users or that consuming more than needed improves hair. Keep this distinction brief in learner copy and continue teaching the useful skill.
 
 ## Remaining lessons and drafting workflow
 
