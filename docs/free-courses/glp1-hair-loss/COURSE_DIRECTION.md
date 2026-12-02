@@ -12,7 +12,7 @@
 
 **Course label:** Free AIMT Short Course  
 **Audience:** Licensed stylists, cosmetologists and barbers; no prior head spa training assumed.  
-**Length target:** Approximately 30 minutes, including applied practice.  
+**Length target:** Approximately 30–35 minutes, including applied practice; to be validated.  
 **Core promise:** Understand the evidence and plausible body-to-hair connections, interpret useful observations and guide one complete consultation with knowledge and kindness.
 
 ### Suggested landing-page copy
@@ -114,7 +114,7 @@ Read [COURSE_DRAFT.md](COURSE_DRAFT.md) for the complete current learner experie
 | **3. What the Hair Can Tell You** | “Does how it feels tell us anything?” | Nutrient–hair connections, descriptive observation, ordinary food examples and guided clinical questions | Interpret the finding at Renée’s processed ends alongside her eating/weight history |
 | **4. The Whole Conversation** | “What does this mean for me, and what happens next?” | Full dialogue, understanding, patience, appropriate support and follow-through | Deliver the consultation in the learner’s own voice |
 
-Approximately 30 minutes remains a design target to validate with the complete course. Do not treat earlier per-lesson estimates as measured completion times.
+Approximately 30–35 minutes is the combined draft’s design target to validate with the complete course. Do not treat earlier per-lesson estimates as measured completion times.
 
 ### Module 1: establish the cycle and the timeline
 
@@ -144,15 +144,15 @@ Present the actual exchange from initial concern to agreed next steps. Use the e
 
 Model kindness through listening and the response to self-blame. Explain the science in manageable pieces. Address recovery conditionally, offer appropriate care of the existing lengths, and make follow-through specific. Include timely assessment for a defined need.
 
-The model dialogue demonstrates the complete free result. The final practice lets learners deliver it in their own words before using the feedback.
+The model dialogue demonstrates the complete free result. The final practice moves explicitly to a later appointment, where continued shedding and a newly observed wider-appearing part change the decision. Learners sort the information, give a brief response and choose care plus follow-through before reading feedback. No exact total duration or waiting threshold is invented.
 
-## 6. A useful companion guide
+## 6. The companion guide
 
-The earlier plan for a one-page **GLP-1 & Hair — Client Conversation Guide** remains a possible later deliverable. It has not been laid out or produced by this writing revision.
+[CLIENT_CONVERSATION_GUIDE.md](CLIENT_CONVERSATION_GUIDE.md) is now the actual **GLP-1 & Hair — Client Conversation Guide** in Markdown. It supports recall of the course: listening and timeline, three information categories, treatment/cycle explanation, nutrient connections, observation questions, practical care and follow-through.
 
-If built, base it on the completed course: timeline, evidence/mechanism distinction, descriptive observations, a small nutrient-connection reminder, purposeful clinical questions and the closing plan. It should support recall, not replace the teaching.
+Keep it synchronized with the canonical course. It is a practitioner reference, not a clinical intake form or a substitute for the teaching. A one-page PDF has not been laid out or verified; do not advertise one until that work is complete.
 
-Avoid collecting identifiable client health details within the free course. Any case examples remain fictional. Verify the actual layout and accessibility when the delivery format is implemented.
+The source comparison is recorded in [SYNTHESIS_NOTES.md](SYNTHESIS_NOTES.md). Original Claude drafts are retained unchanged for provenance. Verify layout and accessibility when the delivery format is implemented.
 
 ## 7. The bridge into paid education
 
@@ -192,6 +192,7 @@ A later implementation should reuse AIMT’s current components and tokens. The 
 - Prepared the complete four-module consultation draft, including the full final dialogue and practice.
 - Added current label evidence, a plausible mechanism connected to the cycle, and bounded nutrient/hair teaching.
 - Updated authoring guidance so later work follows the owner’s current sequence.
+- Compared both complete versions, combined the strongest explanations and teaching methods, and produced the matching conversation guide.
 
 ### Before publication
 
