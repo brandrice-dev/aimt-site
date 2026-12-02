@@ -1,76 +1,86 @@
-# Evidence notes for course authors
+# Evidence Notes — Four-Module GLP-1 Course
 
-## Purpose and source status
+## Status and purpose
 
-This document connects the course draft to the supplied evidence records. It is an authoring reference, not a new research review or confirmation of current approval status.
+[COURSE_DRAFT.md](COURSE_DRAFT.md) is the current complete course. Its source list contains the exact publications and prescribing-information versions used. These notes preserve provenance and the remaining AIMT review work.
 
-Read the [original course brief](source-materials/00_BRIEF_GLP1_FREE_COURSE.md), the [evidence check](source-materials/00_EVIDENCE_CHECK.md), and the [response and corrections](source-materials/02_RESPONSE_TO_BRIEF_v1.md) together. They describe a late-November 2026 snapshot. The response corrects parts of the evidence check, including the attribution of bariatric timing and the distinction between source-level and packet-level coverage.
+The current external HLS CLAIMS.csv and SOURCES.csv have not been independently accessed or updated in this task. The historical source records report verified/provisional claims and packet dependencies; those reports do not establish current AIMT_APPROVED status. Public-source verification supports a working draft and does not promote any claim.
 
-The current authoritative `CLAIMS.csv` has **not** been checked for this folder. References below are claim IDs reported in those supplied records. Their reported `CLAIM_VERIFIED` status and provisional use status do not mean `AIMT_APPROVED`. Packet verification, register ingestion, and publication approval are separate steps.
+The owner’s new sequence controls teaching placement: cycle → GLP-1 data/mechanisms → nutrient/hair observations → complete consultation. It replaces the prior Lesson 3 conversation / Lesson 4 care allocation.
 
-## Core evidence references
+## Inherited evidence lineage
 
-| Teaching area | Reported claim references | Authoring boundary |
+Read the [original brief](source-materials/00_BRIEF_GLP1_FREE_COURSE.md), [evidence check](source-materials/00_EVIDENCE_CHECK.md) and [builder response](source-materials/02_RESPONSE_TO_BRIEF_v1.md) together. They describe an earlier snapshot and include corrections to the original brief.
+
+| Area | Previously reported claim references | Current treatment |
 |---|---|---|
-| General hair cycling and delayed shedding | `20230123-natarelli-hair-growth-cycle--c01, c08–c13`; `20220512-lin-hair-follicle-morphogenesis--c02`; `shrivastava-diffuse-hair-loss-female-2009--c01, c03`; `liyanage-sinclair-te-review-2016--c01` | General physiology and clinical teaching; not a GLP-1-specific onset schedule. Describe exogen as hair release without imposing a rigid fourth sequential block. |
-| Types of hair loss reported during GLP-1 treatment | `gupta-glp1-hair-loss-sr-2026--c03` | Telogen effluvium and androgenetic alopecia predominate among classified reports; classification was incomplete. |
-| Causal uncertainty | `gupta-glp1-hair-loss-sr-2026--c06` | An association does not establish the cause of an individual client's change. |
-| Interventional evidence | `cheng-glp1ra-hair-loss-meta-2026--c01, c02` | Describe reported hair-loss events. The abstract-level material does not establish every study’s collection or measurement method; do not assert that nobody measured hair. |
-| Observational evidence | `tang-glp1ra-hair-loss-t2d-target-trial-2026--c01, c02`; `vidal-glp1ra-hair-loss-trinetx-2026--c01, c02` | Preserve population, comparator, diagnostic-code and confounding limitations. |
+| Hair cycling and delayed release | 20230123-natarelli-hair-growth-cycle--c01, c08–c13; 20220512-lin-hair-follicle-morphogenesis--c02 | Module 1 uses the concise explanation. Reconcile the exact release/overlap wording; do not impose a rigid final exogen step. |
+| General TE timing and recovery | shrivastava-diffuse-hair-loss-female-2009--c01, c02, c03; liyanage-sinclair-te-review-2016--c01 | General clinical teaching, not a GLP-1-specific onset or recovery schedule. |
+| GLP-1 subtype classification and uncertainty | gupta-glp1-hair-loss-sr-2026--c03, c06 | Reports are incompletely classified; do not state that most clients have TE or assign Renée’s cause. |
+| Trial evidence from the earlier packet | cheng-glp1ra-hair-loss-meta-2026--c01, c02 | The new learner table uses the specified manufacturer labels instead of an abstract-derived pooled figure. Do not assume how every study measured hair. |
+| Observational GLP-1 evidence | tang-glp1ra-hair-loss-t2d-target-trial-2026--c01, c02; vidal-glp1ra-hair-loss-trinetx-2026--c01, c02 | Available lineage; not used to add unnecessary rates or infer a mechanism in this course. |
 
-## Lesson 2 wording
+The historical source-level claims and packet-level findings are not interchangeable. New source mappings below are proposals for the existing review process, not invented register entries.
 
-Do not generalize that hair changes during these medicines “usually” follow the delayed-shedding pattern. Incompletely classified reports cannot establish what most clients experience. A conservative draft may explain that reported changes include shedding and pattern thinning, with the precise wording mapped to the current cleared claims before publication.
+## Module 2: concrete data and plausible mechanisms
 
-Do not assign an exact interval from starting or increasing a GLP-1 medicine to shedding, promise recovery after weight stabilization or a medication change, or establish a direct drug-versus-weight-loss explanation. The supplied response identifies these as unresolved or requiring careful verification. General telogen-effluvium teaching must not become an individual prediction.
+The course now includes these selected examples from current manufacturer prescribing information:
 
-Trial rates, sex differences, dose comparisons, current label wording, and new brand/generic/class mappings are optional. Include them only after the relevant current sources and claim records are verified through AIMT's existing process. Omit unnecessary statistics rather than holding the entire qualitative lesson for them. The “leading explanation” wording has a separate packet dependency identified in the response; do not silently treat it as a cleared register claim.
-
-## Additional sources for the practitioner-focused Lesson 2 revision
-
-The owner requested stronger nutrition teaching, a substantive practitioner role and a clearer bridge to deeper education. The following public-source checks support the draft revision. These additions have not been reconciled against the current external evidence register, and no new claim IDs or approval statuses have been assigned.
-
-The continuity revision retained intake context, interpretation and conditional recovery. The latest observation and food-literacy revision adds the bounded nutrient roles and food examples documented below, while continuing the same case. The source checks remain available for later drafting; their presence does not mean every topic belongs in Lesson 2. Hair-cycle teaching is already in Lesson 1, and the practical care material belongs in Lesson 4. Renée’s eating and roughness disclosures are fictional case development, not clinical evidence of a deficiency.
-
-| Source | Use and limit |
-|---|---|
-| [Mozaffarian et al., 2025 joint nutrition advisory](https://doi.org/10.1016/j.ajcnut.2025.04.023) | Context for altered intake and appropriate nutritional support during GLP-1 treatment. Does not establish that most shedding is malnutrition or identify a deficiency in one client. |
-| [BAD: Telogen effluvium](https://www.bad.org.uk/pils/telogen-effluvium) and [AAD: Hair loss or hair shedding?](https://www.aad.org/public/diseases/hair-loss/insider/shedding) | General, conditional recovery teaching and the possibility of another overlapping hair-loss process. No drug-specific recovery prediction. |
-| [AAD: Hair loss—Tips for managing](https://www.aad.org/public/diseases/hair-loss/treatment/tips) | General nutrition and hair-care guidance. Service adjustments support hair care; they are not evidence of a GLP-1 shedding cure. |
-| [AAD: Hair loss—Signs and symptoms](https://www.aad.org/public/diseases/hair-loss/insider/begin) | Supports seeking assessment for concerning findings. The lesson does not teach a diagnostic or exclusion algorithm. |
-| [Kang et al., 2024 weight-loss-associated TE study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11621640/) | Reviewer context: the authors discuss caloric restriction as a hypothesis. It does not prove specific vitamin/protein depletion or a mechanism in GLP-1 users. |
-| [Ohyama et al., 2025 minoxidil study](https://doi.org/10.1111/1346-8138.17844) | Reviewer context: a small uncontrolled study cannot justify either routine use or categorical dismissal. No medication recommendation is added to the lesson. |
-
-Teaching should give a supported explanation and a useful action together. Avoid inferring malnutrition, depleted vitamins or “starvation mode” from shedding, and avoid describing unverified nutrient diversion as established physiology. A careful explanation can be confident without being an individual diagnosis.
-
-The practitioner’s consultation, observation, records and follow-through are AIMT teaching synthesis. Medical assessment should address a defined need and can occur alongside that support; it must not be delayed to sell a consultation or course. Keep any product or educational capability claims tied to the actual approved offering.
-
-## Observation and food literacy added to Lesson 2
-
-The owner asked for practical language and investigative skill: connect what the client notices in the hair and scalp with daily-life changes, then explain relevant nutrients and foods. The added teaching sequence is **specific observation → daily-life history → possible explanations → useful next question**. This is AIMT instructional synthesis, not a validated diagnostic algorithm.
-
-The following official sources were checked for the current edit. They support proposed draft wording and still require the existing register reconciliation; no claim IDs or AIMT approval have been created.
-
-| Source | Supported teaching | Boundary |
+| Source in course | Evidence selected | Important boundary |
 |---|---|---|
-| [MedlinePlus: Trichorrhexis nodosa](https://medlineplus.gov/ency/article/001449.htm) | Heat, chemical processing and handling can contribute to shaft damage and breakage; clinical assessment may include examination and selected tests. | The case does not diagnose this shaft disorder. Texture and fragility do not establish a nutrient cause. |
-| [MedlinePlus: Kwashiorkor](https://medlineplus.gov/ency/article/001604.htm) | Hair texture and color changes can occur in severe protein malnutrition. | This severe syndrome is not a model for ordinary roughness, skipped lunch or typical GLP-1 use. Do not turn this connection into a tactile screen or hair-pull procedure. |
-| [MedlinePlus: Protein in diet](https://medlineplus.gov/ency/article/002467.htm) and [KRT83 normal function](https://medlineplus.gov/genetics/gene/krt83/) | Dietary protein supplies amino acids; familiar protein foods and keratins as structural hair proteins. | No inference from elasticity, roughness or breakage to protein intake; no food-based repair claim for an already damaged shaft. |
-| [NIH ODS: Iron](https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/) and [MedlinePlus: Iron deficiency anemia](https://medlineplus.gov/ency/article/000584.htm) | Oxygen transport, food examples, vitamin C and nonheme iron absorption; hair loss can accompany iron-deficiency anemia. | No distinctive iron-deficient hair feel, individual diagnosis, lab cutoff or supplement advice. |
-| [NIH ODS: Zinc](https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/) | Protein production, cell division, wound healing and familiar food sources. | No diagnosis from scalp flaking or claim that extra zinc improves this client’s hair. |
-| [NIH ODS: Vitamin C](https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/) | Collagen formation, plant-food iron absorption and familiar food sources; the pepper/lentil example applies these facts. | Not a regrowth claim or hair-feel test. Do not use naturally coiled hair as evidence of vitamin C deficiency. |
-| [NIH ODS: Biotin](https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/) | Nutrient metabolism, familiar food sources, rare deficiency and its possible hair findings; evidence limits for supplementation. | Food literacy does not become a supplement recommendation. Laboratory interference and supplement guidance remain separate later-review items. |
+| S4: [Wegovy PI](https://www.novo-pi.com/wegovy.pdf), revised June 2026 | Adult weekly 2.4 mg subcutaneous injection; pooled Studies 2–4; 3.3% hair-loss reports versus 1% placebo; treatment up to 68 weeks | The hair-loss subsection uses 3.3%; the table rounds to 3%. Oral, 7.2 mg and pediatric results are not used. |
+| S5: [Zepbound PI](https://pi.lilly.com/us/zepbound-uspi.pdf), revised November 2026 | Adult weekly 5/10/15 mg subcutaneous injection; pooled Studies 1–2; 5/4/5%, respectively, versus 1% placebo; treatment up to 72 weeks | Separate trial program; no ranking of medicines or individual prediction. |
+| S6: [Gupta et al., 2026](https://doi.org/10.1177/00368504261444578) | Incomplete classification and proposed weight/intake-related pathways | A proposed mechanism is not confirmed direct drug action or an established explanation for Renée. |
+| S7: [Mozaffarian et al., 2025 advisory](https://pubmed.ncbi.nlm.nih.gov/40450457/) | Altered appetite/intake, gastrointestinal effects and possible adequacy problems | Does not establish a deficiency or that all people taking these medicines become inadequately nourished. |
 
-The observation table teaches what to describe and ask next. Roughness is Renée’s reported change; the table does not establish breakage, uneven lengths, scalp symptoms or a deficiency in her. Compare with each client’s usual texture and routines. Chemical, mechanical and nutrition history can all matter without being interchangeable explanations.
+Both labels describe hair-loss events as associated with weight reduction. Event reporting does not mean every case was diagnosed as TE. The doses in the evidence table describe study groups; they are not dosing instructions.
 
-Do not create a texture-to-nutrient chart. The sources do not provide a reliable rule that rough, brittle, stretchy, limp or tangled hair identifies a specific deficiency. Severe clinical signs require their clinical context. Clinical assessment can include targeted bloodwork; a universal panel is not the sole way to assess all nutrient problems, and normal results must be interpreted in context.
+The pathway is an explanatory synthesis: established appetite/intake effects → possible weight/nutritional changes relevant to the follicle → altered cycling → delayed shedding. Module 1 and the clinical sources support the cycle connection. Do not add unsupported hormone branches, nutrient diversion, “starvation mode” or a direct toxic follicle mechanism.
 
-The food table names examples, not an exhaustive diet, intake target or personalized meal plan. It does not establish that the nutrients are deficient in GLP-1 users or that consuming more than needed improves hair. Keep this distinction brief in learner copy and continue teaching the useful skill.
+The [2026 advisory corrigendum](https://doi.org/10.1016/j.ajcnut.2026.101303) was checked. It corrects the description of one counseling-study comparison, which is not used here. It does not change the retained appetite/intake/adequacy teaching.
 
-## Remaining lessons and drafting workflow
+## Module 3: hair-centered nutrient and observation teaching
 
-The supplied response identifies packet-to-register gaps for communication, wet handling, heat protection, camouflage and referral: `HLPSYCH`, `WETMECH`, `HEATFIBER`, `CAMO`, and `REFERRAL`. Check the exact selected sentences and packet IDs before use. General salon support is not evidence of treatment for GLP-1-associated shedding. Biotin guidance must not become a supplementation or medication protocol.
+Course sources S8–S13, S16 and S18 support the selected teaching. The table illustrates connections rather than ranking universal “best hair vitamins.”
 
-Continue drafting with the supported subset. Put specific unresolved claims, proposed wording and evidence dependencies in reviewer notes; omit unsupported statements from learner copy. Learners need useful explanations and professional judgment, not an internal warning list. A full new research sprint is not automatically necessary to draft a qualitative lesson.
+| Teaching area | Source | Use and limit |
+|---|---|---|
+| Nutritional effects on growth and structure; zinc deficiency may include shedding and brittle hair | S8: [Guo & Katta, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5315033/) | A real clinical association, not a nutrient test by texture or a reason for universal zinc use. |
+| Protein foods, amino acids and hair keratins | S16: MedlinePlus protein/nutrition and KRT83 normal-function references | Explain the body–hair connection. Do not promise dietary repair of an already damaged shaft. |
+| Iron, zinc and vitamin C functions and food examples | S9–S11: NIH Office of Dietary Supplements | Familiar foods make the relationships understandable. No ferritin target, personalized meal plan or nutrient dose. |
+| Biotin deficiency, evidence limits and laboratory interference | S12: NIH Office of Dietary Supplements | Keep the clinician informed before testing; do not give a stop interval or supplement regimen. |
+| Vitamin D/follicle context | S18: [Almohanna et al., 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6380979/) | Biological/observational context does not identify Renée’s cause or establish a supplement benefit. |
+| Shaft fragility and processing/heat/handling history | S13: [MedlinePlus](https://medlineplus.gov/ency/article/001449.htm) | Competing explanations for fragility; no diagnosis of the named shaft disorder in Renée. |
 
-Before publication, reconcile retained claims against the current register and applicable reviews. The repository's governing scientific, editorial and release gates remain unchanged; this folder neither grants approval nor changes source statuses.
+The severe-malnutrition example in the earlier Lesson 2 edit was removed. It did not help the ordinary consultation and distracted from the new teaching goal.
+
+Do not create roughness-to-iron, brittleness-to-zinc, elasticity-to-protein or scalp-flaking-to-vitamin rules. Compare with the client’s usual texture and hair-care history. Naturally coarse or tightly coiled hair is not evidence of poor nutrition.
+
+Clinical assessment may use targeted tests according to the history and examination. Do not describe a universal blood panel as the sole way to establish or exclude every nutrient problem.
+
+## Module 4: consultation, support and follow-through
+
+The full dialogue is AIMT instructional synthesis grounded in the preceding modules. Recovery is conditional, and care of the existing lengths is distinct from treatment of the cause of shedding.
+
+S3/S14 support general recovery context; S15 supports selected gentle-care advice; S17/S19 support attention to patterns, symptoms and targeted clinical assessment. See the complete draft for exact sources and sentences.
+
+The historical builder response identifies packet-to-register dependencies for communication, wet handling, heat, camouflage and referral: HLPSYCH, WETMECH, HEATFIBER, CAMO and REFERRAL. Match only the retained sentences to current cleared claims through the existing process. Do not imply those packets have been accessed or ingested here.
+
+Appropriate care is not deferred until the client buys a service or the learner buys a course. The educational sequence determines where a concept is taught, not when a client may seek assessment.
+
+## Fictional case and instructional synthesis
+
+The canonical draft records the exact case state. Renée’s appetite and roughness reports are fictional. Module 3 explicitly introduces the practitioner’s observation that the rougher feel is most noticeable in her processed ends. This does not establish nutritional deficiency, confirmed breakage, scalp disease or TE.
+
+The prior widening-part example remains hypothetical. The full Module 4 dialogue synthesizes the same appointment. Analogy, questions, food illustrations, practice and educational bridges are original teaching material; retain the evidence strength of the scientific statements they explain.
+
+## Remaining checks
+
+- Reconcile exact final claims and new source mappings with the current authoritative evidence register.
+- Resolve applicable packet dependencies; do not change approval status in an authoring document.
+- Recheck label versions if the course is published after this review.
+- Review the whole cumulative consultation and validate the completion time.
+- Keep reviewer notes separate from learner delivery and preserve meaningful practice/feedback.
+- Confirm actual paid-course status and any enrollment destination before publication.
+
+The complete working draft can be reviewed now. None of these documents publishes the course or changes AIMT’s scientific or release process.
