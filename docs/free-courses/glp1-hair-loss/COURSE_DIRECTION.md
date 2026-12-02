@@ -1,19 +1,19 @@
 # AIMT GLP-1 Free Course — Name, Curriculum and Ecosystem Fit
 
 **Prepared for:** Brandon Rice  
-**Date:** December 1, 2026  
-**Status:** Proposed course direction and editorial handoff. The accompanying Lesson 1 is fully revised. Course naming, new products and publication remain proposals.
+**Original direction prepared:** December 1, 2026  
+**Status:** Current four-module direction with a complete draft in COURSE_DRAFT.md. Course naming, new products and publication remain proposals.
 
 ## 1. Recommended name and promise
 
 # The GLP-1 Hair Shift
 
-**A stylist’s guide to shedding, hair changes, and the client conversation.**
+**A stylist’s guide to the science, the signs and the client conversation.**
 
 **Course label:** Free AIMT Short Course  
 **Audience:** Licensed stylists, cosmetologists and barbers; no prior head spa training assumed.  
 **Length target:** Approximately 30 minutes, including applied practice.  
-**Core promise:** Understand a plausible explanation for shedding during weight-loss treatment, ask useful questions, support the client’s hair and follow the change over time.
+**Core promise:** Understand the evidence and plausible body-to-hair connections, interpret useful observations and guide one complete consultation with knowledge and kindness.
 
 ### Suggested landing-page copy
 
@@ -24,7 +24,7 @@ FREE AIMT SHORT COURSE
 THE GLP-1 HAIR SHIFT
 
 **Subheading**  
-A stylist’s guide to shedding, hair changes, and the client conversation.
+A stylist’s guide to the science, the signs and the client conversation.
 
 **Opening**  
 Your client has started a weight-loss medication. Now they are noticing a change in their hair—and asking you what it means. Learn how to explain delayed shedding, ask useful questions, adapt the service, and help them take a clear next step.
@@ -103,127 +103,108 @@ That is a complete outcome. The medical cause can remain unresolved while the st
 
 The free course carries no specialist title or certification. Its quality should demonstrate AIMT’s teaching approach without implying that a short completion check establishes professional qualification.
 
-## 5. Refined four-lesson plan
+## 5. The owner’s four-module sequence
 
-The timings below are design targets, not measured completion times.
+Read [COURSE_DRAFT.md](COURSE_DRAFT.md) for the complete current learner experience. This map supersedes the earlier Lesson 3 conversation / Lesson 4 care split and the dietary-history emphasis in the previous Lesson 2.
 
-| Lesson | Target time | Competency | Applied task |
-|---|---:|---|---|
-| **1. Why Shedding Shows Up Later** | 9 minutes | Explain delayed shedding and use a timeline without assigning a cause | Compare three histories, then explain the delay in one or two sentences |
-| **2. “Is It My Medication?”** | 8–10 minutes | Connect the timeline, hair observations, nutrient/food roles and treatment context | Use Renée’s eating changes and reported roughness to choose useful questions; give a conditional recovery answer |
-| **3. The Conversation in the Chair** | 6 minutes | Organize the established facts and concerns into a natural consultation | Use Renée’s timeline, eating disclosure, reported roughness and recovery concern in one coherent conversation |
-| **4. Supporting the Client Through Hair Change** | 6 minutes | Choose appropriate service support and know when assessment is needed | Adapt a plan for two hair-care contexts and explain the decision |
-| **Completion and guide** | 3 minutes | Integrate the conversation and service decision | One compact final case with three response prompts, feedback and the download |
+| Module | Renée’s question | Distinct teaching job | Practice |
+|---|---|---|---|
+| **1. Why Shedding Shows Up Later** | “Why am I noticing this now?” | Hair cycle, delayed release and the timeline | Explain the delay and ask a timing question |
+| **2. “Is It My Medication?”** | “Could treatment be connected?” | Actual trial findings, appetite/intake effects and a plausible route back to altered cycling | Explain what a reported event shows and how treatment-related changes might connect to later shedding |
+| **3. What the Hair Can Tell You** | “Does how it feels tell us anything?” | Nutrient–hair connections, descriptive observation, ordinary food examples and guided clinical questions | Interpret the finding at Renée’s processed ends alongside her eating/weight history |
+| **4. The Whole Conversation** | “What does this mean for me, and what happens next?” | Full dialogue, understanding, patience, appropriate support and follow-through | Deliver the consultation in the learner’s own voice |
 
-### Lesson 1 — revised in the accompanying file
+Approximately 30 minutes remains a design target to validate with the complete course. Do not treat earlier per-lesson estimates as measured completion times.
 
-Preserve the case, the individual-schedules idea, and the lightning/thunder analogy. Teach anagen, catagen, telogen and exogen with precise plain-language meanings. Remove peripheral numbers and competing analogies. Ask learners to reason before they read the feedback.
+### Module 1: establish the cycle and the timeline
 
-### Lesson 2 — use the timeline to investigate the context
+Retain the working Lesson 1’s warm voice, correct terms and lightning/thunder analogy. Explain the delay and listen for what has changed. Keep the client’s reports distinct from observations. A possible widening part remains a hypothetical example.
 
-Continue the same appointment at Lesson 1’s final question. Assume the learner already knows TE, the cycle, the delay, relevant triggers, observation and the distinction between timing and cause. Use those foundations to investigate what changed during treatment; do not teach them again or introduce another analogy.
+The current Module 1 lives in COURSE_DRAFT.md. LESSON_1_REFERENCE.md is retained as an earlier voice/source reference; its old transition and referral emphasis are not the current course instructions.
 
-Renée now discloses that her appetite is lower, meals are smaller, she sometimes skips lunch and her hair feels rougher when she washes it. This is new fictional case information introduced in Lesson 2. The learner uses precise observation language and a compact nutrient/food reference to connect these reports with questions about eating and hair care. The skill is interpreting a clue in context, not identifying a deficiency by feel. The observation table’s other examples are not additional confirmed findings. The conditional recovery explanation applies the earlier distinction between recent shedding and older changes in fullness.
+### Module 2: teach the data and the biological connection
 
-The owner specifically requested useful food literacy: what selected nutrients contribute and where they occur in familiar foods. Keep that teaching tied to Renée’s changed meals. The expanded Lesson 2 estimate needs validation alongside the course’s approximate 30-minute target; do not present either duration as measured.
+The practitioner should be able to explain what the evidence shows and how a possible connection works. The draft uses two current adult trial examples with exact dose/formulation/population boundaries, followed by the appetite/intake/weight-change pathway back to the cycle.
 
-Lesson 2’s practitioner value is focused consultation reasoning. Leave the full conversation to Lesson 3 and the detailed hair-care/follow-up plan to Lesson 4. See LESSON_2_EDIT.md and its review notes for the exact case state and source mapping.
+Teach established treatment effects, a plausible hair mechanism and the client-specific interpretation as distinct layers. Use one focused appetite question to make the explanation relevant. Move the nutrient/food and hair-feel material into Module 3.
 
-Do not retain the outline’s claim that hair changes during these medicines “usually” look like the delayed shedding in Lesson 1. The cited review reports that subtypes were often unclassified; its predominant named patterns cannot establish what most clients experience.[S1]
+The selected label numbers and new source mappings require the existing scientific review before publication. Full source details and the 2026 advisory correction are recorded in the complete draft.
 
-**Proposed teaching wording for evidence review:**
+### Module 3: make nutrient knowledge useful to hair observation
 
-> Hair changes have been reported during treatment. Where reports identified the type of hair loss, increased shedding and pattern thinning were among the patterns described. Weight loss may contribute in some cases, but the history alone cannot establish what explains an individual client’s change.
+Start with Renée’s question about roughness. With her permission, the practitioner examines the lengths and finds the rougher feel most noticeable through the processed ends. This is a new fictional observation, introduced here.
 
-Keep the research summary short enough to serve the next question and the interpretation of Renée’s answer. Medical input should address a defined need when it arises; it must not be postponed until a later lesson or service. A product-by-product table, trial percentages, sex differences and detailed class distinctions are optional. If retained, they need the current verified label and claim records already requested in the supplied evidence check. Use “GLP-1 and related weight-loss medicines” where a broad category is needed; do not casually classify every medicine as identical.
+Connect nutrient functions to hair growth and structure. Use selected examples involving energy/protein, iron, zinc and vitamin C, with a brief discussion of vitamin D and biotin. Food names and easy everyday examples make the relationships understandable; they do not become a diet assessment or prescription.
 
-### Lesson 3 — teach a reusable conversation
+Teach what an observation helps distinguish and why it changes a question. Avoid a texture-to-deficiency chart. Finish with purposeful questions about pattern, relevant testing, treatment-related appetite issues and follow-up when assessment is appropriate.
 
-Use the course’s strongest reasoning framework:
+### Module 4: play the consultation in full
 
-1. What the client reports.
-2. What the practitioner observes.
-3. What remains to be established.
+Present the actual exchange from initial concern to agreed next steps. Use the established history and the observed roughness; do not start another visit or invent a confirmed diagnosis.
 
-Begin with the timeline from Lesson 1 and Renée’s eating disclosure, reported roughness and recovery concern from Lesson 2. Teach how to order the questions and explanations, respond to the concern and agree on the next step without making the conversation feel like an interrogation. Let the learner produce the full response before comparing it with a model. Do not restart the case or reteach the science. Detailed care decisions follow in Lesson 4; any immediate need for additional assessment is addressed when it arises.
+Model kindness through listening and the response to self-blame. Explain the science in manageable pieces. Address recovery conditionally, offer appropriate care of the existing lengths, and make follow-through specific. Include timely assessment for a defined need.
 
-### Lesson 4 — teach support with a clear purpose
+The model dialogue demonstrates the complete free result. The final practice lets learners deliver it in their own words before using the feedback.
 
-Teach service adaptations as comfort, shaft protection or cosmetic support, with their actual evidence boundaries. Include straight and tightly coiled hair contexts rather than presenting one universal detangling method for every service.
+## 6. A useful companion guide
 
-Build from the consultation assembled in Lesson 3. This is where detangling, conditioning, heat, styling tension, cosmetic support, consistent records, follow-up and the broader additional-assessment cues receive their practical teaching.
+The earlier plan for a one-page **GLP-1 & Hair — Client Conversation Guide** remains a possible later deliverable. It has not been laid out or produced by this writing revision.
 
-Avoid making “head spa” the default answer to this concern. It may be an appropriate comfort service in a suitable situation; it is not the course’s promised solution for shedding. The planned biotin and referral content must follow the existing evidence review and should not become a supplement protocol.
+If built, base it on the completed course: timeline, evidence/mechanism distinction, descriptive observations, a small nutrient-connection reminder, purposeful clinical questions and the closing plan. It should support recall, not replace the teaching.
 
-### Completion
-
-Return to the established Renée case. If a gradually changing part is added to the recent shedding history, introduce it explicitly as new information; Lesson 1 presented it as a hypothetical, not a confirmed finding. Ask the learner to:
-
-- State what they know and what remains uncertain.
-- Give a useful client response.
-- Choose and explain an appropriate service adjustment and professional next step.
-
-Provide complete feedback on those decisions. Do not end with an intentionally unanswerable professional task as a reason to buy the next course.
-
-## 6. One useful downloadable
-
-**Title:** GLP-1 & Hair — Client Conversation Guide
-
-Keep it a one-page, stylist-facing reference. It should contain a short conversation structure, the three information categories, service-support prompts, a concise referral cue, and the approved biotin/lab-test note if retained after review.
-
-Include a small space for a general timeline prompt rather than asking learners to enter identifiable real-client health details into the free course. Examples in the course remain fictional. Build and verify the actual one-page layout after Lessons 2–4 are finalized; this document is its specification, not a finished download.
+Avoid collecting identifiable client health details within the free course. Any case examples remain fictional. Verify the actual layout and accessibility when the delivery format is implemented.
 
 ## 7. The bridge into paid education
 
-Make the professional pathway visible throughout the course. A short bridge inside a lesson should connect the skill just demonstrated with what fuller education adds: more complete consultation, careful observation, service decisions, documentation and judgment across varied cases. The owner’s latest feedback replaces the earlier restriction against naming the paid certification within Lessons 1–3.
+Each module should make a specific next layer of knowledge desirable:
 
-Use one full offer and enrollment invitation at completion. Earlier mentions should help the learner understand the value of deeper training and stay tied to the teaching. Describe trichology as the wider field and a longer learning direction; do not imply an existing AIMT trichology course, credential or enrollment route.
+| Free capability demonstrated | Curiosity that broader education can develop |
+|---|---|
+| Explain the cycle and delay | How does the distribution of change alter the interpretation? |
+| Connect evidence with a possible mechanism | How do different histories and overlapping causes change the reasoning? |
+| Use a hair observation and nutrient connection | What can closer scalp observation, hair-diameter differences and other patterns add? |
+| Conduct one informed consultation | How can the practitioner apply the process across a wider range of concerns and follow-up visits? |
 
-Demonstrate competence through a useful free result. Do not withhold needed guidance or make a paid service a step the client must complete before medical assessment. Further education expands professional knowledge within the learner’s existing scope; it does not itself grant clinical authority.
+The free learner receives a complete useful consultation. Paid education expands breadth, depth, practice and judgment. Do not make a missing answer or delayed necessary care the sales device.
 
-### Proposed completion copy
+Name **Hair Loss & Scalp Certification, currently in development**, in a short bridge when relevant and in the fuller close. Deeper trichology education is the longer learning direction. Do not imply a launched AIMT trichology program or authority beyond the learner’s professional scope.
 
-> You now have a way to explain delayed shedding, ask useful questions, and support a client through this conversation. Hair Loss & Scalp Certification is being developed to extend those skills across a wider range of concerns, with structured consultation, documentation, applied cases and assessment.
+### Current completion direction
 
-**While the certification remains in development:** “Get Hair Loss & Scalp Course Updates” is appropriate only when a real, approved signup destination exists. No functioning waitlist or enrollment link was established in this task. Until then, use the factual development message without a nonfunctional button.
+> You have worked through one client situation. Broader hair and scalp study asks how your reasoning changes when the pattern, scalp findings or history are different. Hair Loss & Scalp Certification is being developed as the next AIMT pathway for that education.
 
-The feature promise must be reconciled against the final certification specification before publication. Do not invent a price, opening date, accreditation, seat limit or new credential.
+The current draft has a complete closing invitation in context. An enrollment or updates button requires a real approved destination. Do not invent a price, date, available feature, accreditation, seat limit or credential.
 
-## 8. Academic polish and visual fit
+## 8. AIMT voice and visual fit
 
-The current AIMT editorial exemplar supports plain-language scientific explanation, defined vocabulary and grounded analogies. It also explicitly protects uncertainty and requires factual meaning added by an analogy to be reviewed.[R4]
+Preserve explanation, practitioner reasoning, applied practice and meaningful feedback. The learner should gain vocabulary and understanding they can use in the chair.
 
-Use this lesson rhythm flexibly: **client situation → scientific explanation → meaning → practitioner decision → practice → explanatory feedback.** Avoid a repeated stack of “goal,” “governing principle,” “pay attention,” and “closing principle” boxes.
+Use human, academically precise prose. A relevant analogy may simplify a relationship without changing the science. Avoid turning the course into a medical warning list, a nutrition plan or repeated sales slogans.
 
-Current design rules specify Montserrat headlines, Playfair Display editorial intros, Outfit body text and mono labels. The web palette is cream, white, near-black and warm neutrals; oxblood is reserved for the seal/diploma.[R5] A later course implementation should reuse the actual current components and tokens rather than invent a new red-accent microsite.
+A later implementation should reuse AIMT’s current components and tokens. The repository review identified Montserrat headlines, Playfair Display editorial intros, Outfit body text and mono labels, with cream/white/near-black/warm neutrals and oxblood reserved for the seal/diploma.[R5] Recheck the actual system when building; this prose revision does not create a new interface.
 
-Do not build a new interface merely to approve the writing. The lesson and course direction can be reviewed first, then implemented within the existing AIMT environment.
+## 9. Status and remaining work
 
-## 9. Evidence and completion status
+### Completed in this direction
 
-### Completed in this review
+- Reviewed the supplied course source records and relevant AIMT institutional/editorial references.
+- Established the working title, distinct hair/scalp entry path and proposed Foundations relationship.
+- Prepared the complete four-module consultation draft, including the full final dialogue and practice.
+- Added current label evidence, a plausible mechanism connected to the cycle, and bounded nutrient/hair teaching.
+- Updated authoring guidance so later work follows the owner’s current sequence.
 
-- Read the seven supplied course files and relevant project standards.
-- Reviewed current repository catalog, institutional positioning, editorial voice, design rules and course implementation structure.
-- Rewrote Lesson 1 and corrected the surrounding outline’s important evidence and learning-design issues.
-- Proposed a name, a focused free-tier promise and a distinct hair/scalp entry path.
-- Cross-checked the general science against original publications and official guidance; no new source was promoted to AIMT approval.
+### Before publication
 
-### Remaining bounded work
+1. Reconcile the exact final scientific wording with AIMT’s current evidence register, including the newly used label and nutrient sources.
+2. Resolve the recorded packet-to-register dependencies for retained communication, care and assessment wording.
+3. Complete owner/editorial review, verify the whole learning experience and validate the duration.
+4. Implement the agreed delivery format and any genuine course-updates destination through the existing website/release process.
 
-1. Reconcile Lesson 1’s final claim wording with the current evidence register, including the release/overlap wording and coexistence of shedding with another hair-loss process.
-2. For Lesson 2, obtain the exact approved qualitative claims. Current product-label facts need ingest only if those details are included. The course does not need every possible drug comparison to meet its promise.
-3. Resolve the already-identified packet-to-register gaps for the selected communication, handling, camouflage and referral claims used in Lessons 3–4.
-4. Draft the remaining lessons, build the conversation guide, and test whether a representative learner can complete the intended task within the stated time.
-5. Implement delivery and the real course-updates destination through the existing website review process after the content direction is settled.
+Current external CLAIMS.csv, SOURCES.csv and the complete paid curriculum were not independently reviewed here. Public-source checks do not confer AIMT approval or establish a full duplication audit of a future Foundations core.
 
-The supplied documents identify provisional or packet-level verification, not final AIMT approval. The current authoritative `CLAIMS.csv` and complete paid Hair Loss & Scalp curriculum were not available for direct comparison here. This review does not certify them or claim a full duplication audit of the future Foundations core.
+The course-recipe path cited in older supplied documents was not present in the reviewed main tree. Current institutional/editorial references were used instead. Earlier course-status uploads do not replace the current product roadmap.
 
-### Repository discrepancies resolved for this task
-
-The uploaded course notes cite `docs/AIMT-Course-Recipe.md`, but that path is absent from the current main tree reviewed. The applicable current references used here are the institutional positioning, editorial exemplar and curriculum decisions. Older August course-status files describe an earlier audit gate; they were not used as the current product roadmap.
-
-No site files were changed and no course was published by this editorial work.
+No site, enrollment or live course has been changed by this authoring work.
 
 ## References
 
