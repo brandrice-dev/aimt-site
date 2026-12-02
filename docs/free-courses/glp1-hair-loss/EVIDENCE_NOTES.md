@@ -66,13 +66,23 @@ S3/S14 support general recovery context; S15 supports selected gentle-care advic
 
 The historical builder response identifies packet-to-register dependencies for communication, wet handling, heat, camouflage and referral: HLPSYCH, WETMECH, HEATFIBER, CAMO and REFERRAL. Match only the retained sentences to current cleared claims through the existing process. Do not imply those packets have been accessed or ingested here.
 
+### Sources checked for the combined version
+
+- **S20: Reid et al., 2012** ([publication record](https://pubmed.ncbi.nlm.nih.gov/21601948/), DOI 10.1016/j.jaad.2010.11.042). The 104-woman referral-clinic study supports asking about the person’s experience rather than inferring it from apparent severity. It does not establish an individual client’s feelings.
+- **S21: AAD, Tips for healthy hair** ([official guidance](https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips)). Supports the selected conditioning, detangling, texture-sensitive timing and heat-protection wording.
+- **S22: AAD, Hair styling without damage** ([official guidance](https://www.aad.org/public/diseases/hair-loss/hair-care/styling)). Supports dry hair for flat ironing and restrained heat/tension. A flat iron is an optional example, not an established case service.
+
+These are proposed mappings for the existing review process. Claude’s supplied documents report external register and packet verification; those claims were read as provenance, not independently confirmed here. Unsupported broad assertions about trial measurement, universal wet-hair mechanics and a particular nutrient’s recognizable feel were not imported.
+
 Appropriate care is not deferred until the client buys a service or the learner buys a course. The educational sequence determines where a concept is taught, not when a client may seek assessment.
 
 ## Fictional case and instructional synthesis
 
 The canonical draft records the exact case state. Renée’s appetite and roughness reports are fictional. Module 3 explicitly introduces the practitioner’s observation that the rougher feel is most noticeable in her processed ends. This does not establish nutritional deficiency, confirmed breakage, scalp disease or TE.
 
-The prior widening-part example remains hypothetical. The full Module 4 dialogue synthesizes the same appointment. Analogy, questions, food illustrations, practice and educational bridges are original teaching material; retain the evidence strength of the scientific statements they explain.
+The widening-part example remains hypothetical in the main consultation. The full Module 4 dialogue synthesizes that same appointment. Its final practice explicitly moves to a later appointment and supplies new comparison-photograph information; only then is a wider-appearing part observed. No exact total shedding duration or six-month waiting rule is introduced. Analogy, questions, food illustrations, practice and educational bridges are teaching material; retain the evidence strength of the scientific statements they explain.
+
+The companion guide repeats the course’s reviewed teaching and limits. It contains no new clinical protocol. The unchanged uploaded Claude files and the selection decisions are linked from SYNTHESIS_NOTES.md.
 
 ## Remaining checks
 
