@@ -3,9 +3,9 @@
 ## A stylist’s guide to the science, the signs and the client conversation
 
 **AIMT Free Short Course · Four modules · One continuous consultation**  
-**Status:** Complete working draft for owner review. Not AIMT_APPROVED or published.  
-**Design target:** Approximately 30 minutes including practice; validate before advertising a completion time.  
-**Current structure:** This draft supersedes the earlier allocation of Lessons 2–4. The full consultation is now Module 4.
+**Status:** Combined working draft for owner review, drawing on both complete versions. Not AIMT_APPROVED or published.  
+**Design target:** Approximately 30–35 minutes including practice; validate before advertising a completion time.  
+**Current structure:** Four modules, one main consultation and a final follow-up exercise. The full consultation is Module 4.
 
 You already know what it’s like to notice a change in a regular client’s hair. This course helps you understand the science behind one increasingly familiar conversation—and explain it in a way the person in your chair can actually use.
 
@@ -65,21 +65,25 @@ Think of lightning and thunder. The flash comes first; the sound reaches you lat
 
 For Renée, the medication start, weight change and recent shedding belong on the same timeline. You have a reason to investigate their relationship.
 
-### 1.3 · Start with what is different for her
+### 1.3 · Know your client’s usual
+
+Seeing Renée regularly gives you a useful starting point: you know what is usual for her. It is a little like recognizing a change in a familiar voice before someone explains what is wrong. You have noticed a difference; the next step is to describe it more precisely.
 
 Ask what she is finding during washing or detangling and when it became different from her usual experience. Then ask whether she has noticed a change in her part, hairline or overall fullness.
 
 Keep two kinds of information clear. “Renée reports more hair during detangling” is her experience. “Her part looks wider than in an earlier photograph” would be your observation, if you actually had that comparison. Both can matter.
 
-Suppose she said her part had been widening long before the recent shedding. That would add another question, because increased shedding can occur alongside another hair-loss process.[S3] In this consultation, she has not reported a widening part; keep it as an example of how another detail could change your thinking.
+Notice **where the change appears**, as well as how much hair she is finding. Suppose a client said their part had been widening long before the recent shedding. That would add another question, because increased shedding can occur alongside another hair-loss process.[S3]
 
 ### Put it into practice
 
-**Pause before the feedback.** Explain why Renée might notice shedding now even though her medication and weight change began earlier. Then ask one question that would help you understand her timeline.
+**Pause before the feedback.** Explain why Renée might notice shedding now even though her medication and weight change began earlier. Then consider a second client whose temples have slowly receded over several years, without extra shedding. How would your next question differ?
 
 **Think it through:** A useful answer connects the delay with the history, without assigning a cause from timing alone.
 
 > “Some kinds of shedding show up a few months after a change in the body. That’s why I’m asking about the months before you noticed it. When did the extra shedding first become different for you?”
+
+For the second client, start with the gradual change: “When did you first notice the change at your temples, and has it progressed steadily?” The difference in the histories changes your question. The cycle explanation is useful, but it should not be forced onto every presentation.
 
 You now have a way to explain the timing. **Reading the distribution of a change—and what the scalp shows—adds another layer of hair and scalp expertise.** That is where deeper training begins to expand what you can notice.
 
@@ -118,6 +122,8 @@ The reported category was **hair loss**. It does not mean every event was diagno
 
 ### 2.2 · How could treatment connect to the hair cycle?
 
+Renée started treatment, lost weight quickly and later noticed more shedding. Those details belong to the same history. The next task is to understand how they might be connected.
+
 Semaglutide acts at GLP-1 receptors; tirzepatide acts at both GIP and GLP-1 receptors. Their effects include changes in appetite and reduced calorie intake.[S4, S5] You do not need to teach Renée receptor biology to explain the next part.
 
 During treatment, someone may feel less hungry and eat less. For some people, gastrointestinal effects also make usual eating more difficult. Significant changes in intake can make nutritional needs harder to meet.[S7]
@@ -147,7 +153,7 @@ Her answer gives the possible pathway relevance to her history. You can now expl
 
 > “Yes, treatment could be connected. Hair loss has been reported in studies of some of these medicines. One possible link is the change in appetite, eating and weight during treatment. Those changes can affect the growing cycle, which brings us back to why the shedding may show up later.”
 
-That answers her original question and gives her something understandable to work with. There is still more to learn about her individual hair change. Medication decisions belong with the prescribing clinician; your task here is to explain the connection and help clarify what has changed.
+You have answered her question with an explanation she can follow. Questions about changing medication belong with her prescriber; you can keep exploring what the timing and hair observations add.
 
 ### Put it into practice
 
@@ -156,6 +162,8 @@ That answers her original question and gives her something understandable to wor
 **Think it through:** Separate the event reported in a study from the mechanism in one person. Then reconnect to the cycle rather than ending with uncertainty.
 
 > “The studies tell us that hair loss was reported during treatment, more often than with placebo. They don’t tell us that the medicine directly damaged everyone’s follicles. Changes in appetite, intake and weight are one possible route to a change in cycling—and the delayed shedding we just discussed.”
+
+Your wording can be different. Keep two things clear: what the studies reported and one possible explanation for the connection.
 
 You have moved from recognizing a symptom to explaining a relationship. **Broader hair and scalp education develops this kind of reasoning across other histories and patterns.** It is a skill to build, not a script to memorize.
 
@@ -193,7 +201,15 @@ You are learning to describe a change well enough to investigate it. That is the
 
 With Renée’s permission, you examine her lengths. The rougher feel is most noticeable through her processed ends. You now have an observation to record alongside her report of extra shedding.
 
-That gives you two changes to explore: the amount of hair coming away and the condition of the existing lengths. Their histories may overlap, but each deserves attention. The table’s other findings remain examples. Naturally coarse or tightly coiled hair is not a sign of poor nutrition.
+That gives you two changes to explore: the amount of hair coming away and the condition of the existing lengths. **Shedding is release from the follicle; breakage is a fracture along the shaft.** A report of “hair coming out” needs clarification, and roughness alone does not establish breakage.[S1, S13]
+
+Keep three kinds of information separate:
+
+| What Renée reports | What you observe | What still needs to be established |
+|---|---|---|
+| Recent extra shedding, rapid weight loss and reduced appetite | Rougher feel most noticeable through her processed ends | What explains the shedding and the shaft change, and whether their histories overlap |
+
+The first two columns give you something concrete to explain and record. The third guides further questions and appropriate assessment. Compare with her own baseline; naturally coarse or tightly coiled hair is not a sign of poor nutrition.
 
 ### 3.2 · Why nutrients belong in a hair conversation
 
@@ -218,15 +234,13 @@ These questions help connect the history. They do not require you to assess her 
 
 ### 3.3 · Make the connection easy to use
 
-If Renée asks what this means in everyday life, keep the explanation familiar and low pressure:
+If Renée asks what this means in everyday life, start with foods she already enjoys and can comfortably manage. An egg with a familiar meal, yogurt as a snack or beans in a usual soup makes the protein connection concrete. Peppers with lentils illustrate how vitamin C helps the body absorb plant-food iron.[S9, S11, S16]
 
-> “It can help to think about foods you already enjoy and can comfortably manage. Eggs, yogurt, tofu or beans are examples of protein foods. Lentils provide iron, and peppers with them add vitamin C, which helps with absorption. These are ways to understand what foods contribute, so you can notice what has changed for you.”[S9, S11, S16]
-
-An egg added to a familiar meal, yogurt as an easy snack, or beans in a usual soup can make the idea concrete. Choose examples that fit the client’s preferences and allergies. If eating enough has become difficult, that is a useful issue to bring to the prescribing team for support.[S7]
+Choose examples that fit her preferences and allergies. The point is to help her recognize what those foods contribute and what changed when her appetite changed. If eating enough has become difficult, she has a specific issue to raise with her prescribing team.[S7]
 
 **What about “hair vitamins”?** Vitamin D has been studied in relation to follicle biology and hair-loss conditions, but that does not establish that low vitamin D explains this client’s shedding.[S18] Biotin deficiency can affect hair and is rare; evidence for taking extra biotin to improve hair without a deficiency is limited. Biotin supplements can also interfere with some laboratory tests, so a client using them should tell the clinician before testing.[S12]
 
-The useful question is what this person’s history and findings justify investigating. A product marketed for hair cannot answer that question for you.
+Keep the question tied to what her history and findings make worth investigating.
 
 ### 3.4 · Help her ask a better medical question
 
@@ -265,25 +279,45 @@ Renée looks relieved to have something more specific to work with.
 
 *Let the client feel the benefit of what you know.*
 
-You now understand the timing, the evidence and the connections worth exploring. The final skill is bringing them together without making Renée feel examined, blamed or overwhelmed.
+You now have a scientific explanation, useful observations and questions that can move the conversation forward. Renée also needs room to tell you what this means to her.
 
-Let her finish before adding another question. Ask permission before looking closely or taking a photograph. Explain one idea at a time, then check what she has understood. Her treatment and her weight do not need your approval; her concern deserves your attention.
+How visible a change appears may not tell you how much it affects her.[S20] Ask, **“What worries you most about it?”** Then listen. Her answer may be about appearance, whether the shedding will stop or fear that something is wrong.
+
+You do not have to fix that feeling before you can help. Acknowledge it, explain one idea at a time and pause for her response. Her treatment and weight do not need your approval; her concern deserves your attention.
 
 ### 4.1 · Give patience a scientific reason
 
 Renée’s question about regrowth deserves an answer. In temporary TE, regrowth often follows once the trigger has passed or been addressed. Recovering visible fullness takes time.[S3, S14]
 
-Bring back the cycle: the hair visible today reflects earlier activity. A useful change today will not instantly alter all the hairs already moving through that cycle. A reduction in shedding and a return of fullness are different changes to follow.[S2, S14]
+Bring back the cycle: the hair visible today reflects earlier activity. An improvement today will not instantly change all the hairs already moving through that cycle. A reduction in shedding and a return of fullness are different changes to follow.[S2, S14]
 
-That gives you a reason to encourage patience while staying attentive. If an earlier thinning pattern or another cause is present, it needs its own explanation. Persistent, worsening or concerning changes deserve reassessment; patience should include a plan.[S3, S14]
+Offer hope with a plan. Track what changes, keep any earlier thinning history separate and reassess persistent or worsening concerns. Patience includes paying attention.
 
-### 4.2 · Hear the consultation from beginning to end
+### 4.2 · Make your contribution concrete
 
-This is the same appointment you have followed through the course. Read the exchange as a model of how the pieces fit together. Use your own language when you practice it.
+You can care for the existing hair while the explanation for the shedding is being worked out. For Renée, the roughness you found at her processed ends gives that work a specific focus.
+
+| Decision | What it could look like in the appointment |
+|---|---|
+| **Protect the lengths during detangling** | Use suitable conditioner, manageable sections and gentle ends-first detangling. Release snags without pulling through them.[S15, S21] |
+| **Reduce unnecessary heat and friction** | Absorb water gently instead of rubbing. Limit heat; if a flat iron is appropriate, use it only on dry hair. Use a suitable heat protectant and conservative settings.[S21, S22] |
+| **Choose a comfortable finish** | Avoid a tight pull at the scalp. Ask whether she would like to explore a different part or shape for how her hair looks today.[S15] |
+
+Adapt handling to the hair in front of you. Straighter hair may be combed gently after drying a little; thick curly hair is often best detangled while wet and conditioned.[S21] One wet-or-dry rule will not serve every client.
+
+Explain the purpose: these choices help protect the existing lengths and support appearance. They do not establish or treat the cause of a change in follicle cycling.
+
+### 4.3 · Hear the consultation from beginning to end
+
+This brings the same appointment together. Read it for the sequence—listening, clarifying, explaining and agreeing—not as a script to memorize.
 
 **Renée:** “There’s so much more hair in my shower lately. Is the medication making it fall out?”
 
-**Practitioner:** “I’m glad you told me. When did you first notice the extra shedding?”
+**Practitioner:** “I’m glad you brought it up. What worries you most about it?”
+
+**Renée:** “That it’ll keep getting thinner, and I won’t be able to get it back.”
+
+**Practitioner:** “I can understand why that’s on your mind. Let’s put the changes in order. When did you first notice the extra shedding?”
 
 **Renée:** “A few weeks ago. I started the weekly medication about four months ago, and the weight came off quickly.”
 
@@ -291,11 +325,11 @@ This is the same appointment you have followed through the course. Read the exch
 
 **Renée:** “So the medication could be connected?”
 
-**Practitioner:** “It could. Hair loss has been reported in studies of some of these medicines. One possible connection is what changes during treatment: appetite, eating and weight. Those changes can affect the growing cycle, with shedding showing up later. Has your appetite changed?”
+**Practitioner:** “It could. Studies of some of these medicines reported hair loss more often with treatment than in the comparison groups. One possible connection is the change in appetite, eating and weight, which can affect the growing cycle. Has your appetite changed?”
 
 **Renée:** “I’m not as hungry. My meals are smaller, and sometimes I skip lunch.”
 
-**Practitioner:** “That helps explain why the eating side is worth discussing. Hair production depends on the body having what it needs, including protein and nutrients such as iron and zinc. Has the lower appetite made some of your usual foods difficult to manage?”
+**Practitioner:** “That helps connect the explanation to your experience. Hair production relies on protein and nutrients such as iron and zinc. Has the lower appetite made some of your usual foods difficult to manage?”
 
 **Renée:** “Sometimes. I hadn’t connected that with my hair. It also feels rougher when I wash it.”
 
@@ -303,15 +337,15 @@ This is the same appointment you have followed through the course. Read the exch
 
 **Renée:** “Of course.”
 
-**Practitioner, after examining her hair:** “The roughness is most noticeable through your processed ends. That gives us something specific to look at alongside the shedding. Have you changed any products, heat styling or chemical services?”
+**Practitioner, after examining her hair:** “The roughness is most noticeable through your processed ends. That gives us something specific to explore alongside the shedding. Have you changed any products, heat styling or chemical services?”
 
 **Renée:** “I’ll have to think about that. Does it mean I’m missing vitamins?”
 
-**Practitioner:** “The way it feels can tell us there’s a change to explore, but it doesn’t identify a missing vitamin. Nutrition can affect hair, and the hair’s own care history matters too. We can look at those together.”
+**Practitioner:** “It tells us there’s a change to explore, but it doesn’t identify a missing vitamin. Nutrition can affect hair, and the lengths also have their own care history. We can look at both.”
 
-**Renée:** “What would that mean for food?”
+**Renée:** “What does that mean for food?”
 
-**Practitioner:** “Familiar examples help. Eggs, yogurt, tofu or beans contribute protein. Lentils contain iron, and vitamin C from something like peppers helps with its absorption. If foods you used to rely on have become hard to manage, that’s useful to mention to your prescribing team. They can help you address the appetite issue while supporting your treatment.”
+**Practitioner:** “Familiar foods help make the connection. Eggs, yogurt, tofu or beans contribute protein. Vitamin C from peppers can help with the iron in lentils. If foods you used to rely on are now difficult to manage, that is useful to discuss with your prescribing team.”
 
 **Renée:** “I feel like I should have known.”
 
@@ -319,47 +353,82 @@ This is the same appointment you have followed through the course. Read the exch
 
 **Renée:** “Will it grow back?”
 
-**Practitioner:** “With temporary shedding, regrowth is common once the trigger has settled or been addressed, but fullness takes time. We also want to be clear about whether this is all recent shedding or whether another change was already there. I can help you keep track of what you’re noticing.”
+**Practitioner:** “With temporary shedding, regrowth is common once the trigger settles or is addressed, but fullness takes time. We also want to understand whether this is all recent shedding or whether another change was already there. I can help you follow what you’re noticing.”
 
 **Renée:** “What can we do here today?”
 
-**Practitioner:** “We can record what you’ve described and what we noticed at your ends, then choose care suited to how your hair is behaving. If it’s fragile, gentle handling and avoiding unnecessary heat or tension can help protect the lengths. We can also talk about styling that helps you feel comfortable while we follow the change.”
+**Practitioner:** “We can care for those lengths with suitable conditioning and patient detangling, and choose a finish that avoids unnecessary heat or pull. We can record what you’ve noticed and what I’ve observed, so we have something clear to compare.”
 
 **Renée:** “Should I have someone check it?”
 
-**Practitioner:** “That’s a reasonable next step if you want to establish the cause. We can put your timeline and our observations into clear notes. Useful questions are whether the pattern fits temporary shedding, whether any tests would help given your history, and how to address the appetite change. Your prescriber can discuss the treatment; a dermatologist can assess the hair and scalp. If anything is worsening, patchy or sore, bring that up promptly.”
+**Practitioner:** “That’s a reasonable step if you want to establish the cause. Your prescriber can discuss treatment and appetite changes. A dermatologist can assess the hair and scalp.”
 
-**Practitioner:** “Does that explanation fit what you’ve been noticing? What still feels unclear?”
+**Renée:** “What should I ask?”
 
-The exchange applies the science from Modules 1–3. Its general recovery, assessment and hair-care statements are supported by the sources below.[S3, S14, S15, S17, S19] Renée’s dialogue is fictional; it does not establish a diagnosis or a confirmed deficiency.
+**Practitioner:** “Whether the pattern fits temporary shedding or another process, whether your history makes any tests useful, and what changes should bring you back sooner. I can help put your timeline and our observations into clear notes.”
 
-### 4.3 · Agree on what happens next
+**Practitioner:** “What still feels unclear, and which next step would be most helpful to you?”
 
-Before moving into the service, bring the discussion down to a manageable plan:
+The explanations draw on Modules 1–3; recovery, assessment and care are supported by the course references.[S3, S14, S15, S17, S19, S21, S22]
 
-- **Record the useful details with permission:** her timeline, reported changes and what you actually observe. A photograph may help future comparison if she is comfortable with it.
-- **Choose appropriate hair care:** adapt handling, heat and tension to the hair and scalp you are working with. Explain that protecting the existing lengths serves a different purpose from addressing a change in follicle cycling.[S15]
-- **Make follow-through specific:** note any questions she wants to take to her clinician and agree when you will compare observations. Encourage earlier assessment for worsening or concerning changes.[S14, S17]
+### 4.4 · Agree on what happens next
 
-The client should leave knowing what you have understood, what remains to be assessed and what the next step is. That clarity is part of the service.
+Before the service, make the plan manageable:
 
-### Your final practice
+- **Record with permission:** what she reports, what you observe and the date. If she agrees to photographs, keep the view, part placement and lighting as consistent as practical.
+- **Choose care for the actual findings:** explain how today’s handling and styling decisions respond to her hair.
+- **Agree on follow-through:** record any questions she wants assessed and when you will compare observations. New pain, inflammation, patchiness or rapid worsening calls for timely assessment.[S17]
 
-**Pause before the feedback.** Give a brief consultation in your own words. Include the timeline, a plain-language explanation of the possible treatment connection, one observation question and a practical next step. Answer her concern about recovery and make space for how she feels.
+Renée should know what you have understood, what you can do today and what happens next.
 
-**Check your response:** Did you connect each explanation to something Renée actually said? Did your questions distinguish possibilities? Did you offer hope with a realistic plan? Would she feel comfortable telling you that she was worried, confused or struggling with appetite?
+### Final practice · When the picture changes
 
-If your answer becomes a lecture, shorten the explanation and ask what she wants clarified. If it becomes only reassurance, add the reason behind the next step. The aim is a conversation she can follow and a professional contribution she can recognize.
+For this exercise, move to a later appointment. In this follow-up scenario, Renée agreed to comparison photographs at the first consultation.
+
+“The shedding hasn’t really eased,” she says. “And I think my part is getting wider. I haven’t had it assessed yet.”
+
+You compare the photographs taken with the same part placement and similar lighting. Her part appears wider. **This is new information in the follow-up case.**
+
+#### 1 · Sort the information
+
+**Pause and answer.** What does Renée report, what do you observe and what still needs to be established?
+
+**Think it through:** She reports continued shedding and concern about her part. You observe a wider-appearing part in the comparison. The cause, whether more than one process is present and the outlook remain to be established. The new distribution of change deserves attention alongside the original timeline.[S3]
+
+#### 2 · Put it into words
+
+**Pause and answer.** Give a brief response that acknowledges her concern, explains the observation and makes the next step clear.
+
+> One way to say it: “I can understand why that’s worrying you. Your part appears wider in the comparison, so we have a change to take seriously alongside the shedding. Let’s put these photos and notes together for a dermatology assessment. They can help establish whether one process or more than one is involved.”
+
+The observation gives the next step a reason. You are responding to new information rather than simply repeating the original explanation.
+
+#### 3 · Choose care and follow-through
+
+**Pause and answer.** Choose one service adjustment and one follow-through action, and explain why.
+
+**Think it through:** Base the service on today’s hair and scalp findings. If the lengths still need support, use suitable conditioning and careful detangling; agree on a comfortable finish. Help Renée arrange assessment of the ongoing loss and new pattern, and share the dated comparisons with her permission. A specific plan is more useful than asking her to wait for an arbitrary number of months.[S14, S17, S19]
+
+### What you can do now
+
+You can:
+
+- Explain the cycle and why shedding may appear later.
+- Connect research findings with a plausible treatment-related pathway.
+- Use hair observations and nutrient knowledge to ask better questions.
+- Guide a considerate consultation, choose useful support and respond when the picture changes.
+
+Keep the [**Client Conversation Guide**](CLIENT_CONVERSATION_GUIDE.md) as a quick reference for the sequence and questions you have practiced.
 
 ### Where this skill can take you
 
-You have worked through one consultation: a client with new shedding during weight-loss treatment. You can explain a plausible connection, use observations thoughtfully and help her move forward with more understanding.
+You have worked through one client situation and then reconsidered it when new information appeared. That ability to notice, explain and adapt is the beginning of stronger hair and scalp practice.
 
-Now consider what would change if the thinning were gradual, concentrated in one area, accompanied by scalp inflammation or combined with breakage. What would closer observation add? How would you compare the pattern over time?
+What changes when the loss follows a different pattern? What might closer scalp observation reveal? How do you reason through several processes happening together?
 
 **Hair Loss & Scalp Certification, currently in development, is the next AIMT pathway for broader study of these questions.** Further learning can build toward deeper trichology education as your knowledge and professional responsibilities develop.
 
-If this consultation has changed what you notice in the chair, there is much more to learn about the hair and scalp in front of you.
+If this course has changed what you notice in the chair, there is much more to learn about the hair and scalp in front of you.
 <!-- MODULE_4_END -->
 
 ---
@@ -387,6 +456,9 @@ These references support the working draft. Source access and public-source veri
 - **[S17]** American Academy of Dermatology. *Hair loss: Signs and symptoms.* [Official guidance](https://www.aad.org/public/diseases/hair-loss/insider/begin). Patterns and accompanying symptoms that warrant attention; not a diagnosis or exclusion algorithm.
 - **[S18]** Almohanna HM, et al. *The Role of Vitamins and Minerals in Hair Loss: A Review.* Dermatol Ther (Heidelb). 2019;9:51–70. [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC6380979/). Vitamin D/follicle context and limits of inferring a treatment benefit. No supplement regimen is taken from the review’s plain-language summary.
 - **[S19]** American Academy of Dermatology. *Hair loss: Diagnosis and treatment.* [Official guidance](https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat). History, examination and targeted testing when indicated.
+- **[S20]** Reid EE, et al. *Clinical severity does not reliably predict quality of life in women with alopecia areata, telogen effluvium, or androgenic alopecia.* J Am Acad Dermatol. 2012;66(3):e97–e102. [Publication record](https://pubmed.ncbi.nlm.nih.gov/21601948/). A study of 104 women from a referral clinic supports asking about the person’s experience rather than inferring it from apparent severity. It does not establish how every client feels.
+- **[S21]** American Academy of Dermatology. *Tips for healthy hair.* [Official guidance](https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips). Conditioning, gentle ends-first detangling, texture-sensitive timing, drying and heat protection. The service examples apply these principles; they are not a universal handling protocol.
+- **[S22]** American Academy of Dermatology. *Hair styling without damage.* [Official guidance](https://www.aad.org/public/diseases/hair-loss/hair-care/styling). Dry hair for flat ironing, restrained heat and tension. A flat iron is an optional care example, not Renée’s confirmed service or a recommendation for every client.
 
 ---
 
@@ -398,6 +470,8 @@ This is one complete consultation taught in four cumulative modules: cycle → G
 
 The free course completes Renée’s consultation. Its commercial purpose is explicit: demonstrate useful professional knowledge and create interest in broader hair/scalp study, followed by deeper trichology education. The next-course gap is breadth, depth and repeated application to other presentations. The free lesson supplies the explanation, meaningful practice, feedback and relevant next steps needed for its own case.
 
+This combined version draws on the previous complete draft and the five uploaded Claude drafts. It adopts their strongest baseline language, report/observation framework, listening prompts, practical service decisions and follow-up exercise while preserving the current four-module structure. See [SYNTHESIS_NOTES.md](SYNTHESIS_NOTES.md) for the comparison and the unchanged source copies.
+
 ### Case continuity
 
 | Point in the course | What becomes known |
@@ -406,8 +480,9 @@ The free course completes Renée’s consultation. Its commercial purpose is exp
 | Module 2 | Renée reports reduced appetite, smaller meals and sometimes skipping lunch. At the transition she reports rougher feel during washing. |
 | Module 3 | With permission, the practitioner examines the lengths and finds the rougher feel most noticeable through the processed ends. This is a new fictional observation. Breakage, a scalp disorder, nutrient deficiency and a particular daily menu remain unconfirmed. |
 | Module 4 | The integrated model repeats the history and the observation at her processed ends, and introduces her feelings/questions. The cause remains open; the model agrees on support, follow-through and appropriate assessment. |
+| Final practice within Module 4 | An explicitly later appointment. In this exercise, Renée agreed to comparison photographs at the first consultation. She reports continued shedding and concern about her part; the comparison shows a wider-appearing part. The cause and outlook remain unresolved. No exact total duration is invented. |
 
-The widening-part example remains hypothetical. Table entries are alternatives for teaching, not a list of findings in Renée. The consultation model is a practice synthesis, not another visit.
+The widening-part example is hypothetical in the main consultation and becomes an observed finding only in the explicitly introduced follow-up exercise. Table entries elsewhere are alternatives for teaching, not a list of findings in Renée. The complete consultation models the original appointment; the final practice is the only time transition.
 
 ### Evidence and publication status
 
@@ -415,7 +490,7 @@ Current external HLS CLAIMS.csv and SOURCES.csv were not independently accessed.
 
 Retained cycle/TE teaching inherits the Natarelli, Shrivastava and AAD references recorded in LESSON_1_REFERENCE.md. Gupta causal-uncertainty and incomplete-classification claims retain their prior source lineage. Exact wording must still be reconciled with the current register.
 
-**New proposed mappings requiring the existing scientific review:** current product-label figures and formulation/dose/population distinctions [S4–S5]; the connected explanatory sequence [S1–S2, S6–S7]; nutrient/shaft associations and functions [S8–S13, S16, S18]; and selected clinical/care wording [S14–S15, S17, S19]. The old source records identify packet dependencies for communication, handling and referral; preserve those review gates. No new claim IDs are invented.
+**New proposed mappings requiring the existing scientific review:** current product-label figures and formulation/dose/population distinctions [S4–S5]; the connected explanatory sequence [S1–S2, S6–S7]; nutrient/shaft associations and functions [S8–S13, S16, S18]; and selected clinical/care wording [S14–S15, S17, S19]. The synthesis adds the checked patient-experience and handling sources [S20–S22]. The old source records identify packet dependencies for communication, handling and referral; preserve those review gates. No new claim IDs are invented.
 
 The trial figures are adverse-event reports in specified populations. They are not a personal prediction, comparison of medicines, rate for the entire drug class, measurement of every participant’s hair, or confirmation that every reported event was TE. The possible pathway distinguishes established appetite effects from proposed contributions to hair cycling and from this undiagnosed client’s actual cause.
 
@@ -426,10 +501,10 @@ Public-source checks include the current label versions and the 2026 advisory co
 ### Editorial and delivery checks
 
 - Read the four modules continuously: each new question must follow the preceding exchange.
-- Present practice before feedback; the final consultation demonstrates the complete task.
+- Present practice before feedback; the final consultation demonstrates the complete task and the follow-up exercise tests how new information changes a decision.
 - Keep citations available to learners and keep these internal notes separate from delivery.
 - Preserve the owner’s warm academic voice, purposeful analogy and visible professional value.
 - Validate the full completion time with representative learners before making a duration claim.
 - Hair Loss & Scalp Certification is in development. Do not invent enrollment availability, a waitlist destination, features, accreditation, a credential or a launched trichology program.
 
-This file is the canonical complete course draft. LESSON_2_EDIT.md is a synchronized Module 2 excerpt. Earlier drafts and reference lessons remain available for provenance; follow this structure for further authoring.
+This file is the canonical complete course draft. LESSON_2_EDIT.md is a synchronized Module 2 excerpt. CLIENT_CONVERSATION_GUIDE.md is the companion Markdown reference, not an already laid-out PDF. Earlier drafts and reference lessons remain available for provenance; follow this structure for further authoring.
