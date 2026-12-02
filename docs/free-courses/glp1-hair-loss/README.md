@@ -7,7 +7,9 @@
 
 ## Read this first
 
-[**COURSE_DRAFT.md**](COURSE_DRAFT.md) is the complete current course. It contains all four modules, practice and feedback, the full consultation, sources and separate reviewer notes.
+[**COURSE_DRAFT.md**](COURSE_DRAFT.md) is the complete combined course, drawing on both full versions. It contains all four modules, practice and feedback, the full consultation, a later follow-up exercise, sources and separate reviewer notes.
+
+The [Client Conversation Guide](CLIENT_CONVERSATION_GUIDE.md) is the matching quick reference. [SYNTHESIS_NOTES.md](SYNTHESIS_NOTES.md) explains the comparison and links the unchanged Claude source files.
 
 The owner’s latest structure controls further writing:
 
@@ -27,6 +29,8 @@ This replaces the old Lesson 3 conversation / Lesson 4 care allocation. It also 
 | [WRITING_GUIDE.md](WRITING_GUIDE.md) | Current warm academic voice, cumulative case, observation skills and commercial direction |
 | [COURSE_DIRECTION.md](COURSE_DIRECTION.md) | Course promise, AIMT fit, current module map and free-to-paid learning progression |
 | [EVIDENCE_NOTES.md](EVIDENCE_NOTES.md) | Source provenance, proposed mappings and remaining publication checks |
+| [CLIENT_CONVERSATION_GUIDE.md](CLIENT_CONVERSATION_GUIDE.md) | Actual Markdown companion with the conversation sequence, observations, questions and care reminders |
+| [SYNTHESIS_NOTES.md](SYNTHESIS_NOTES.md) | What was retained from each complete version and why |
 | [LESSON_2_HANDOFF.md](LESSON_2_HANDOFF.md) | Exact Module 2 purpose and evidence details |
 | [LESSON_2_EDIT.md](LESSON_2_EDIT.md) | Synchronized convenience excerpt of canonical Module 2 |
 | [LESSON_1_REFERENCE.md](LESSON_1_REFERENCE.md) | Earlier warm voice reference and inherited source history; the complete draft now controls sequence |
@@ -38,7 +42,7 @@ Read the repository’s current AGENTS.md, CLAUDE.md and owner-approved delivery
 
 The learner should understand a real connection and be able to use it in the chair. Explain the science, show why a clue matters, let the learner practice and provide meaningful feedback.
 
-Follow Renée through the same appointment. In Module 3, the practitioner obtains permission and finds roughness most noticeable through her processed ends. That concrete observation is carried into the final conversation alongside her reported shedding and appetite changes. The case does not establish a deficiency or a diagnosis.
+Follow Renée through the same main appointment. In Module 3, the practitioner obtains permission and finds roughness most noticeable through her processed ends. That concrete observation is carried into the final conversation alongside her reported shedding and appetite changes. The later practice within Module 4 explicitly introduces continued shedding and a wider-appearing part in comparison photographs. The case does not establish a deficiency or a diagnosis.
 
 Make the value of hair/scalp expertise visible. Each module opens a specific question that broader study can answer. Complete this free consultation; reserve wider patterns, more complex cases and greater depth for further education.
 
@@ -58,12 +62,14 @@ The [original brief](source-materials/00_BRIEF_GLP1_FREE_COURSE.md), [evidence c
 
 Their previous sequence, no-analogy preference, one-lesson-at-a-time drafting plan and older course naming predate the owner’s current direction. Their unresolved scientific and publication dependencies remain recorded. Do not report access to external CLAIMS.csv, SOURCES.csv or research packets that have not actually been accessed.
 
+The five uploaded Claude drafts are preserved unchanged in [source-materials/claude-full-course](source-materials/claude-full-course/). They include the older lesson allocation and conflicting visit details; use them for provenance, not as the current authoring instructions.
+
 ## Further authoring
 
 1. Read the complete course and current guides.
 2. Revise the next distinct skill without restarting earlier teaching.
 3. Keep case reports, observations and conclusions consistent.
-4. Update the canonical draft first; synchronize the Module 2 excerpt if it changes.
+4. Update the canonical draft first; synchronize the Module 2 excerpt and companion guide when applicable.
 5. Preserve original drafts and prior revisions in Git history.
 6. Use the existing review and release process. A working draft is not a live course.
 
