@@ -110,8 +110,8 @@ The timings below are design targets, not measured completion times.
 | Lesson | Target time | Competency | Applied task |
 |---|---:|---|---|
 | **1. Why Shedding Shows Up Later** | 9 minutes | Explain delayed shedding and use a timeline without assigning a cause | Compare three histories, then explain the delay in one or two sentences |
-| **2. “Is It My Medication?”** | 6–7 minutes | Apply the timeline to treatment/eating context and recovery questions | Interpret Renée’s new disclosure, choose a follow-up question and give a conditional recovery answer |
-| **3. The Conversation in the Chair** | 6 minutes | Organize the established facts and concerns into a natural consultation | Use Renée’s timeline, eating disclosure and recovery concern in one coherent conversation |
+| **2. “Is It My Medication?”** | 8–10 minutes | Connect the timeline, hair observations, nutrient/food roles and treatment context | Use Renée’s eating changes and reported roughness to choose useful questions; give a conditional recovery answer |
+| **3. The Conversation in the Chair** | 6 minutes | Organize the established facts and concerns into a natural consultation | Use Renée’s timeline, eating disclosure, reported roughness and recovery concern in one coherent conversation |
 | **4. Supporting the Client Through Hair Change** | 6 minutes | Choose appropriate service support and know when assessment is needed | Adapt a plan for two hair-care contexts and explain the decision |
 | **Completion and guide** | 3 minutes | Integrate the conversation and service decision | One compact final case with three response prompts, feedback and the download |
 
@@ -123,7 +123,9 @@ Preserve the case, the individual-schedules idea, and the lightning/thunder anal
 
 Continue the same appointment at Lesson 1’s final question. Assume the learner already knows TE, the cycle, the delay, relevant triggers, observation and the distinction between timing and cause. Use those foundations to investigate what changed during treatment; do not teach them again or introduce another analogy.
 
-Renée now discloses that her appetite is lower, meals are smaller and she sometimes skips lunch. This is new fictional case information introduced in Lesson 2. The learner uses it to choose a better follow-up question and explain why the treatment and eating context matter. It does not establish inadequate intake, malnutrition, a specific deficiency or a diagnosis. The conditional recovery explanation adds new teaching and applies the earlier distinction between recent shedding and older changes in fullness.
+Renée now discloses that her appetite is lower, meals are smaller, she sometimes skips lunch and her hair feels rougher when she washes it. This is new fictional case information introduced in Lesson 2. The learner uses precise observation language and a compact nutrient/food reference to connect these reports with questions about eating and hair care. The skill is interpreting a clue in context, not identifying a deficiency by feel. The observation table’s other examples are not additional confirmed findings. The conditional recovery explanation applies the earlier distinction between recent shedding and older changes in fullness.
+
+The owner specifically requested useful food literacy: what selected nutrients contribute and where they occur in familiar foods. Keep that teaching tied to Renée’s changed meals. The expanded Lesson 2 estimate needs validation alongside the course’s approximate 30-minute target; do not present either duration as measured.
 
 Lesson 2’s practitioner value is focused consultation reasoning. Leave the full conversation to Lesson 3 and the detailed hair-care/follow-up plan to Lesson 4. See LESSON_2_EDIT.md and its review notes for the exact case state and source mapping.
 
@@ -143,7 +145,7 @@ Use the course’s strongest reasoning framework:
 2. What the practitioner observes.
 3. What remains to be established.
 
-Begin with the timeline from Lesson 1 and Renée’s new eating disclosure and recovery concern from Lesson 2. Teach how to order the questions and explanations, respond to the concern and agree on the next step without making the conversation feel like an interrogation. Let the learner produce the full response before comparing it with a model. Do not restart the case or reteach the science. Detailed care decisions follow in Lesson 4; any immediate need for additional assessment is addressed when it arises.
+Begin with the timeline from Lesson 1 and Renée’s eating disclosure, reported roughness and recovery concern from Lesson 2. Teach how to order the questions and explanations, respond to the concern and agree on the next step without making the conversation feel like an interrogation. Let the learner produce the full response before comparing it with a model. Do not restart the case or reteach the science. Detailed care decisions follow in Lesson 4; any immediate need for additional assessment is addressed when it arises.
 
 ### Lesson 4 — teach support with a clear purpose
 
