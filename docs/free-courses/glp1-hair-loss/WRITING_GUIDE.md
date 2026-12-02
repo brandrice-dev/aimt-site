@@ -31,9 +31,19 @@ Renée’s conversation continues within the same appointment unless an explicit
 | Lesson | Distinct job |
 |---|---|
 | 1 | Establish the hair cycle, delayed shedding, TE and the timeline. |
-| 2 | Use that timeline to investigate the treatment/eating context and answer recovery questions. |
+| 2 | Connect the timeline, reported hair changes and eating history; explain relevant nutrient/food roles and answer recovery questions. |
 | 3 | Organize the accumulated information into a natural consultation. |
 | 4 | Use the consultation to choose hair-care support, follow-up and additional expertise. |
+
+### Current owner direction: teach observation as a practical reasoning skill
+
+Give learners the language to describe a change and use it: **specific observation → daily-life history → possible explanations → useful next question**. Connect hair and scalp observations with the client’s routines, including eating, appetite, chemical services and home care. A report of rougher hair should lead to more precise questions, not a label such as “unhealthy hair.”
+
+Teach what selected nutrients contribute and name familiar foods. In this GLP-1 case, help the learner connect reduced appetite with what has changed in the client’s usual meals. Explaining protein, minerals and vitamins is useful professional education even when nutrient status is unknown. Do not let a repeated disclaimer take the place of that teaching.
+
+Keep the evidence distinction precise: hair feel can help identify a change to investigate; it cannot identify which nutrient is deficient. Do not invent mappings such as brittle hair equals low iron, stretchy hair equals dietary protein deficiency, or flaking equals low zinc. Compare with the client’s own baseline; natural texture is not a deficiency sign. Clinical assessment may use targeted tests where indicated, rather than a universal blood panel. Distinguish nutrient function from evidence that taking more improves hair.
+
+Apply this skill within the current case and lesson. The food reference is not a standalone nutrition chapter, a meal prescription or an invitation to repeat the hair cycle. Keep detailed hair-care decisions and supplement guidance in their assigned later lesson.
 
 ## 2. Begin with a situation the learner recognizes
 
@@ -85,6 +95,8 @@ Keep technical notes and claim-review flags outside learner copy. Close each les
 - [ ] Does each analogy clarify one idea without adding a claim?
 - [ ] Can learners answer the task before seeing explanatory feedback?
 - [ ] Does the learner have useful professional work to do, with support and follow-through made concrete?
+- [ ] Do observations lead to relevant questions about daily life, with nutrient roles and food examples made useful where appropriate?
+- [ ] Are client reports, observed findings and possible explanations distinct, without invented texture-to-deficiency rules?
 - [ ] Is additional expertise connected to a specific need without delaying indicated assessment?
 - [ ] Does the education bridge explain a real next capability without inventing product features or clinical authority?
 - [ ] Are repeated disclaimers, pep talk, review notes and sales pitches without a teaching purpose removed from learner copy?
