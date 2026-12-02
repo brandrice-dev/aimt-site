@@ -1,188 +1,179 @@
 # Lesson 2 — “Is It My Medication?”
 
-*Understanding the changes behind the shedding—and what a knowledgeable practitioner can do next.*
+*Using the timeline to ask better questions about treatment and the changes around it.*
 
 **AIMT free short course · Lesson 02 of 04**  
 **Working course title:** The GLP-1 Hair Shift  
-**Estimated learning time:** 8–9 minutes, including practice  
+**Estimated learning time:** 6–7 minutes, including practice  
 **Status:** Edited draft for owner review. Not AIMT_APPROVED and not published.
 
 ---
 
-Renée’s back in your chair. She understands why shedding can show up after a delay, but she still wants to know what set it off.
+Renée considers what you’ve just explained.
 
-“Is it the medication? And is there anything I can actually do?”
+“Okay, that helps me understand why I’m noticing it now. But is it the medication?”
 
-This is where your understanding of hair and scalp science becomes useful. You can help her make sense of the changes, ask questions she may not have connected with her hair, and put a practical support plan together.
+You already have her timeline. Now you’ll use it to explore what changed during treatment and give her a more useful answer.
 
 **In this lesson, you’ll learn to:**
 
-- Explain why weight change and food intake belong in this conversation.
-- Describe what recovery can look like in temporary shedding.
-- Turn that knowledge into useful questions, hair care and follow-up.
+- Ask about changes in eating that add meaning to the timeline.
+- Explain how treatment and the changes around it may be connected.
+- Respond to the question of regrowth using what you know about her history.
 
-## 2.1 · Look at what changed around the treatment
+## 2.1 · Follow the timeline with a focused question
 
-GLP-1 treatment can reduce appetite and change how much a person eats. When intake drops substantially, meeting nutritional needs can become more difficult.[4]
+In Lesson 1, you identified rapid weight loss as relevant to Renée’s story. The next question is what that period was like for her.
 
-Rapid weight loss, eating too little to meet the body’s energy needs, or insufficient protein intake can trigger **telogen effluvium**, a form of increased shedding.[3, 6] More follicles leave the growing phase earlier than usual, and those hairs are released later. That helps explain the delay you learned about in Lesson 1.[3]
+GLP-1 treatment can reduce appetite and change usual food intake. When someone is eating substantially less, meeting their nutritional needs may become more difficult.[3] That gives you a reason to ask:
 
-That gives you a meaningful explanation to explore with Renée: the changes around treatment may have disrupted her hair cycle.
+> “Since you started treatment, how have your appetite and usual meals changed?”
 
-Think of starting a new job that also means moving house. If you feel worn out, the work, the move or both may be contributing. Knowing when it began helps, but you still need to understand what changed.
+Renée replies:
 
-For Renée, start with:
+> “I’m just not as hungry. My meals are smaller, and sometimes I skip lunch.”
 
-- “Since starting treatment, how have your appetite and usual meals changed?”
-- “Has it become difficult to eat regularly or manage the foods you usually eat?”
+You now know something you didn’t know when she first mentioned the shedding. Her eating pattern changed alongside the weight loss.
 
-Her answers are more useful than assuming she is deficient. **Shedding alone does not identify a shortage of protein, iron or vitamins.** A substantial change in intake deserves attention; a specific deficiency needs assessment.[4, 6]
+This is where the connection you learned in Lesson 1 becomes useful. You can ask about the change specifically, rather than leave nutrition as a general possibility on a list.
 
-And the medication itself? Clinical studies have reported hair-loss events during treatment.[1, 2] The research does not establish one explanation for every client. Where the type was classified, telogen effluvium and pattern thinning were commonly described, but classification was incomplete.[1]
+## 2.2 · Use her answer to move the conversation forward
 
-Renée’s recent weight change is a reason to investigate this possibility, while keeping her full history in view.
+Renée’s answer makes her food intake worth exploring. It does not tell you whether she is meeting her needs or whether a particular nutrient is low.
 
-## 2.2 · Give a useful explanation of recovery
+A useful next question is:
 
-Temporary telogen effluvium often improves when its trigger has passed or been addressed. Hair can regrow gradually, and recovering fullness takes time.[5, 9] A hair-growth medicine is not automatically needed for uncomplicated temporary shedding.[5]
+> “What does a usual day of eating look like for you now, compared with before?”
 
-That is something useful to explain. The conversation can focus on understanding the trigger, supporting the hair she has and following the changes.
+That lets her describe what actually changed. You’re looking for whether meals simply became smaller, whether her usual variety has narrowed, or whether eating enough has become difficult. If she describes that difficulty, her prescribing team or a registered dietitian can help address it.[3]
 
-A widening part that started before the extra shedding deserves separate attention: temporary shedding and pattern hair loss can occur together.[5] This is why a fuller history matters even when one explanation seems plausible.
+This also helps you answer her original question more accurately. **The medication and the changes around treatment are connected parts of the history.** A possible link through appetite and intake is different from establishing a direct effect on her hair. The research reports hair-loss events during treatment, but it does not establish one explanation for every client.[1, 2]
 
-## 2.3 · What a trained practitioner contributes
+You can give Renée a meaningful answer:
 
-A client should leave with a clearer understanding and a plan they can use. Start with three pieces of work.
+> “It may be connected to the changes that came with treatment. The weight change and what you’ve told me about your meals give us something useful to look into.”
 
-**Clarify the change.**  
-“When you say you’re losing hair, are you noticing more full-length hairs coming away, shorter broken pieces, a change in fullness, or a combination?” Record what Renée describes, when it began and what you can observe. Those details help you decide what to ask next and what to compare over time.
+You have explained why you’re asking and identified a next step. If she asks about stopping or changing the medication, that decision belongs with her prescriber.
 
-**Support the hair in front of you.**  
-Review detangling, conditioning, heat and styling tension. Gentler handling and appropriate conditioning can help reduce additional damage; discuss styling choices that help her feel comfortable with how her hair looks.[6] Explain the purpose of each adjustment. Protecting the hair shaft is useful, even though it does not switch off a shedding cycle.
+### Practitioner judgment · Choose your next question
 
-**Make follow-up specific.**  
-Agree on what you will review at the next visit: her experience of shedding, visible fullness and how she is managing her hair. With permission, consistent photographs can support comparison. Ask her to get in touch sooner if things worsen or a new scalp concern appears.
+Renée adds:
 
-This ongoing attention is part of the value of a practitioner trained in hair loss and scalp science. You can connect the explanation with the client’s everyday experience and keep the plan responsive.
+> “So do you think I’m missing vitamins?”
 
-### Where deeper training takes this
+**Pause and answer.** Use what she has told you to give a short reply and ask one useful follow-up question.
 
-Trichology—the study of hair and scalp—is the wider field behind this work.[8] Deeper education helps you move from one familiar explanation to a structured consultation across different hair and scalp concerns.
+**Think it through:** You know that her meals changed. You don’t yet know what she eats across the day or whether she has a deficiency. Keep the conversation tied to that missing information.
 
-**AIMT’s Hair Loss & Scalp Certification, currently in development, is designed to build these skills across a wider range of concerns:** fuller histories, careful observation, informed service decisions and useful follow-up. Repeated practice and assessment help you apply that reasoning beyond one familiar situation and build a foundation for deeper study in trichology.
+> One way to say it: “Smaller meals don’t tell us whether you’re missing a particular vitamin. Are you still managing a variety of foods, or have some become difficult to eat?”
 
-## 2.4 · Bring in additional expertise for a clear reason
+This advances the history without turning a possibility into a supplement recommendation. Her answer determines what you ask or arrange next.
 
-If Renée is struggling to eat enough, her prescribing team and a registered dietitian can help address that difficulty. Questions about changing medication belong with her prescriber.[4]
+## 2.3 · Apply the same reasoning to regrowth
 
-Unexplained or persistent shedding, progressive thinning, bald patches, sores, marked scalp inflammation or significant discomfort warrant medical assessment. Primary care can help investigate underlying health or nutritional contributors; a dermatologist can assess hair and scalp conditions.[5, 7]
+Renée has another question.
 
-Your support can continue alongside that care, with assessment arranged promptly when needed.
+“Will it grow back?”
 
-## Practitioner judgment · What would you say?
+Before answering, bring back the distinction you made in Lesson 1: is she asking about the recent shedding, an earlier change in fullness, or both? Those histories should not automatically receive the same answer.
 
-Pause and answer each statement in your own words before reading the feedback.
+For temporary telogen effluvium, regrowth often follows once the trigger has passed or been addressed. Fullness returns gradually.[4, 5] That gives you a reason for hope to explain. The change in Renée’s meals has not, by itself, confirmed that this is the whole explanation for her hair.
 
-### Statement 1
+If the history remains unclear, the change persists or worsens, or concerning scalp findings appear, arrange appropriate assessment alongside your support.[4]
 
-“It only started after the medication, so that must be the reason.”
+### Practitioner judgment · Answer the concern
 
-**Pause and answer.** Give her a useful explanation and ask your next question.
+Renée asks:
 
-**Think it through:** Acknowledge the timing, explain the relevance of weight and intake changes, then find out what actually happened. Do not assume that eating less means a particular deficiency.
+> “So does that mean it will definitely grow back?”
 
-> One way to say it: “The changes around treatment, including rapid weight loss or a big drop in food intake, can affect the hair cycle. What have your appetite and usual meals been like since you started?”
+**Pause and answer.** Give her a realistic expectation without promising the outcome of a condition that hasn’t been established.
 
-You have given her a reason for the question. Her answer helps you decide what to explore and what support belongs in the plan.
+**Think it through:** Use the general recovery explanation, then keep it connected to her individual history.
 
-### Statement 2
+> One way to say it: “If this is temporary telogen effluvium, regrowth is common once the trigger has settled or been addressed. Let’s keep the recent shedding and any earlier thinning clear in your history so we can work out what support you need.”
 
-“So does that mean it will definitely grow back?”
+This gives her an explanation she can understand while keeping the next decision grounded in what you have learned.
 
-**Pause and answer.** Explain the usual course of temporary shedding and your role in supporting her.
+## What you’ve added to the consultation
 
-**Think it through:** Offer a reason for hope while keeping the explanation conditional on the type of hair change.
+At the end of Lesson 1, you had a timeline. You now also have a change in Renée’s eating pattern, a reason to explore it and a clearer way to answer her questions.
 
-> One way to say it: “If this is temporary telogen effluvium, regrowth often follows once the trigger has settled or been addressed. We can support the hair you have and keep a record of how things change, while getting any concerns assessed.”
+That is the professional value of applying hair and scalp science: each question helps you understand the next part of the concern.
 
-This answers the recovery question and keeps the next steps practical.
+**Hair Loss & Scalp Certification, currently in development, is designed to develop this reasoning across a wider range of presentations.** Fuller consultation skills provide a foundation for deeper study in trichology—the study of hair and scalp.[6]
 
-## Put it into practice
-
-For Renée, your starting plan is to clarify the timeline, ask about changes in eating, record her hair concerns, review how she cares for her hair and agree on follow-up. Bring in other expertise where the findings call for it.
-
-**Take this into your next appointment:** Turn a concern about shedding into an explanation, a useful plan and continued support.
-
-**Next lesson:** The Conversation in the Chair. You’ll bring these questions and decisions together in a natural client conversation.
+**Next lesson — The Conversation in the Chair:** You’ll bring Renée’s timeline, her new information about eating and her concern about regrowth into one natural conversation. In Lesson 4, you’ll use that conversation to make decisions about hair care and follow-up.
 
 ---
 
 ## Sources & further reading
 
-1. Gupta AK, et al. *GLP-1 therapies and hair loss: A systematic review of current evidence and implications for counseling.* Science Progress. 2026. [Original publication](https://doi.org/10.1177/00368504261444578). Supports the cautious GLP-1 summary; incomplete classification limits conclusions about how commonly clients experience a particular pattern.
-2. Cheng PL, Chang HC. *Glucagon-like peptide-1 receptor agonists and hair loss: A systematic review and meta-analysis.* Diabetes Research and Clinical Practice. 2026;237:113333. [Original publication](https://doi.org/10.1016/j.diabres.2026.113333). Reported hair-loss events in interventional studies. No blanket statement about how every trial measured hair is made here.
-3. Natarelli N, Gahoonia N, Sivamani RK. *Integrative and Mechanistic Approach to the Hair Growth Cycle and Hair Loss.* Journal of Clinical Medicine. 2023;12(3):893. [Original publication](https://doi.org/10.3390/jcm12030893). General hair-cycle and nutrition-related teaching; does not establish the cause of Renée’s fictional presentation.
-4. Mozaffarian D, et al. *Nutritional priorities to support GLP-1 therapy for obesity: a joint Advisory from the American College of Lifestyle Medicine, the American Society for Nutrition, the Obesity Medicine Association, and The Obesity Society.* American Journal of Clinical Nutrition. 2025;122(1):344–367. [Original publication](https://doi.org/10.1016/j.ajcnut.2025.04.023). Supports attention to altered intake, nutritional adequacy and appropriate nutrition support. It does not establish that most GLP-1-associated shedding is malnutrition.
-5. British Association of Dermatologists. *Telogen effluvium.* Updated October 2025. [Official guidance](https://www.bad.org.uk/pils/telogen-effluvium). General TE course, possible overlap with pattern loss and reasons for assessment; not a GLP-1 recovery forecast.
-6. American Academy of Dermatology. *Hair loss: Tips for managing.* [Official guidance](https://www.aad.org/public/diseases/hair-loss/treatment/tips). Supports nutrition questions and gentler hair care. Care adaptations protect hair; they are not established treatment for GLP-1-associated shedding.
-7. American Academy of Dermatology. *Hair loss: Signs and symptoms.* [Official guidance](https://www.aad.org/public/diseases/hair-loss/insider/begin). Supports attention to unusual hair/scalp findings. The lesson’s selection of professional roles is AIMT teaching synthesis, not a diagnostic algorithm.
-8. Institute of Trichologists. *FAQs — What is Trichology?* [Professional-body reference](https://instituteoftrichologists.co.uk/faqs/). Used only for the field’s definition. Its UK training and practice descriptions are not presented as US licensing authority or AIMT accreditation.
-9. American Academy of Dermatology. *Do you have hair loss or hair shedding?* [Official guidance](https://www.aad.org/public/diseases/hair-loss/insider/shedding). Supports the general recovery explanation and distinction between a temporary episode and an ongoing trigger. No numerical recovery schedule is transferred to GLP-1 users.
+1. Gupta AK, et al. *GLP-1 therapies and hair loss: A systematic review of current evidence and implications for counseling.* Science Progress. 2026. [Original publication](https://doi.org/10.1177/00368504261444578). Supports causal uncertainty in the GLP-1 literature. The lesson does not assign the cause of Renée’s hair change or claim that most GLP-1-associated changes are TE.
+2. Cheng PL, Chang HC. *Glucagon-like peptide-1 receptor agonists and hair loss: A systematic review and meta-analysis.* Diabetes Research and Clinical Practice. 2026;237:113333. [Original publication](https://doi.org/10.1016/j.diabres.2026.113333). Supports the statement that hair-loss events were reported during treatment; no collection-method or individual-risk claim is made.
+3. Mozaffarian D, et al. *Nutritional priorities to support GLP-1 therapy for obesity: a joint Advisory from the American College of Lifestyle Medicine, the American Society for Nutrition, the Obesity Medicine Association, and The Obesity Society.* American Journal of Clinical Nutrition. 2025;122(1):344–367. [Original publication](https://doi.org/10.1016/j.ajcnut.2025.04.023). Supports attention to altered intake, nutritional adequacy and appropriate nutrition support. A changed eating pattern does not establish malnutrition or a specific deficiency.
+4. British Association of Dermatologists. *Telogen effluvium.* Updated October 2025. [Official guidance](https://www.bad.org.uk/pils/telogen-effluvium). General TE recovery and assessment context; not a GLP-1-specific forecast.
+5. American Academy of Dermatology. *Do you have hair loss or hair shedding?* [Official guidance](https://www.aad.org/public/diseases/hair-loss/insider/shedding). Supports the general recovery explanation and distinction between temporary shedding and an ongoing trigger. No numerical recovery schedule is applied to Renée.
+6. Institute of Trichologists. *FAQs — What is Trichology?* [Professional-body reference](https://instituteoftrichologists.co.uk/faqs/). Used for the field’s definition only; not as US licensing authority or evidence of AIMT accreditation.
 
 ---
 
 ## Editorial and evidence notes — not learner-facing
 
 **Revision date:** December 1, 2026  
-**Status:** Owner-directed revision after feedback on the first edit. Pending owner review and existing AIMT scientific/publication review.  
-**Source history:** Original [LESSON_2_DRAFT.md](LESSON_2_DRAFT.md) is retained. The first edited version is preserved in commit bb18ec3a14aa40d7c3812118a1ffac0513cc3de6.  
-**Voice reference:** [LESSON_1_REFERENCE.md](LESSON_1_REFERENCE.md), with the owner’s newer direction recorded in [WRITING_GUIDE.md](WRITING_GUIDE.md).
+**Status:** Revision responding to the owner’s requirement for cumulative course flow. Pending owner reading and the existing scientific/publication review.  
+**Source history:** The original [LESSON_2_DRAFT.md](LESSON_2_DRAFT.md) remains unchanged. Earlier edits are preserved in Git history.  
+**Prerequisite:** [LESSON_1_REFERENCE.md](LESSON_1_REFERENCE.md). This lesson assumes the learner has completed it.
 
-### Editorial decision
+### The progression corrected here
 
-The first edit made uncertainty and referral the main payoff. This revision makes explanation, practitioner judgment, care and follow-through the payoff, with a specific bridge to deeper hair/scalp education. Medical input has a defined purpose and can occur alongside practitioner support.
+The preceding edit responded to the request for practitioner value by expanding into another introduction to TE and a whole support plan. That repeated Lesson 1 and used material intended for Lessons 3 and 4.
 
-The owner’s commercial direction is explicit: this free class should demonstrate the value of Hair Loss & Scalp Certification and build interest in deeper trichology education. It does not establish a launched trichology course, a new credential, or expanded clinical authority.
+This revision continues the same appointment. It starts at Lesson 1’s final question and adds a new fictional disclosure from Renée, so the learner has new information to interpret. It does not redefine TE, retell the hair cycle, repeat the trigger list, add a new analogy or reteach baseline observation.
 
-### What changed
-
-- Added the nutrition and weight-change explanation and two practical intake questions.
-- Added conditional recovery teaching instead of responding only that the practitioner cannot promise an outcome.
-- Replaced the referral-led section with a concrete consultation, hair-care and follow-up role.
-- Introduced trichology as a field and the next capabilities the paid certification is intended to develop.
-- Tied medical input to medication questions, difficulty eating, unexplained or persistent change, and concerning findings.
-- Kept the connected job/move analogy and both practice tasks. Removed the third model response and most study-design detail from the learner section so the expanded teaching remains focused.
-- Retained uncertainty where it changes interpretation. No diagnosis of malnutrition, nutrient depletion or TE is made for Renée.
-
-### Evidence access and traceability
-
-Published sources and official professional guidance were checked for this revision. The current external HLS CLAIMS.csv and SOURCES.csv were not independently accessed. No claim or publication status is promoted by this edit.
-
-| Teaching point | Existing or proposed evidence | Review treatment |
+| Stage | Learner’s task | Information carried forward |
 |---|---|---|
-| General hair-cycle change; rapid weight loss and protein-related context | Inherited Natarelli references: 20230123-natarelli-hair-growth-cycle--c08–c13; source 3 | General mechanism and possible contributors only. |
-| Hair changes reported during treatment; incompletely classified subtypes | Inherited Gupta --c03 and --c06, and Cheng --c01; sources 1–2 | No assertion that most GLP-1 clients have TE or a nutritional deficiency. |
-| Altered intake and nutrition support during GLP-1 treatment | Source 4, newly introduced for this draft | Map exact sentences to a cleared existing claim or submit through the current evidence process; no claim ID invented. |
-| Conditional recovery explanation and overlap with another pattern | Sources 5 and 9; inherited Shrivastava --c02 as a record to reconcile | General TE teaching; no GLP-1 onset/recovery clock, personal guarantee or instruction to wait before assessment. |
-| Hair-care adaptations | Source 6; existing WETMECH/HEATFIBER/REFERRAL records may be relevant | Verify the selected wording through the existing process. No new salon treatment efficacy is asserted. |
-| Concerning findings and professional roles | Sources 4–7 plus AIMT instructional synthesis | Roles are organized by the question needing attention. No diagnostic test or referral-delay rule is created. |
-| Trichology and the next education step | Source 8; owner direction and course-direction document | Field definition and proposed educational progression only. Current product availability must be checked before release. |
+| Lesson 1 | Understand the delay and build a timeline | Medication started four months ago; rapid weight loss; extra shedding noticed recently. Distinguish recent shedding from any earlier change in fullness. |
+| Lesson 2 | Use the timeline to investigate treatment context and answer recovery questions | Renée now reports reduced appetite, smaller meals and sometimes skipping lunch. Adequacy and nutrient status remain unknown. |
+| Lesson 3 | Organize those facts and concerns into a natural consultation | Use the established timeline, new eating history and concern about regrowth; do not restart the case. |
+| Lesson 4 | Choose appropriate support and follow-up | Apply the consultation to hair-care choices, documentation, follow-through and additional expertise where indicated. |
 
-The prior Tang and Vidal comparisons are no longer needed for the shorter learner research summary. Their details remain in the earlier version and original draft; no revised claim about their datasets is introduced.
+The previously discussed widening part remains a conditional history detail, not a newly confirmed finding. This revision does not retrospectively add information to Lesson 1.
 
-### Specific scientific judgments retained
+### Why the practitioner and paid pathway remain visible
 
-**Nutrition:** Rapid weight change and markedly reduced intake justify asking better questions. They do not establish depleted vitamins, protein deficiency or “starvation mode.” The [2024 weight-loss-associated TE study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11621640/) discusses caloric restriction as a hypothesis; it does not prove a deficiency mechanism in GLP-1 users. Do not teach that the body “diverts nutrients away from hair first” as an established mechanism.
+The useful work here is selecting a relevant question and interpreting the answer. Nutrition is connected to the established timeline rather than taught as a new general chapter. The lesson’s bridge to Hair Loss & Scalp Certification and deeper trichology study follows that demonstrated reasoning.
 
-**Medication:** No default minoxidil recommendation or categorical dismissal is added. A [2025 open-label, single-arm trial](https://doi.org/10.1111/1346-8138.17844) reported improvement in 12 participants, but spontaneous recovery and the study design limit causal conclusions. This does not establish routine benefit or futility. Medication decisions remain individual clinical questions.
+The fuller conversation, service adaptations and follow-up plan remain part of this free course in the next two lessons. They are not withheld for a purchase. Necessary clinical assessment is not postponed until another lesson or a paid consultation.
 
-**Professional support:** History, observation, consent-based records, cosmetic support and follow-up are useful professional work. They must not be advertised as a demonstrated cure for TE or as a replacement for indicated clinical assessment.
+### Scientific traceability
+
+The sources were checked during the preceding evidence review and remain applicable to this narrower wording. The current external HLS CLAIMS.csv and SOURCES.csv were not independently accessed. No approval status has been changed.
+
+| Point used here | Evidence or provenance | Limit retained |
+|---|---|---|
+| Existing hair-cycle, TE and trigger knowledge | Lesson 1 and its inherited Natarelli/Shrivastava references | Assumed prerequisite; not retaught or expanded here. |
+| Appetite/intake changes and nutrition support during GLP-1 treatment | Source 3; introduced in the preceding revision | Exact wording still requires the existing register reconciliation; no invented claim ID. |
+| Medication and treatment-associated changes as connected possibilities | Sources 1–3 plus AIMT explanatory synthesis | Does not establish a direct or indirect cause for this client. |
+| Reports of hair-loss events during treatment | Inherited Gupta --c06 and Cheng --c01; sources 1–2 | No personal prediction or claim that most reported cases are TE. |
+| Conditional recovery and appropriate assessment | Sources 4–5; inherited Shrivastava --c02 remains a record to reconcile | General TE teaching; no drug-specific interval or guaranteed regrowth. |
+| New eating disclosure and follow-up questions | Fictional case development and AIMT instructional synthesis | Smaller meals or skipped lunch do not establish malnutrition or a deficiency. |
+| Further education and trichology | Owner direction, course-direction document and source 6 | Current development status; no new clinical authority or launched trichology course implied. |
+
+### What was moved out of this lesson
+
+- Hair-cycle explanation, TE definition and trigger list: already taught in Lesson 1.
+- The new job/move analogy: removed because it interrupted the cumulative case.
+- A full consultation script: Lesson 3.
+- Detangling, conditioning, heat, styling tension, photography and a detailed follow-up plan: Lesson 4.
+- Broad medical/referral lists and medication-treatment discussion: not needed to answer this lesson’s focused questions. Relevant care prompts remain at the decision where they matter.
 
 ### Remaining bounded checks
 
-- Reconcile the newly introduced sources and exact retained statements with the current evidence register through the existing review process.
-- Confirm the final paid-program feature wording and availability before the free course is published.
-- Test the full course’s completion time; 8–9 minutes for this lesson is an editorial estimate.
-- For web delivery, reveal feedback after the learner answers or chooses to compare. Keep these review notes outside the learner lesson.
+- Reconcile the exact retained source wording with the current evidence register through AIMT’s existing process.
+- Read the end of Lesson 1 and this lesson together; the same appointment and established facts must remain consistent.
+- Draft Lesson 3 from the case state above and the current owner direction, when authorized.
+- Validate the 6–7 minute estimate with the full course.
+- Keep these notes outside the learner lesson; present each practice prompt before its feedback.
 
-No course publication, enrollment change or implementation of later lessons is authorized by this file.
+This file remains a working-branch draft. It does not publish a course or change enrollment.

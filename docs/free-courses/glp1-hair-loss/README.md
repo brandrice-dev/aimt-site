@@ -26,13 +26,15 @@ The owner liked the original lesson's practical help and analogies, requested mo
 
 The owner's subsequent Lesson 2 feedback adds a commercial and instructional requirement: make the value of trained hair/scalp practitioners visible. Teach the useful explanation, questions, hair-care decisions and follow-through before making referral the focus. Connect that competence to Hair Loss & Scalp Certification and deeper study in trichology. Medical assessment remains available for a defined need and is not delayed to sell a service. See the updated writing guide for how to apply this direction.
 
+The latest correction is **cumulative course flow**. Lesson 2 must start where Lesson 1 ends, use its established knowledge, add a new part of Renée’s history and prepare the task in Lesson 3. Do not restart TE teaching or pull the full conversation and care plan into Lesson 2. Read the preceding lesson and the progression map in the writing guide before any further drafting.
+
 Preserve the helpful explanation and professional vocabulary. Use realistic dialogue, natural contractions and useful analogies. Keep the science accurate and the practitioner task clear. Do not copy the same opening, metaphor or heading pattern into every lesson merely to imitate the reference.
 
 The owner has requested this authoring package so Claude can use it for Lesson 2. This is authorization to prepare the shared reference materials, not a claim that the lesson has passed the existing scientific or publication review.
 
 ## Current Lesson 2 review
 
-Read [LESSON_2_EDIT.md](LESSON_2_EDIT.md) for the current version of **“Is It My Medication?”**. Following the owner's feedback, it now explains the nutrition and weight-change context, conditional recovery, the practitioner's practical contribution and the next step into deeper hair/scalp training. [LESSON_2_DRAFT.md](LESSON_2_DRAFT.md) remains unchanged; the first edit is preserved in Git history.
+Read [LESSON_2_EDIT.md](LESSON_2_EDIT.md) for the current version of **“Is It My Medication?”**. It now continues the same appointment, uses Renée’s new eating disclosure to advance the history, and applies earlier learning to her recovery question. It hands the accumulated information to Lesson 3 and reserves care choices and follow-up for Lesson 4. Practitioner value and the deeper education pathway remain visible. [LESSON_2_DRAFT.md](LESSON_2_DRAFT.md) remains unchanged; earlier edits are preserved in Git history.
 
 The edit is pending owner feedback and the existing scientific/publication review. Lesson 1 remains the working voice reference. Before further authoring, read the latest owner feedback and preserve intervening edits; keep work in this folder.
 
@@ -60,7 +62,7 @@ The original documents refer to `CLAIMS.csv`, research packets and a course-reci
 
 ## Authoring and review workflow
 
-1. Read the files above; write the next lesson against the working reference.
+1. Read the files above, the full preceding lesson and the next lesson’s scope. Write the next distinct step in the course against the working voice reference.
 2. Check the whole learner experience: clear explanation, a meaningful choice, and feedback that explains the reasoning.
 3. Keep citations and unresolved claim questions in a separate reviewer section. Preserve uncertainty naturally in the lesson itself.
 4. Put recurring owner corrections into the writing guide and update the working draft so the next lesson benefits.

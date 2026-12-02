@@ -1,105 +1,75 @@
 # Lesson 2 Handoff — “Is It My Medication?”
 
 **Course:** The GLP-1 Hair Shift (working title)  
-**Position:** Second lesson of the free course  
-**Current review copy:** `LESSON_2_EDIT.md` in this folder; preserve the original `LESSON_2_DRAFT.md` for comparison.  
-**Status:** Authoring task; clinical and publication approval are not implied.
+**Position:** Second lesson in one cumulative free course  
+**Current review copy:** LESSON_2_EDIT.md; preserve LESSON_2_DRAFT.md for comparison.  
+**Status:** Authoring guidance; scientific and publication approval are not implied.
 
 ## The assignment
 
-Write the next useful part of Renée's conversation. She has learned why some shedding can appear after a delay, but her question is still understandable: “Is the medication making my hair fall out?”
+Continue the same appointment at the end of [Lesson 1](LESSON_1_REFERENCE.md). Renée understands the delay and asks whether the medication is responsible. Use the timeline already built to investigate the treatment and eating context, then answer her concern about recovery.
 
-Teach the stylist a useful explanation of the weight-change and nutrition context, what temporary shedding can mean for recovery, and the practical work of supporting the client. The lesson should feel like an AIMT educator helping a working professional build a clear consultation and support plan.
+The owner explicitly rejected a standalone restart. Do not redefine TE, retell the hair cycle, repeat the general trigger list or introduce a replacement analogy. The learner has completed Lesson 1.
 
-The owner’s latest feedback is that the lesson must demonstrate the value of trained hair/scalp practitioners and lead toward deeper AIMT education. Referral should serve a defined need rather than replace the teaching. Use the updated writing guide and course direction; their earlier end-only restriction on mentioning the paid course is superseded.
+Preserve the other owner requirements: warm, academically precise teaching; a substantive practitioner role; and a credible bridge toward Hair Loss & Scalp Certification and deeper study in trichology. Demonstrate those through the next piece of reasoning, rather than putting the entire consultation and support plan into this lesson.
 
-Read the [README](README.md), [writing guide](WRITING_GUIDE.md), [latest warm Lesson 1](LESSON_1_REFERENCE.md), [course direction](COURSE_DIRECTION.md) and [evidence notes](EVIDENCE_NOTES.md) before drafting. Consult the retained source records for the particular scientific statements you intend to use.
+Read the [writing guide](WRITING_GUIDE.md), the full preceding learner lesson, [course direction](COURSE_DIRECTION.md), [current edit](LESSON_2_EDIT.md) and [evidence notes](EVIDENCE_NOTES.md) before revising.
 
-Draft only this lesson. Do not rewrite Lesson 1, change the course name, build the website, create a paid prerequisite, or proceed into Lessons 3–4 as part of this task.
+## Start with the established case
 
-## What the learner should be able to do
+Lesson 1 establishes:
+
+- Renée reports starting a weekly weight-loss medication four months ago.
+- She reports rapid weight loss and more shedding in recent weeks.
+- The learner has considered the delay, useful observations and the timeline.
+- The widening-part example is conditional; it is not a confirmed finding in Renée’s history.
+
+In Lesson 2, Renée supplies new fictional information: her appetite is lower, meals are smaller and she sometimes skips lunch. Introduce this through her reply, then use it. It does not establish that she is malnourished, deficient in a particular nutrient or diagnosed with TE.
+
+Do not call this a new visit. Do not add a brand, dose, confirmed diagnosis or unreported medical history.
+
+## What Lesson 2 adds
 
 By the end, the learner can:
 
-1. Explain a plausible hair-cycle response and the relevance of weight and intake changes without assuming malnutrition or a specific deficiency.
-2. Give a conditional explanation of temporary shedding and recovery without making an individual prediction.
-3. Clarify the concern, describe observations, plan appropriate hair-care support and follow-up, and identify when additional expertise would help.
+1. Ask about eating changes because of the treatment context and the timeline already discussed.
+2. Interpret Renée’s answer and choose a relevant follow-up question without assuming a deficiency.
+3. Explain that treatment and accompanying changes are connected possibilities without assigning a confirmed cause.
+4. Give a conditional recovery explanation that distinguishes recent shedding from any older change in fullness.
 
-This is a complete communication task. The learner does not need to determine a diagnosis or recommend a medication change to succeed.
+The practitioner’s contribution is visible in the questions selected and how the answers change the next decision.
 
-## Suggested teaching progression
+## Teaching sequence
 
-Use a natural rhythm; the following is a content sequence, not a mandatory set of headings.
+1. **Continue the scene.** Renée responds to the explanation she has just heard and asks about the medication.
+2. **Ask a focused question.** Explain the new treatment/intake context briefly and show why the question follows from her timeline.
+3. **Add her disclosure.** Let the learner reason from smaller meals and missed lunch to the information still needed.
+4. **Practice the next decision.** When she asks whether she is missing vitamins, ask for a short response and one follow-up question before feedback.
+5. **Apply the history to recovery.** Add the general, conditional recovery explanation without restarting TE teaching. Let the learner answer “Will it definitely grow back?”
+6. **Carry the case forward.** State what the learner has added to the history and the specific work Lesson 3 will do with it. Keep a short education bridge tied to that demonstrated skill.
 
-### 1. Return to the question
+Keep the research summary compact. It should inform the interpretation, not interrupt the conversation with a separate literature review.
 
-Continue with Renée, who reports using a weekly weight-loss medication and noticing more shedding. Use a short exchange rather than repeating her entire Lesson 1 history. No new brand, dose, medical history or confirmed cause is needed.
+## Preserve the following lessons’ jobs
 
-### 2. Explain the distinction that matters
+**Lesson 3 — The Conversation in the Chair:** Organize the established timeline, eating disclosure and recovery concern into one natural consultation. Teach sequencing, listening and clear wording.
 
-Explain how the changes around treatment may be relevant to the hair cycle, then teach useful questions about timing, appetite and eating. Distinguish this explanation from a confirmed cause in one client. Keep the physiology concise and connect it to something the practitioner can do.
+**Lesson 4 — Supporting the Client Through Hair Change:** Apply the consultation to hair-care adaptations, documentation, follow-up and additional expertise. Detangling, conditioning, heat, tension, cosmetic support and detailed care choices belong here.
 
-### 3. Give a careful, understandable account of the evidence
+This allocation is a teaching sequence, not an instruction to delay necessary assessment. If the case reveals difficulty eating, a medication decision or a concerning finding, address the relevant need where it arises.
 
-Use only wording that can be traced to the available approved evidence or clearly flagged for review under the existing drafting process. Preserve the important limitation that hair-loss subtypes were not consistently classified in the cited GLP-1 review. Do not translate a finding among classified reports into “most cases are telogen effluvium.”
+## Voice and evidence
 
-The research should support the teaching without making the body read like a literature review. Give a source-supported general recovery explanation with the conditions that make it meaningful. Follow it with observation, care and follow-up tasks. Specific drug percentages, sex comparisons, dose relationships and a brand-to-generic chart are optional details. Leave them out unless they directly improve the learner's decision and the appropriate current claim record is available.
+Use natural dialogue and short callbacks to prior learning. A callback should activate knowledge for a new decision; it should not become another explanation of the same concept.
 
-### 4. Let the learner answer
+Keep scientific statements traceable. Do not infer nutrient depletion or “starvation mode,” give a GLP-1-specific recovery schedule, recommend a supplement/medication regimen or promise regrowth. General TE recovery can be explained conditionally without diagnosing Renée.
 
-Use two short fictional client statements, such as:
+Make the value of deeper education concrete. The fuller certification is in development; do not invent availability, features, clinical authority or a launched AIMT trichology course. Keep the full offer at completion.
 
-- “It only started after the medication, so that must be the reason.”
-- “So does that mean it will definitely grow back?”
+## Deliverable and acceptance
 
-Ask for a one- or two-sentence reply before presenting the model response. Explain why the response is useful: what it acknowledges, what it leaves open, and what the next step accomplishes. Accept different natural wording; do not turn the exercise into memorizing a script.
+Aim for approximately **800–1,000 learner-facing words including practice**, with a provisional 6–7 minute estimate. Keep sources and reviewer notes separate.
 
-### 5. Close with something usable
+A successful revision lets a reader finish Lesson 1 and continue straight into Lesson 2 without meeting Renée or learning TE again. By the end, the reader knows something new about her situation, can use it to choose a better question, and understands what Lesson 3 will build next.
 
-Give the stylist a compact support plan they could adapt in the chair. Include a purposeful bridge to Hair Loss & Scalp Certification and the wider field of trichology, grounded in the capabilities demonstrated. End by previewing Lesson 3, **The Conversation in the Chair**. Keep the full offer at course completion; a useful explanation of the professional pathway belongs within the teaching too.
-
-## Voice target
-
-The last pass of Lesson 1 was deliberately warmed after the owner found the earlier polished version too cold. Match that warmer version.
-
-- Speak directly to the learner. Use contractions and natural client questions.
-- Define needed terms in the sentence where they first become useful.
-- Let one clear explanation do the work instead of repeating the same warning at the end of each section.
-- Use an analogy only if it makes this lesson's idea easier to understand; do not force the lightning/thunder analogy into Lesson 2.
-- Maintain the tone of a thoughtful, capable educator. Avoid both formal reviewer narration and excessive reassurance.
-
-## Evidence boundaries to preserve
-
-See [EVIDENCE_NOTES.md](EVIDENCE_NOTES.md) for the current authoring map. In particular:
-
-- Do not claim that the medication definitely caused or definitely did not cause the client's hair change.
-- Do not claim that nearly all reported changes follow the delayed-shedding pattern from Lesson 1.
-- Do not give a GLP-1-specific onset, recovery or regrowth schedule without a verified and cleared supporting claim.
-- Do not advise stopping, reducing or switching medication, or recommend a supplement regimen.
-- Do not convert general weight-loss/TE evidence into a proven drug-specific mechanism.
-- Teach observation, consultation, hair-care support and follow-through as substantive practitioner work. Direct medication decisions, suspected health/nutrition problems and concerning findings to the appropriate expertise without delaying needed assessment.
-
-Where an optional claim is unresolved, omit it. Where an essential claim is unresolved, identify the exact wording and evidence needed in the reviewer section. Produce the useful supported draft rather than inventing a source or declaring the whole writing task impossible.
-
-## Deliverable format
-
-Target approximately **1,100–1,300 learner-facing words including practice and feedback** for the expanded task. The current 8–9 minute estimate needs checking with the complete course. Keep the explanation and practical support complete; reduce repeated cautions and study-method detail before cutting the useful reasoning.
-
-The file should contain:
-
-1. **Learner-facing lesson:** title, brief outcomes, teaching, practice before feedback, model response and next-lesson transition.
-2. **Sources & further reading:** a compact source list for the factual material actually used.
-3. **Reviewer notes, clearly separated:** the claim-to-sentence map, exact unresolved questions, and any proposed additions beyond the supplied evidence.
-
-Do not place production instructions, claim IDs or `[NEEDS RICK]` placeholders in a section presented as finished learner copy. If a necessary sentence cannot yet be finalized, label the draft's limitation clearly in the reviewer notes and preserve a coherent learner section using only supported wording.
-
-## Final check before handing it back
-
-- Does the opening sound like the warm Lesson 1 reference?
-- Does the learner gain a useful answer, rather than only a list of things they cannot say?
-- Does the practitioner have a concrete support role, with additional expertise used for a defined purpose?
-- Does the education bridge make a real next capability attractive without inventing clinical authority or product availability?
-- Are scientific statements traceable, with uncertainty preserved?
-- Does practice ask the learner to respond before revealing feedback?
-- Can the learner complete the professional task without buying the next course?
-- Is the output clearly a draft for review, with no invented approval or live-course status?
+Check the transition in both directions. Preserve the original draft and earlier edits in Git history. Do not rewrite Lesson 1, draft the later lessons, build the website or publish the course as part of this task.

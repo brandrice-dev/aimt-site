@@ -110,8 +110,8 @@ The timings below are design targets, not measured completion times.
 | Lesson | Target time | Competency | Applied task |
 |---|---:|---|---|
 | **1. Why Shedding Shows Up Later** | 9 minutes | Explain delayed shedding and use a timeline without assigning a cause | Compare three histories, then explain the delay in one or two sentences |
-| **2. “Is It My Medication?”** | 8–9 minutes | Explain relevant weight/intake changes, conditional recovery and the practitioner’s support role | Respond to two client statements with an explanation, a useful question and a support plan |
-| **3. The Conversation in the Chair** | 6 minutes | Listen, clarify, explain and offer a next step | Rewrite one unhelpful response; deliver a brief response to Renée |
+| **2. “Is It My Medication?”** | 6–7 minutes | Apply the timeline to treatment/eating context and recovery questions | Interpret Renée’s new disclosure, choose a follow-up question and give a conditional recovery answer |
+| **3. The Conversation in the Chair** | 6 minutes | Organize the established facts and concerns into a natural consultation | Use Renée’s timeline, eating disclosure and recovery concern in one coherent conversation |
 | **4. Supporting the Client Through Hair Change** | 6 minutes | Choose appropriate service support and know when assessment is needed | Adapt a plan for two hair-care contexts and explain the decision |
 | **Completion and guide** | 3 minutes | Integrate the conversation and service decision | One compact final case with three response prompts, feedback and the download |
 
@@ -119,9 +119,13 @@ The timings below are design targets, not measured completion times.
 
 Preserve the case, the individual-schedules idea, and the lightning/thunder analogy. Teach anagen, catagen, telogen and exogen with precise plain-language meanings. Remove peripheral numbers and competing analogies. Ask learners to reason before they read the feedback.
 
-### Lesson 2 — explain the change and demonstrate practitioner value
+### Lesson 2 — use the timeline to investigate the context
 
-The current revision in LESSON_2_EDIT.md responds to the owner’s latest feedback. Teach the nutrition and weight-change context directly, show what the history makes worth investigating, explain the general course of temporary shedding, and give the practitioner work to do. See that file’s references and EVIDENCE_NOTES.md for exact scientific boundaries and new source-review dependencies.
+Continue the same appointment at Lesson 1’s final question. Assume the learner already knows TE, the cycle, the delay, relevant triggers, observation and the distinction between timing and cause. Use those foundations to investigate what changed during treatment; do not teach them again or introduce another analogy.
+
+Renée now discloses that her appetite is lower, meals are smaller and she sometimes skips lunch. This is new fictional case information introduced in Lesson 2. The learner uses it to choose a better follow-up question and explain why the treatment and eating context matter. It does not establish inadequate intake, malnutrition, a specific deficiency or a diagnosis. The conditional recovery explanation adds new teaching and applies the earlier distinction between recent shedding and older changes in fullness.
+
+Lesson 2’s practitioner value is focused consultation reasoning. Leave the full conversation to Lesson 3 and the detailed hair-care/follow-up plan to Lesson 4. See LESSON_2_EDIT.md and its review notes for the exact case state and source mapping.
 
 Do not retain the outline’s claim that hair changes during these medicines “usually” look like the delayed shedding in Lesson 1. The cited review reports that subtypes were often unclassified; its predominant named patterns cannot establish what most clients experience.[S1]
 
@@ -129,7 +133,7 @@ Do not retain the outline’s claim that hair changes during these medicines “
 
 > Hair changes have been reported during treatment. Where reports identified the type of hair loss, increased shedding and pattern thinning were among the patterns described. Weight loss may contribute in some cases, but the history alone cannot establish what explains an individual client’s change.
 
-Keep the research summary short enough to serve the professional task. The learner should leave able to clarify the concern, ask about meaningful changes, describe observations, adapt hair care and follow up. Medical input should answer a defined question or address concerning findings, and may occur alongside practitioner support. A product-by-product table, trial percentages, sex differences and detailed class distinctions are optional. If retained, they need the current verified label and claim records already requested in the supplied evidence check. Use “GLP-1 and related weight-loss medicines” where a broad category is needed; do not casually classify every medicine as identical.
+Keep the research summary short enough to serve the next question and the interpretation of Renée’s answer. Medical input should address a defined need when it arises; it must not be postponed until a later lesson or service. A product-by-product table, trial percentages, sex differences and detailed class distinctions are optional. If retained, they need the current verified label and claim records already requested in the supplied evidence check. Use “GLP-1 and related weight-loss medicines” where a broad category is needed; do not casually classify every medicine as identical.
 
 ### Lesson 3 — teach a reusable conversation
 
@@ -139,17 +143,19 @@ Use the course’s strongest reasoning framework:
 2. What the practitioner observes.
 3. What remains to be established.
 
-Teach listening, a short explanation and an actionable support plan. Keep Renée’s situation continuous. Let the learner produce wording before comparing it with a model. Show the practitioner’s useful contribution and follow-through; involve other professionals for defined needs without delaying appropriate assessment.
+Begin with the timeline from Lesson 1 and Renée’s new eating disclosure and recovery concern from Lesson 2. Teach how to order the questions and explanations, respond to the concern and agree on the next step without making the conversation feel like an interrogation. Let the learner produce the full response before comparing it with a model. Do not restart the case or reteach the science. Detailed care decisions follow in Lesson 4; any immediate need for additional assessment is addressed when it arises.
 
 ### Lesson 4 — teach support with a clear purpose
 
 Teach service adaptations as comfort, shaft protection or cosmetic support, with their actual evidence boundaries. Include straight and tightly coiled hair contexts rather than presenting one universal detangling method for every service.
 
+Build from the consultation assembled in Lesson 3. This is where detangling, conditioning, heat, styling tension, cosmetic support, consistent records, follow-up and the broader additional-assessment cues receive their practical teaching.
+
 Avoid making “head spa” the default answer to this concern. It may be an appropriate comfort service in a suitable situation; it is not the course’s promised solution for shedding. The planned biotin and referral content must follow the existing evidence review and should not become a supplement protocol.
 
 ### Completion
 
-Return to Renée. She reports extra shedding and a gradually changing part. Ask the learner to:
+Return to the established Renée case. If a gradually changing part is added to the recent shedding history, introduce it explicitly as new information; Lesson 1 presented it as a hypothetical, not a confirmed finding. Ask the learner to:
 
 - State what they know and what remains uncertain.
 - Give a useful client response.

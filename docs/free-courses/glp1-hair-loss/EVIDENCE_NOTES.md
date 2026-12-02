@@ -30,6 +30,8 @@ Trial rates, sex differences, dose comparisons, current label wording, and new b
 
 The owner requested stronger nutrition teaching, a substantive practitioner role and a clearer bridge to deeper education. The following public-source checks support the draft revision. These additions have not been reconciled against the current external evidence register, and no new claim IDs or approval statuses have been assigned.
 
+The subsequent continuity revision uses only the subset needed for Lesson 2’s new task: intake context, interpretation and conditional recovery. The source checks below remain available for later drafting; their presence does not mean every topic belongs in Lesson 2. Hair-cycle teaching is already in Lesson 1, and the practical care material belongs in Lesson 4. Renée’s new eating disclosure is fictional case development, not clinical evidence of a deficiency.
+
 | Source | Use and limit |
 |---|---|
 | [Mozaffarian et al., 2025 joint nutrition advisory](https://doi.org/10.1016/j.ajcnut.2025.04.023) | Context for altered intake and appropriate nutritional support during GLP-1 treatment. Does not establish that most shedding is malnutrition or identify a deficiency in one client. |
