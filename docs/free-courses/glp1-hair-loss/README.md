@@ -26,7 +26,9 @@ The owner liked the original lesson's practical help and analogies, requested mo
 
 The owner's subsequent Lesson 2 feedback adds a commercial and instructional requirement: make the value of trained hair/scalp practitioners visible. Teach the useful explanation, questions, hair-care decisions and follow-through before making referral the focus. Connect that competence to Hair Loss & Scalp Certification and deeper study in trichology. Medical assessment remains available for a defined need and is not delayed to sell a service. See the updated writing guide for how to apply this direction.
 
-The latest correction is **cumulative course flow**. Lesson 2 must start where Lesson 1 ends, use its established knowledge, add a new part of Renée’s history and prepare the task in Lesson 3. Do not restart TE teaching or pull the full conversation and care plan into Lesson 2. Read the preceding lesson and the progression map in the writing guide before any further drafting.
+The next correction was **cumulative course flow**. Lesson 2 must start where Lesson 1 ends, use its established knowledge, add a new part of Renée’s history and prepare the task in Lesson 3. Do not restart TE teaching or pull the full conversation and care plan into Lesson 2. Read the preceding lesson and the progression map in the writing guide before any further drafting.
+
+The latest request adds **practical observation and food literacy** within that flow. Teach learners to describe what has changed in the hair or scalp, connect it to the client’s daily life, explain relevant nutrient roles through familiar foods and ask a useful next question. For Renée, reduced appetite and changed meals supply the context. Hair feel guides investigation; it does not identify a specific deficiency. Preserve this positive teaching rather than returning to repeated disclaimers.
 
 Preserve the helpful explanation and professional vocabulary. Use realistic dialogue, natural contractions and useful analogies. Keep the science accurate and the practitioner task clear. Do not copy the same opening, metaphor or heading pattern into every lesson merely to imitate the reference.
 
@@ -34,7 +36,7 @@ The owner has requested this authoring package so Claude can use it for Lesson 2
 
 ## Current Lesson 2 review
 
-Read [LESSON_2_EDIT.md](LESSON_2_EDIT.md) for the current version of **“Is It My Medication?”**. It now continues the same appointment, uses Renée’s new eating disclosure to advance the history, and applies earlier learning to her recovery question. It hands the accumulated information to Lesson 3 and reserves care choices and follow-up for Lesson 4. Practitioner value and the deeper education pathway remain visible. [LESSON_2_DRAFT.md](LESSON_2_DRAFT.md) remains unchanged; earlier edits are preserved in Git history.
+Read [LESSON_2_EDIT.md](LESSON_2_EDIT.md) for the current version of **“Is It My Medication?”**. It continues the same appointment, connects Renée’s changed eating and report of rougher hair to precise questions, and adds a small reference for protein, iron, zinc, vitamin C and biotin with familiar foods. The practice asks learners to use that knowledge in conversation. It applies earlier learning to recovery, carries the accumulated information into Lesson 3 and reserves care choices and follow-up for Lesson 4. Practitioner value and the deeper education pathway remain visible. [LESSON_2_DRAFT.md](LESSON_2_DRAFT.md) remains unchanged; earlier edits are preserved in Git history.
 
 The edit is pending owner feedback and the existing scientific/publication review. Lesson 1 remains the working voice reference. Before further authoring, read the latest owner feedback and preserve intervening edits; keep work in this folder.
 
