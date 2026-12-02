@@ -1,78 +1,59 @@
-# Lesson 2 Handoff — “Is It My Medication?”
+# Module 2 Handoff — “Is It My Medication?”
 
 **Course:** The GLP-1 Hair Shift (working title)  
-**Position:** Second lesson in one cumulative free course  
-**Current review copy:** LESSON_2_EDIT.md; preserve LESSON_2_DRAFT.md for comparison.  
-**Status:** Authoring guidance; scientific and publication approval are not implied.
+**Canonical course:** [COURSE_DRAFT.md](COURSE_DRAFT.md)  
+**Convenience excerpt:** [LESSON_2_EDIT.md](LESSON_2_EDIT.md)  
+**Status:** Draft authoring guidance; not scientific or publication approval.
 
-## The assignment
+## Current assignment
 
-Continue the same appointment at the end of [Lesson 1](LESSON_1_REFERENCE.md). Renée understands the delay and asks whether the medication is responsible. Use the timeline already built to investigate the treatment and eating context, then answer her concern about recovery.
+Module 2 explains the actual GLP-1/weight-loss-medication evidence and how treatment-related changes might connect to the follicle cycle already taught.
 
-The owner explicitly rejected a standalone restart. Do not redefine TE, retell the hair cycle, repeat the general trigger list or introduce a replacement analogy. The learner has completed Lesson 1.
+The owner’s latest four-module structure supersedes the previous handoff:
 
-Preserve the other owner requirements: warm, academically precise teaching; a substantive practitioner role; and a credible bridge toward Hair Loss & Scalp Certification and deeper study in trichology. Demonstrate those through the next piece of reasoning, rather than putting the entire consultation and support plan into this lesson.
+1. Hair cycle and shedding.
+2. GLP-1 evidence and possible body-to-hair mechanisms.
+3. Nutrient–hair connections, observation, everyday examples and guided clinical questions.
+4. The complete humane consultation, support and follow-through.
 
-Read the [writing guide](WRITING_GUIDE.md), the full preceding learner lesson, [course direction](COURSE_DIRECTION.md), [current edit](LESSON_2_EDIT.md) and [evidence notes](EVIDENCE_NOTES.md) before revising.
+The earlier Module 2 edit became too focused on eating history. Do not restore the nutrient/food table, full dietary interview or hair-feel lesson here. Those connections now have a distinct purpose in Module 3.
 
-## Start with the established case
+## Start and finish
 
-Lesson 1 establishes:
+Continue Renée’s same appointment. Module 1 has established the cycle, delay and timeline. She asks whether medication could be connected.
 
-- Renée reports starting a weekly weight-loss medication four months ago.
-- She reports rapid weight loss and more shedding in recent weeks.
-- The learner has considered the delay, useful observations and the timeline.
-- The widening-part example is conditional; it is not a confirmed finding in Renée’s history.
+Module 2 introduces her reduced appetite, smaller meals and sometimes skipping lunch after explaining the evidence and plausible pathway. She mentions rougher feel at the transition to Module 3. No brand, dose, deficiency or diagnosis is established in the case.
 
-In Lesson 2, Renée supplies new fictional information: her appetite is lower, meals are smaller, she sometimes skips lunch and her hair feels rougher when she washes it. Introduce these through her replies, then use them. Her roughness is a client report; the table’s examples of breakage and scalp symptoms are not confirmed findings in this case. No specific daily menu, inadequate intake, nutrient deficiency or TE diagnosis has been established.
-
-Do not call this a new visit. Do not add a brand, dose, confirmed diagnosis or unreported medical history.
-
-## What Lesson 2 adds
-
-By the end, the learner can:
-
-1. Ask about eating changes because of the treatment context and the timeline already discussed.
-2. Describe a reported hair change precisely and explore both eating and hair-care history.
-3. Explain selected nutrient roles through familiar foods, making the changed-meals question useful.
-4. Explain that treatment and accompanying changes are connected possibilities without assigning a confirmed cause.
-5. Give a conditional recovery explanation that distinguishes recent shedding from any older change in fullness.
-
-The practitioner’s contribution is visible in the questions selected and how the answers change the next decision.
+The learner leaves able to describe a concrete finding, explain one plausible route from treatment-related changes to altered cycling, and answer Renée’s medication question.
 
 ## Teaching sequence
 
-1. **Continue the scene.** Renée responds to the explanation she has just heard and asks about the medication.
-2. **Ask a focused question.** Explain the new treatment/intake context briefly and show why the question follows from her timeline.
-3. **Use her disclosures.** Connect smaller meals and missed lunch to a useful question about her usual day of eating. Use her report of roughness to introduce precise observation vocabulary and questions about hair care. Teach selected nutrient roles and familiar foods within that conversation.
-4. **Practice the next decision.** When she asks whether she is missing vitamins, have the learner explain one nutrient through food examples and choose both an eating-history question and a hair-care question before feedback.
-5. **Apply the history to recovery.** Add the general, conditional recovery explanation without restarting TE teaching. Let the learner answer “Will it definitely grow back?”
-6. **Carry the case forward.** State what the learner has added to the history and the specific work Lesson 3 will do with it. Keep a short education bridge tied to that demonstrated skill.
+1. Present the selected, correctly scoped adult trial figures.
+2. Explain what reported hair-loss events establish and what they do not classify.
+3. Explain appetite/intake effects, the possible relevance of weight and nutritional changes, and the connection to earlier exit from growth and later release.
+4. Ask one focused appetite question and use Renée’s answer.
+5. Practice explaining the difference between a reported event and direct follicle damage.
+6. Bridge to broader reasoning in hair/scalp education, then hand the hair/nutrient question to Module 3.
 
-Keep the research summary compact. It should inform the interpretation, not interrupt the conversation with a separate literature review.
+Keep the mechanism in connected prose. Do not replace it with repeated caution or another introductory TE lesson.
 
-## Preserve the following lessons’ jobs
+## Evidence details to preserve
 
-**Lesson 3 — The Conversation in the Chair:** Organize the established timeline, eating disclosure, report of roughness and recovery concern into one natural consultation. Teach sequencing, listening and clear wording; do not turn illustrative observations or food examples into confirmed case facts.
+The draft uses current manufacturer prescribing information:
 
-**Lesson 4 — Supporting the Client Through Hair Change:** Apply the consultation to hair-care adaptations, documentation, follow-up and additional expertise. Detangling, conditioning, heat, tension, cosmetic support and detailed care choices belong here.
+- Wegovy, semaglutide 2.4 mg subcutaneous weekly injection: 3.3% hair-loss reports versus 1% placebo in three pooled adult weight-reduction trials, up to 68 weeks. June 2026 label. Its main adverse-event table rounds the figure to 3%.
+- Zepbound, tirzepatide 5/10/15 mg subcutaneous weekly injection: 5/4/5%, respectively, versus 1% placebo in two pooled adult trials, up to 72 weeks. November 2026 label.
 
-This allocation is a teaching sequence, not an instruction to delay necessary assessment. If the case reveals difficulty eating, a medication decision or a concerning finding, address the relevant need where it arises.
+These are separate programs. They do not rank medicines, predict Renée’s personal risk or diagnose TE in every reported event. Dose details describe the evidence, not a treatment recommendation.
 
-## Voice and evidence
+COURSE_DRAFT.md sources S4–S7 document the label versions, mechanism review and nutrition advisory. The 2026 advisory correction concerns an unused counseling-study comparison.
 
-Use natural dialogue and short callbacks to prior learning. A callback should activate knowledge for a new decision; it should not become another explanation of the same concept.
+Current public-source checks are proposed evidence mappings. The external AIMT register has not been independently checked or updated. Preserve the existing scientific-review gates; do not label the new wording AIMT_APPROVED.
 
-Keep scientific statements traceable. Do not infer nutrient depletion or “starvation mode,” give a GLP-1-specific recovery schedule, recommend a supplement/medication regimen or promise regrowth. General TE recovery can be explained conditionally without diagnosing Renée.
+## Authoring and review
 
-The latest owner request is practical observation and food literacy: teach what protein, minerals and selected vitamins contribute, where they occur in everyday foods, and how the client’s changing routine informs a question. Preserve this useful teaching. Do not replace it with “we cannot know.” Equally, do not turn hair feel into a nutrient test or severe-malnutrition findings into a rule for ordinary texture changes. A clinician may use targeted bloodwork within an assessment; a generic panel is not presented as the sole or universal test.
+Read the full course, writing guide and evidence notes before revising. Edit the canonical Module 2 and synchronize the convenience excerpt so they do not diverge.
 
-Make the value of deeper education concrete. The fuller certification is in development; do not invent availability, features, clinical authority or a launched AIMT trichology course. Keep the full offer at completion.
+The final full conversation belongs in Module 4. Nutrient observations and ordinary food examples belong in Module 3. A specific urgent clinical need is addressed when it arises, regardless of the teaching order.
 
-## Deliverable and acceptance
-
-The expanded observation and food-literacy edit is approximately **1,600 learner-facing words including practice**, with a provisional 8–10 minute estimate to validate. Keep sources and reviewer notes separate. Preserve the focused skill rather than shortening the lesson by deleting its practical explanation.
-
-A successful revision lets a reader finish Lesson 1 and continue straight into Lesson 2 without meeting Renée or learning TE again. By the end, the reader knows something new about her situation, can use it to choose a better question, and understands what Lesson 3 will build next.
-
-Check the transition in both directions. Preserve the original draft and earlier edits in Git history. Do not rewrite Lesson 1, draft the later lessons, build the website or publish the course as part of this task.
+Do not publish the course or alter the website, enrollment, medication advice or scientific approval status as part of a prose revision.
