@@ -10,296 +10,397 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap">
 <style>
-
-/* Shared AIMT tokens with portable fallbacks for this single-file preview. */
+/* Learner component source: headspa-mastery.html at main 7a7faf747a0ad752b3e6add8acb1199b57ff5ae4.
+   The private learner snapshot uses the same stylesheet. Keep these primitives aligned. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg: var(--aimt-color-light-bg, #faf8f5);
-  --surface: #f0ede8; --surface-2: #fff;
-  --line: rgba(38,38,38,.12); --line-strong: rgba(38,38,38,.24);
-  --text: var(--aimt-color-light-text, #262626); --text-body: #3a3532;
-  --muted: var(--aimt-color-light-muted, #7a6e66);
-  --accent: #4d403a; --accent-soft: #dfdacf;
-  --band-bg: var(--aimt-color-bg-secondary, #262626);
-  --band-bg-2: var(--aimt-color-bg-primary, #1a1814);
-  --band-fg: #fff; --band-muted: rgba(255,255,255,.72);
-  --band-accent: var(--aimt-color-accent, #a3968d);
-  --ok: #3a5a3a; --ok-soft: #e8ede8; --no: #7a3030; --no-soft: #f0e8e8;
-  --ph-a: #4d403a; --ph-c: #7a6e66; --ph-t: #7a6e66;
-  --hair: #5a4b3f; --mark: #785000; --field-bg: #f0ede8;
-  --font-display: var(--aimt-font-serif, 'Playfair Display', Georgia, serif);
-  --font-body: var(--aimt-font-sans, 'Outfit', -apple-system, system-ui, sans-serif);
-  --font-label: var(--aimt-font-mont, 'Montserrat', Arial, sans-serif);
-  --step--1: .875rem; --step-0: 1.0625rem; --step-1: 1.25rem;
-  --step-2: clamp(1.55rem, 3vw, 1.9rem); --step-3: clamp(2.25rem, 5vw, 3.4rem);
-  --radius: var(--aimt-radius-panel, 16px); --radius-sm: var(--aimt-radius-sm, 10px);
+  /* --aimt-container-max is authoritative from assets/css/aimt-design-system.css
+     (loaded above, same value) — not redeclared here. Owner Correction Pass. */
+  --bg: #faf8f5;
+  --white: #ffffff;
+  --surface: #f0ede8;
+  --stone: #dfdacf;
+  --ash: #cdc8bc;
+  --border: rgba(0,0,0,0.06);
+  --border2: rgba(0,0,0,0.09);
+  --text: #262626;
+  --muted: #a3968d;
+  --muted2: #c4bdb5;
+  --accent: #262626;
+  --accent2: #4d403a;
+  --accent-light: #dfdacf;
+  --teal: #a3968d;
+  --teal2: #4d403a;
+  --teal-light: #dfdacf;
+  --success: #3a5a3a;
+  --success-light: #e8ede8;
+  --warn-light: #f5f3ee;
+  /* Shared semantic states (course-audit color normalization, Modules 0–4) —
+     success/error values are Module 1's own approved correct/accepted
+     (.neutral-icon/.neutral-badge) and incorrect/prohibited
+     (.sensitive-icon/.sensitive-badge) colors — Module 1 is the baseline. */
+  --aimt-success: #3a5a3a;
+  --aimt-success-light: #e8ede8;
+  --aimt-error: #7a3030;
+  --aimt-error-light: #f0e8e8;
+  --aimt-warning: #8b5e00;
+  --aimt-warning-light: #fff4e8;
+  --aimt-neutral: var(--accent2);
+  --aimt-charcoal: #2B2B2B;
+  --aimt-walnut: #5A4B3F;
+  --hero-bg: #262626;
+  --hero-bg2: #1a1814;
+  --nav-h: 56px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--aimt-font-sans); background: var(--bg); color: var(--text); min-height: 100dvh; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+.lesson-nav {
+  position: sticky; top: 0; z-index: 100; height: var(--nav-h);
+  background: rgba(248,248,248,0.92); backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border); padding: 0 1.25rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.ln-back { background: none; border: none; font-size: 0.82rem; color: #262626; font-family: var(--aimt-font-sans); cursor: pointer; white-space: nowrap; }
+.ln-title { font-size: 0.82rem; font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.ln-prog { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.prog-track { width: 50px; height: 3px; background: var(--surface); border-radius: 2px; }
+.prog-fill { height: 3px; background: #262626; border-radius: 2px; transition: width 0.5s; }
+.ln-pct { font-size: 0.66rem; color: var(--muted); white-space: nowrap; }
+.ln-dash { font-size: 0.72rem; color: var(--muted); text-decoration: none; font-family: var(--aimt-font-sans); white-space: nowrap; flex-shrink: 0; }
+.ln-dash:hover { color: var(--text); }
+
+.lesson-wrap, .haw-wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1.5rem 8rem; }
+
+.mod-opener { background: #0a0a0a; border-radius: 16px; padding: 2rem 1.5rem 1.75rem; color: white; margin-bottom: 2rem; position: relative; overflow: hidden; }
+.mod-opener::after { content: ''; position: absolute; bottom: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%); }
+.mo-opener-video { position: relative; margin-bottom: 1.5rem; }
+.mo-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.6rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 10px; }
+.mo-title { font-family: var(--aimt-font-mont); font-size: clamp(1.4rem, 5.5vw, 2rem); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; font-weight: 700; text-transform: uppercase; }
+.mo-tagline { font-family: var(--aimt-font-serif); font-size: 1.05rem; line-height: 1.5; font-style: italic; color: rgba(255,255,255,0.85); margin-bottom: 14px; }
+.mo-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.7; letter-spacing: 0.01em; margin-bottom: 1.5rem; max-width: 52ch; }
+.mo-section { border-top: 0.5px solid rgba(255,255,255,0.12); padding-top: 1.25rem; margin-bottom: 1.25rem; }
+.mo-section-label { font-family: var(--aimt-font-mono); font-size: 0.62rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.85rem; }
+.mo-section-label .mo-plus { color: rgba(255,255,255,0.35); margin-right: 4px; }
+.mo-list { list-style: none; margin: 0; padding: 0; }
+.mo-list li { font-size: 0.82rem; color: rgba(255,255,255,0.82); font-weight: 300; line-height: 1.6; padding: 0.5rem 0; border-bottom: 0.5px solid rgba(255,255,255,0.08); }
+.mo-list li:last-child { border-bottom: none; }
+.mo-attention { border-top: 0.5px solid rgba(255,255,255,0.12); padding-top: 1.25rem; margin-bottom: 1.5rem; }
+.mo-attention-label { font-family: var(--aimt-font-mono); font-size: 0.62rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; }
+.mo-attention-text { font-size: 0.85rem; color: rgba(255,255,255,0.7); font-weight: 300; line-height: 1.65; max-width: 56ch; }
+.mo-footer { border-top: 0.5px solid rgba(255,255,255,0.12); padding-top: 1.15rem; }
+.mo-footer-note{font-size:0.74rem;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.5;margin-top:0.65rem;}
+.mo-footer-note:empty{display:none;}
+.mo-footer-soon{font-size:0.78rem;color:rgba(255,255,255,0.45);font-weight:300;letter-spacing:0.02em;}
+
+/* Typography */
+.sec-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.6rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8078; margin-bottom: 6px; }
+.sec-title { font-family: var(--aimt-font-mont); font-size: clamp(1.08rem, 3.8vw, 1.32rem); letter-spacing: -0.018em; line-height: 1.28; margin-bottom: 0.95rem; font-weight: 600; max-width: 34ch; }
+.body-text { font-size: 0.94rem; line-height: 1.84; color: var(--text); font-weight: 300; margin-bottom: 1.15rem; max-width: 66ch; }
+.body-text strong { font-weight: 500; }
+/* Course-content hyperlinks — AIMT Walnut in place of browser-default blue
+   (course-audit-build, final approved Cadence Check design, item 8).
+   Scoped to the light-surface prose containers only, so it never touches
+   .lc-btn/.lc-btn-ghost/.format-card/.m11-ai-fullsize-link or any
+   nav/button/semantic-status anchor, all of which already carry their
+   own color rule. */
+.body-text a, .kp-text a, .cn2-text a, .cc-body a, .cp-res a {
+  color: var(--aimt-walnut); text-decoration: underline; text-underline-offset: 2px;
+}
+.body-text a:hover, .kp-text a:hover, .cn2-text a:hover, .cc-body a:hover, .cp-res a:hover,
+.body-text a:focus-visible, .kp-text a:focus-visible, .cn2-text a:focus-visible, .cc-body a:focus-visible, .cp-res a:focus-visible {
+  color: var(--aimt-charcoal);
+}
+hr.divider { border: none; border-top: 0.5px solid var(--border); margin: 2.85rem 0 2.35rem; }
+
+/* Info card */
+.info-card { background: rgba(255,255,255,0.65); backdrop-filter: blur(10px); border: 0.5px solid var(--border2); border-radius: 14px; padding: 1.25rem 1.4rem; margin: 1.5rem 0; }
+.ic-title { font-size: 0.78rem; font-weight: 500; margin-bottom: 10px; letter-spacing: 0.02em; }
+/* Light-theme sibling of .mo-list (the opener's own divider-list pattern,
+   used in every module opener's "In this module" list) -- same list-style/
+   divider structure, expressed in the light-content-area token set so it
+   can sit inside .info-card instead of the dark .mod-opener. */
+.ref-list { list-style: none; margin: 0; padding: 0; }
+.ref-list li { font-size: 0.82rem; color: var(--text); font-weight: 300; line-height: 1.5; padding: 0.55rem 0; border-bottom: 0.5px solid var(--border2); }
+.ref-list li:last-child { border-bottom: none; }
+
+.practice-interaction { margin: 1.25rem 0; }
+.practice-option {
+  display: block; width: 100%; text-align: left; font-family: var(--aimt-font-sans);
+  background: rgba(255,255,255,0.65); backdrop-filter: blur(10px);
+  border: 0.5px solid var(--border2); border-radius: 14px;
+  padding: 1.1rem 1.25rem; margin-bottom: 0.75rem; cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.practice-option:hover { border-color: var(--muted); }
+.practice-option:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+.practice-option.selected { border-color: var(--muted2); background: rgba(255,255,255,0.85); }
+.practice-option.selected.is-correct { border-color: var(--aimt-success); }
+.practice-option-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.practice-option-text { font-size: 0.875rem; line-height: 1.6; font-weight: 300; color: var(--text); }
+.practice-feedback { display: none; font-size: 0.875rem; line-height: 1.7; font-weight: 300; color: var(--text); background: var(--surface); border-radius: 12px; padding: 1rem 1.1rem; margin-top: 0.5rem; }
+.practice-feedback.show { display: block; }
+.practice-feedback .practice-anchor { margin-top: 0.6rem; color: var(--muted); font-style: italic; }
+
+/* Ungraded classify-scenario practice interaction */
+.practice-scenario { background: rgba(255,255,255,0.65); backdrop-filter: blur(10px); border: 0.5px solid var(--border2); border-radius: 14px; padding: 1.1rem 1.25rem; margin-bottom: 0.9rem; }
+.practice-scenario-text { font-size: 0.875rem; line-height: 1.6; font-weight: 300; font-style: italic; color: var(--text); margin-bottom: 0.85rem; }
+.practice-choice-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.practice-choice {
+  font-family: var(--aimt-font-sans); font-size: 0.78rem; font-weight: 500;
+  padding: 0.55rem 1rem; border-radius: 980px; border: 0.5px solid var(--border2);
+  background: rgba(255,255,255,0.5); color: var(--text); cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.practice-choice:hover { border-color: var(--muted); }
+.practice-choice:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+.practice-choice.selected { background: #262626; color: #fff; border-color: #262626; }
+.practice-choice.selected.is-correct { background: var(--aimt-success); border-color: var(--aimt-success); }
+.practice-choice.selected.is-incorrect { background: var(--aimt-error); border-color: var(--aimt-error); }
+
+.key-point { background: var(--warn-light); border: 0.5px solid rgba(160,104,48,0.2); border-radius: 14px; padding: 1.1rem 1.25rem; margin: 1.5rem 0; display: flex; gap: 10px; }
+.kp-icon { font-size: 0.9rem; flex-shrink: 0; margin-top: 2px; }
+
+.key-point:not(.kp-warn):not(.kp-success) { align-items: center; }
+.key-point:not(.kp-warn):not(.kp-success) .kp-icon {
+  margin-top: 0; display: flex; align-items: center; justify-content: center;
+}
+.kp-icon svg { width: 18px; height: 18px; display: block; }
+.kp-text { font-size: 0.875rem; line-height: 1.7; font-weight: 300; }
+.kp-text strong { font-weight: 500; }
+.kp-body { flex: 1; min-width: 0; }
+.kp-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--aimt-neutral); margin-bottom: 4px; }
+
+/* Anatomy diagram SVG wrapper */
+.diagram-wrap { margin: 1.75rem 0; }
+.diagram-label { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+/* Break quiz */
+.break-quiz { margin:1.25rem 0; }
+.bq-options { display:flex; flex-direction:column; gap:8px; }
+.bq-opt {
+  background:rgba(255,255,255,0.65); border:0.5px solid var(--border2);
+  border-radius: var(--aimt-radius-sm); padding:0.85rem 1rem; font-family:var(--aimt-font-sans);
+  font-size:0.85rem; font-weight:300; color:var(--text);
+  text-align:left; cursor:pointer; transition:all 0.2s; line-height:1.5;
+}
+.bq-opt:hover { background:rgba(255,255,255,0.9); border-color:var(--ash); }
+.bq-opt:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+.bq-opt.correct { background:var(--aimt-success-light); border-color:var(--aimt-success); color:var(--aimt-success); }
+.bq-opt.wrong { background:var(--aimt-error-light); border-color:var(--aimt-error); color:var(--aimt-error); }
+.bq-tag { display:block; margin-top:4px; font-size:0.68rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; }
+.bq-feedback { margin-top:1rem; padding:1rem 1.1rem; background:var(--hero-bg); border-radius: var(--aimt-radius-sm); font-size:0.85rem; line-height:1.7; color:rgba(255,255,255,0.78); font-weight:300; }
+
+/* Script builder */
+.script-card { background:var(--hero-bg); border-radius: var(--aimt-radius-md); padding:1.1rem 1.25rem; margin:1.25rem 0; }
+.sc-label { font-family:var(--aimt-font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:#cdc8bc; margin-bottom:8px; }
+.sc-text { font-family:var(--aimt-font-serif); font-style:italic; font-size:0.95rem; color:rgba(255,255,255,0.82); line-height:1.7; }
+.script-build { margin:1.25rem 0; }
+.sb-label { font-family:var(--aimt-font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.sb-input { width:100%; background:rgba(255,255,255,0.65); border:0.5px solid var(--border2); border-radius: var(--aimt-radius-sm); padding:0.85rem 1rem; font-family:var(--aimt-font-sans); font-size:0.875rem; font-weight:300; color:var(--text); resize:none; outline:none; line-height:1.65; }
+.sb-input:focus { background:white; border-color:var(--text); }
+.sb-btn { margin-top:8px; background:var(--hero-bg); color:white; border:none; border-radius:980px; padding:0.55rem 1.1rem; font-family:var(--aimt-font-sans); font-size:0.8rem; font-weight:500; cursor:pointer; transition:opacity 0.2s; }
+.sb-btn:hover { opacity:0.8; }
+.sb-feedback { margin-top:0.85rem; font-size:0.85rem; line-height:1.7; color:var(--text); font-weight:300; min-height:0; }
+
+/* ── LESSON COMPLETE card ── */
+.lesson-complete { background:var(--hero-bg); border-radius: var(--aimt-radius-lg); padding:1.75rem 1.45rem; margin:2.4rem 0 0; color:white; text-align:center; }
+.lc-check { font-size:1.5rem; margin-bottom:0.75rem; }
+.lc-gold { font-size:1.1rem; margin-bottom:0.55rem; color:rgba(205,200,188,0.78); }
+.lc-title { font-family:var(--aimt-font-serif); font-size:1.38rem; letter-spacing:-0.018em; margin-bottom:0.42rem; font-weight:400; text-transform:none; }
+.lc-body { font-size:0.86rem; color:rgba(255,255,255,0.6); font-weight:300; line-height:1.7; margin-bottom:1.35rem; max-width:400px; margin-left:auto; margin-right:auto; }
+.lc-sub { font-size:0.84rem; color:rgba(255,255,255,0.58); font-weight:300; line-height:1.68; margin-bottom:1.15rem; max-width:29rem; margin-left:auto; margin-right:auto; }
+.lc-next { background:rgba(255,255,255,0.055); border:0.5px solid rgba(255,255,255,0.09); border-radius: var(--aimt-radius-md); padding:0.95rem 1rem; margin:0 auto 1.1rem; text-align:left; max-width:25rem; }
+.lc-next-label { font-family:var(--aimt-font-mono); font-size:0.54rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.42); margin-bottom:6px; }
+.lc-next-text { font-size:0.8rem; color:rgba(255,255,255,0.63); font-weight:300; line-height:1.62; }
+/* Visible module recap -- same card treatment as .lc-next, so the spoken
+   closing recap (the "three things to remember" every module's Listen
+   Mode narration lands on) has a matching on-screen counterpart in the
+   same order, not just an audio-only mention. */
+.lc-recap { background:rgba(255,255,255,0.055); border:0.5px solid rgba(255,255,255,0.09); border-radius: var(--aimt-radius-md); padding:0.95rem 1rem; margin:0 auto 1.1rem; text-align:left; max-width:25rem; }
+.lc-recap-list { list-style:none; margin:0.5rem 0 0; padding:0; }
+.lc-recap-list li { font-size:0.8rem; color:rgba(255,255,255,0.63); font-weight:300; line-height:1.55; padding:0.4rem 0 0.4rem 1.1rem; position:relative; }
+.lc-recap-list li::before { content:'·'; position:absolute; left:0.2rem; color:rgba(255,255,255,0.4); }
+.lc-btn { width:100%; background:rgba(255,255,255,0.1); color:white; border:0.5px solid rgba(255,255,255,0.16); border-radius: var(--aimt-radius-md); padding:0.78rem; font-size:0.85rem; font-weight:500; font-family:var(--aimt-font-sans); cursor:pointer; transition:all 0.2s; margin:0 auto 0.45rem; max-width:19rem; }
+.lc-btn:hover { background:rgba(255,255,255,0.2); }
+.lc-btn-ghost { width:100%; background:none; border:none; color:rgba(255,255,255,0.35); font-size:0.78rem; font-family:var(--aimt-font-sans); cursor:pointer; padding:0.4rem; max-width:19rem; margin:0 auto; }
+
+@media (min-width: 768px) { .lesson-wrap { padding: 2.5rem 2rem 8rem; } }
+
+@media (max-width: 390px) { .lesson-wrap { padding: 1.5rem 1.1rem 7rem; } }
+
+/* GLP-1-only layout: inherits the learner primitives above. No alternate theme. */
+:root {
   color-scheme: light;
+  --ph-a: #4d403a; --ph-c: #a3968d; --ph-t: #4d403a;
+  --hair: #5A4B3F; --mark: #4d403a;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:#1a1814; --surface:#23201b; --surface-2:#2a2620;
-    --line:rgba(255,255,255,.13); --line-strong:rgba(255,255,255,.3);
-    --text:#f5f1ec; --text-body:#ddd5cd; --muted:#b8ada4;
-    --accent:#d8ccc1; --accent-soft:rgba(163,150,141,.2);
-    --ok:#a9c9a5; --ok-soft:rgba(120,160,115,.12); --no:#e3aaa4; --no-soft:rgba(190,100,95,.12);
-    --ph-a:#d8ccc1; --ph-c:#b2a59a; --ph-t:#b2a59a; --hair:#c9bdb3; --mark:#dfb76e; --field-bg:#201d18;
-    color-scheme:dark;
-  }
+html { scroll-padding-top: 76px; }
+button, input, textarea { font-family: var(--aimt-font-sans); }
+button { touch-action: manipulation; }
+a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent2); outline-offset: 2px;
 }
-:root[data-theme="dark"] {
-  --bg:#1a1814; --surface:#23201b; --surface-2:#2a2620;
-  --line:rgba(255,255,255,.13); --line-strong:rgba(255,255,255,.3);
-  --text:#f5f1ec; --text-body:#ddd5cd; --muted:#b8ada4;
-  --accent:#d8ccc1; --accent-soft:rgba(163,150,141,.2);
-  --ok:#a9c9a5; --ok-soft:rgba(120,160,115,.12); --no:#e3aaa4; --no-soft:rgba(190,100,95,.12);
-  --ph-a:#d8ccc1; --ph-c:#b2a59a; --ph-t:#b2a59a; --hair:#c9bdb3; --mark:#dfb76e; --field-bg:#201d18;
-  color-scheme:dark;
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+.skip-link { position: fixed; top: -100px; left: 1rem; z-index: 200; padding: .75rem 1rem; background: var(--white); color: var(--text); }
+.skip-link:focus { top: .5rem; }
+.ln-back { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.ln-dash { color: var(--accent2); }
+.mo-list a { display: block; color: inherit; text-decoration: none; padding: .25rem 0; }
+.mo-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mo-list a:focus-visible { outline-color: white; }
+.mo-section:last-child { margin-bottom: 0; }
+.terms { padding-left: 1.2rem; }
+.terms li + li { margin-top: .75rem; }
+.term { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px dotted var(--muted); padding: 0; cursor: help; }
+.ref { font-family: var(--aimt-font-mono); font-size: .58rem; color: var(--accent2); margin-left: 2px; }
+.script-card { quotes: none; }
+.diagram-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.el-tag { display: none; font-family: var(--aimt-font-mono); font-size: .58rem; color: var(--accent2); }
+.show-ids .el-tag { display: inline; }
+figure.info-card { margin-top: 0; }
+figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(--accent2); margin-top: 1rem; }
+.cycle-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: center; gap: 1.25rem; }
+.cycle { display: block; width: 100%; height: auto; }
+.cycle .a { stroke: var(--ph-a); }
+.cycle .c { stroke: var(--ph-c); stroke-dasharray: 2 7; }
+.cycle .t { stroke: var(--ph-t); }
+.cycle .x { stroke: var(--mark); stroke-dasharray: 6 6; }
+.cycle .arrow { fill: var(--ph-a); }
+.cycle .center { fill: var(--text); font: 400 16px var(--aimt-font-sans); }
+.cycle .phase-number { fill: var(--accent2); font: 400 11px var(--aimt-font-mono); }
+.cycle-key { display: grid; gap: 1rem; }
+.cycle-key > div { display: grid; grid-template-columns: 22px 1fr; gap: .3rem .5rem; }
+.cycle-key dt { display: contents; }
+.cycle-key .index { font: 400 .6rem/1.8 var(--aimt-font-mono); color: var(--accent2); }
+.cycle-key strong { font-size: .82rem; font-weight: 500; }
+.cycle-key dd { grid-column: 2; font-size: .78rem; font-weight: 300; line-height: 1.6; color: var(--accent2); }
+.cycle-release { display: flex; align-items: baseline; gap: .75rem; margin-top: 1.25rem; padding-top: 1rem; border-top: .5px solid var(--border2); font-size: .82rem; line-height: 1.65; font-weight: 300; }
+.cycle-release strong { font-weight: 500; }
+.cycle-release .dash { flex: none; width: 24px; border-top: 2px dashed var(--mark); align-self: center; }
+.field-controls { margin: 1.25rem 0; }
+.field-controls .practice-choice { flex: 1 1 140px; line-height: 1.5; }
+.field-controls small { display: block; font-family: var(--aimt-font-mono); font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 3px; }
+.field-visual { background: var(--surface); border-radius: var(--aimt-radius-md); overflow: hidden; margin: 1rem 0; }
+.field-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: 1rem 1.1rem 0; }
+.field-stage-title { font-size: .78rem; font-weight: 500; line-height: 1.5; }
+.field-state { font-size: .72rem; line-height: 1.5; color: var(--accent2); }
+.field-stage .sb-btn { margin-top: 0; }
+.field-canvas canvas { display: block; width: 100%; height: 260px; }
+.field-caption { font-size: .875rem; font-weight: 300; line-height: 1.7; }
+.timebar { margin: 1rem 0; }
+.timebar .track { height: 3px; border-radius: 2px; background: var(--stone); overflow: hidden; }
+.timebar .fill { height: 100%; width: 0; background: var(--accent2); }
+.timebar .ends { display: flex; justify-content: space-between; margin-top: .4rem; font-family: var(--aimt-font-mono); font-size: .55rem; color: var(--accent2); }
+.legend { display: flex; flex-wrap: wrap; list-style: none; gap: .5rem 1rem; border-top: .5px solid var(--border2); padding-top: 1rem; margin-top: 1rem; font-size: .72rem; font-weight: 300; line-height: 1.5; color: var(--accent2); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { flex: none; }
+.legend .a { fill: var(--ph-a); }.legend .c { fill: var(--ph-c); }.legend .t { fill: none; stroke: var(--ph-t); stroke-width: 1.6; }.legend .m { fill: none; stroke: var(--mark); stroke-width: 1.6; }
+.field-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: .5rem; }
+.motion-choice { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; font-size: .75rem; cursor: pointer; }
+.motion-choice input, .review-tools input { accent-color: var(--accent2); width: 16px; height: 16px; }
+.field-note { font-size: .72rem; line-height: 1.6; color: var(--accent2); }
+.text-btn { font-family: var(--aimt-font-mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; border: none; background: transparent; color: var(--accent2); cursor: pointer; min-height: 44px; padding: .4rem 0; }
+.text-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tl { position: relative; list-style: none; display: flex; flex-direction: column; gap: 1rem; padding-left: 1.5rem; }
+.tl::before { content: ''; position: absolute; left: 4px; top: 7px; bottom: 2rem; width: 1px; background: var(--border2); }
+.tl li { position: relative; }
+.tl li:not(.gap-row)::after { content: ''; position: absolute; left: -24px; top: 5px; width: 9px; height: 9px; border: 1px solid var(--accent2); border-radius: 50%; background: var(--bg); }
+.tl li.today::after { background: var(--accent2); }
+.tl li.span::after { width: 5px; height: 20px; left: -22px; border: none; border-radius: 3px; background: var(--stone); }
+.tl .axis { display: none; }
+.tl .when { display: block; font-family: var(--aimt-font-mono); font-size: .58rem; letter-spacing: .07em; text-transform: uppercase; color: var(--accent2); margin-bottom: 3px; }
+.tl .what { display: block; font-size: .875rem; font-weight: 300; line-height: 1.6; }
+.tl .gap-row { border-left: 1px dashed var(--accent2); margin-left: -20px; padding-left: 20px; }
+.gap-note { color: var(--accent2); font-family: var(--aimt-font-serif); font-size: .95rem; font-style: italic; line-height: 1.65; }
+.input-hint { display: block; margin: .4rem 0 .6rem; font-family: var(--aimt-font-sans); font-size: .75rem; font-weight: 300; letter-spacing: normal; text-transform: none; color: var(--accent2); line-height: 1.6; }
+.script-build .sb-input { resize: vertical; min-height: 140px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.row .sb-btn { min-height: 44px; margin-top: 0; }
+.saved { font-size: .72rem; line-height: 1.6; color: var(--accent2); margin-top: .4rem; }
+.practice-feedback p + p { margin-top: .65rem; }
+.practice-feedback .script-card { margin: .85rem 0; }
+.quiz-summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin: 1.25rem 0; padding-bottom: .7rem; border-bottom: .5px solid var(--border2); }
+.quiz-summary p { margin: 0; }
+.quiz-summary span { font-size: .72rem; color: var(--accent2); }
+.break-quiz + .break-quiz { margin-top: 2rem; padding-top: 1.5rem; border-top: .5px solid var(--border2); }
+.bq-feedback strong { font-weight: 500; color: white; display: block; margin-bottom: .3rem; }
+.feedback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; margin-top: .4rem; font-size: .75rem; color: var(--accent2); }
+.quiz-close { margin-top: 1.5rem; }
+.sources { margin-top: 2rem; overflow-wrap: anywhere; }
+.sources ol { padding-left: 1.3rem; }
+.sources li { margin-bottom: .65rem; font-size: .75rem; font-weight: 300; line-height: 1.65; }
+.sources a { color: var(--aimt-walnut); text-underline-offset: 2px; }
+.review-tools { border-top: .5px solid var(--border2); margin-top: 1.5rem; padding-top: 1rem; font-size: .75rem; color: var(--accent2); }
+.review-tools summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.review-tools label { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+#tip { position: absolute; z-index: 150; max-width: min(320px,calc(100vw - 32px)); background: var(--hero-bg); color: rgba(255,255,255,.88); font-size: .85rem; font-weight: 300; line-height: 1.7; padding: 1rem 1.1rem; border-radius: var(--aimt-radius-sm); }
+#tip b { display: block; font-family: var(--aimt-font-mono); font-weight: 400; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #cdc8bc; margin-bottom: 5px; }
+@media (max-width: 600px) {
+  .ln-dash { display: none; }
+  .cycle-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .cycle { max-width: 260px; margin: auto; }
+  .cycle-key { grid-template-columns: 1fr; gap: .75rem; }
+  .cycle-key > div { grid-template-columns: 24px 1fr; gap: 2px 8px; }
+  .field-controls .practice-choice { flex-basis: 100%; text-align: left; }
+  .field-controls small { display: inline; margin: 0 .5rem 0 0; }
+  .field-canvas canvas { height: 240px; }
 }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:24px; }
-body { margin:0; background:var(--bg); color:var(--text-body); font:300 var(--step-0)/1.75 var(--font-body); }
-button, input, textarea, select { font:inherit; }
-button, a, input, textarea, select { -webkit-tap-highlight-color:transparent; }
-button { touch-action:manipulation; }
-button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
-button:disabled { cursor:default; }
-.wrap { padding-inline:max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px)); }
-.col { max-width:680px; margin-inline:auto; }
-.col-wide { max-width:920px; margin-inline:auto; }
-.sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-.skip-link { position:absolute; left:16px; top:-100px; background:var(--surface-2); color:var(--text); padding:10px 16px; z-index:30; }
-.skip-link:focus { top:12px; }
-.proto { background:var(--surface); border-bottom:1px solid var(--line); color:var(--muted); font-size:.8rem; }
-.proto .col-wide { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 20px; min-height:52px; }
-.proto strong { color:var(--text); font-weight:500; }
-.proto label { display:inline-flex; gap:8px; align-items:center; cursor:pointer; min-height:44px; }
-.proto input { accent-color:var(--accent); width:16px; height:16px; }
-.preview-controls { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; }
-.proto select { color:var(--text); background:var(--surface-2); border:1px solid var(--line-strong); border-radius:6px; font-size:.8rem; min-height:44px; padding:4px 8px; }
-.band { background:var(--band-bg-2); color:var(--band-fg); }
-.band .col-wide { padding-block:52px 32px; display:grid; gap:18px; }
-.eyebrow { font-family:var(--font-label); font-size:.68rem; font-weight:600; letter-spacing:.17em; text-transform:uppercase; color:var(--muted); margin:0; }
-.band .eyebrow { color:var(--band-accent); }
-.band h1 { font:400 var(--step-3)/1.15 var(--font-display); letter-spacing:-.02em; max-width:760px; margin:0; text-wrap:balance; }
-.band .lede { color:var(--band-muted); font:300 1.08rem/1.6 var(--font-body); margin:0; }
-.steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-top:20px; }
-.steps div { display:grid; gap:9px; min-width:0; color:var(--band-muted); font-size:.8rem; }
-.steps i { display:block; height:2px; background:rgba(255,255,255,.2); }
-.steps .on { color:var(--band-fg); }
-.steps .on i { background:var(--band-accent); }
-.lesson-links { display:flex; flex-wrap:wrap; gap:4px 24px; margin-top:2px; }
-.lesson-links a { color:var(--band-muted); text-decoration:none; font-size:.82rem; min-height:44px; display:inline-flex; align-items:center; }
-.lesson-links a:hover { color:#fff; text-decoration:underline; text-underline-offset:5px; }
-.lesson-links a:focus-visible { outline-color:#fff; }
-main { padding-block:48px 72px; }
-main .col > * + * { margin-top:1.1em; }
-h2 { font:400 var(--step-2)/1.3 var(--font-display); color:var(--text); margin:2.6em 0 .45em; text-wrap:balance; }
-h2 .num { font:600 .68rem/1.5 var(--font-label); letter-spacing:.16em; color:var(--muted); display:block; margin-bottom:10px; }
-p { margin:0; }
-strong { color:var(--text); font-weight:500; }
-blockquote { margin:0; padding:18px 0 18px 22px; border-left:2px solid var(--accent); color:var(--text); font:italic 1.15rem/1.65 var(--font-display); }
-.say { color:var(--text); font:italic 1.25rem/1.6 var(--font-display); }
-ul.terms { padding-left:1.1em; display:grid; gap:12px; margin:0; }
-sup.ref { color:var(--muted); font:500 .62rem var(--font-label); margin-left:2px; }
-.analogy { padding:22px 24px; border-left:2px solid var(--line-strong); background:var(--surface); }
-.analogy .k { display:block; font:600 .65rem/1.6 var(--font-label); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
-.term { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:help; border-bottom:1px dotted var(--muted); line-height:inherit; }
-#tip { position:absolute; z-index:20; max-width:min(320px,calc(100vw - 32px)); background:var(--band-bg-2); color:#fff; font-size:.95rem; line-height:1.55; padding:16px 18px; border:1px solid #73675e; border-radius:var(--radius-sm); box-shadow:0 12px 30px rgba(0,0,0,.2); }
-#tip b { display:block; margin-bottom:5px; color:#c9bdb3; font:600 .67rem/1.5 var(--font-label); letter-spacing:.12em; text-transform:uppercase; }
-.el-tag { display:none; font:500 .62rem/1.5 var(--font-label); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-.show-ids .el-tag { display:inline-flex; }
-.block { margin-block:2.8em!important; }
-.block-head { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; margin-bottom:16px; }
-.block-title { margin:0; font:600 .68rem/1.5 var(--font-label); letter-spacing:.15em; text-transform:uppercase; color:var(--muted); }
-figure { margin:0; }
-figcaption { font-size:.875rem; line-height:1.55; color:var(--muted); margin-top:20px; }
-.panel { background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); padding:28px; }
-.cycle-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(140px,.7fr); gap:24px; align-items:center; }
-.cycle { display:block; width:100%; height:auto; }
-.cycle .a { stroke:var(--ph-a); }
-.cycle .c { stroke:var(--ph-c); stroke-dasharray:2 7; }
-.cycle .t { stroke:var(--ph-t); }
-.cycle .x { stroke:var(--mark); stroke-dasharray:6 6; }
-.cycle .arrow { fill:var(--ph-a); }
-.cycle .center { fill:var(--text); font:400 17px var(--font-display); }
-.cycle .center-sub { fill:var(--muted); font:400 11px var(--font-body); letter-spacing:.07em; }
-.cycle .phase-number { fill:var(--text); font:500 12px var(--font-label); }
-.cycle-key { display:grid; gap:16px; margin:0; }
-.cycle-key > div { display:grid; grid-template-columns:24px 1fr; gap:8px; }
-.cycle-key dt { display:contents; }
-.cycle-key .index { font:500 .68rem/1.7 var(--font-label); color:var(--muted); padding-top:2px; }
-.cycle-key strong { font-weight:500; line-height:1.35; }
-.cycle-key dd { grid-column:2; margin:0; font-size:.87rem; line-height:1.4; color:var(--muted); }
-.cycle-release { margin-top:22px; padding-top:18px; border-top:1px solid var(--line); display:flex; align-items:baseline; gap:12px; font-size:.92rem; line-height:1.5; }
-.cycle-release strong { color:var(--mark); }
-.cycle-release .dash { flex:none; width:28px; border-top:2px dashed var(--mark); align-self:center; }
-/* One interaction frame, with distinct demonstration, practice and assessment interiors. */
-.activity-head { padding:28px 32px 24px; border-bottom:1px solid var(--line); }
-.activity-head h3 { font:400 clamp(1.6rem,3vw,2rem)/1.25 var(--font-display); color:var(--text); margin:8px 0 10px; }
-.activity-head .intro { font-size:.95rem; line-height:1.6; color:var(--muted); max-width:54ch; }
-.field { background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-.field-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-bottom:1px solid var(--line); padding-inline:14px; }
-.field-controls button { position:relative; display:grid; gap:5px; background:none; color:var(--muted); border:0; border-bottom:2px solid transparent; padding:20px 16px; text-align:left; font-size:.96rem; line-height:1.4; cursor:pointer; min-width:0; }
-.field-controls button small { font:600 .64rem/1.4 var(--font-label); letter-spacing:.13em; text-transform:uppercase; }
-.field-controls button[aria-pressed="true"] { color:var(--text); border-bottom-color:var(--accent); }
-.field-controls button:hover { background:var(--surface); }
-.field-controls button:focus-visible { outline-offset:-5px; }
-.field-stage { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:22px 30px 0; background:var(--field-bg); }
-.field-stage p { color:var(--text); font-size:.9rem; font-weight:400; }
-.field-state { font-size:.78rem!important; color:var(--accent)!important; }
-.field-canvas { position:relative; background:var(--field-bg); }
-.field-canvas canvas { display:block; width:100%; height:290px; }
-.field-foot { padding:24px 30px; display:grid; gap:20px; }
-.field-caption { color:var(--text); min-height:3.5em; font-weight:400; line-height:1.6; }
-.timebar { display:grid; gap:7px; }
-.timebar .track { height:3px; background:var(--accent-soft); overflow:hidden; }
-.timebar .fill { height:100%; width:0; background:var(--accent); }
-.timebar .ends { display:flex; justify-content:space-between; font:500 .63rem/1.5 var(--font-label); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
-.legend { display:flex; flex-wrap:wrap; gap:10px 24px; margin:0; padding:18px 0 0; border-top:1px solid var(--line); list-style:none; font-size:.8rem; color:var(--muted); }
-.legend li { display:inline-flex; align-items:center; gap:7px; }
-.legend svg { flex:none; }
-.legend .a { fill:var(--ph-a); }.legend .c { fill:var(--ph-c); }.legend .t { fill:none; stroke:var(--ph-t); stroke-width:1.6; }.legend .m { fill:none; stroke:var(--mark); stroke-width:1.6; }
-.field-note { color:var(--muted); font-size:.78rem; line-height:1.55; }
-.field-actions { display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between; }
-.motion-choice { display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:.8rem; min-height:44px; cursor:pointer; }
-.motion-choice input { accent-color:var(--accent); width:16px; height:16px; }
-.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; font-weight:500; font-size:.9rem; line-height:1.4; min-height:46px; background:var(--accent); color:var(--bg); border:1px solid var(--accent); border-radius:var(--aimt-radius-pill,980px); padding:11px 22px; cursor:pointer; text-decoration:none; }
-.btn:hover { filter:brightness(1.12); }
-.btn-quiet { color:var(--text); background:transparent; border-color:var(--line-strong); }
-.text-btn { color:var(--text); background:none; border:0; padding:8px 0; min-height:44px; font-size:.86rem; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
-.tl { position:relative; list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:0; padding:0; }
-.tl li { position:relative; margin:0; padding-top:30px; }
-.tl .axis { display:none; }
-.tl li:not(.gap-row)::before { content:''; position:absolute; left:0; top:8px; width:100%; height:1px; background:var(--line-strong); }
-.tl li:not(.gap-row)::after { content:''; position:absolute; left:0; top:3px; width:11px; height:11px; border:2px solid var(--accent); border-radius:50%; background:var(--surface-2); }
-.tl li.today::after { background:var(--accent); }
-.tl li.span::after { width:40px; height:7px; top:5px; border:0; border-radius:3px; background:var(--accent-soft); }
-.tl .when { display:block; font:600 .62rem/1.55 var(--font-label); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
-.tl .what { display:block; color:var(--text); font-size:.9rem; line-height:1.5; }
-.tl .gap-row { grid-column:1/4; padding:12px 0 0; border-top:1px dashed var(--mark); text-align:center; }
-.gap-note { color:var(--mark); font:italic 1rem/1.5 var(--font-display); }
-.practice { border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface-2); }
-.practice-prompt { padding:28px 32px 0; }
-.practice-work { padding:24px 32px 28px; display:grid; gap:14px; }
-.practice label { display:block; color:var(--text); font-size:.9rem; font-weight:400; }
-.input-hint { display:block; color:var(--muted); font-size:.8rem; font-weight:300; margin-top:4px; }
-textarea { width:100%; min-height:150px; color:var(--text); background:var(--bg); border:1px solid var(--line-strong); border-radius:var(--radius-sm); padding:16px 18px; font-size:1rem; resize:vertical; line-height:1.65; }
-textarea::placeholder { color:var(--muted); opacity:1; }
-.row { display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; }
-.saved { font-size:.78rem; color:var(--muted); min-height:1.5em; }
-.reveal { display:grid; gap:18px; border-top:1px solid var(--line); padding:28px 32px; background:var(--surface); }
-.reveal-label { color:var(--muted); font:600 .65rem/1.6 var(--font-label); letter-spacing:.13em; text-transform:uppercase; }
-.proto,.analogy .k,.reveal-label { color:var(--accent); }
-.quiz-shell { background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-.quiz-shell .activity-head { background:var(--band-bg-2); border:0; color:#fff; }
-.quiz-shell .activity-head h3 { color:#fff; }
-.quiz-shell .activity-head .eyebrow { color:#c9bdb3; }
-.quiz-shell .activity-head .intro { color:var(--band-muted); }
-.quiz-summary { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; padding:16px 32px; border-bottom:1px solid var(--line); color:var(--muted); font-size:.8rem; }
-.quiz-summary .quiz-marks { display:flex; gap:8px; align-items:center; }
-.quiz-mark { display:block; width:24px; height:3px; background:var(--line-strong); }
-.quiz-mark.reviewed { background:var(--accent); }
-.quiz { display:grid; }
-.q { padding:32px; display:grid; gap:22px; }
-.q + .q { border-top:1px solid var(--line); }
-.q-header { display:grid; gap:10px; }
-.q-num { font:600 .65rem/1.6 var(--font-label); letter-spacing:.13em; text-transform:uppercase; color:var(--muted); }
-.q-stem { margin:0; font:400 1.12rem/1.55 var(--font-body); color:var(--text); }
-.opts { display:grid; gap:10px; }
-.opt { display:grid; grid-template-columns:30px 1fr 22px; gap:14px; align-items:start; text-align:left; background:var(--bg); color:var(--text-body); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px 18px; cursor:pointer; font-size:.97rem; line-height:1.55; transition:border-color .15s,background-color .15s; }
-.opt-letter { width:28px; height:28px; display:grid; place-items:center; border:1px solid var(--line-strong); border-radius:50%; font:500 .69rem/1 var(--font-label); color:var(--muted); }
-.opt-icon { width:22px; height:28px; display:grid; place-items:center; color:var(--muted); font-size:.95rem; }
-.opt:hover { border-color:var(--accent); background:var(--surface); }
-.opt[aria-pressed="true"] { border-color:var(--accent); background:var(--surface); color:var(--text); }
-.opt[aria-pressed="true"] .opt-letter { background:var(--accent); border-color:var(--accent); color:var(--bg); }
-.opt.is-right { border-color:var(--ok); }.opt.is-right .opt-icon { color:var(--ok); }.opt.is-wrong { border-color:var(--no); }.opt.is-wrong .opt-icon { color:var(--no); }
-.fb { display:grid; grid-template-columns:26px minmax(0,1fr); gap:12px; border-top:1px solid var(--line); padding-top:20px; font-size:.95rem; line-height:1.65; }
-.fb-symbol { font-size:1.05rem; font-weight:500; line-height:1.4; }
-.fb.ok .fb-symbol,.fb.ok .fb-label { color:var(--ok); }.fb.no .fb-symbol,.fb.no .fb-label { color:var(--no); }
-.fb-label { font-weight:500; display:block; margin-bottom:5px; }
-.fb .feedback-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin-top:12px; }
-.feedback-actions span { color:var(--muted); font-size:.82rem; }
-.quiz-close { padding:24px 32px; border-top:1px solid var(--line); background:var(--surface); color:var(--text); font-size:.92rem; }
-.bridge { border-top:1px solid var(--line); padding-top:32px; margin-top:3em!important; }
-.next { display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:center; background:var(--band-bg-2); color:#fff; border-radius:var(--radius); padding:26px 28px; }
-.next p { color:var(--band-muted); font-size:.85rem; }.next strong { display:block; margin-top:6px; color:#fff; font:400 1.3rem/1.35 var(--font-display); }
-.next button { background:transparent; border:1px solid #655b52; color:#c9bdb3; border-radius:980px; font-size:.8rem; padding:12px 18px; }
-.sources { color:var(--muted); font-size:.85rem; overflow-wrap:anywhere; }
-.sources h3 { margin:0 0 12px; font:600 .65rem/1.5 var(--font-label); letter-spacing:.13em; text-transform:uppercase; }
-.sources ol { margin:0; padding-left:1.2em; display:grid; gap:10px; }.sources a { color:inherit; text-underline-offset:3px; }
-@media (max-width:600px) {
-  .band .col-wide { padding-block:36px 24px; }.steps { gap:12px; }.steps div { font-size:.72rem; }.steps span { line-height:1.5; }
-  .lesson-links { gap:4px 18px; }.lesson-links a { font-size:.78rem; }
-  main { padding-top:32px; }.panel { padding:22px; }.activity-head,.practice-prompt,.practice-work,.reveal,.q,.field-foot { padding:24px; }
-  .practice-prompt { padding-bottom:0; }.practice-work { padding-top:20px; }
-  .quiz-summary,.quiz-close { padding:18px 24px; }
-  .field-controls { padding:0 6px; }.field-controls button { padding:16px 12px; font-size:.82rem; }.field-controls button small { font-size:.6rem; }
-  .field-stage { padding:18px 24px 0; }.field-canvas canvas { height:250px; }
-  .cycle-layout { gap:20px; grid-template-columns:1fr; }.cycle { max-width:280px; margin:auto; }.cycle-key { grid-template-columns:repeat(3,1fr); gap:12px; }.cycle-key > div { display:block; }.cycle-key dt { display:block; }.cycle-key .index { display:block; }.cycle-key strong { display:block; font-size:.93rem; margin:4px 0; }.cycle-key dd { font-size:.82rem; }
-  .tl { grid-template-columns:1fr; gap:20px; padding-left:24px; }
-  .tl::before { content:''; position:absolute; top:8px; bottom:36px; left:4px; width:1px; background:var(--line-strong); }
-  .tl li { padding:0; }.tl li:not(.gap-row)::before { display:none; }.tl li:not(.gap-row)::after { left:-25px; top:5px; }
-  .tl li.span::after { width:7px; height:28px; left:-23px; }
-  .tl .gap-row { grid-column:auto; border-top:0; border-left:1px dashed var(--mark); margin-left:-20px; padding:0 0 0 20px; text-align:left; }
-  .tl .when { margin-bottom:3px; }.tl .what { font-size:.96rem; }
-  .opt { gap:10px; padding:14px 12px; grid-template-columns:26px 1fr 18px; font-size:.95rem; }.opt-letter { width:26px; height:26px; }.opt-icon { width:18px; height:26px; }
-  .q-stem { font-size:1.08rem; }.q { gap:20px; }.field-caption { min-height:0; }
-}
-@media (max-width:380px) { .wrap { padding-inline:16px; }.activity-head,.practice-prompt,.practice-work,.reveal,.q,.field-foot,.panel { padding:20px; }.practice-prompt { padding-bottom:0; }.cycle-layout { grid-template-columns:1fr; }.cycle { max-width:230px; margin:auto; }.cycle-key { grid-template-columns:repeat(3,1fr); gap:12px; }.cycle-key > div { display:block; }.cycle-key dt { display:block; }.cycle-key .index { display:block; }.cycle-key strong { display:block; font-size:.86rem; margin:4px 0; }.cycle-key dd { font-size:.76rem; }.cycle-release { font-size:.86rem; }.steps { gap:9px; } }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; animation:none!important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 </style>
 
 </head>
 <body>
 <a class="skip-link" href="#lesson">Skip to lesson</a>
-<div class="proto wrap">
-  <div class="col-wide">
-    <span><strong>Design preview</strong> · Module 1 of The GLP-1 Hair Shift</span>
-    <div class="preview-controls"><label for="preview-theme">Preview theme <select id="preview-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label for="show-ids"><input type="checkbox" id="show-ids"> Show element IDs</label></div>
-  </div>
-</div>
+<nav class="lesson-nav" aria-label="Course navigation">
+  <a class="ln-back" href="/free-tools">← AIMT</a>
+  <span class="ln-title">The GLP-1 Hair Shift</span>
+  <div class="ln-prog"><span class="ln-pct">Module 1 of 4</span></div>
+  <span class="ln-dash">Design preview</span>
+</nav>
+<main class="lesson-wrap" id="lesson">
+  <header class="mod-opener" id="module-start">
+    <p class="mo-eyebrow">AIMT · Free short course · Module 1</p>
+    <h1 class="mo-title">Why Shedding Shows Up Later</h1>
+    <p class="mo-tagline">Understand the cycle before trying to explain the change.</p>
+    <nav class="mo-section" aria-label="In this module">
+      <p class="mo-section-label">In this module</p>
+      <ul class="mo-list">
+        <li><a href="#hair-cycle">The hair cycle</a></li>
+        <li><a href="#field">See the timing</a></li>
+        <li><a href="#practice-1">Put it into practice</a></li>
+        <li><a href="#knowledge-check">Check your understanding</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div>
+    <p class="body-text">You’ve been seeing Renée every six weeks for two years. You know how she wears her relaxed hair and what she usually needs from an appointment. Today, before you begin her shampoo and style, she brings up something that’s worrying her.</p>
+    <p class="body-text"><em>“There’s so much more hair in my shower lately.”</em></p>
+    <p class="body-text">She’s noticing it during detangling too. She started a weekly weight-loss medication four months ago and has lost weight quickly. The extra shedding began in the past few weeks.</p>
+    <p class="body-text"><em>“Is the medication making my hair fall out?”</em></p>
+    <p class="body-text">Start by giving her concern some room:</p>
+    <blockquote class="script-card"><p class="sc-text">“I’m glad you mentioned it. Let’s look at when you noticed the change and what was happening before it started.”</p></blockquote>
+    <p class="body-text">The first useful piece of science is this: <strong>a hair can stop growing well before it falls out.</strong><sup class="ref">S1</sup> That gap explains why the timing can feel so confusing.</p>
 
-<header class="band wrap">
-  <div class="col-wide">
-    <p class="eyebrow">AIMT · Free short course · The GLP-1 Hair Shift</p>
-    <p class="eyebrow" style="color: var(--band-muted)">Module 1 of 4</p>
-    <h1>Why Shedding Shows Up Later</h1>
-    <p class="lede">Understand the cycle before trying to explain the change.</p>
-    <div class="steps" aria-label="Course progress: Module 1 of 4">
-      <div class="on"><i></i><span>1 · Timing</span></div>
-      <div><i></i><span>2 · Medication</span></div>
-      <div><i></i><span>3 · The hair</span></div>
-      <div><i></i><span>4 · Conversation</span></div>
-    </div>
-    <nav class="lesson-links" aria-label="In this lesson"><a href="#hair-cycle">The cycle</a><a href="#field">See the timing</a><a href="#practice-1">Practice</a><a href="#knowledge-check">Knowledge check</a></nav>
-  </div>
-</header>
-
-<main class="wrap" id="lesson">
-  <div class="col">
-    <p>You’ve been seeing Renée every six weeks for two years. You know how she wears her relaxed hair and what she usually needs from an appointment. Today, before you begin her shampoo and style, she brings up something that’s worrying her.</p>
-    <p class="say">“There’s so much more hair in my shower lately.”</p>
-    <p>She’s noticing it during detangling too. She started a weekly weight-loss medication four months ago and has lost weight quickly. The extra shedding began in the past few weeks.</p>
-    <p class="say">“Is the medication making my hair fall out?”</p>
-    <p>Start by giving her concern some room:</p>
-    <blockquote>“I’m glad you mentioned it. Let’s look at when you noticed the change and what was happening before it started.”</blockquote>
-    <p>The first useful piece of science is this: <strong>a hair can stop growing well before it falls out.</strong><sup class="ref">S1</sup> That gap explains why the timing can feel so confusing.</p>
-
-    <h2><span class="num">1.1</span>Every follicle keeps its own schedule</h2>
-    <p>The hairs you work with share a scalp, but their follicles aren’t all doing the same thing at once. Each one moves through its own cycle, on its own schedule.<sup class="ref">S1, S20</sup></p>
-    <p>There are a few terms worth getting comfortable with. Tap any dotted term for a quick reminder.</p>
-    <ul class="terms">
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.1</p>
+    <h2 class="sec-title">Every follicle keeps its own schedule</h2>
+    <p class="body-text">The hairs you work with share a scalp, but their follicles aren’t all doing the same thing at once. Each one moves through its own cycle, on its own schedule.<sup class="ref">S1, S20</sup></p>
+    <p class="body-text">There are a few terms worth getting comfortable with. Tap any dotted term for a quick reminder.</p>
+    <ul class="terms body-text">
       <li><strong><button type="button" class="term" data-term="anagen">Anagen</button> is the growing phase.</strong> The follicle produces the hair shaft. On the scalp, this phase usually lasts years.</li>
       <li><strong><button type="button" class="term" data-term="catagen">Catagen</button> is the transition.</strong> Hair production stops, and the lower part of the follicle becomes smaller.</li>
       <li><strong><button type="button" class="term" data-term="telogen">Telogen</button> is the resting phase.</strong> The follicle rests, and the old hair may still be held in place.<sup class="ref">S1</sup></li>
     </ul>
-    <p>The release of an old hair is called <button type="button" class="term" data-term="exogen"><strong>exogen</strong></button>. Release can overlap with other activity in the cycle. It isn’t a fixed final step that has to finish before growth starts again.<sup class="ref">S1</sup></p>
+    <p class="body-text">The release of an old hair is called <button type="button" class="term" data-term="exogen"><strong>exogen</strong></button>. Release can overlap with other activity in the cycle. It isn’t a fixed final step that has to finish before growth starts again.<sup class="ref">S1</sup></p>
 
-    <div class="block">
-      <div class="block-head"><p class="block-title">The hair cycle</p><span class="el-tag">Image 1-A</span></div>
-      <figure class="panel" id="hair-cycle">
+    <div class="diagram-wrap">
+      <div class="diagram-head"><p class="diagram-label">The hair cycle</p><span class="el-tag">Image 1-A</span></div>
+      <figure class="info-card" id="hair-cycle">
         <div class="cycle-layout">
           <svg class="cycle" viewBox="0 0 280 280" role="img" aria-labelledby="cyc-t cyc-d">
             <title id="cyc-t">The hair cycle</title>
@@ -326,33 +427,38 @@ textarea::placeholder { color:var(--muted); opacity:1; }
       </figure>
     </div>
 
-    <p>Because every follicle keeps its own schedule, a small share of hairs is always resting and on its way out. That’s why everyone sheds some hair every day.<sup class="ref">S20</sup></p>
-    <p>For Renée’s question, hold on to one distinction: <strong>ending growth</strong> and <strong>releasing the hair</strong> happen at different points.</p>
+    <p class="body-text">Because every follicle keeps its own schedule, a small share of hairs is always resting and on its way out. That’s why everyone sheds some hair every day.<sup class="ref">S20</sup></p>
+    <p class="body-text">For Renée’s question, hold on to one distinction: <strong>ending growth</strong> and <strong>releasing the hair</strong> happen at different points.</p>
 
-    <h2><span class="num">1.2</span>Why a big change can stop growth early</h2>
-    <p>Hair follicles are busy, and their work depends on what’s happening in the rest of the body. When the body goes through a significant change, signals such as stress, hormones or not getting enough nutrition can push growing follicles into the transition phase earlier than usual.<sup class="ref">S20</sup></p>
-    <p>Rapid weight loss and inadequate protein intake are among the changes that can come before this kind of shedding. So are a high fever, major surgery and childbirth.<sup class="ref">S1, S2</sup></p>
-    <div class="analogy"><span class="k">Think of it like this</span>Think of a fire drill. On an ordinary day, people in a building come and go on their own schedules. When the alarm sounds, many of them stop what they’re doing at the same moment. A significant change in the body can work like that alarm: many follicles that would have kept growing stop together.</div>
-    <p>It doesn’t take many. Even a few percent more follicles resting than usual can produce shedding that a client notices.<sup class="ref">S20</sup></p>
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.2</p>
+    <h2 class="sec-title">Why a big change can stop growth early</h2>
+    <p class="body-text">Hair follicles are busy, and their work depends on what’s happening in the rest of the body. When the body goes through a significant change, signals such as stress, hormones or not getting enough nutrition can push growing follicles into the transition phase earlier than usual.<sup class="ref">S20</sup></p>
+    <p class="body-text">Rapid weight loss and inadequate protein intake are among the changes that can come before this kind of shedding. So are a high fever, major surgery and childbirth.<sup class="ref">S1, S2</sup></p>
+    <aside class="key-point"><span class="kp-icon" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.75" opacity="0.6"/><circle cx="22" cy="22" r="13.5" stroke="currentColor" stroke-width="0.5" opacity="0.3"/><circle cx="22" cy="22" r="7" stroke="currentColor" stroke-width="0.5" opacity="0.2"/><circle cx="22" cy="22" r="2" fill="currentColor"/><circle cx="22" cy="2" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="36.1" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="42" cy="22" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="36.1" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="22" cy="42" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="7.9" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="2" cy="22" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="7.9" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/></svg></span><div class="kp-body"><p class="kp-eyebrow">Think of it like this</p><p class="kp-text">Think of a fire drill. On an ordinary day, people in a building come and go on their own schedules. When the alarm sounds, many of them stop what they’re doing at the same moment. A significant change in the body can work like that alarm: many follicles that would have kept growing stop together.</p></div></aside>
+    <p class="body-text">It doesn’t take many. Even a few percent more follicles resting than usual can produce shedding that a client notices.<sup class="ref">S20</sup></p>
 
-    <h2><span class="num">1.3</span>Why the shedding shows up later</h2>
-    <p>The hairs that stop growing don’t fall out straight away. They move through the transition and the resting phase first, so the extra shedding may only become noticeable a few months later. The timing varies between people and circumstances.<sup class="ref">S2</sup></p>
-    <p><button type="button" class="term" data-term="te"><strong>Telogen effluvium</strong></button>, often shortened to <strong>TE</strong>, is the clinical term for this form of increased shedding linked to altered cycling. It’s typically <em>diffuse</em>, meaning spread across the scalp.<sup class="ref">S2, S3</sup></p>
-    <div class="analogy"><span class="k">Think of it like this</span>Think of lightning and thunder. The flash comes first, and the sound reaches you later. Here, the gap can be months. The comparison helps you remember the delay. It doesn’t tell you what caused the original change.</div>
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.3</p>
+    <h2 class="sec-title">Why the shedding shows up later</h2>
+    <p class="body-text">The hairs that stop growing don’t fall out straight away. They move through the transition and the resting phase first, so the extra shedding may only become noticeable a few months later. The timing varies between people and circumstances.<sup class="ref">S2</sup></p>
+    <p class="body-text"><button type="button" class="term" data-term="te"><strong>Telogen effluvium</strong></button>, often shortened to <strong>TE</strong>, is the clinical term for this form of increased shedding linked to altered cycling. It’s typically <em>diffuse</em>, meaning spread across the scalp.<sup class="ref">S2, S3</sup></p>
+    <aside class="key-point"><span class="kp-icon" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.75" opacity="0.6"/><circle cx="22" cy="22" r="13.5" stroke="currentColor" stroke-width="0.5" opacity="0.3"/><circle cx="22" cy="22" r="7" stroke="currentColor" stroke-width="0.5" opacity="0.2"/><circle cx="22" cy="22" r="2" fill="currentColor"/><circle cx="22" cy="2" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="36.1" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="42" cy="22" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="36.1" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="22" cy="42" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="7.9" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="2" cy="22" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="7.9" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/></svg></span><div class="kp-body"><p class="kp-eyebrow">Think of it like this</p><p class="kp-text">Think of lightning and thunder. The flash comes first, and the sound reaches you later. Here, the gap can be months. The comparison helps you remember the delay. It doesn’t tell you what caused the original change.</p></div></aside>
   </div>
 
-  <div class="col-wide block">
-    <div class="block-head"><p class="block-title">Try it · The follicle field</p><span class="el-tag">Interactive 1-A</span></div>
-    <div class="field" id="field">
-      <div class="activity-head"><p class="eyebrow">See the timing</p><h3>A change now. Shedding later.</h3><p class="intro">Explore three moments in the same field of follicles. Select a stage, then play it or study the still image.</p></div>
-      <div class="field-controls" role="group" aria-label="Follicle field steps">
-        <button type="button" id="fs-1" aria-pressed="true"><small>Step 1</small>An ordinary day</button>
-        <button type="button" id="fs-2" aria-pressed="false"><small>Step 2</small>A big change in the body</button>
-        <button type="button" id="fs-3" aria-pressed="false"><small>Step 3</small>Months later</button>
+  <div class="diagram-wrap">
+    <div class="diagram-head"><p class="diagram-label">Try it · The follicle field</p><span class="el-tag">Interactive 1-A</span></div>
+    <section class="info-card" id="field" aria-labelledby="field-title">
+      <p class="sec-eyebrow">See the timing</p><h2 class="sec-title" id="field-title">A change now. Shedding later.</h2><p class="body-text">Explore three moments in the same field of follicles. Select a stage, then play it or study the still image.</p>
+      <div class="field-controls practice-choice-row" role="group" aria-label="Follicle field steps">
+        <button type="button" class="practice-choice" id="fs-1" aria-pressed="true"><small>Step 1</small>An ordinary day</button>
+        <button type="button" class="practice-choice" id="fs-2" aria-pressed="false"><small>Step 2</small>A big change in the body</button>
+        <button type="button" class="practice-choice" id="fs-3" aria-pressed="false"><small>Step 3</small>Months later</button>
       </div>
-      <div class="field-stage"><div><p id="field-stage-title">01 · An ordinary day</p><p class="field-state" id="field-state" role="status">Still image</p></div><button type="button" class="btn btn-quiet" id="fs-play">Play this stage</button></div>
+      <div class="field-visual"><div class="field-stage"><div><p class="field-stage-title" id="field-stage-title">01 · An ordinary day</p><p class="field-state" id="field-state" role="status">Still image</p></div><button type="button" class="sb-btn" id="fs-play">Play this stage</button></div>
       <div class="field-canvas">
         <canvas id="field-canvas" role="img" aria-label="A field of about one hundred follicles, each shown as a dot cycling through growing, transition and resting phases on its own schedule."></canvas>
+      </div>
       </div>
       <div class="field-foot">
         <p class="field-caption" id="field-caption" aria-live="polite">Every follicle keeps its own schedule, so a little shedding is always normal. Watch for the occasional hair being released.</p>
@@ -372,15 +478,15 @@ textarea::placeholder { color:var(--muted); opacity:1; }
         </div>
         <p class="field-note">Illustration. Not to scale. The time bar has no numbers on purpose: timing varies between people.</p>
       </div>
-    </div>
+    </section>
   </div>
 
-  <div class="col">
-    <p>For Renée, the start of her medication, her weight change and her recent shedding all belong on the same timeline. That gives you a reason to look at how they relate.</p>
+  <div>
+    <p class="body-text">For Renée, the start of her medication, her weight change and her recent shedding all belong on the same timeline. That gives you a reason to look at how they relate.</p>
 
-    <div class="block">
-      <div class="block-head"><p class="block-title">Renée’s timeline</p><span class="el-tag">Image 1-B</span></div>
-      <figure class="panel">
+    <div class="diagram-wrap">
+      <div class="diagram-head"><p class="diagram-label">Renée’s timeline</p><span class="el-tag">Image 1-B</span></div>
+      <figure class="info-card">
         <ol class="tl" aria-label="Renée’s timeline">
           <li class="axis" aria-hidden="true"></li>
           <li class="pt start"><span class="when">About four months ago</span><span class="what">Started a weekly medication</span></li>
@@ -393,57 +499,74 @@ textarea::placeholder { color:var(--muted); opacity:1; }
       </figure>
     </div>
 
-    <h2><span class="num">1.4</span>Start with what’s different for her</h2>
-    <p>You may have heard <strong>50–100 hairs a day</strong> given as a broad guide to ordinary shedding.<sup class="ref">S3</sup> It’s a rule of thumb, not a line between normal and abnormal. What matters more is change from this client’s own usual.</p>
-    <p>Ask what she’s finding when she washes or detangles, and when it started to feel different from usual. Then ask whether she’s noticed any change in her part, hairline or overall fullness.</p>
-    <p>Keep two kinds of information separate. “Renée reports more hair during detangling” is her experience. “Her part looks wider than in an earlier photograph” would be your observation, if you actually had that comparison. Both can matter.</p>
-    <p>Suppose she said her part had been widening long before the recent shedding. That would raise another question, because increased shedding can happen alongside another hair-loss process.<sup class="ref">S3</sup> It’s a little like low tide uncovering rocks that were there all along. In this consultation, Renée hasn’t reported a widening part. Treat it as an example of how one more detail could change your thinking.</p>
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.4</p>
+    <h2 class="sec-title">Start with what’s different for her</h2>
+    <p class="body-text">You may have heard <strong>50–100 hairs a day</strong> given as a broad guide to ordinary shedding.<sup class="ref">S3</sup> It’s a rule of thumb, not a line between normal and abnormal. What matters more is change from this client’s own usual.</p>
+    <p class="body-text">Ask what she’s finding when she washes or detangles, and when it started to feel different from usual. Then ask whether she’s noticed any change in her part, hairline or overall fullness.</p>
+    <p class="body-text">Keep two kinds of information separate. “Renée reports more hair during detangling” is her experience. “Her part looks wider than in an earlier photograph” would be your observation, if you actually had that comparison. Both can matter.</p>
+    <p class="body-text">Suppose she said her part had been widening long before the recent shedding. That would raise another question, because increased shedding can happen alongside another hair-loss process.<sup class="ref">S3</sup> It’s a little like low tide uncovering rocks that were there all along. In this consultation, Renée hasn’t reported a widening part. Treat it as an example of how one more detail could change your thinking.</p>
 
-    <h2><span class="num">Practice</span>Put it into practice</h2>
-    <section class="practice block" id="practice-1" aria-labelledby="practice-title">
-      <div class="activity-head"><div class="block-head" style="margin:0"><p class="eyebrow">In the chair</p><span class="el-tag">Pause &amp; reveal</span></div><h3 id="practice-title">Find your own words.</h3><p class="intro">Use what you’ve learned, then compare your thinking with the feedback.</p></div>
-      <div class="practice-prompt"><p>Explain why Renée might notice shedding now, even though her medication and weight change began earlier. Then think about a second client. Her temples have slowly receded over several years, and she hasn’t noticed any extra shedding. How would your next question be different?</p></div>
-      <div class="practice-work">
-        <label for="p1-answer">Your response <span class="input-hint" id="p1-hint">Optional. Saved in this browser when storage is available. Anyone using this browser could see it.</span></label>
-        <textarea id="p1-answer" aria-describedby="p1-hint" placeholder="Write a few sentences, the way you’d say it in the chair…"></textarea>
-        <div class="row"><button type="button" class="btn" id="p1-reveal" aria-expanded="false" aria-controls="p1-feedback">Compare with feedback <span aria-hidden="true">↓</span></button><button type="button" class="text-btn" id="p1-clear">Clear my draft</button></div>
+    <hr class="divider">
+    <section class="practice-interaction" id="practice-1" aria-labelledby="practice-title">
+      <div class="diagram-head"><p class="sec-eyebrow">In the chair · Practice</p><span class="el-tag">Pause &amp; reveal</span></div>
+      <h2 class="sec-title" id="practice-title">Find your own words.</h2>
+      <p class="body-text">Use what you’ve learned, then compare your thinking with the feedback.</p>
+      <p class="body-text">Explain why Renée might notice shedding now, even though her medication and weight change began earlier. Then think about a second client. Her temples have slowly receded over several years, and she hasn’t noticed any extra shedding. How would your next question be different?</p>
+      <div class="script-build">
+        <label class="sb-label" for="p1-answer">Your response <span class="input-hint" id="p1-hint">Optional. Saved in this browser when storage is available. Anyone using this browser could see it.</span></label>
+        <textarea class="sb-input" id="p1-answer" aria-describedby="p1-hint" placeholder="Write a few sentences, the way you’d say it in the chair…"></textarea>
+        <div class="row"><button type="button" class="sb-btn" id="p1-reveal" aria-expanded="false" aria-controls="p1-feedback">Compare with feedback</button><button type="button" class="text-btn" id="p1-clear">Clear my draft</button></div>
         <p class="saved" id="p1-saved" role="status" aria-live="polite"></p>
       </div>
-      <div class="reveal" id="p1-feedback" role="region" aria-labelledby="p1-feedback-title" hidden>
-        <p class="reveal-label" id="p1-feedback-title">A way to approach it</p>
+      <div class="practice-feedback show" id="p1-feedback" role="region" aria-labelledby="p1-feedback-title" hidden>
+        <p class="sb-label" id="p1-feedback-title">A way to approach it</p>
         <p><strong>Think it through:</strong> A useful answer links the delay to Renée’s history without naming a cause from the timing alone.</p>
-        <blockquote>“Some kinds of shedding show up a few months after a change in the body. That’s why I’m asking about the months before you noticed it. When did the extra shedding first start to feel different for you?”</blockquote>
+        <blockquote class="script-card"><p class="sc-text">“Some kinds of shedding show up a few months after a change in the body. That’s why I’m asking about the months before you noticed it. When did the extra shedding first start to feel different for you?”</p></blockquote>
         <p>For the second client, start with the slow change itself: “When did you first notice it at your temples, and has it been changing steadily?” A different history calls for a different question. The cycle explanation is useful, but it shouldn’t be forced onto every client.</p>
       </div>
     </section>
 
-    <section class="quiz-shell block" id="knowledge-check" aria-labelledby="quiz-title">
-      <div class="activity-head"><div class="block-head" style="margin:0"><p class="eyebrow">Module 1 · Knowledge check</p><span class="el-tag">Quiz 1</span></div><h3 id="quiz-title">Check your understanding.</h3><p class="intro">Choose a response and explore the reasoning. You can try another response whenever you need to.</p></div>
-      <div class="quiz-summary"><span id="quiz-progress" role="status">0 of 3 questions explored</span><div class="quiz-marks" aria-hidden="true"><i class="quiz-mark"></i><i class="quiz-mark"></i><i class="quiz-mark"></i></div><span>Practice · No pass mark</span></div>
-      <div class="quiz" id="quiz-1"></div>
-      <p class="quiz-close" id="quiz-close" hidden>You’ve explored all three questions. Revisit any response, or carry these ideas into Renée’s next question.</p>
+    <hr class="divider">
+    <section id="knowledge-check" aria-labelledby="quiz-title">
+      <div class="diagram-head"><p class="sec-eyebrow">Module 1 · Knowledge check</p><span class="el-tag">Quiz 1</span></div>
+      <h2 class="sec-title" id="quiz-title">Check your understanding.</h2>
+      <p class="body-text">Choose a response and explore the reasoning. You can try another response whenever you need to.</p>
+      <div class="quiz-summary"><p class="sec-eyebrow" id="quiz-progress" role="status">0 of 3 questions explored</p><span>Practice · No pass mark</span></div>
+      <div id="quiz-1"></div>
+      <p class="body-text quiz-close" id="quiz-close" hidden>You’ve explored all three questions. Revisit any response, or carry these ideas into Renée’s next question.</p>
     </section>
 
-    <div class="bridge">
-      <p>You now have a way to explain the timing. <strong>Reading where a change is happening, and what the scalp shows, adds another layer of hair and scalp expertise.</strong> That’s where deeper training starts to expand what you can notice.</p>
+    <hr class="divider">
+    <div>
+      <p class="body-text">You now have a way to explain the timing. <strong>Reading where a change is happening, and what the scalp shows, adds another layer of hair and scalp expertise.</strong> That’s where deeper training starts to expand what you can notice.</p>
     </div>
-    <p>Renée considers your explanation.</p>
-    <p class="say">“Okay, that helps me understand why I’m noticing it now. But can the medication be connected?”</p>
+    <p class="body-text">Renée considers your explanation.</p>
+    <p class="body-text"><em>“Okay, that helps me understand why I’m noticing it now. But can the medication be connected?”</em></p>
 
-    <div class="next block">
-      <div><p>Next</p><strong>Module 2 · “Is It My Medication?”</strong></div>
-      <button type="button" disabled title="Module 2 isn’t in this prototype">Not in this prototype</button>
-    </div>
+    <section class="lesson-complete" aria-labelledby="next-module-title">
+      <p class="lc-title">Carry the conversation forward.</p>
+      <div class="lc-next">
+        <p class="lc-next-label">Next · Module 2</p>
+        <h2 class="lc-next-text" id="next-module-title">“Is It My Medication?”</h2>
+      </div>
+      <p class="lc-sub">Module 2 is not included in this design preview.</p>
+      <a class="lc-btn" href="#module-start" style="display:block;text-decoration:none">Return to module overview</a>
+    </section>
 
-    <div class="sources block">
-      <h3>Sources for this module</h3>
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 class="sec-eyebrow" id="sources-title">Sources for this module</h2>
       <ol>
         <li value="1">Natarelli N, Gahoonia N, Sivamani RK. Integrative and Mechanistic Approach to the Hair Growth Cycle and Hair Loss. J Clin Med. 2023;12:893. <a href="https://doi.org/10.3390/jcm12030893">doi.org/10.3390/jcm12030893</a></li>
         <li value="2">Shrivastava SB. Diffuse hair loss in an adult female: approach to diagnosis and management. Indian J Dermatol Venereol Leprol. 2009;75:20–27. <a href="https://doi.org/10.4103/0378-6323.45215">doi.org/10.4103/0378-6323.45215</a></li>
         <li value="3">American Academy of Dermatology. Do you have hair loss or hair shedding? <a href="https://www.aad.org/public/diseases/hair-loss/insider/shedding">aad.org</a></li>
         <li value="20">Oh JW, et al. A Guide to Studying Human Hair Follicle Cycling In Vivo. J Invest Dermatol. 2016. <a href="https://doi.org/10.1038/jid.2015.354">doi.org/10.1038/jid.2015.354</a></li>
       </ol>
-    </div>
+    </section>
+    <details class="review-tools">
+      <summary>Design review tools</summary>
+      <label for="show-ids"><input type="checkbox" id="show-ids"> Show element IDs</label>
+    </details>
   </div>
 </main>
 
@@ -468,6 +591,7 @@ textarea::placeholder { color:var(--muted); opacity:1; }
   function hideTip() { tip.hidden = true; if (tipFor) tipFor.setAttribute('aria-expanded', 'false'); tipFor = null; }
   function showTip(btn) {
     var g = GLOSS[btn.dataset.term]; if (!g) return;
+    if (tipFor && tipFor !== btn) hideTip();
     tip.innerHTML = ''; var b = document.createElement('b'); b.textContent = g[0]; tip.appendChild(b); tip.appendChild(document.createTextNode(g[1]));
     tip.hidden = false;
     var r = btn.getBoundingClientRect(), tw = tip.offsetWidth;
@@ -502,9 +626,8 @@ textarea::placeholder { color:var(--muted); opacity:1; }
   var rv = document.getElementById('p1-reveal'), fb = document.getElementById('p1-feedback');
   rv.addEventListener('click', function () {
     var open = fb.hidden; fb.hidden = !open; rv.setAttribute('aria-expanded', String(open));
-    rv.textContent = open ? 'Hide feedback' : 'Compare with feedback ↓';
+    rv.textContent = open ? 'Hide feedback' : 'Compare with feedback';
     saved.textContent = open ? 'Feedback is below. Your response remains editable.' : 'Feedback hidden.';
-    rv.classList.toggle('btn-quiet', open);
   });
 
   /* ---------- Quiz ---------- */
@@ -534,55 +657,48 @@ textarea::placeholder { color:var(--muted); opacity:1; }
   var explored = new Set();
   var topics = ['The delay', 'A client’s usual', 'A different pattern'];
   QUIZ.forEach(function (q, qi) {
-    var box = document.createElement('section'); box.className = 'q';
-    var header = document.createElement('div'); header.className = 'q-header';
-    var n = document.createElement('p'); n.className = 'q-num'; n.textContent = '0' + (qi + 1) + ' / 03 · ' + topics[qi]; header.appendChild(n);
-    var stem = document.createElement('h4'); stem.className = 'q-stem'; stem.id = 'q1-' + qi + '-stem'; stem.textContent = q.stem; header.appendChild(stem);
-    box.setAttribute('aria-labelledby',stem.id); box.appendChild(header);
-    var opts = document.createElement('div'); opts.className = 'opts'; opts.setAttribute('role','group'); opts.setAttribute('aria-labelledby',stem.id);
-    var feedback = document.createElement('div'); feedback.id = 'q1-' + qi + '-feedback'; feedback.setAttribute('aria-live','polite'); feedback.setAttribute('aria-atomic','true');
+    var box = document.createElement('section'); box.className = 'break-quiz';
+    var n = document.createElement('p'); n.className = 'sec-eyebrow'; n.textContent = 'Question ' + (qi + 1) + ' of 3 · ' + topics[qi];
+    var stem = document.createElement('h3'); stem.className = 'body-text'; stem.id = 'q1-' + qi + '-stem'; stem.textContent = q.stem;
+    box.setAttribute('aria-labelledby',stem.id); box.append(n,stem);
+    var opts = document.createElement('div'); opts.className = 'bq-options'; opts.setAttribute('role','group'); opts.setAttribute('aria-labelledby',stem.id);
+    var feedback = document.createElement('div'); feedback.className = 'bq-feedback'; feedback.hidden = true; feedback.id = 'q1-' + qi + '-feedback'; feedback.setAttribute('aria-live','polite'); feedback.setAttribute('aria-atomic','true');
+    var actions = document.createElement('div'); actions.className = 'feedback-actions'; actions.hidden = true;
     var buttons = [];
     q.opts.forEach(function (option, oi) {
-      var button = document.createElement('button'); button.type = 'button'; button.className = 'opt'; button.id = 'q1-' + qi + '-' + oi;
+      var button = document.createElement('button'); button.type = 'button'; button.className = 'bq-opt'; button.id = 'q1-' + qi + '-' + oi;
       button.setAttribute('aria-pressed','false');
-      var letter = document.createElement('span'); letter.className = 'opt-letter'; letter.textContent = String.fromCharCode(65 + oi);
-      var text = document.createElement('span'); text.className = 'opt-text'; text.textContent = option[0];
-      var icon = document.createElement('span'); icon.className = 'opt-icon'; icon.setAttribute('aria-hidden','true');
-      button.append(letter,text,icon); button.addEventListener('click',function () { choose(oi,false); });
+      button.textContent = option[0];
+      button.addEventListener('click',function () { choose(oi,false); });
       buttons.push(button); opts.appendChild(button);
     });
     function choose(oi,revealed) {
       explored.add(qi);
       document.getElementById('quiz-progress').textContent = explored.size + ' of 3 questions explored';
-      document.querySelectorAll('.quiz-mark').forEach(function (mark,i) { mark.classList.toggle('reviewed',explored.has(i)); });
       document.getElementById('quiz-close').hidden = explored.size !== QUIZ.length;
       buttons.forEach(function (button,bi) {
-        button.setAttribute('aria-pressed',String(bi === oi)); button.classList.remove('is-right','is-wrong');
-        button.removeAttribute('aria-describedby'); button.querySelector('.opt-icon').textContent = '';
+        button.setAttribute('aria-pressed',String(bi === oi)); button.classList.remove('correct','wrong');
+        button.removeAttribute('aria-describedby');
+        var oldTag = button.querySelector('.bq-tag'); if (oldTag) oldTag.remove();
       });
       var option = q.opts[oi];
-      buttons[oi].classList.add(option[1] ? 'is-right' : 'is-wrong');
-      buttons[oi].querySelector('.opt-icon').textContent = option[1] ? '✓' : '↺';
+      buttons[oi].classList.add(option[1] ? 'correct' : 'wrong');
+      var tag = document.createElement('span'); tag.className = 'bq-tag'; tag.textContent = option[1] ? 'Correct answer' : 'Not quite'; buttons[oi].appendChild(tag);
       buttons[oi].setAttribute('aria-describedby',feedback.id);
-      feedback.replaceChildren();
-      var panel = document.createElement('div'); panel.className = 'fb ' + (option[1] ? 'ok' : 'no');
-      var symbol = document.createElement('span'); symbol.className = 'fb-symbol'; symbol.setAttribute('aria-hidden','true'); symbol.textContent = option[1] ? '✓' : '↺';
-      var copy = document.createElement('div');
-      var label = document.createElement('strong'); label.className = 'fb-label'; label.textContent = revealed ? 'Answer revealed' : (option[1] ? 'Correct — here’s why.' : 'Not quite — consider this.');
+      feedback.replaceChildren(); feedback.hidden = false;
+      var label = document.createElement('strong'); label.textContent = revealed ? 'Answer revealed' : (option[1] ? 'Correct — here’s why.' : 'Consider this.');
       var text = document.createElement('p'); text.textContent = option[1] ? option[2].replace(/^(Right|Yes)\.\s*/,'') : option[2];
-      copy.append(label,text);
+      feedback.append(label,text);
+      actions.replaceChildren(); actions.hidden = !!option[1];
       if (!option[1]) {
-        var actions = document.createElement('div'); actions.className = 'feedback-actions';
         var instruction = document.createElement('span'); instruction.textContent = 'Choose another response above, or';
         var reveal = document.createElement('button'); reveal.type = 'button'; reveal.className = 'text-btn'; reveal.textContent = 'Show answer';
         reveal.addEventListener('click',function () { var correct = q.opts.findIndex(function (o) { return o[1]; }); choose(correct,true); buttons[correct].focus(); });
-        actions.append(instruction,reveal); copy.appendChild(actions);
+        actions.append(instruction,reveal);
       }
-      panel.append(symbol,copy); feedback.appendChild(panel);
     }
-    box.append(opts,feedback); quizEl.appendChild(box);
+    box.append(opts,feedback,actions); quizEl.appendChild(box);
   });
-
 
   /* ---------- Follicle field: explicit play, persistent stills, no delayed callbacks ---------- */
   var canvas = document.getElementById('field-canvas'), ctx = canvas.getContext('2d');
@@ -670,7 +786,7 @@ textarea::placeholder { color:var(--muted); opacity:1; }
   }
   function setStep(n) {
     stop(); step=n; elapsed=0; makeField();
-    stepButtons.forEach(function (button,i) { button.setAttribute('aria-pressed',String(i+1===n)); });
+    stepButtons.forEach(function (button,i) { button.setAttribute('aria-pressed',String(i+1===n)); button.classList.toggle('selected',i+1===n); });
     caption.textContent=CAP[n]; stageTitle.textContent=TITLES[n-1]; canvas.setAttribute('aria-label',DESCS[n-1]);
     timebar.hidden=n!==3; play.hidden=stills.checked; play.textContent='Play this stage';
     stateLabel.textContent=stills.checked?'Still images only':'Still image'; draw();
@@ -687,13 +803,8 @@ textarea::placeholder { color:var(--muted); opacity:1; }
   document.addEventListener('visibilitychange',function () {if(document.hidden && playing){stop('Paused');play.textContent='Continue this stage';}});
   if('IntersectionObserver' in window) new IntersectionObserver(function (entries) {if(!entries[0].isIntersecting && playing){stop('Paused');play.textContent='Continue this stage';}}).observe(canvas);
   window.addEventListener('resize',function () {size();draw();});
-  var theme=window.matchMedia('(prefers-color-scheme: dark)');if(theme.addEventListener)theme.addEventListener('change',draw);
   size();setStep(1);
-  document.getElementById('preview-theme').addEventListener('change',function () {
-    if(this.value==='system') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme',this.value);
-    hideTip(); draw();
-  });
+
 })();
 </script>
 
