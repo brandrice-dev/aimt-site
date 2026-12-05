@@ -75,6 +75,8 @@ button:disabled { cursor:default; }
 .proto strong { color:var(--text); font-weight:500; }
 .proto label { display:inline-flex; gap:8px; align-items:center; cursor:pointer; min-height:44px; }
 .proto input { accent-color:var(--accent); width:16px; height:16px; }
+.preview-controls { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; }
+.proto select { color:var(--text); background:var(--surface-2); border:1px solid var(--line-strong); border-radius:6px; font-size:.8rem; min-height:44px; padding:4px 8px; }
 .band { background:var(--band-bg-2); color:var(--band-fg); }
 .band .col-wide { padding-block:52px 32px; display:grid; gap:18px; }
 .eyebrow { font-family:var(--font-label); font-size:.68rem; font-weight:600; letter-spacing:.17em; text-transform:uppercase; color:var(--muted); margin:0; }
@@ -255,7 +257,7 @@ textarea::placeholder { color:var(--muted); opacity:1; }
 <div class="proto wrap">
   <div class="col-wide">
     <span><strong>Design preview</strong> · Module 1 of The GLP-1 Hair Shift</span>
-    <label for="show-ids"><input type="checkbox" id="show-ids"> Show element IDs</label>
+    <div class="preview-controls"><label for="preview-theme">Preview theme <select id="preview-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label for="show-ids"><input type="checkbox" id="show-ids"> Show element IDs</label></div>
   </div>
 </div>
 
@@ -311,7 +313,7 @@ textarea::placeholder { color:var(--muted); opacity:1; }
             <text class="center" x="140" y="159" text-anchor="middle">Its own schedule.</text>
             <text class="phase-number" x="251" y="160" text-anchor="middle">01</text>
             <text class="phase-number" x="26" y="132" text-anchor="middle">02</text>
-            <text class="phase-number" x="93" y="35" text-anchor="middle">03</text>
+            <text class="phase-number" x="102" y="80" text-anchor="middle">03</text>
           </svg>
           <dl class="cycle-key">
             <div><dt><span class="index">01</span><strong>Anagen</strong></dt><dd>Growing. Usually years on the scalp.</dd></div>
@@ -348,7 +350,7 @@ textarea::placeholder { color:var(--muted); opacity:1; }
         <button type="button" id="fs-2" aria-pressed="false"><small>Step 2</small>A big change in the body</button>
         <button type="button" id="fs-3" aria-pressed="false"><small>Step 3</small>Months later</button>
       </div>
-      <div class="field-stage"><p id="field-stage-title">01 · An ordinary day</p><p class="field-state" id="field-state" role="status">Still image</p></div>
+      <div class="field-stage"><div><p id="field-stage-title">01 · An ordinary day</p><p class="field-state" id="field-state" role="status">Still image</p></div><button type="button" class="btn btn-quiet" id="fs-play">Play this stage</button></div>
       <div class="field-canvas">
         <canvas id="field-canvas" role="img" aria-label="A field of about one hundred follicles, each shown as a dot cycling through growing, transition and resting phases on its own schedule."></canvas>
       </div>
@@ -365,7 +367,7 @@ textarea::placeholder { color:var(--muted); opacity:1; }
           <li><svg width="16" height="16" aria-hidden="true"><circle class="m" cx="8" cy="8" r="7"/></svg>Stopped together</li>
         </ul>
         <div class="field-actions">
-          <div class="row"><button type="button" class="btn btn-quiet" id="fs-play">Play this stage</button><button type="button" class="text-btn" id="fs-replay">Start again</button></div>
+          <button type="button" class="text-btn" id="fs-replay">Start again</button>
           <label class="motion-choice"><input type="checkbox" id="fs-stills"> Still images only</label>
         </div>
         <p class="field-note">Illustration. Not to scale. The time bar has no numbers on purpose: timing varies between people.</p>
@@ -687,6 +689,11 @@ textarea::placeholder { color:var(--muted); opacity:1; }
   window.addEventListener('resize',function () {size();draw();});
   var theme=window.matchMedia('(prefers-color-scheme: dark)');if(theme.addEventListener)theme.addEventListener('change',draw);
   size();setStep(1);
+  document.getElementById('preview-theme').addEventListener('change',function () {
+    if(this.value==='system') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme',this.value);
+    hideTip(); draw();
+  });
 })();
 </script>
 
