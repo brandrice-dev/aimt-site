@@ -2,6 +2,8 @@
 
 *This spec goes with `COMBINED_COURSE.md`. Each element below has a matching marker in the course, such as `[QUIZ 1 …]` or `[IMAGE 2-B …]`. Prepared December 2, 2026. Not AIMT_APPROVED.*
 
+**Current UI reference:** use [UI_AND_RELEASE_PLAN.md](UI_AND_RELEASE_PLAN.md) and the [refined Module 1 prototype](prototype/glp1-module-1-prototype.html) for visual hierarchy and interaction states. The authored question/answer/feedback content below is unchanged. Later-module interactions are still specifications, not implemented web pages.
+
 **How to read this:**
 - **Sections 1–3** cover the inventory, the rules and the reusable parts.
 - **Sections 4–8** take each module in order, with every question, answer and feedback line written out.
@@ -99,13 +101,14 @@
 ### Pause & reveal
 - A text box, then a **Show feedback** button, then the existing "Think it through" text appears.
 - The button works even if the box is empty. Don't force typing, but the box invites it.
-- Label: "Your answer (only you can see this)".
+- Label: "Your response" with an optional-response hint and accurate browser-storage wording. A shared browser is not private to one learner. Keep the response editable after feedback opens, and offer "Clear my draft".
 - Email fallback: the existing text as written. The feedback already sits below the prompt.
 
 ### Multiple choice with per-option feedback
 - Learner picks one option, then sees the feedback for **that** option.
 - After a wrong answer, they can try another, or tap "show the answer" to see the right option with its feedback. No attempt count is shown. (This is how the Module 1 prototype behaves.)
 - Order of options: fixed as written below. The correct answer is in a different position in each question.
+- Use one assessment frame, clearly labelled answer rows and a distinct feedback area. Separate the retry instruction from the "Show answer" action. Any progress indicator counts questions explored, not questions passed; it does not gate the course.
 
 ### Glossary tooltips
 Tap a dotted-underlined term to see a one-line definition. Terms, all already defined in the course:
@@ -134,6 +137,7 @@ Tap a dotted-underlined term to see a one-line definition. Terms, all already de
 
 ### INTERACTIVE 1-A · Follicle field
 - **Placement:** end of 1.3, after the lightning-and-thunder paragraph. It pulls 1.1–1.3 together.
+- **Playback:** the web preview opens as a still image. All three stages are directly selectable. Play/pause is explicit, a short playback stops automatically, and "Start again" resets the sequence. These playback seconds are not a biological time scale. A still-image choice and reduced-motion support retain the same stage captions and persistent snapshots on resize. The three-panel email fallback below remains available.
 - **What the learner sees:** a field of about 100 small dots, each a follicle. Each dot's shade shows its phase. Three steps, each a button:
   1. **"An ordinary day."** Dots change phase independently and slowly. Now and then one dot releases a hair: a tiny strand drifts off. Caption: "Every follicle keeps its own schedule, so a little shedding is always normal."
   2. **"A big change in the body."** A soft pulse crosses the field, like the fire-drill alarm. A handful of growing dots, roughly 5 of the 100, switch to the transition together. Caption: "A significant change can push some growing follicles to stop early, at the same time. It doesn't take many."
@@ -474,3 +478,4 @@ Doing 1 and 3 brings the course back to roughly 40–45 minutes with every must-
 | Keep IMAGE 2-A (dot arrays)? | **Yes, once the labels are ingested** | It's the clearest way to show "low absolute risk". It goes or stays with the label table |
 | Club-root detail in IMAGE 3-A | **Off** until Rick signs off | It's new learner-facing detail |
 | Save free-text answers? | **In the learner's browser only**, or not at all | Private learning content stays private |
+
