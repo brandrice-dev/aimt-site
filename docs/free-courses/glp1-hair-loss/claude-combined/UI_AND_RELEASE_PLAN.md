@@ -12,23 +12,36 @@ This pass refines the existing prototype. It does not rewrite the manuscript, ch
 
 The preview is public to someone with the link, unlisted and marked noindex. It is not a private or authenticated environment. A temporary, exact-host Pages Function serves only this prototype. Other hosts, including production, return 404. The surrounding `docs/` tree remains blocked. The preview contains fictional course material and no student records, capture form or analytics.
 
-## The visual approach
+## The governing course design
 
-Use the existing AIMT palette and font system: warm cream for the reading surface, charcoal for key section headers, taupe for emphasis, Outfit for learning text, Montserrat for small labels and restrained Playfair for editorial headings. These are the current design-system tokens and site patterns; the prototype supplies portable fallbacks when opened as a file.
+The free course inherits the **learner interface**, not a reinterpretation of the public marketing pages. The earlier custom header, oversized serif headings, quiz frame and dark-theme controls were rejected. Do not use them as a template.
 
-Give the explanation, learner action and feedback distinct positions. Use one clear container per activity, enough space to read comfortably, and fine rules instead of nesting similar cards inside one another. Keep reviewer identifiers available but hidden by default.
+The component reference is `headspa-mastery.html` at main commit `7a7faf747a0ad752b3e6add8acb1199b57ff5ae4`, together with `assets/css/aimt-design-system.css` and the **Course foundation consistency** and **AIMT Callout System** decisions in `docs/course-audit/00-global-decisions.md`. The actual private learner snapshot pinned in `scripts/_lib/private-course-snapshot.mjs` uses the same stylesheet. This reference is newer than `course-audit-build`; historical freeze notes and stale font descriptions do not override the shipped interface. Recheck the current approved source before implementing later modules.
+
+| Foundation | Reuse from the course |
+|---|---|
+| Lesson shell | `.lesson-nav`, `.lesson-wrap`: 56px sticky light navigation, warm ivory page, 680px total container including its padding; existing desktop and phone insets |
+| Module opener | `.mod-opener` / `.mo-*`: contained near-black card, 16px corners, Montserrat 700 uppercase title, Playfair italic tagline, divided module contents list |
+| Teaching hierarchy | `.sec-eyebrow`: SF Mono; `.sec-title`: Montserrat 600, maximum 34ch; `.body-text`: Outfit 300, .94rem/1.84, maximum 66ch |
+| Reference figure | `.diagram-wrap` / `.diagram-label` and `.info-card`; distinctive diagrams may have their own layout inside the shared foundation |
+| Teaching callout | `.key-point` / `.kp-*`, using the current AIMT orbital mark and neutral surface for ordinary instruction |
+| Ungraded multiple choice | `.break-quiz`, `.bq-options`, `.bq-opt`, `.bq-tag`, `.bq-feedback`; the Module 5 selected-answer pattern |
+| Written practice | `.script-build`, `.sb-label`, `.sb-input`, `.sb-btn`, with the existing `.practice-feedback` reveal and `.script-card` for a spoken example |
+| Module transition | `.lesson-complete` / `.lc-*` geometry, with honest next-module availability and no claim that the learner earned a credential |
+
+Keep Playfair in the course's established editorial/script roles; it is not the general heading font. Keep eyebrows in SF Mono. The lesson surface is fixed warm ivory; there is no course theme switcher. Use the approved semantic colors only for their actual meanings, and show that meaning in words. Keep ordinary prose open, reviewer identifiers hidden by default, and design-review tools at the end of the preview. Paid Cadence assessment, voice, authentication and certification controls are not part of this free-course implementation.
 
 ### Knowledge checks
 
-- One assessment frame; questions separated by spacing and a rule.
-- A clear question stem, followed by full-width response rows with real, readable letter labels.
+- Open question groups using the approved `.bq-*` component, separated by the course's spacing and hairlines; no bespoke dark-header quiz frame.
+- A clear question stem in the teaching-text hierarchy, followed by full-width `.bq-opt` buttons. Do not add a new answer-badge system.
 - Distinct hover, keyboard focus and selected states.
-- Correct/incorrect feedback uses words and symbols as well as restrained semantic color.
+- Only the selected answer gains `.correct` or `.wrong`, with the written `.bq-tag` state. Explanations use the existing charcoal `.bq-feedback` treatment. Meaning never depends on color alone.
 - “Choose another response” is an instruction; “Show answer” is a separate action.
 - A count of **questions explored**, never a passing score or credential claim. An incorrect response still counts as explored because its feedback was opened.
 - No gate, attempt penalty, celebratory animation or purchase-dependent progress.
 
-Keep the same question order and option-specific feedback from the authored specification. Later multiple-choice and choose-all activities should inherit this design while retaining their own selection behavior.
+Keep the same question order and option-specific feedback from the authored specification. Later multiple-choice and choose-all activities should inherit the approved course components while retaining their own selection behavior. The Module 5 behavior is the relevant precedent: choosing an incorrect response does not automatically reveal an unchosen correct option.
 
 ### Practice and reflection
 
@@ -42,7 +55,7 @@ The follicle field has three directly selectable stages, explicit play/pause con
 
 The cycle diagram separates the visual loop from readable labels. Exogen remains an overlapping release process, not a fourth fixed step. Phone layouts stack the visual and labels instead of shrinking them or requiring horizontal scrolling.
 
-Renée's timeline uses the same information at every screen size: a horizontal sequence where space permits and a vertical sequence on phones.
+Renée's timeline uses a vertical sequence within the course's established reading width, with the same information at every screen size.
 
 ### Applying this to the remaining modules
 
@@ -95,7 +108,7 @@ Use the course's actual contact records for registration counts. If the launch i
 
 ## Build and release sequence
 
-1. **Review the interaction direction in Module 1.** Use this preview as the reusable component reference. Preserve the course's useful human voice.
+1. **Review the course-aligned Module 1 implementation.** The current approved learner components above govern later work; the prototype demonstrates their application to this free course. Preserve the course's useful human voice.
 2. **Build the complete classroom.** Implement the selected four-module manuscript, remaining quizzes/interactions, module navigation, honest progress/resume behavior, completion page and final Client Conversation Guide. Check that every promised resource exists.
 3. **Connect capture, return and discovery.** Complete the endpoint/database/admin/privacy work above, the real return email, and the free-tools/catalog entries. The final education CTA must reflect the availability of Hair Loss & Scalp Certification at release.
 4. **Prepare the public route.** Add the completed root page and the exact `/glp1-hair-shift`, `/glp1-hair-shift.html` and `/glp1-hair-shift/` allowlist entries. Keep the rest of `docs/` and paid assets protected. The inspected routes file has 91 combined rules; these three would make 94, subject to rechecking concurrent changes. Add the canonical URL and sitemap entry for the released course. Remove the temporary design-preview handler when its purpose is finished.
