@@ -5,9 +5,9 @@
 
 ## Latest interaction design
 
-The Module 1 prototype now has a refined AIMT quiz layout, clearer answer/feedback states, an editable practice response with draft clearing, a responsive cycle figure and a controllable follicle demonstration. Its quiz questions and teaching feedback are unchanged.
+The Module 1 prototype now reuses the actual AIMT learner-course primitives: the lesson navigation and reading width, contained module opener, Montserrat/SF Mono/Outfit teaching hierarchy, approved multiple-choice buttons and feedback, script practice and neutral callouts. Its quiz questions and teaching feedback are unchanged. The earlier custom header, quiz frame and theme switcher are superseded.
 
-[**Open the working design preview**](https://docs-glp1-course-authoring.aimt-site.pages.dev/glp1-design-preview). It is public by link, unlisted and noindex, and works only on the authoring branch. It contains Module 1 only. The preview theme selector lets reviewers compare light and dark; element IDs are hidden by default.
+[**Open the working design preview**](https://docs-glp1-course-authoring.aimt-site.pages.dev/glp1-design-preview). It is public by link, unlisted and noindex, and works only on the authoring branch. It contains Module 1 only, on the same warm ivory lesson surface as AIMT's course. Element IDs are hidden by default and available in the review tools at the end.
 
 [**UI_AND_RELEASE_PLAN.md**](UI_AND_RELEASE_PLAN.md) records the reusable interaction direction, recommended permanent `/glp1-hair-shift` course location, discovery through Free Tools and Courses, and the concrete build/capture/release sequence. Delivery and verification receipts are in [PR #177](https://github.com/brandrice-dev/aimt-site/pull/177).
 
@@ -20,7 +20,7 @@ The Module 1 prototype now has a refined AIMT quiz layout, clearer answer/feedba
 | [COMBINED_COURSE.md](COMBINED_COURSE.md) | The full combined course: four modules, practice, the full consultation, the Final check, the Client Conversation Guide and sources S1–S34. Markers such as `[QUIZ 1 …]` and `[IMAGE 2-B …]` show where each element goes |
 | [COMBINED_REVIEWER_NOTES.md](COMBINED_REVIEWER_NOTES.md) | Where each section came from (GPT or Claude), length and trims, evidence status with register and packet claim IDs, and open questions. **Section 0** lists what changed after reading GPT's synthesis, and what was kept against GPT's choices and why |
 | [COURSE_ELEMENTS.md](COURSE_ELEMENTS.md) | Spec for every quiz, interactive and image: full questions, per-option feedback, alt text, photo briefs, accessibility and privacy rules, email fallbacks, time impact and owner decisions |
-| [prototype/glp1-module-1-prototype.html](prototype/glp1-module-1-prototype.html) | The refined Module 1 design prototype: follicle field, cycle diagram, Renée's timeline, glossary, practice reveal and Quiz 1. Opens as a single HTML file or through the temporary, exact-host preview Function. It is not the production classroom; `_routes.json` remains unchanged |
+| [prototype/glp1-module-1-prototype.html](prototype/glp1-module-1-prototype.html) | The course-aligned Module 1 prototype: follicle field, cycle diagram, Renée's timeline, glossary, practice reveal and Quiz 1. The hosted preview loads AIMT's shared token stylesheet and uses the temporary, exact-host preview Function. It is not the production classroom; `_routes.json` remains unchanged |
 | [UI_AND_RELEASE_PLAN.md](UI_AND_RELEASE_PLAN.md) | Interaction design reference and course placement/integration plan |
 
 **Earlier Claude work, kept for provenance**, under [`../source-materials/`](../source-materials/):
