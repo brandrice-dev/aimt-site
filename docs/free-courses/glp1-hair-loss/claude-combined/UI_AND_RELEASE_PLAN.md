@@ -49,9 +49,9 @@ Keep the prompt, optional response and educator feedback in a clear sequence. Th
 
 Feedback can be opened without typing. These reflections support thinking; they are not an AI grading or certification system.
 
-### Demonstrations and figures
+### Figures
 
-The follicle field has three directly selectable stages, explicit play/pause controls and a still-image option. Animation never starts merely because the learner scrolls to it. Playback ends after a short demonstration; its running time is not a biological time scale. Reduced-motion preference opens the still version. State descriptions change with the image, and still frames survive resizing.
+The follicle-field animation has been removed after design review. Its canvas, playback controls, legend and still-image version are not part of the course. Keep the explanation moving directly from the lightning-and-thunder analogy into Renée’s timeline. The cycle diagram, timeline, written practice and knowledge check provide the learning sequence; do not rebuild the removed demo from an older specification.
 
 The cycle diagram separates the visual loop from readable labels. Exogen remains an overlapping release process, not a fourth fixed step. Phone layouts stack the visual and labels instead of shrinking them or requiring horizontal scrolling.
 
