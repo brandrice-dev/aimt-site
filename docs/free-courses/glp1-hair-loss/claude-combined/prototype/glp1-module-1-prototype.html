@@ -236,7 +236,7 @@ hr.divider { border: none; border-top: 0.5px solid var(--border); margin: 2.85re
 :root {
   color-scheme: light;
   --ph-a: #4d403a; --ph-c: #a3968d; --ph-t: #4d403a;
-  --hair: #5A4B3F; --mark: #4d403a;
+  --mark: #4d403a;
 }
 html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
 /* Existing course navigation inset; preserve its usable height on a notched display. */
@@ -283,28 +283,7 @@ figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(-
 .cycle-release { display: flex; align-items: baseline; gap: .75rem; margin-top: 1.25rem; padding-top: 1rem; border-top: .5px solid var(--border2); font-size: .82rem; line-height: 1.65; font-weight: 300; }
 .cycle-release strong { font-weight: 500; }
 .cycle-release .dash { flex: none; width: 24px; border-top: 2px dashed var(--mark); align-self: center; }
-.field-controls { margin: 1.25rem 0; }
-.field-controls .practice-choice { flex: 1 1 140px; line-height: 1.5; }
-.field-controls small { display: block; font-family: var(--aimt-font-mono); font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 3px; }
-.field-visual { background: var(--surface); border-radius: var(--aimt-radius-md); overflow: hidden; margin: 1rem 0; }
-.field-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: 1rem 1.1rem 0; }
-.field-stage-title { font-size: .78rem; font-weight: 500; line-height: 1.5; }
-.field-state { font-size: .72rem; line-height: 1.5; color: var(--accent2); }
-.field-stage .sb-btn { margin-top: 0; }
-.field-canvas canvas { display: block; width: 100%; height: 260px; }
-.field-caption { font-size: .875rem; font-weight: 300; line-height: 1.7; }
-.timebar { margin: 1rem 0; }
-.timebar .track { height: 3px; border-radius: 2px; background: var(--stone); overflow: hidden; }
-.timebar .fill { height: 100%; width: 0; background: var(--accent2); }
-.timebar .ends { display: flex; justify-content: space-between; margin-top: .4rem; font-family: var(--aimt-font-mono); font-size: .55rem; color: var(--accent2); }
-.legend { display: flex; flex-wrap: wrap; list-style: none; gap: .5rem 1rem; border-top: .5px solid var(--border2); padding-top: 1rem; margin-top: 1rem; font-size: .72rem; font-weight: 300; line-height: 1.5; color: var(--accent2); }
-.legend li { display: inline-flex; align-items: center; gap: 6px; }
-.legend svg { flex: none; }
-.legend .a { fill: var(--ph-a); }.legend .c { fill: var(--ph-c); }.legend .t { fill: none; stroke: var(--ph-t); stroke-width: 1.6; }.legend .m { fill: none; stroke: var(--mark); stroke-width: 1.6; }
-.field-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: .5rem; }
-.motion-choice { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; font-size: .75rem; cursor: pointer; }
-.motion-choice input, .review-tools input { accent-color: var(--accent2); width: 16px; height: 16px; }
-.field-note { font-size: .72rem; line-height: 1.6; color: var(--accent2); }
+.review-tools input { accent-color: var(--accent2); width: 16px; height: 16px; }
 .text-btn { font-family: var(--aimt-font-mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; border: none; background: transparent; color: var(--accent2); cursor: pointer; min-height: 44px; padding: .4rem 0; }
 .text-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tl { position: relative; list-style: none; display: flex; flex-direction: column; gap: 1rem; padding-left: 1.5rem; }
@@ -347,9 +326,6 @@ figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(-
   .cycle { max-width: 260px; margin: auto; }
   .cycle-key { grid-template-columns: 1fr; gap: .75rem; }
   .cycle-key > div { grid-template-columns: 24px 1fr; gap: 2px 8px; }
-  .field-controls .practice-choice { flex-basis: 100%; text-align: left; }
-  .field-controls small { display: inline; margin: 0 .5rem 0 0; }
-  .field-canvas canvas { height: 240px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
@@ -373,7 +349,7 @@ figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(-
       <p class="mo-section-label">In this module</p>
       <ul class="mo-list">
         <li><a href="#hair-cycle">The hair cycle</a></li>
-        <li><a href="#field">See the timing</a></li>
+        <li><a href="#renee-timeline">Renée’s timeline</a></li>
         <li><a href="#practice-1">Put it into practice</a></li>
         <li><a href="#knowledge-check">Check your understanding</a></li>
       </ul>
@@ -448,47 +424,13 @@ figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(-
     <aside class="key-point"><span class="kp-icon" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.75" opacity="0.6"/><circle cx="22" cy="22" r="13.5" stroke="currentColor" stroke-width="0.5" opacity="0.3"/><circle cx="22" cy="22" r="7" stroke="currentColor" stroke-width="0.5" opacity="0.2"/><circle cx="22" cy="22" r="2" fill="currentColor"/><circle cx="22" cy="2" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="36.1" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="42" cy="22" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="36.1" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="22" cy="42" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="7.9" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="2" cy="22" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="7.9" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/></svg></span><div class="kp-body"><p class="kp-eyebrow">Think of it like this</p><p class="kp-text">Think of lightning and thunder. The flash comes first, and the sound reaches you later. Here, the gap can be months. The comparison helps you remember the delay. It doesn’t tell you what caused the original change.</p></div></aside>
   </div>
 
-  <div class="diagram-wrap">
-    <div class="diagram-head"><p class="diagram-label">Try it · The follicle field</p><span class="el-tag">Interactive 1-A</span></div>
-    <section class="info-card" id="field" aria-labelledby="field-title">
-      <p class="sec-eyebrow">See the timing</p><h2 class="sec-title" id="field-title">A change now. Shedding later.</h2><p class="body-text">Explore three moments in the same field of follicles. Select a stage, then play it or study the still image.</p>
-      <div class="field-controls practice-choice-row" role="group" aria-label="Follicle field steps">
-        <button type="button" class="practice-choice" id="fs-1" aria-pressed="true"><small>Step 1</small> An ordinary day</button>
-        <button type="button" class="practice-choice" id="fs-2" aria-pressed="false"><small>Step 2</small> A big change in the body</button>
-        <button type="button" class="practice-choice" id="fs-3" aria-pressed="false"><small>Step 3</small> Months later</button>
-      </div>
-      <div class="field-visual"><div class="field-stage"><div><p class="field-stage-title" id="field-stage-title">01 · An ordinary day</p><p class="field-state" id="field-state" role="status">Still image</p></div><button type="button" class="sb-btn" id="fs-play">Play this stage</button></div>
-      <div class="field-canvas">
-        <canvas id="field-canvas" role="img" aria-label="A field of about one hundred follicles, each shown as a dot cycling through growing, transition and resting phases on its own schedule."></canvas>
-      </div>
-      </div>
-      <div class="field-foot">
-        <p class="field-caption" id="field-caption" aria-live="polite">Every follicle keeps its own schedule, so a little shedding is always normal. Watch for the occasional hair being released.</p>
-        <div class="timebar" id="timebar" hidden>
-          <div class="track"><div class="fill" id="timefill"></div></div>
-          <div class="ends"><span>The change</span><span>Later</span></div>
-        </div>
-        <ul class="legend" aria-label="Legend">
-          <li><svg width="14" height="14" aria-hidden="true"><circle class="a" cx="7" cy="7" r="5"/></svg>Growing (anagen)</li>
-          <li><svg width="14" height="14" aria-hidden="true"><circle class="c" cx="7" cy="7" r="3"/><circle class="t" cx="7" cy="7" r="5.5"/></svg>Transition (catagen)</li>
-          <li><svg width="14" height="14" aria-hidden="true"><circle class="t" cx="7" cy="7" r="5"/></svg>Resting (telogen)</li>
-          <li><svg width="16" height="16" aria-hidden="true"><circle class="m" cx="8" cy="8" r="7"/></svg>Stopped together</li>
-        </ul>
-        <div class="field-actions">
-          <button type="button" class="text-btn" id="fs-replay">Start again</button>
-          <label class="motion-choice"><input type="checkbox" id="fs-stills"> Still images only</label>
-        </div>
-        <p class="field-note">Illustration. Not to scale. The time bar has no numbers on purpose: timing varies between people.</p>
-      </div>
-    </section>
-  </div>
 
   <div>
     <p class="body-text">For Renée, the start of her medication, her weight change and her recent shedding all belong on the same timeline. That gives you a reason to look at how they relate.</p>
 
     <div class="diagram-wrap">
       <div class="diagram-head"><p class="diagram-label">Renée’s timeline</p><span class="el-tag">Image 1-B</span></div>
-      <figure class="info-card">
+      <figure class="info-card" id="renee-timeline">
         <ol class="tl" aria-label="Renée’s timeline">
           <li class="axis" aria-hidden="true"></li>
           <li class="pt start"><span class="when">About four months ago</span><span class="what">Started a weekly medication</span></li>
@@ -701,111 +643,6 @@ figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(-
     }
     box.append(opts,feedback,actions); quizEl.appendChild(box);
   });
-
-  /* ---------- Follicle field: explicit play, persistent stills, no delayed callbacks ---------- */
-  var canvas = document.getElementById('field-canvas'), ctx = canvas.getContext('2d');
-  var caption = document.getElementById('field-caption'), timebar = document.getElementById('timebar'), timefill = document.getElementById('timefill');
-  var stepButtons = [1,2,3].map(function (n) { return document.getElementById('fs-' + n); });
-  var play = document.getElementById('fs-play'), replay = document.getElementById('fs-replay'), stills = document.getElementById('fs-stills');
-  var stageTitle = document.getElementById('field-stage-title'), stateLabel = document.getElementById('field-state');
-  var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  stills.checked = motionQuery.matches;
-  var CAP = {
-    1: 'Every follicle keeps its own schedule, so a little shedding is always normal. Watch for the occasional hair being released.',
-    2: 'A significant change can push some growing follicles to stop early, at the same time. It doesn’t take many: the ringed follicles have stopped growing, but their hairs haven’t fallen out yet.',
-    3: 'Later, the follicles that stopped together reach release at about the same time. That’s the extra shedding a client notices, the thunder after the lightning.'
-  };
-  var TITLES = ['01 · An ordinary day','02 · A big change in the body','03 · Months later'];
-  var DESCS = [
-    'Illustrative field of follicles in mixed growing, transition and resting phases. A small number of strands are released independently.',
-    'The same illustrative field. A small group of ringed follicles stops growing together. Their hairs are still held in place.',
-    'The same illustrative field later. The ringed group releases several hairs after a delay. No exact elapsed time or medication risk is represented.'
-  ];
-  var COLS=12, ROWS=8, N=COLS*ROWS, seed=7, follicles=[], selected=[], step=1, elapsed=0, playing=false, frameId=null, lastTime=null, W=0, H=0;
-  function rnd() { seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
-  function makeField() {
-    seed=7; follicles=[]; selected=[];
-    for (var i=0;i<N;i++) {
-      var r=rnd();
-      follicles.push({ x:(i%COLS+.5+(rnd()-.5)*.45)/COLS, y:.16+.75*(Math.floor(i/COLS)+.5+(rnd()-.5)*.35)/ROWS, phase:r<.86?'A':r<.88?'C':'T', length:.3+rnd()*.3, bend:(rnd()-.5)*.15, seed:rnd() });
-    }
-    var growing=follicles.map(function (f,i) { return f.phase==='A'?i:-1; }).filter(function (i) { return i>=0; });
-    while(selected.length<6 && growing.length) selected.push(growing.splice(Math.floor(rnd()*growing.length),1)[0]);
-  }
-  function colors() {
-    var cs=getComputedStyle(document.documentElement), c={};
-    ['a','c','t'].forEach(function (k) { c[k]=cs.getPropertyValue('--ph-'+k).trim(); });
-    c.hair=cs.getPropertyValue('--hair').trim(); c.mark=cs.getPropertyValue('--mark').trim(); return c;
-  }
-  function size() {
-    var rect=canvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
-    W=rect.width; H=rect.height; canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-  function strand(x,y,length,bend,color,alpha,rotation) {
-    ctx.save(); ctx.translate(x,y); ctx.rotate(rotation||0); ctx.strokeStyle=color; ctx.lineWidth=1.4; ctx.globalAlpha=alpha;
-    ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(bend,-length*.6,bend*1.6,-length); ctx.stroke(); ctx.restore();
-  }
-  function draw() {
-    var c=colors(), cell=Math.min(W/COLS,H/ROWS), radius=Math.max(2.5,cell*.13);
-    var endFrame=!playing && elapsed===0;
-    var progress=endFrame?1:Math.min(1,elapsed/(step===2?2.1:4));
-    ctx.clearRect(0,0,W,H); ctx.lineCap='round';
-    follicles.forEach(function (f,i) {
-      var marked=step>1 && selected.indexOf(i)>=0;
-      var stopped=marked && (step===3 || progress>=f.x);
-      var released=step===3 && marked && progress>=1;
-      var x=f.x*W,y=f.y*H,phase=stopped?(step===3?'T':'C'):f.phase;
-      if(!released) strand(x,y-radius,cell*f.length,cell*f.bend,c.hair,.85,0);
-      ctx.strokeStyle=phase==='A'?c.a:c.t; ctx.fillStyle=c.a; ctx.lineWidth=1.6; ctx.globalAlpha=1;
-      ctx.beginPath(); ctx.arc(x,y,radius,0,Math.PI*2);
-      if(phase==='A') ctx.fill(); else ctx.stroke();
-      if(phase==='C') { ctx.fillStyle=c.c; ctx.beginPath(); ctx.arc(x,y,radius*.5,0,Math.PI*2); ctx.fill(); }
-      if(stopped) { ctx.strokeStyle=c.mark; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(x,y,radius+5,0,Math.PI*2); ctx.stroke(); }
-      if(released) {
-        var drift=endFrame?1:Math.min(1,(elapsed-4)/1.2);
-        strand(x+cell*.28*drift,y-cell*.6+cell*.55*drift,cell*.5,cell*.05,c.mark,.95,.55+drift*.55);
-      } else if(step===1 && f.phase==='T' && f.seed>.7) {
-        var flow=endFrame?.7:((elapsed*.22+f.seed)%1);
-        strand(x+cell*.32*flow,y-cell*.65+cell*.8*flow,cell*.42,cell*.05,c.hair,.8,flow*.9);
-      }
-    });
-    if(step===2 && playing && progress<1) {
-      ctx.strokeStyle=c.mark; ctx.globalAlpha=.3; ctx.lineWidth=1; ctx.beginPath();ctx.moveTo(progress*W,12);ctx.lineTo(progress*W,H-12);ctx.stroke();ctx.globalAlpha=1;
-    }
-    timefill.style.width=(step===3?progress*100:0)+'%';
-  }
-  function stop(status) {
-    playing=false; if(frameId!==null) cancelAnimationFrame(frameId); frameId=null; lastTime=null;
-    play.textContent=elapsed>0?'Replay this stage':'Play this stage';
-    stateLabel.textContent=status||(stills.checked?'Still images only':'Still image');
-  }
-  function frame(ts) {
-    if(!playing)return;
-    elapsed+=lastTime===null?0:Math.min((ts-lastTime)/1000,.1);lastTime=ts;
-    draw();
-    if(elapsed>=6) { stop('Stage complete'); draw(); return; }
-    frameId=requestAnimationFrame(frame);
-  }
-  function setStep(n) {
-    stop(); step=n; elapsed=0; makeField();
-    stepButtons.forEach(function (button,i) { button.setAttribute('aria-pressed',String(i+1===n)); button.classList.toggle('selected',i+1===n); });
-    caption.textContent=CAP[n]; stageTitle.textContent=TITLES[n-1]; canvas.setAttribute('aria-label',DESCS[n-1]);
-    timebar.hidden=n!==3; play.hidden=stills.checked; play.textContent='Play this stage';
-    stateLabel.textContent=stills.checked?'Still images only':'Still image'; draw();
-  }
-  stepButtons.forEach(function (button,i) { button.addEventListener('click',function () {setStep(i+1);}); });
-  play.addEventListener('click',function () {
-    if(playing) {stop('Paused');play.textContent='Continue this stage';return;}
-    if(elapsed>=6 || play.textContent!=='Continue this stage') elapsed=0;
-    playing=true;lastTime=null;play.textContent='Pause animation';stateLabel.textContent='Playing';draw();frameId=requestAnimationFrame(frame);
-  });
-  replay.addEventListener('click',function () {setStep(1);stepButtons[0].focus();});
-  stills.addEventListener('change',function () {setStep(step);});
-  if(motionQuery.addEventListener) motionQuery.addEventListener('change',function () {stills.checked=motionQuery.matches;setStep(step);});
-  document.addEventListener('visibilitychange',function () {if(document.hidden && playing){stop('Paused');play.textContent='Continue this stage';}});
-  if('IntersectionObserver' in window) new IntersectionObserver(function (entries) {if(!entries[0].isIntersecting && playing){stop('Paused');play.textContent='Continue this stage';}}).observe(canvas);
-  window.addEventListener('resize',function () {size();draw();});
-  size();setStep(1);
 
 })();
 </script>
