@@ -339,7 +339,7 @@ figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(-
 .review-tools { border-top: .5px solid var(--border2); margin-top: 1.5rem; padding-top: 1rem; font-size: .75rem; color: var(--accent2); }
 .review-tools summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .review-tools label { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
-#tip { position: absolute; z-index: 150; max-width: min(320px,calc(100vw - 32px)); background: var(--hero-bg); color: rgba(255,255,255,.88); font-size: .85rem; font-weight: 300; line-height: 1.7; padding: 1rem 1.1rem; border-radius: var(--aimt-radius-sm); }
+#tip { position: absolute; z-index: 150; pointer-events: none; max-width: min(320px,calc(100vw - 32px)); background: var(--hero-bg); color: rgba(255,255,255,.88); font-size: .85rem; font-weight: 300; line-height: 1.7; padding: 1rem 1.1rem; border-radius: var(--aimt-radius-sm); }
 #tip b { display: block; font-family: var(--aimt-font-mono); font-weight: 400; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #cdc8bc; margin-bottom: 5px; }
 @media (max-width: 600px) {
   .ln-dash { display: none; }
@@ -453,9 +453,9 @@ figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(-
     <section class="info-card" id="field" aria-labelledby="field-title">
       <p class="sec-eyebrow">See the timing</p><h2 class="sec-title" id="field-title">A change now. Shedding later.</h2><p class="body-text">Explore three moments in the same field of follicles. Select a stage, then play it or study the still image.</p>
       <div class="field-controls practice-choice-row" role="group" aria-label="Follicle field steps">
-        <button type="button" class="practice-choice" id="fs-1" aria-pressed="true"><small>Step 1</small>An ordinary day</button>
-        <button type="button" class="practice-choice" id="fs-2" aria-pressed="false"><small>Step 2</small>A big change in the body</button>
-        <button type="button" class="practice-choice" id="fs-3" aria-pressed="false"><small>Step 3</small>Months later</button>
+        <button type="button" class="practice-choice" id="fs-1" aria-pressed="true"><small>Step 1</small> An ordinary day</button>
+        <button type="button" class="practice-choice" id="fs-2" aria-pressed="false"><small>Step 2</small> A big change in the body</button>
+        <button type="button" class="practice-choice" id="fs-3" aria-pressed="false"><small>Step 3</small> Months later</button>
       </div>
       <div class="field-visual"><div class="field-stage"><div><p class="field-stage-title" id="field-stage-title">01 · An ordinary day</p><p class="field-state" id="field-state" role="status">Still image</p></div><button type="button" class="sb-btn" id="fs-play">Play this stage</button></div>
       <div class="field-canvas">
