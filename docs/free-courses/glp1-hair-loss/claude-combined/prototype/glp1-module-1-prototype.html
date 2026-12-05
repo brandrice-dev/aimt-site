@@ -235,8 +235,6 @@ hr.divider { border: none; border-top: 0.5px solid var(--border); margin: 2.85re
 /* GLP-1-only layout: inherits the learner primitives above. No alternate theme. */
 :root {
   color-scheme: light;
-  --ph-a: #4d403a; --ph-c: #a3968d; --ph-t: #4d403a;
-  --mark: #4d403a;
 }
 html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
 /* Existing course navigation inset; preserve its usable height on a notched display. */
@@ -265,24 +263,8 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 .show-ids .el-tag { display: inline; }
 figure.info-card { margin-top: 0; }
 figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(--accent2); margin-top: 1rem; }
-.cycle-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: center; gap: 1.25rem; }
-.cycle { display: block; width: 100%; height: auto; }
-.cycle .a { stroke: var(--ph-a); }
-.cycle .c { stroke: var(--ph-c); stroke-dasharray: 2 7; }
-.cycle .t { stroke: var(--ph-t); }
-.cycle .x { stroke: var(--mark); stroke-dasharray: 6 6; }
-.cycle .arrow { fill: var(--ph-a); }
-.cycle .center { fill: var(--text); font: 400 16px var(--aimt-font-sans); }
-.cycle .phase-number { fill: var(--accent2); font: 400 11px var(--aimt-font-mono); }
-.cycle-key { display: grid; gap: 1rem; }
-.cycle-key > div { display: grid; grid-template-columns: 22px 1fr; gap: .3rem .5rem; }
-.cycle-key dt { display: contents; }
-.cycle-key .index { font: 400 .6rem/1.8 var(--aimt-font-mono); color: var(--accent2); }
-.cycle-key strong { font-size: .82rem; font-weight: 500; }
-.cycle-key dd { grid-column: 2; font-size: .78rem; font-weight: 300; line-height: 1.6; color: var(--accent2); }
-.cycle-release { display: flex; align-items: baseline; gap: .75rem; margin-top: 1.25rem; padding-top: 1rem; border-top: .5px solid var(--border2); font-size: .82rem; line-height: 1.65; font-weight: 300; }
-.cycle-release strong { font-weight: 500; }
-.cycle-release .dash { flex: none; width: 24px; border-top: 2px dashed var(--mark); align-self: center; }
+.cycle-image { display: block; width: 100%; height: auto; border-radius: var(--aimt-radius-media); }
+.cycle-full-size { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; }
 .review-tools input { accent-color: var(--accent2); width: 16px; height: 16px; }
 .text-btn { font-family: var(--aimt-font-mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; border: none; background: transparent; color: var(--accent2); cursor: pointer; min-height: 44px; padding: .4rem 0; }
 .text-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -322,10 +304,6 @@ figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(-
 #tip b { display: block; font-family: var(--aimt-font-mono); font-weight: 400; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #cdc8bc; margin-bottom: 5px; }
 @media (max-width: 600px) {
   .ln-dash { display: none; }
-  .cycle-layout { grid-template-columns: 1fr; gap: 1rem; }
-  .cycle { max-width: 260px; margin: auto; }
-  .cycle-key { grid-template-columns: 1fr; gap: .75rem; }
-  .cycle-key > div { grid-template-columns: 24px 1fr; gap: 2px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
@@ -378,30 +356,10 @@ figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(-
 
     <div class="diagram-wrap">
       <div class="diagram-head"><p class="diagram-label">The hair cycle</p><span class="el-tag">Image 1-A</span></div>
-      <figure class="info-card" id="hair-cycle">
-        <div class="cycle-layout">
-          <svg class="cycle" viewBox="0 0 280 280" role="img" aria-labelledby="cyc-t cyc-d">
-            <title id="cyc-t">The hair cycle</title>
-            <desc id="cyc-d">Growing, anagen, leads to transition, catagen, then resting, telogen, and back to growing. The dashed outer arc represents exogen, the release of an old hair, which can overlap the resting and growing phases.</desc>
-            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
-            <path class="a" d="M158 48 A94 94 0 1 1 53 176" fill="none" stroke-width="9" stroke-linecap="round" marker-end="url(#ah)"/>
-            <path class="c" d="M48 158 A94 94 0 0 1 62 88" fill="none" stroke-width="9" stroke-linecap="round" marker-end="url(#ah)"/>
-            <path class="t" d="M73 74 A94 94 0 0 1 132 46" fill="none" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
-            <path class="x" d="M71 43 A119 119 0 0 1 218 50" fill="none" stroke-width="2.5" stroke-linecap="round"/>
-            <text class="center" x="140" y="135" text-anchor="middle">One follicle.</text>
-            <text class="center" x="140" y="159" text-anchor="middle">Its own schedule.</text>
-            <text class="phase-number" x="251" y="160" text-anchor="middle">01</text>
-            <text class="phase-number" x="26" y="132" text-anchor="middle">02</text>
-            <text class="phase-number" x="102" y="80" text-anchor="middle">03</text>
-          </svg>
-          <dl class="cycle-key">
-            <div><dt><span class="index">01</span><strong>Anagen</strong></dt><dd>Growing. Usually years on the scalp.</dd></div>
-            <div><dt><span class="index">02</span><strong>Catagen</strong></dt><dd>Transition. Growth stops.</dd></div>
-            <div><dt><span class="index">03</span><strong>Telogen</strong></dt><dd>Resting. The old hair may still be held.</dd></div>
-          </dl>
-        </div>
-        <p class="cycle-release"><span class="dash" aria-hidden="true"></span><span><strong>Exogen · release.</strong> The outer arc shows how release can overlap with new growth.</span></p>
-        <figcaption>Each follicle moves through this cycle on its own schedule. Phase lengths aren’t drawn to scale.</figcaption>
+      <figure class="cycle-figure" id="hair-cycle">
+        <img class="cycle-image" src="/assets/images/education/glp1-hair-life-cycle.jpg" width="840" height="621" loading="lazy" decoding="async" alt="Illustrated scalp cross-sections showing anagen (growth, 2–6 years), catagen (transition, 1–2 weeks), telogen (resting, 3–4 months) and exogen (shedding).">
+        <figcaption>Each follicle follows its own schedule. The phase lengths shown are approximate. Exogen is release and can overlap with new growth.</figcaption>
+        <a class="text-btn cycle-full-size" href="/assets/images/education/glp1-hair-life-cycle.jpg" target="_blank" rel="noopener" aria-label="View the hair life-cycle illustration at full size (opens in a new tab)">View full-size image <span aria-hidden="true">↗</span></a>
       </figure>
     </div>
 

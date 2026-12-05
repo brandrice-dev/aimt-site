@@ -23,7 +23,7 @@ The component reference is `headspa-mastery.html` at main commit `7a7faf747a0ad7
 | Lesson shell | `.lesson-nav`, `.lesson-wrap`: 56px sticky light navigation, warm ivory page, 680px total container including its padding; existing desktop and phone insets |
 | Module opener | `.mod-opener` / `.mo-*`: contained near-black card, 16px corners, Montserrat 700 uppercase title, Playfair italic tagline, divided module contents list |
 | Teaching hierarchy | `.sec-eyebrow`: SF Mono; `.sec-title`: Montserrat 600, maximum 34ch; `.body-text`: Outfit 300, .94rem/1.84, maximum 66ch |
-| Reference figure | `.diagram-wrap` / `.diagram-label` and `.info-card`; distinctive diagrams may have their own layout inside the shared foundation |
+| Reference figure | `.diagram-wrap` / `.diagram-label`; `.info-card` for reference panels. The supplied hair-cycle illustration uses the full figure width and the shared media radius. |
 | Teaching callout | `.key-point` / `.kp-*`, using the current AIMT orbital mark and neutral surface for ordinary instruction |
 | Ungraded multiple choice | `.break-quiz`, `.bq-options`, `.bq-opt`, `.bq-tag`, `.bq-feedback`; the Module 5 selected-answer pattern |
 | Written practice | `.script-build`, `.sb-label`, `.sb-input`, `.sb-btn`, with the existing `.practice-feedback` reveal and `.script-card` for a spoken example |
@@ -53,7 +53,7 @@ Feedback can be opened without typing. These reflections support thinking; they 
 
 The follicle-field animation has been removed after design review. Its canvas, playback controls, legend and still-image version are not part of the course. Keep the explanation moving directly from the lightning-and-thunder analogy into Renée’s timeline. The cycle diagram, timeline, written practice and knowledge check provide the learning sequence; do not rebuild the removed demo from an older specification.
 
-The cycle diagram separates the visual loop from readable labels. Exogen remains an overlapping release process, not a fourth fixed step. Phone layouts stack the visual and labels instead of shrinking them or requiring horizontal scrolling.
+The hair-cycle figure uses the owner-supplied `FOLLICLE-03 Hair Life Cycle.jpg` unchanged at `/assets/images/education/glp1-hair-life-cycle.jpg`. Show the complete image at the available figure width, preserve its aspect ratio and provide a full-size link for phone readers. Descriptive alt text includes the printed phase labels and ranges. The caption keeps the ranges approximate and explains that exogen can overlap with new growth. The former SVG loop, separate phase key and outer-arc caption are superseded.
 
 Renée's timeline uses a vertical sequence within the course's established reading width, with the same information at every screen size.
 

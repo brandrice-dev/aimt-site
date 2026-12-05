@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | **Pause & reveal** | Interactive (reused) | Every "Pause before the feedback" and "Pause and answer" block | Learner writes a response, then reveals the feedback | Small | Must |
 | **Glossary** | Interactive (reused) | First use of each term | Tap a term to see a one-line definition | Small | Should |
-| IMAGE 1-A | Diagram (SVG) | 1.1 | The hair cycle, with exogen shown overlapping | Small | Must |
+| IMAGE 1-A | Illustration (JPG) | 1.1 | Follicle cross-sections showing growth, transition, rest and release | Small | Must |
 | IMAGE 1-B | Diagram (SVG) | End of 1.3 | Renée's timeline, with the gap marked | Small | Must |
 | QUIZ 1 | 3 multiple choice | Before the Module 1 bridge | Delay, the 50–100 rule, distribution | Small | Must |
 | IMAGE 2-A | Chart (SVG) | After the label table | "Out of 100 people" dot arrays, one panel per trial program | Small | Should (waits on label ingest) |
@@ -39,7 +39,7 @@
 | COURSE CHECK | 6 multiple choice | Before "What you can do now" | New scenarios drawing on all four modules | Small | Should (first to cut) |
 | Course images | Photo/graphic | Course card, 4 module thumbnails, share card | Catalog and link previews | Photo shoot | Must before launch |
 
-**In total:** 9 images (4 diagrams, 1 chart, 2 illustrations and 2 photos), 6 interactives plus 2 reused components, and 4 quizzes of 2–6 items each. The course images in section 9 are extra.
+**In total:** 9 images (3 diagrams, 1 chart, 3 illustrations and 2 photos), 6 interactives plus 2 reused components, and 4 quizzes of 2–6 items each. The course images in section 9 are extra.
 
 ---
 
@@ -65,7 +65,7 @@
   - images sit on the site's near-black warm background (#1a1814), with taupe accent (#a3968d), warm neutrals and skin tones;
   - no saturated blues, greens or pinks;
   - one consistent grade: slightly lifted blacks, warm midtones, low-medium contrast.
-- No text baked into photos. Diagrams use **live SVG text** in the site's fonts, so they stay sharp, translatable and readable by screen readers.
+- No text baked into photos. Diagrams use **live SVG text** in the site's fonts, so they stay sharp, translatable and readable by screen readers. IMAGE 1-A is an explicit exception: use the owner-supplied raster illustration unchanged, with descriptive alt text and a full-size view for its embedded labels.
 - Prefer precision shots (hands, tools, hair detail) to wide "spa" shots.
 - **Hands only for people.** No identifiable client faces, which also keeps Renée fictional.
 - **Don't show:**
@@ -126,13 +126,13 @@ Tap a dotted-underlined term to see a one-line definition. Terms, all already de
 
 ### IMAGE 1-A · The hair cycle
 - **Placement:** in 1.1, after the exogen paragraph.
-- **Content:**
-  - a loop, Anagen → Catagen → Telogen, each with a one-line label: "growing (usually years on the scalp)", "growth stops", "resting";
-  - a separate arc for **Exogen ("release")** that overlaps telogen and the return to anagen, so it doesn't read as a fourth fixed step. This matches the course text and the Module 2 v1.5 convention.
-  - a small inset: one follicle drawn at each phase.
-- **Caption:** "Each follicle moves through this cycle on its own schedule. Phase lengths aren't drawn to scale."
-- **Alt text:** "Diagram of the hair cycle: growing (anagen), transition (catagen) and resting (telogen), with release (exogen) shown overlapping the resting and growing phases."
-- **File:** `glp1-img-1a-cycle.svg`
+- **Source:** owner-supplied `FOLLICLE-03 Hair Life Cycle.jpg`, 840 × 621 pixels. Preserve the complete image and its original bytes; no cropping, recoloring or generated replacement.
+- **Content:** anatomical illustrations of anagen, catagen, telogen and exogen, including the phase-length labels already present in the supplied artwork. The four-panel arrangement is illustrative; keep the lesson's explanation that release can overlap with new growth.
+- **Caption:** "Each follicle follows its own schedule. The phase lengths shown are approximate. Exogen is release and can overlap with new growth."
+- **Alt text:** "Illustrated scalp cross-sections showing anagen (growth, 2–6 years), catagen (transition, 1–2 weeks), telogen (resting, 3–4 months) and exogen (shedding)."
+- **Display:** full available figure width with the original aspect ratio; a clearly labelled full-size link opens the original image in a new tab. Do not apply the retired SVG's small-screen maximum width.
+- **File:** `/assets/images/education/glp1-hair-life-cycle.jpg`
+- **Provenance:** the JPG's Git blob SHA is `c322a7cf2e5259a6eabaaf71b3683ab828321314`, matching the supplied file. This replacement does not inherit the separate Education Library hair-cycle illustration's review record or change the course's existing review status.
 
 ### INTERACTIVE 1-A · Removed from the current course
 
