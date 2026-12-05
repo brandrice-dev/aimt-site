@@ -77,8 +77,6 @@ The hairs that stop growing don’t fall out straight away. They move through th
 
 Think of lightning and thunder. The flash comes first, and the sound reaches you later. Here, the gap can be months. The comparison helps you remember the delay. It doesn’t tell you what caused the original change.
 
-`[INTERACTIVE 1-A · Follicle field — see COURSE_ELEMENTS.md]`
-
 For Renée, the start of her medication, her weight change and her recent shedding all belong on the same timeline. That gives you a reason to look at how they relate.
 
 `[IMAGE 1-B · Renée’s timeline — see COURSE_ELEMENTS.md]`
@@ -624,3 +622,4 @@ These references support the working draft. Having access to a source, or verify
 - **[S32]** Liyanage D, Sinclair R. *Telogen Effluvium.* Cosmetics. 2016. [Publication](https://doi.org/10.3390/cosmetics3020013). Includes when persistent shedding needs evaluation.
 - **[S33]** American Academy of Dermatology. *Tips for healthy hair.* [Official guidance](https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips). Conditioning, ends-first detangling and texture-sensitive timing; not a universal protocol.
 - **[S34]** American Academy of Dermatology. *Hair styling without damage.* [Official guidance](https://www.aad.org/public/diseases/hair-loss/hair-care/styling). Flat iron on dry hair; restrained heat and tension.
+
