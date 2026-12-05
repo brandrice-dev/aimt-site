@@ -20,7 +20,6 @@
 | **Pause & reveal** | Interactive (reused) | Every "Pause before the feedback" and "Pause and answer" block | Learner writes a response, then reveals the feedback | Small | Must |
 | **Glossary** | Interactive (reused) | First use of each term | Tap a term to see a one-line definition | Small | Should |
 | IMAGE 1-A | Diagram (SVG) | 1.1 | The hair cycle, with exogen shown overlapping | Small | Must |
-| INTERACTIVE 1-A | Animation | End of 1.3 | **Follicle field:** independent schedules, the fire drill, then the delay | Medium | Should |
 | IMAGE 1-B | Diagram (SVG) | End of 1.3 | Renée's timeline, with the gap marked | Small | Must |
 | QUIZ 1 | 3 multiple choice | Before the Module 1 bridge | Delay, the 50–100 rule, distribution | Small | Must |
 | IMAGE 2-A | Chart (SVG) | After the label table | "Out of 100 people" dot arrays, one panel per trial program | Small | Should (waits on label ingest) |
@@ -40,7 +39,7 @@
 | COURSE CHECK | 6 multiple choice | Before "What you can do now" | New scenarios drawing on all four modules | Small | Should (first to cut) |
 | Course images | Photo/graphic | Course card, 4 module thumbnails, share card | Catalog and link previews | Photo shoot | Must before launch |
 
-**In total:** 9 images (4 diagrams, 1 chart, 2 illustrations and 2 photos), 7 interactives plus 2 reused components, and 4 quizzes of 2–6 items each. The course images in section 9 are extra.
+**In total:** 9 images (4 diagrams, 1 chart, 2 illustrations and 2 photos), 6 interactives plus 2 reused components, and 4 quizzes of 2–6 items each. The course images in section 9 are extra.
 
 ---
 
@@ -84,7 +83,7 @@
 - Every image has alt text (supplied below). Diagrams also have a short text description for screen readers.
 - Every drag interaction has a tap or keyboard alternative: tap a card, then tap a column. Nothing depends on dragging.
 - Color is never the only signal. Correct and incorrect feedback also use a word and an icon.
-- Animations respect `prefers-reduced-motion`, which shows the step-by-step stills instead.
+- Respect `prefers-reduced-motion`; no learning step may depend on animation.
 
 **Privacy and data**
 - Free-text answers in Pause & reveal stay in the learner's browser, if they're saved at all (localStorage, wrapped in try/catch). They are never sent anywhere.
@@ -135,19 +134,9 @@ Tap a dotted-underlined term to see a one-line definition. Terms, all already de
 - **Alt text:** "Diagram of the hair cycle: growing (anagen), transition (catagen) and resting (telogen), with release (exogen) shown overlapping the resting and growing phases."
 - **File:** `glp1-img-1a-cycle.svg`
 
-### INTERACTIVE 1-A · Follicle field
-- **Placement:** end of 1.3, after the lightning-and-thunder paragraph. It pulls 1.1–1.3 together.
-- **Playback:** the web preview opens as a still image. All three stages are directly selectable. Play/pause is explicit, a short playback stops automatically, and "Start again" resets the sequence. These playback seconds are not a biological time scale. A still-image choice and reduced-motion support retain the same stage captions and persistent snapshots on resize. The three-panel email fallback below remains available.
-- **What the learner sees:** a field of about 100 small dots, each a follicle. Each dot's shade shows its phase. Three steps, each a button:
-  1. **"An ordinary day."** Dots change phase independently and slowly. Now and then one dot releases a hair: a tiny strand drifts off. Caption: "Every follicle keeps its own schedule, so a little shedding is always normal."
-  2. **"A big change in the body."** A soft pulse crosses the field, like the fire-drill alarm. A handful of growing dots, roughly 5 of the 100, switch to the transition together. Caption: "A significant change can push some growing follicles to stop early, at the same time. It doesn't take many."
-  3. **"Months later."** A simple progress bar moves with no numbers on it, from "the change" to "later". The dots that stopped together reach release at about the same time, and several strands drift off at once. Caption: "The extra shedding shows up after a delay. That's the thunder after the lightning."
-- **Rules:**
-  - No numbers on the time bar, so there's no medication clock.
-  - "Roughly 5 of 100" is illustrative ("a few percent"). The caption doesn't give a figure.
-  - Label: "Illustration. Not to scale."
-- **Reduced-motion and email fallback:** three still frames in a row with the same captions, `glp1-img-1a-field-stills.svg`.
-- **Alt text (stills):** "Three panels. First, dots representing follicles in mixed phases, with an occasional strand released. Second, a small group of dots switching to the transition phase together after a change in the body. Third, later on, that same group releasing hairs at about the same time."
+### INTERACTIVE 1-A · Removed from the current course
+
+The follicle-field demo was removed after design review. Do not implement the former animation, controls or three-panel still/email fallback. Section 1.3 flows directly into Renée’s timeline; the retained cycle diagram and Quiz 1 support the same explanation. This identifier is retained only to make the retirement explicit for future authors.
 
 ### IMAGE 1-B · Renée's timeline
 - **Placement:** end of 1.3, after "For Renée, the start of her medication…"
@@ -462,7 +451,6 @@ All of these use the same grade as the rest of AIMT, so the free course reads as
 1. **The Course check** (–3 min). The module quizzes already cover the same ground. It could become an optional "Test yourself" page.
 2. **INTERACTIVE 4-B (Choose your response)** (–2 min). Keep it if you cut the Module 4 Part A rewrite instead. They teach similar things.
 3. **The four text trims in the reviewer notes, section 2** (about –7 min of reading).
-4. **INTERACTIVE 1-A (Follicle field)**, keeping the still frames (–1 min). It's the most expensive to build.
 
 Doing 1 and 3 brings the course back to roughly 40–45 minutes with every must-have element.
 
