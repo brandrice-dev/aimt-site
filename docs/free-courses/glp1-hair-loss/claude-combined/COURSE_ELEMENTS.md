@@ -2,7 +2,7 @@
 
 *This spec goes with `COMBINED_COURSE.md`. Each element below has a matching marker in the course, such as `[QUIZ 1 …]` or `[IMAGE 2-B …]`. Prepared December 2, 2026. Not AIMT_APPROVED.*
 
-**Current UI reference:** use [UI_AND_RELEASE_PLAN.md](UI_AND_RELEASE_PLAN.md) and the [refined Module 1 prototype](prototype/glp1-module-1-prototype.html) for visual hierarchy and interaction states. The authored question/answer/feedback content below is unchanged. Later-module interactions are still specifications, not implemented web pages.
+**Current UI reference:** use the actual learner-course components documented in [UI_AND_RELEASE_PLAN.md](UI_AND_RELEASE_PLAN.md) and applied in the [course-aligned Module 1 prototype](prototype/glp1-module-1-prototype.html). The public-site palette alone is not the course design system. The earlier custom header, quiz frame and dark-theme controls are superseded. The authored question/answer/feedback content below is unchanged. Later-module interactions are still specifications, not implemented web pages.
 
 **How to read this:**
 - **Sections 1–3** cover the inventory, the rules and the reusable parts.
@@ -108,7 +108,7 @@
 - Learner picks one option, then sees the feedback for **that** option.
 - After a wrong answer, they can try another, or tap "show the answer" to see the right option with its feedback. No attempt count is shown. (This is how the Module 1 prototype behaves.)
 - Order of options: fixed as written below. The correct answer is in a different position in each question.
-- Use one assessment frame, clearly labelled answer rows and a distinct feedback area. Separate the retry instruction from the "Show answer" action. Any progress indicator counts questions explored, not questions passed; it does not gate the course.
+- Reuse the learner course's `.break-quiz`, `.bq-options`, `.bq-opt`, `.bq-tag` and `.bq-feedback`, following Module 5's selected-answer behavior. Keep questions in the open teaching layout; do not invent another quiz frame or badge system. Separate the retry instruction from the "Show answer" action. Any progress indicator counts questions explored, not questions passed; it does not gate the course.
 
 ### Glossary tooltips
 Tap a dotted-underlined term to see a one-line definition. Terms, all already defined in the course:
