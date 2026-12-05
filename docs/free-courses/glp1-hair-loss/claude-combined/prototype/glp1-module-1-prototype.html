@@ -238,7 +238,9 @@ hr.divider { border: none; border-top: 0.5px solid var(--border); margin: 2.85re
   --ph-a: #4d403a; --ph-c: #a3968d; --ph-t: #4d403a;
   --hair: #5A4B3F; --mark: #4d403a;
 }
-html { scroll-padding-top: 76px; }
+html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
+/* Existing course navigation inset; preserve its usable height on a notched display. */
+.lesson-nav { padding-top: max(0.85rem, env(safe-area-inset-top, 0.85rem)); min-height: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); }
 button, input, textarea { font-family: var(--aimt-font-sans); }
 button { touch-action: manipulation; }
 a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible {
