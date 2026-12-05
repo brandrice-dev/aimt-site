@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>The GLP-1 Hair Shift · Module 1 Design Preview | AIMT</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/css/aimt-design-system.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Learner component source: headspa-mastery.html at main 7a7faf747a0ad752b3e6add8acb1199b57ff5ae4.
+   The private learner snapshot uses the same stylesheet. Keep these primitives aligned. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  /* --aimt-container-max is authoritative from assets/css/aimt-design-system.css
+     (loaded above, same value) — not redeclared here. Owner Correction Pass. */
+  --bg: #faf8f5;
+  --white: #ffffff;
+  --surface: #f0ede8;
+  --stone: #dfdacf;
+  --ash: #cdc8bc;
+  --border: rgba(0,0,0,0.06);
+  --border2: rgba(0,0,0,0.09);
+  --text: #262626;
+  --muted: #a3968d;
+  --muted2: #c4bdb5;
+  --accent: #262626;
+  --accent2: #4d403a;
+  --accent-light: #dfdacf;
+  --teal: #a3968d;
+  --teal2: #4d403a;
+  --teal-light: #dfdacf;
+  --success: #3a5a3a;
+  --success-light: #e8ede8;
+  --warn-light: #f5f3ee;
+  /* Shared semantic states (course-audit color normalization, Modules 0–4) —
+     success/error values are Module 1's own approved correct/accepted
+     (.neutral-icon/.neutral-badge) and incorrect/prohibited
+     (.sensitive-icon/.sensitive-badge) colors — Module 1 is the baseline. */
+  --aimt-success: #3a5a3a;
+  --aimt-success-light: #e8ede8;
+  --aimt-error: #7a3030;
+  --aimt-error-light: #f0e8e8;
+  --aimt-warning: #8b5e00;
+  --aimt-warning-light: #fff4e8;
+  --aimt-neutral: var(--accent2);
+  --aimt-charcoal: #2B2B2B;
+  --aimt-walnut: #5A4B3F;
+  --hero-bg: #262626;
+  --hero-bg2: #1a1814;
+  --nav-h: 56px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--aimt-font-sans); background: var(--bg); color: var(--text); min-height: 100dvh; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+.lesson-nav {
+  position: sticky; top: 0; z-index: 100; height: var(--nav-h);
+  background: rgba(248,248,248,0.92); backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border); padding: 0 1.25rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.ln-back { background: none; border: none; font-size: 0.82rem; color: #262626; font-family: var(--aimt-font-sans); cursor: pointer; white-space: nowrap; }
+.ln-title { font-size: 0.82rem; font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.ln-prog { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.prog-track { width: 50px; height: 3px; background: var(--surface); border-radius: 2px; }
+.prog-fill { height: 3px; background: #262626; border-radius: 2px; transition: width 0.5s; }
+.ln-pct { font-size: 0.66rem; color: var(--muted); white-space: nowrap; }
+.ln-dash { font-size: 0.72rem; color: var(--muted); text-decoration: none; font-family: var(--aimt-font-sans); white-space: nowrap; flex-shrink: 0; }
+.ln-dash:hover { color: var(--text); }
+
+.lesson-wrap, .haw-wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1.5rem 8rem; }
+
+.mod-opener { background: #0a0a0a; border-radius: 16px; padding: 2rem 1.5rem 1.75rem; color: white; margin-bottom: 2rem; position: relative; overflow: hidden; }
+.mod-opener::after { content: ''; position: absolute; bottom: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%); }
+.mo-opener-video { position: relative; margin-bottom: 1.5rem; }
+.mo-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.6rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 10px; }
+.mo-title { font-family: var(--aimt-font-mont); font-size: clamp(1.4rem, 5.5vw, 2rem); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; font-weight: 700; text-transform: uppercase; }
+.mo-tagline { font-family: var(--aimt-font-serif); font-size: 1.05rem; line-height: 1.5; font-style: italic; color: rgba(255,255,255,0.85); margin-bottom: 14px; }
+.mo-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.7; letter-spacing: 0.01em; margin-bottom: 1.5rem; max-width: 52ch; }
+.mo-section { border-top: 0.5px solid rgba(255,255,255,0.12); padding-top: 1.25rem; margin-bottom: 1.25rem; }
+.mo-section-label { font-family: var(--aimt-font-mono); font-size: 0.62rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.85rem; }
+.mo-section-label .mo-plus { color: rgba(255,255,255,0.35); margin-right: 4px; }
+.mo-list { list-style: none; margin: 0; padding: 0; }
+.mo-list li { font-size: 0.82rem; color: rgba(255,255,255,0.82); font-weight: 300; line-height: 1.6; padding: 0.5rem 0; border-bottom: 0.5px solid rgba(255,255,255,0.08); }
+.mo-list li:last-child { border-bottom: none; }
+.mo-attention { border-top: 0.5px solid rgba(255,255,255,0.12); padding-top: 1.25rem; margin-bottom: 1.5rem; }
+.mo-attention-label { font-family: var(--aimt-font-mono); font-size: 0.62rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; }
+.mo-attention-text { font-size: 0.85rem; color: rgba(255,255,255,0.7); font-weight: 300; line-height: 1.65; max-width: 56ch; }
+.mo-footer { border-top: 0.5px solid rgba(255,255,255,0.12); padding-top: 1.15rem; }
+.mo-footer-note{font-size:0.74rem;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.5;margin-top:0.65rem;}
+.mo-footer-note:empty{display:none;}
+.mo-footer-soon{font-size:0.78rem;color:rgba(255,255,255,0.45);font-weight:300;letter-spacing:0.02em;}
+
+/* Typography */
+.sec-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.6rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8078; margin-bottom: 6px; }
+.sec-title { font-family: var(--aimt-font-mont); font-size: clamp(1.08rem, 3.8vw, 1.32rem); letter-spacing: -0.018em; line-height: 1.28; margin-bottom: 0.95rem; font-weight: 600; max-width: 34ch; }
+.body-text { font-size: 0.94rem; line-height: 1.84; color: var(--text); font-weight: 300; margin-bottom: 1.15rem; max-width: 66ch; }
+.body-text strong { font-weight: 500; }
+/* Course-content hyperlinks — AIMT Walnut in place of browser-default blue
+   (course-audit-build, final approved Cadence Check design, item 8).
+   Scoped to the light-surface prose containers only, so it never touches
+   .lc-btn/.lc-btn-ghost/.format-card/.m11-ai-fullsize-link or any
+   nav/button/semantic-status anchor, all of which already carry their
+   own color rule. */
+.body-text a, .kp-text a, .cn2-text a, .cc-body a, .cp-res a {
+  color: var(--aimt-walnut); text-decoration: underline; text-underline-offset: 2px;
+}
+.body-text a:hover, .kp-text a:hover, .cn2-text a:hover, .cc-body a:hover, .cp-res a:hover,
+.body-text a:focus-visible, .kp-text a:focus-visible, .cn2-text a:focus-visible, .cc-body a:focus-visible, .cp-res a:focus-visible {
+  color: var(--aimt-charcoal);
+}
+hr.divider { border: none; border-top: 0.5px solid var(--border); margin: 2.85rem 0 2.35rem; }
+
+/* Info card */
+.info-card { background: rgba(255,255,255,0.65); backdrop-filter: blur(10px); border: 0.5px solid var(--border2); border-radius: 14px; padding: 1.25rem 1.4rem; margin: 1.5rem 0; }
+.ic-title { font-size: 0.78rem; font-weight: 500; margin-bottom: 10px; letter-spacing: 0.02em; }
+/* Light-theme sibling of .mo-list (the opener's own divider-list pattern,
+   used in every module opener's "In this module" list) -- same list-style/
+   divider structure, expressed in the light-content-area token set so it
+   can sit inside .info-card instead of the dark .mod-opener. */
+.ref-list { list-style: none; margin: 0; padding: 0; }
+.ref-list li { font-size: 0.82rem; color: var(--text); font-weight: 300; line-height: 1.5; padding: 0.55rem 0; border-bottom: 0.5px solid var(--border2); }
+.ref-list li:last-child { border-bottom: none; }
+
+.practice-interaction { margin: 1.25rem 0; }
+.practice-option {
+  display: block; width: 100%; text-align: left; font-family: var(--aimt-font-sans);
+  background: rgba(255,255,255,0.65); backdrop-filter: blur(10px);
+  border: 0.5px solid var(--border2); border-radius: 14px;
+  padding: 1.1rem 1.25rem; margin-bottom: 0.75rem; cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.practice-option:hover { border-color: var(--muted); }
+.practice-option:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+.practice-option.selected { border-color: var(--muted2); background: rgba(255,255,255,0.85); }
+.practice-option.selected.is-correct { border-color: var(--aimt-success); }
+.practice-option-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.practice-option-text { font-size: 0.875rem; line-height: 1.6; font-weight: 300; color: var(--text); }
+.practice-feedback { display: none; font-size: 0.875rem; line-height: 1.7; font-weight: 300; color: var(--text); background: var(--surface); border-radius: 12px; padding: 1rem 1.1rem; margin-top: 0.5rem; }
+.practice-feedback.show { display: block; }
+.practice-feedback .practice-anchor { margin-top: 0.6rem; color: var(--muted); font-style: italic; }
+
+/* Ungraded classify-scenario practice interaction */
+.practice-scenario { background: rgba(255,255,255,0.65); backdrop-filter: blur(10px); border: 0.5px solid var(--border2); border-radius: 14px; padding: 1.1rem 1.25rem; margin-bottom: 0.9rem; }
+.practice-scenario-text { font-size: 0.875rem; line-height: 1.6; font-weight: 300; font-style: italic; color: var(--text); margin-bottom: 0.85rem; }
+.practice-choice-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.practice-choice {
+  font-family: var(--aimt-font-sans); font-size: 0.78rem; font-weight: 500;
+  padding: 0.55rem 1rem; border-radius: 980px; border: 0.5px solid var(--border2);
+  background: rgba(255,255,255,0.5); color: var(--text); cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.practice-choice:hover { border-color: var(--muted); }
+.practice-choice:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+.practice-choice.selected { background: #262626; color: #fff; border-color: #262626; }
+.practice-choice.selected.is-correct { background: var(--aimt-success); border-color: var(--aimt-success); }
+.practice-choice.selected.is-incorrect { background: var(--aimt-error); border-color: var(--aimt-error); }
+
+.key-point { background: var(--warn-light); border: 0.5px solid rgba(160,104,48,0.2); border-radius: 14px; padding: 1.1rem 1.25rem; margin: 1.5rem 0; display: flex; gap: 10px; }
+.kp-icon { font-size: 0.9rem; flex-shrink: 0; margin-top: 2px; }
+
+.key-point:not(.kp-warn):not(.kp-success) { align-items: center; }
+.key-point:not(.kp-warn):not(.kp-success) .kp-icon {
+  margin-top: 0; display: flex; align-items: center; justify-content: center;
+}
+.kp-icon svg { width: 18px; height: 18px; display: block; }
+.kp-text { font-size: 0.875rem; line-height: 1.7; font-weight: 300; }
+.kp-text strong { font-weight: 500; }
+.kp-body { flex: 1; min-width: 0; }
+.kp-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--aimt-neutral); margin-bottom: 4px; }
+
+/* Anatomy diagram SVG wrapper */
+.diagram-wrap { margin: 1.75rem 0; }
+.diagram-label { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+/* Break quiz */
+.break-quiz { margin:1.25rem 0; }
+.bq-options { display:flex; flex-direction:column; gap:8px; }
+.bq-opt {
+  background:rgba(255,255,255,0.65); border:0.5px solid var(--border2);
+  border-radius: var(--aimt-radius-sm); padding:0.85rem 1rem; font-family:var(--aimt-font-sans);
+  font-size:0.85rem; font-weight:300; color:var(--text);
+  text-align:left; cursor:pointer; transition:all 0.2s; line-height:1.5;
+}
+.bq-opt:hover { background:rgba(255,255,255,0.9); border-color:var(--ash); }
+.bq-opt:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+.bq-opt.correct { background:var(--aimt-success-light); border-color:var(--aimt-success); color:var(--aimt-success); }
+.bq-opt.wrong { background:var(--aimt-error-light); border-color:var(--aimt-error); color:var(--aimt-error); }
+.bq-tag { display:block; margin-top:4px; font-size:0.68rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; }
+.bq-feedback { margin-top:1rem; padding:1rem 1.1rem; background:var(--hero-bg); border-radius: var(--aimt-radius-sm); font-size:0.85rem; line-height:1.7; color:rgba(255,255,255,0.78); font-weight:300; }
+
+/* Script builder */
+.script-card { background:var(--hero-bg); border-radius: var(--aimt-radius-md); padding:1.1rem 1.25rem; margin:1.25rem 0; }
+.sc-label { font-family:var(--aimt-font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:#cdc8bc; margin-bottom:8px; }
+.sc-text { font-family:var(--aimt-font-serif); font-style:italic; font-size:0.95rem; color:rgba(255,255,255,0.82); line-height:1.7; }
+.script-build { margin:1.25rem 0; }
+.sb-label { font-family:var(--aimt-font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.sb-input { width:100%; background:rgba(255,255,255,0.65); border:0.5px solid var(--border2); border-radius: var(--aimt-radius-sm); padding:0.85rem 1rem; font-family:var(--aimt-font-sans); font-size:0.875rem; font-weight:300; color:var(--text); resize:none; outline:none; line-height:1.65; }
+.sb-input:focus { background:white; border-color:var(--text); }
+.sb-btn { margin-top:8px; background:var(--hero-bg); color:white; border:none; border-radius:980px; padding:0.55rem 1.1rem; font-family:var(--aimt-font-sans); font-size:0.8rem; font-weight:500; cursor:pointer; transition:opacity 0.2s; }
+.sb-btn:hover { opacity:0.8; }
+.sb-feedback { margin-top:0.85rem; font-size:0.85rem; line-height:1.7; color:var(--text); font-weight:300; min-height:0; }
+
+/* ── LESSON COMPLETE card ── */
+.lesson-complete { background:var(--hero-bg); border-radius: var(--aimt-radius-lg); padding:1.75rem 1.45rem; margin:2.4rem 0 0; color:white; text-align:center; }
+.lc-check { font-size:1.5rem; margin-bottom:0.75rem; }
+.lc-gold { font-size:1.1rem; margin-bottom:0.55rem; color:rgba(205,200,188,0.78); }
+.lc-title { font-family:var(--aimt-font-serif); font-size:1.38rem; letter-spacing:-0.018em; margin-bottom:0.42rem; font-weight:400; text-transform:none; }
+.lc-body { font-size:0.86rem; color:rgba(255,255,255,0.6); font-weight:300; line-height:1.7; margin-bottom:1.35rem; max-width:400px; margin-left:auto; margin-right:auto; }
+.lc-sub { font-size:0.84rem; color:rgba(255,255,255,0.58); font-weight:300; line-height:1.68; margin-bottom:1.15rem; max-width:29rem; margin-left:auto; margin-right:auto; }
+.lc-next { background:rgba(255,255,255,0.055); border:0.5px solid rgba(255,255,255,0.09); border-radius: var(--aimt-radius-md); padding:0.95rem 1rem; margin:0 auto 1.1rem; text-align:left; max-width:25rem; }
+.lc-next-label { font-family:var(--aimt-font-mono); font-size:0.54rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.42); margin-bottom:6px; }
+.lc-next-text { font-size:0.8rem; color:rgba(255,255,255,0.63); font-weight:300; line-height:1.62; }
+/* Visible module recap -- same card treatment as .lc-next, so the spoken
+   closing recap (the "three things to remember" every module's Listen
+   Mode narration lands on) has a matching on-screen counterpart in the
+   same order, not just an audio-only mention. */
+.lc-recap { background:rgba(255,255,255,0.055); border:0.5px solid rgba(255,255,255,0.09); border-radius: var(--aimt-radius-md); padding:0.95rem 1rem; margin:0 auto 1.1rem; text-align:left; max-width:25rem; }
+.lc-recap-list { list-style:none; margin:0.5rem 0 0; padding:0; }
+.lc-recap-list li { font-size:0.8rem; color:rgba(255,255,255,0.63); font-weight:300; line-height:1.55; padding:0.4rem 0 0.4rem 1.1rem; position:relative; }
+.lc-recap-list li::before { content:'·'; position:absolute; left:0.2rem; color:rgba(255,255,255,0.4); }
+.lc-btn { width:100%; background:rgba(255,255,255,0.1); color:white; border:0.5px solid rgba(255,255,255,0.16); border-radius: var(--aimt-radius-md); padding:0.78rem; font-size:0.85rem; font-weight:500; font-family:var(--aimt-font-sans); cursor:pointer; transition:all 0.2s; margin:0 auto 0.45rem; max-width:19rem; }
+.lc-btn:hover { background:rgba(255,255,255,0.2); }
+.lc-btn-ghost { width:100%; background:none; border:none; color:rgba(255,255,255,0.35); font-size:0.78rem; font-family:var(--aimt-font-sans); cursor:pointer; padding:0.4rem; max-width:19rem; margin:0 auto; }
+
+@media (min-width: 768px) { .lesson-wrap { padding: 2.5rem 2rem 8rem; } }
+
+@media (max-width: 390px) { .lesson-wrap { padding: 1.5rem 1.1rem 7rem; } }
+
+/* GLP-1-only layout: inherits the learner primitives above. No alternate theme. */
+:root {
+  color-scheme: light;
+}
+html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
+/* Existing course navigation inset; preserve its usable height on a notched display. */
+.lesson-nav { padding-top: max(0.85rem, env(safe-area-inset-top, 0.85rem)); min-height: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); }
+button, input, textarea { font-family: var(--aimt-font-sans); }
+button { touch-action: manipulation; }
+a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent2); outline-offset: 2px;
+}
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+.skip-link { position: fixed; top: -100px; left: 1rem; z-index: 200; padding: .75rem 1rem; background: var(--white); color: var(--text); }
+.skip-link:focus { top: .5rem; }
+.ln-back { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.ln-dash { color: var(--accent2); }
+.mo-list a { display: block; color: inherit; text-decoration: none; padding: .25rem 0; }
+.mo-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mo-list a:focus-visible { outline-color: white; }
+.mo-section:last-child { margin-bottom: 0; }
+.terms { padding-left: 1.2rem; }
+.terms li + li { margin-top: .75rem; }
+.term { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px dotted var(--muted); padding: 0; cursor: help; }
+.ref { font-family: var(--aimt-font-mono); font-size: .58rem; color: var(--accent2); margin-left: 2px; }
+.script-card { quotes: none; }
+.diagram-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.el-tag { display: none; font-family: var(--aimt-font-mono); font-size: .58rem; color: var(--accent2); }
+.show-ids .el-tag { display: inline; }
+figure.info-card { margin-top: 0; }
+figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(--accent2); margin-top: 1rem; }
+.cycle-image { display: block; width: 100%; height: auto; border-radius: var(--aimt-radius-media); }
+.cycle-full-size { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; }
+.review-tools input { accent-color: var(--accent2); width: 16px; height: 16px; }
+.text-btn { font-family: var(--aimt-font-mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; border: none; background: transparent; color: var(--accent2); cursor: pointer; min-height: 44px; padding: .4rem 0; }
+.text-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tl { position: relative; list-style: none; display: flex; flex-direction: column; gap: 1rem; padding-left: 1.5rem; }
+.tl::before { content: ''; position: absolute; left: 4px; top: 7px; bottom: 2rem; width: 1px; background: var(--border2); }
+.tl li { position: relative; }
+.tl li:not(.gap-row)::after { content: ''; position: absolute; left: -24px; top: 5px; width: 9px; height: 9px; border: 1px solid var(--accent2); border-radius: 50%; background: var(--bg); }
+.tl li.today::after { background: var(--accent2); }
+.tl li.span::after { width: 5px; height: 20px; left: -22px; border: none; border-radius: 3px; background: var(--stone); }
+.tl .axis { display: none; }
+.tl .when { display: block; font-family: var(--aimt-font-mono); font-size: .58rem; letter-spacing: .07em; text-transform: uppercase; color: var(--accent2); margin-bottom: 3px; }
+.tl .what { display: block; font-size: .875rem; font-weight: 300; line-height: 1.6; }
+.tl .gap-row { border-left: 1px dashed var(--accent2); margin-left: -20px; padding-left: 20px; }
+.gap-note { color: var(--accent2); font-family: var(--aimt-font-serif); font-size: .95rem; font-style: italic; line-height: 1.65; }
+.input-hint { display: block; margin: .4rem 0 .6rem; font-family: var(--aimt-font-sans); font-size: .75rem; font-weight: 300; letter-spacing: normal; text-transform: none; color: var(--accent2); line-height: 1.6; }
+.script-build .sb-input { resize: vertical; min-height: 140px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.row .sb-btn { min-height: 44px; margin-top: 0; }
+.saved { font-size: .72rem; line-height: 1.6; color: var(--accent2); margin-top: .4rem; }
+.practice-feedback p + p { margin-top: .65rem; }
+.practice-feedback .script-card { margin: .85rem 0; }
+.quiz-summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin: 1.25rem 0; padding-bottom: .7rem; border-bottom: .5px solid var(--border2); }
+.quiz-summary p { margin: 0; }
+.quiz-summary span { font-size: .72rem; color: var(--accent2); }
+.break-quiz + .break-quiz { margin-top: 2rem; padding-top: 1.5rem; border-top: .5px solid var(--border2); }
+.bq-feedback strong { font-weight: 500; color: white; display: block; margin-bottom: .3rem; }
+.feedback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; margin-top: .4rem; font-size: .75rem; color: var(--accent2); }
+.quiz-close { margin-top: 1.5rem; }
+.sources { margin-top: 2rem; overflow-wrap: anywhere; }
+.sources ol { padding-left: 1.3rem; }
+.sources li { margin-bottom: .65rem; font-size: .75rem; font-weight: 300; line-height: 1.65; }
+.sources a { color: var(--aimt-walnut); text-underline-offset: 2px; }
+.review-tools { border-top: .5px solid var(--border2); margin-top: 1.5rem; padding-top: 1rem; font-size: .75rem; color: var(--accent2); }
+.review-tools summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.review-tools label { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+#tip { position: absolute; z-index: 150; pointer-events: none; max-width: min(320px,calc(100vw - 32px)); background: var(--hero-bg); color: rgba(255,255,255,.88); font-size: .85rem; font-weight: 300; line-height: 1.7; padding: 1rem 1.1rem; border-radius: var(--aimt-radius-sm); }
+#tip b { display: block; font-family: var(--aimt-font-mono); font-weight: 400; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #cdc8bc; margin-bottom: 5px; }
+@media (max-width: 600px) {
+  .ln-dash { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+</style>
+
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to lesson</a>
+<nav class="lesson-nav" aria-label="Course navigation">
+  <a class="ln-back" href="/free-tools">← AIMT</a>
+  <span class="ln-title">The GLP-1 Hair Shift</span>
+  <div class="ln-prog"><span class="ln-pct">Module 1 of 4</span></div>
+  <span class="ln-dash">Design preview</span>
+</nav>
+<main class="lesson-wrap" id="lesson">
+  <header class="mod-opener" id="module-start">
+    <p class="mo-eyebrow">AIMT · Free short course · Module 1</p>
+    <h1 class="mo-title">Why Shedding Shows Up Later</h1>
+    <p class="mo-tagline">Understand the cycle before trying to explain the change.</p>
+    <nav class="mo-section" aria-label="In this module">
+      <p class="mo-section-label">In this module</p>
+      <ul class="mo-list">
+        <li><a href="#hair-cycle">The hair cycle</a></li>
+        <li><a href="#renee-timeline">Renée’s timeline</a></li>
+        <li><a href="#practice-1">Put it into practice</a></li>
+        <li><a href="#knowledge-check">Check your understanding</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div>
+    <p class="body-text">You’ve been seeing Renée every six weeks for two years. You know how she wears her relaxed hair and what she usually needs from an appointment. Today, before you begin her shampoo and style, she brings up something that’s worrying her.</p>
+    <p class="body-text"><em>“There’s so much more hair in my shower lately.”</em></p>
+    <p class="body-text">She’s noticing it during detangling too. She started a weekly weight-loss medication four months ago and has lost weight quickly. The extra shedding began in the past few weeks.</p>
+    <p class="body-text"><em>“Is the medication making my hair fall out?”</em></p>
+    <p class="body-text">Start by giving her concern some room:</p>
+    <blockquote class="script-card"><p class="sc-text">“I’m glad you mentioned it. Let’s look at when you noticed the change and what was happening before it started.”</p></blockquote>
+    <p class="body-text">The first useful piece of science is this: <strong>a hair can stop growing well before it falls out.</strong><sup class="ref">S1</sup> That gap explains why the timing can feel so confusing.</p>
+
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.1</p>
+    <h2 class="sec-title">Every follicle keeps its own schedule</h2>
+    <p class="body-text">The hairs you work with share a scalp, but their follicles aren’t all doing the same thing at once. Each one moves through its own cycle, on its own schedule.<sup class="ref">S1, S20</sup></p>
+    <p class="body-text">There are a few terms worth getting comfortable with. Tap any dotted term for a quick reminder.</p>
+    <ul class="terms body-text">
+      <li><strong><button type="button" class="term" data-term="anagen">Anagen</button> is the growing phase.</strong> The follicle produces the hair shaft. On the scalp, this phase usually lasts years.</li>
+      <li><strong><button type="button" class="term" data-term="catagen">Catagen</button> is the transition.</strong> Hair production stops, and the lower part of the follicle becomes smaller.</li>
+      <li><strong><button type="button" class="term" data-term="telogen">Telogen</button> is the resting phase.</strong> The follicle rests, and the old hair may still be held in place.<sup class="ref">S1</sup></li>
+    </ul>
+    <p class="body-text">The release of an old hair is called <button type="button" class="term" data-term="exogen"><strong>exogen</strong></button>. Release can overlap with other activity in the cycle. It isn’t a fixed final step that has to finish before growth starts again.<sup class="ref">S1</sup></p>
+
+    <div class="diagram-wrap">
+      <div class="diagram-head"><p class="diagram-label">The hair cycle</p><span class="el-tag">Image 1-A</span></div>
+      <figure class="cycle-figure" id="hair-cycle">
+        <img class="cycle-image" src="/assets/images/education/glp1-hair-life-cycle.jpg" width="840" height="621" loading="lazy" decoding="async" alt="Illustrated scalp cross-sections showing anagen (growth, 2–6 years), catagen (transition, 1–2 weeks), telogen (resting, 3–4 months) and exogen (shedding).">
+        <figcaption>Each follicle follows its own schedule. The phase lengths shown are approximate. Exogen is release and can overlap with new growth.</figcaption>
+        <a class="text-btn cycle-full-size" href="/assets/images/education/glp1-hair-life-cycle.jpg" target="_blank" rel="noopener" aria-label="View the hair life-cycle illustration at full size (opens in a new tab)">View full-size image <span aria-hidden="true">↗</span></a>
+      </figure>
+    </div>
+
+    <p class="body-text">Because every follicle keeps its own schedule, a small share of hairs is always resting and on its way out. That’s why everyone sheds some hair every day.<sup class="ref">S20</sup></p>
+    <p class="body-text">For Renée’s question, hold on to one distinction: <strong>ending growth</strong> and <strong>releasing the hair</strong> happen at different points.</p>
+
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.2</p>
+    <h2 class="sec-title">Why a big change can stop growth early</h2>
+    <p class="body-text">Hair follicles are busy, and their work depends on what’s happening in the rest of the body. When the body goes through a significant change, signals such as stress, hormones or not getting enough nutrition can push growing follicles into the transition phase earlier than usual.<sup class="ref">S20</sup></p>
+    <p class="body-text">Rapid weight loss and inadequate protein intake are among the changes that can come before this kind of shedding. So are a high fever, major surgery and childbirth.<sup class="ref">S1, S2</sup></p>
+    <aside class="key-point"><span class="kp-icon" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.75" opacity="0.6"/><circle cx="22" cy="22" r="13.5" stroke="currentColor" stroke-width="0.5" opacity="0.3"/><circle cx="22" cy="22" r="7" stroke="currentColor" stroke-width="0.5" opacity="0.2"/><circle cx="22" cy="22" r="2" fill="currentColor"/><circle cx="22" cy="2" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="36.1" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="42" cy="22" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="36.1" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="22" cy="42" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="7.9" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="2" cy="22" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="7.9" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/></svg></span><div class="kp-body"><p class="kp-eyebrow">Think of it like this</p><p class="kp-text">Think of a fire drill. On an ordinary day, people in a building come and go on their own schedules. When the alarm sounds, many of them stop what they’re doing at the same moment. A significant change in the body can work like that alarm: many follicles that would have kept growing stop together.</p></div></aside>
+    <p class="body-text">It doesn’t take many. Even a few percent more follicles resting than usual can produce shedding that a client notices.<sup class="ref">S20</sup></p>
+
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.3</p>
+    <h2 class="sec-title">Why the shedding shows up later</h2>
+    <p class="body-text">The hairs that stop growing don’t fall out straight away. They move through the transition and the resting phase first, so the extra shedding may only become noticeable a few months later. The timing varies between people and circumstances.<sup class="ref">S2</sup></p>
+    <p class="body-text"><button type="button" class="term" data-term="te"><strong>Telogen effluvium</strong></button>, often shortened to <strong>TE</strong>, is the clinical term for this form of increased shedding linked to altered cycling. It’s typically <em>diffuse</em>, meaning spread across the scalp.<sup class="ref">S2, S3</sup></p>
+    <aside class="key-point"><span class="kp-icon" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.75" opacity="0.6"/><circle cx="22" cy="22" r="13.5" stroke="currentColor" stroke-width="0.5" opacity="0.3"/><circle cx="22" cy="22" r="7" stroke="currentColor" stroke-width="0.5" opacity="0.2"/><circle cx="22" cy="22" r="2" fill="currentColor"/><circle cx="22" cy="2" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="36.1" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="42" cy="22" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="36.1" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="22" cy="42" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="7.9" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="2" cy="22" r="1.5" fill="currentColor" opacity="0.75"/><circle cx="7.9" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/></svg></span><div class="kp-body"><p class="kp-eyebrow">Think of it like this</p><p class="kp-text">Think of lightning and thunder. The flash comes first, and the sound reaches you later. Here, the gap can be months. The comparison helps you remember the delay. It doesn’t tell you what caused the original change.</p></div></aside>
+  </div>
+
+
+  <div>
+    <p class="body-text">For Renée, the start of her medication, her weight change and her recent shedding all belong on the same timeline. That gives you a reason to look at how they relate.</p>
+
+    <div class="diagram-wrap">
+      <div class="diagram-head"><p class="diagram-label">Renée’s timeline</p><span class="el-tag">Image 1-B</span></div>
+      <figure class="info-card" id="renee-timeline">
+        <ol class="tl" aria-label="Renée’s timeline">
+          <li class="axis" aria-hidden="true"></li>
+          <li class="pt start"><span class="when">About four months ago</span><span class="what">Started a weekly medication</span></li>
+          <li class="span"><span class="bar" aria-hidden="true"></span><span class="when">Since then</span><span class="what">Weight came off quickly</span></li>
+          <li class="pt shed"><span class="when">Past few weeks</span><span class="what">Extra shedding noticed</span></li>
+          <li class="pt today"><span class="when">Today</span><span class="what">Her appointment</span></li>
+          <li class="gap-row"><span class="gap-note">The gap you’re explaining</span></li>
+        </ol>
+        <figcaption>These times come from what Renée told you. They aren’t a general schedule for any medication.</figcaption>
+      </figure>
+    </div>
+
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.4</p>
+    <h2 class="sec-title">Start with what’s different for her</h2>
+    <p class="body-text">You may have heard <strong>50–100 hairs a day</strong> given as a broad guide to ordinary shedding.<sup class="ref">S3</sup> It’s a rule of thumb, not a line between normal and abnormal. What matters more is change from this client’s own usual.</p>
+    <p class="body-text">Ask what she’s finding when she washes or detangles, and when it started to feel different from usual. Then ask whether she’s noticed any change in her part, hairline or overall fullness.</p>
+    <p class="body-text">Keep two kinds of information separate. “Renée reports more hair during detangling” is her experience. “Her part looks wider than in an earlier photograph” would be your observation, if you actually had that comparison. Both can matter.</p>
+    <p class="body-text">Suppose she said her part had been widening long before the recent shedding. That would raise another question, because increased shedding can happen alongside another hair-loss process.<sup class="ref">S3</sup> It’s a little like low tide uncovering rocks that were there all along. In this consultation, Renée hasn’t reported a widening part. Treat it as an example of how one more detail could change your thinking.</p>
+
+    <hr class="divider">
+    <section class="practice-interaction" id="practice-1" aria-labelledby="practice-title">
+      <div class="diagram-head"><p class="sec-eyebrow">In the chair · Practice</p><span class="el-tag">Pause &amp; reveal</span></div>
+      <h2 class="sec-title" id="practice-title">Find your own words.</h2>
+      <p class="body-text">Use what you’ve learned, then compare your thinking with the feedback.</p>
+      <p class="body-text">Explain why Renée might notice shedding now, even though her medication and weight change began earlier. Then think about a second client. Her temples have slowly receded over several years, and she hasn’t noticed any extra shedding. How would your next question be different?</p>
+      <div class="script-build">
+        <label class="sb-label" for="p1-answer">Your response <span class="input-hint" id="p1-hint">Optional. Saved in this browser when storage is available. Anyone using this browser could see it.</span></label>
+        <textarea class="sb-input" id="p1-answer" aria-describedby="p1-hint" placeholder="Write a few sentences, the way you’d say it in the chair…"></textarea>
+        <div class="row"><button type="button" class="sb-btn" id="p1-reveal" aria-expanded="false" aria-controls="p1-feedback">Compare with feedback</button><button type="button" class="text-btn" id="p1-clear">Clear my draft</button></div>
+        <p class="saved" id="p1-saved" role="status" aria-live="polite"></p>
+      </div>
+      <div class="practice-feedback show" id="p1-feedback" role="region" aria-labelledby="p1-feedback-title" hidden>
+        <p class="sb-label" id="p1-feedback-title">A way to approach it</p>
+        <p><strong>Think it through:</strong> A useful answer links the delay to Renée’s history without naming a cause from the timing alone.</p>
+        <blockquote class="script-card"><p class="sc-text">“Some kinds of shedding show up a few months after a change in the body. That’s why I’m asking about the months before you noticed it. When did the extra shedding first start to feel different for you?”</p></blockquote>
+        <p>For the second client, start with the slow change itself: “When did you first notice it at your temples, and has it been changing steadily?” A different history calls for a different question. The cycle explanation is useful, but it shouldn’t be forced onto every client.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+    <section id="knowledge-check" aria-labelledby="quiz-title">
+      <div class="diagram-head"><p class="sec-eyebrow">Module 1 · Knowledge check</p><span class="el-tag">Quiz 1</span></div>
+      <h2 class="sec-title" id="quiz-title">Check your understanding.</h2>
+      <p class="body-text">Choose a response and explore the reasoning. You can try another response whenever you need to.</p>
+      <div class="quiz-summary"><p class="sec-eyebrow" id="quiz-progress" role="status">0 of 3 questions explored</p><span>Practice · No pass mark</span></div>
+      <div id="quiz-1"></div>
+      <p class="body-text quiz-close" id="quiz-close" hidden>You’ve explored all three questions. Revisit any response, or carry these ideas into Renée’s next question.</p>
+    </section>
+
+    <hr class="divider">
+    <div>
+      <p class="body-text">You now have a way to explain the timing. <strong>Reading where a change is happening, and what the scalp shows, adds another layer of hair and scalp expertise.</strong> That’s where deeper training starts to expand what you can notice.</p>
+    </div>
+    <p class="body-text">Renée considers your explanation.</p>
+    <p class="body-text"><em>“Okay, that helps me understand why I’m noticing it now. But can the medication be connected?”</em></p>
+
+    <section class="lesson-complete" aria-labelledby="next-module-title">
+      <p class="lc-title">Carry the conversation forward.</p>
+      <div class="lc-next">
+        <p class="lc-next-label">Next · Module 2</p>
+        <h2 class="lc-next-text" id="next-module-title">“Is It My Medication?”</h2>
+      </div>
+      <p class="lc-sub">Module 2 is not included in this design preview.</p>
+      <a class="lc-btn" href="#module-start" style="display:block;text-decoration:none">Return to module overview</a>
+    </section>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 class="sec-eyebrow" id="sources-title">Sources for this module</h2>
+      <ol>
+        <li value="1">Natarelli N, Gahoonia N, Sivamani RK. Integrative and Mechanistic Approach to the Hair Growth Cycle and Hair Loss. J Clin Med. 2023;12:893. <a href="https://doi.org/10.3390/jcm12030893">doi.org/10.3390/jcm12030893</a></li>
+        <li value="2">Shrivastava SB. Diffuse hair loss in an adult female: approach to diagnosis and management. Indian J Dermatol Venereol Leprol. 2009;75:20–27. <a href="https://doi.org/10.4103/0378-6323.45215">doi.org/10.4103/0378-6323.45215</a></li>
+        <li value="3">American Academy of Dermatology. Do you have hair loss or hair shedding? <a href="https://www.aad.org/public/diseases/hair-loss/insider/shedding">aad.org</a></li>
+        <li value="20">Oh JW, et al. A Guide to Studying Human Hair Follicle Cycling In Vivo. J Invest Dermatol. 2016. <a href="https://doi.org/10.1038/jid.2015.354">doi.org/10.1038/jid.2015.354</a></li>
+      </ol>
+    </section>
+    <details class="review-tools">
+      <summary>Design review tools</summary>
+      <label for="show-ids"><input type="checkbox" id="show-ids"> Show element IDs</label>
+    </details>
+  </div>
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<script>
+(function () {
+  /* ---------- Element ID toggle ---------- */
+  var idBox = document.getElementById('show-ids');
+  function applyIds() { document.body.classList.toggle('show-ids', idBox.checked); }
+  idBox.addEventListener('change', applyIds); applyIds();
+
+  /* ---------- Glossary ---------- */
+  var GLOSS = {
+    anagen: ['Anagen', 'The growing phase. On the scalp it usually lasts years.'],
+    catagen: ['Catagen', 'The transition, when growth stops and the lower follicle becomes smaller.'],
+    telogen: ['Telogen', 'The resting phase. The old hair may still be held in place.'],
+    exogen: ['Exogen', 'The release of an old hair. It can overlap with new growth.'],
+    te: ['Telogen effluvium (TE)', 'Increased shedding linked to altered cycling, usually spread across the scalp.']
+  };
+  var tip = document.getElementById('tip'), tipFor = null;
+  function hideTip() { tip.hidden = true; if (tipFor) tipFor.setAttribute('aria-expanded', 'false'); tipFor = null; }
+  function showTip(btn) {
+    var g = GLOSS[btn.dataset.term]; if (!g) return;
+    if (tipFor && tipFor !== btn) hideTip();
+    tip.innerHTML = ''; var b = document.createElement('b'); b.textContent = g[0]; tip.appendChild(b); tip.appendChild(document.createTextNode(g[1]));
+    tip.hidden = false;
+    var r = btn.getBoundingClientRect(), tw = tip.offsetWidth;
+    var left = Math.min(Math.max(16, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - tw - 16);
+    tip.style.left = left + 'px'; tip.style.top = (r.bottom + window.scrollY + 8) + 'px';
+    tipFor = btn; btn.setAttribute('aria-expanded', 'true');
+  }
+  document.querySelectorAll('.term').forEach(function (btn) {
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-describedby', 'tip');
+    btn.addEventListener('click', function (e) { e.stopPropagation(); if (tipFor === btn) hideTip(); else showTip(btn); });
+  });
+  document.addEventListener('click', function (e) { if (!tip.contains(e.target)) hideTip(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('resize', hideTip);
+
+  /* ---------- Pause & reveal (draft stays in this browser) ---------- */
+  var KEY = 'glp1-proto-p1';
+  var ta = document.getElementById('p1-answer'), saved = document.getElementById('p1-saved');
+  try { var d = localStorage.getItem(KEY); if (d) { ta.value = d; saved.textContent = 'Saved draft restored'; } } catch (e) { saved.textContent = 'Storage is unavailable. Your response stays on this page only.'; }
+  var tmr;
+  ta.addEventListener('input', function () {
+    clearTimeout(tmr);
+    tmr = setTimeout(function () {
+      try { if (ta.value) localStorage.setItem(KEY, ta.value); else localStorage.removeItem(KEY); saved.textContent = ta.value ? 'Saved in this browser' : 'Draft cleared'; } catch (e) { saved.textContent = 'Not saved. Keep this page open to retain your response.'; }
+    }, 500);
+  });
+  document.getElementById('p1-clear').addEventListener('click', function () {
+    clearTimeout(tmr); ta.value = '';
+    try { localStorage.removeItem(KEY); saved.textContent = 'Draft cleared from this browser'; } catch (e) { saved.textContent = 'Response cleared from this page'; }
+    ta.focus();
+  });
+  var rv = document.getElementById('p1-reveal'), fb = document.getElementById('p1-feedback');
+  rv.addEventListener('click', function () {
+    var open = fb.hidden; fb.hidden = !open; rv.setAttribute('aria-expanded', String(open));
+    rv.textContent = open ? 'Hide feedback' : 'Compare with feedback';
+    saved.textContent = open ? 'Feedback is below. Your response remains editable.' : 'Feedback hidden.';
+  });
+
+  /* ---------- Quiz ---------- */
+  var QUIZ = [
+    { stem: 'Renée started her medication four months ago, but the extra shedding began only in the past few weeks. Which explanation fits what you’ve learned?',
+      opts: [
+        ['Hairs that stopped growing earlier are being released now.', true, 'Right. Growth can stop months before a hair is released, so shedding can show up well after the change that set it off.'],
+        ['The medicine takes about four months to reach the follicles.', false, 'It sounds plausible, but it isn’t what the course teaches or what the evidence shows. The delay comes from the hair cycle, not from a medication schedule.'],
+        ['The timing proves the medication caused it.', false, 'Timing puts events on the same timeline, which is a good reason to look at how they relate. On its own, it can’t prove a cause.'],
+        ['Shedding this late means a nutrient deficiency has set in.', false, 'The delay is a feature of the cycle. It doesn’t point to any one cause.']
+      ] },
+    { stem: 'A client says she’s losing “way more than 100 hairs a day.” What’s the most useful way to think about that number?',
+      opts: [
+        ['Over 100 a day means she has TE.', false, 'The number is only a rough guide. It can’t diagnose anything.'],
+        ['50–100 is a rough guide. Change from her own usual matters more.', true, 'Yes. Ask what she’s finding now compared with before, and when it changed.'],
+        ['If it were under 100, there’d be nothing to discuss.', false, 'A change from her usual is worth discussing whatever the count.']
+      ] },
+    { stem: 'Which detail would most change your next question?',
+      opts: [
+        ['She’s noticing more hair when she detangles.', false, 'This fits the timeline you’re already building. It’s useful, but it doesn’t change your direction.'],
+        ['She started the medication four months ago.', false, 'This is already part of the timeline. It’s the reason you’re asking about the months before.'],
+        ['Her temples have been slowly receding for years, since before the shedding started.', true, 'Right. That’s a different pattern with its own history. Increased shedding can happen alongside another process, so ask about it separately.']
+      ] }
+  ];
+
+  var quizEl = document.getElementById('quiz-1');
+  var explored = new Set();
+  var topics = ['The delay', 'A client’s usual', 'A different pattern'];
+  QUIZ.forEach(function (q, qi) {
+    var box = document.createElement('section'); box.className = 'break-quiz';
+    var n = document.createElement('p'); n.className = 'sec-eyebrow'; n.textContent = 'Question ' + (qi + 1) + ' of 3 · ' + topics[qi];
+    var stem = document.createElement('h3'); stem.className = 'body-text'; stem.id = 'q1-' + qi + '-stem'; stem.textContent = q.stem;
+    box.setAttribute('aria-labelledby',stem.id); box.append(n,stem);
+    var opts = document.createElement('div'); opts.className = 'bq-options'; opts.setAttribute('role','group'); opts.setAttribute('aria-labelledby',stem.id);
+    var feedback = document.createElement('div'); feedback.className = 'bq-feedback'; feedback.hidden = true; feedback.id = 'q1-' + qi + '-feedback'; feedback.setAttribute('aria-live','polite'); feedback.setAttribute('aria-atomic','true');
+    var actions = document.createElement('div'); actions.className = 'feedback-actions'; actions.hidden = true;
+    var buttons = [];
+    q.opts.forEach(function (option, oi) {
+      var button = document.createElement('button'); button.type = 'button'; button.className = 'bq-opt'; button.id = 'q1-' + qi + '-' + oi;
+      button.setAttribute('aria-pressed','false');
+      button.textContent = option[0];
+      button.addEventListener('click',function () { choose(oi,false); });
+      buttons.push(button); opts.appendChild(button);
+    });
+    function choose(oi,revealed) {
+      explored.add(qi);
+      document.getElementById('quiz-progress').textContent = explored.size + ' of 3 questions explored';
+      document.getElementById('quiz-close').hidden = explored.size !== QUIZ.length;
+      buttons.forEach(function (button,bi) {
+        button.setAttribute('aria-pressed',String(bi === oi)); button.classList.remove('correct','wrong');
+        button.removeAttribute('aria-describedby');
+        var oldTag = button.querySelector('.bq-tag'); if (oldTag) oldTag.remove();
+      });
+      var option = q.opts[oi];
+      buttons[oi].classList.add(option[1] ? 'correct' : 'wrong');
+      var tag = document.createElement('span'); tag.className = 'bq-tag'; tag.textContent = option[1] ? 'Correct answer' : 'Not quite'; buttons[oi].appendChild(tag);
+      buttons[oi].setAttribute('aria-describedby',feedback.id);
+      feedback.replaceChildren(); feedback.hidden = false;
+      var label = document.createElement('strong'); label.textContent = revealed ? 'Answer revealed' : (option[1] ? 'Correct — here’s why.' : 'Consider this.');
+      var text = document.createElement('p'); text.textContent = option[1] ? option[2].replace(/^(Right|Yes)\.\s*/,'') : option[2];
+      feedback.append(label,text);
+      actions.replaceChildren(); actions.hidden = !!option[1];
+      if (!option[1]) {
+        var instruction = document.createElement('span'); instruction.textContent = 'Choose another response above, or';
+        var reveal = document.createElement('button'); reveal.type = 'button'; reveal.className = 'text-btn'; reveal.textContent = 'Show answer';
+        reveal.addEventListener('click',function () { var correct = q.opts.findIndex(function (o) { return o[1]; }); choose(correct,true); buttons[correct].focus(); });
+        actions.append(instruction,reveal);
+      }
+    }
+    box.append(opts,feedback,actions); quizEl.appendChild(box);
+  });
+
+})();
+</script>
+
+</body>
+</html>
+
