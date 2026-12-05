@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>GLP-1 Hair Shift Module 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: one reading column (~680px) inside a quiet course page; figures and the
+   interactive widen to ~860px. Dark module band on top, as in the live course. */
+:root {
+  /* Light = AIMT course surface (headspa-mastery.html), dark = AIMT site surface */
+  --bg: #faf8f5;
+  --surface: #f0ede8;
+  --surface-2: #ffffff;
+  --line: rgba(38, 38, 38, 0.10);
+  --line-strong: rgba(38, 38, 38, 0.18);
+  --text: #262626;
+  --text-body: #3a3532;
+  --muted: #7a6e66;
+  --accent: #4d403a;
+  --accent-soft: #dfdacf;
+  --band-bg: #262626;
+  --band-bg-2: #1a1814;
+  --band-fg: #ffffff;
+  --band-muted: rgba(255, 255, 255, 0.62);
+  --band-accent: #a3968d;
+  --ok: #3a5a3a;
+  --ok-soft: #e8ede8;
+  --no: #7a3030;
+  --no-soft: #f3eaea;
+  --ph-a: #4d403a;
+  --ph-c: #a3968d;
+  --ph-t: #a3968d;
+  --hair: #5a4b3f;
+  --mark: #8b5e00;
+  --field-bg: #f0ede8;
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Outfit', -apple-system, system-ui, 'Segoe UI', sans-serif;
+  --font-label: 'Montserrat', Arial, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(2rem, 5vw, 2.75rem);
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1814; --surface: #23201b; --surface-2: #2a2620;
+    --line: rgba(255,255,255,0.08); --line-strong: rgba(255,255,255,0.16);
+    --text: rgba(255,255,255,0.94); --text-body: rgba(255,255,255,0.80); --muted: rgba(255,255,255,0.56);
+    --accent: #c9bdb3; --accent-soft: rgba(163,150,141,0.20);
+    --band-bg: #262626; --band-bg-2: #12100d; --band-fg: #ffffff; --band-muted: rgba(255,255,255,0.62); --band-accent: #a3968d;
+    --ok: #a9c9a5; --ok-soft: rgba(120,160,115,0.16); --no: #e3aaa4; --no-soft: rgba(190,100,95,0.16);
+    --ph-a: #d8ccc1; --ph-c: #a3968d; --ph-t: #8c8078; --hair: #c9bdb3; --mark: #e0b35c; --field-bg: #14120f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1814; --surface: #23201b; --surface-2: #2a2620;
+  --line: rgba(255,255,255,0.08); --line-strong: rgba(255,255,255,0.16);
+  --text: rgba(255,255,255,0.94); --text-body: rgba(255,255,255,0.80); --muted: rgba(255,255,255,0.56);
+  --accent: #c9bdb3; --accent-soft: rgba(163,150,141,0.20);
+  --band-bg: #262626; --band-bg-2: #12100d; --band-fg: #ffffff; --band-muted: rgba(255,255,255,0.62); --band-accent: #a3968d;
+  --ok: #a9c9a5; --ok-soft: rgba(120,160,115,0.16); --no: #e3aaa4; --no-soft: rgba(190,100,95,0.16);
+  --ph-a: #d8ccc1; --ph-c: #a3968d; --ph-t: #8c8078; --hair: #c9bdb3; --mark: #e0b35c; --field-bg: #14120f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 680px; margin-inline: auto; }
+.col-wide { max-width: 860px; margin-inline: auto; }
+
+/* Prototype bar */
+.proto {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.proto .col-wide { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; padding-block: 10px; }
+.proto strong { color: var(--text); font-weight: 500; }
+.proto label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.proto input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+/* Module band */
+.band { background: linear-gradient(180deg, var(--band-bg), var(--band-bg-2)); color: var(--band-fg); }
+.band .col-wide { padding-block: 44px 36px; display: grid; gap: 14px; }
+.eyebrow { font-family: var(--font-label); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--band-accent); margin: 0; }
+.band h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); line-height: 1.15; margin: 0; text-wrap: balance; color: var(--band-fg); }
+.band .lede { margin: 0; color: var(--band-muted); font-style: italic; font-family: var(--font-display); font-size: var(--step-1); }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.steps div { display: grid; gap: 6px; font-size: 0.75rem; color: var(--band-muted); min-width: 0; }
+.steps i { display: block; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.14); }
+.steps .on i { background: var(--band-accent); }
+.steps .on { color: var(--band-fg); }
+.steps span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Reading */
+main { padding-block: 40px 64px; }
+main .col > * + * { margin-top: 1.05em; }
+h2 { font-family: var(--font-display); font-weight: 400; color: var(--text); font-size: var(--step-2); line-height: 1.25; margin: 2.4em 0 0.2em; text-wrap: balance; }
+h2 .num { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); display: block; margin-bottom: 6px; font-weight: 600; }
+p { margin: 0; }
+strong { font-weight: 500; color: var(--text); }
+blockquote { margin: 0; padding: 14px 18px; border-left: 2px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text); font-family: var(--font-display); font-style: italic; font-size: 1.08rem; line-height: 1.6; }
+.say { color: var(--text); font-family: var(--font-display); font-size: 1.15rem; font-style: italic; }
+ul.terms { padding-left: 1.1em; display: grid; gap: 6px; margin: 0; }
+sup.ref { font-size: 0.62rem; color: var(--muted); font-family: var(--font-label); letter-spacing: 0.04em; margin-left: 1px; }
+.analogy { background: var(--surface); border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--line); }
+.analogy .k { font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px; }
+
+/* Glossary terms */
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; border-bottom: 1px dotted var(--muted); line-height: inherit; }
+.term:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+#tip { position: absolute; z-index: 20; max-width: min(300px, calc(100vw - 32px)); background: var(--band-bg); color: var(--band-fg); font-size: 0.9rem; line-height: 1.5; padding: 10px 12px; border-radius: var(--radius-sm); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+#tip b { font-weight: 600; display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--band-accent); font-family: var(--font-label); margin-bottom: 2px; }
+
+/* Element tags (reviewer aid) */
+.el-tag { display: none; font-family: var(--font-label); font-weight: 600; font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mark); border: 1px solid currentColor; border-radius: 980px; padding: 2px 9px; white-space: nowrap; }
+.show-ids .el-tag { display: inline-flex; }
+
+/* Figures & blocks */
+.block { margin-block: 2em !important; }
+.block-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.block-title { font-family: var(--font-label); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+figure { margin: 0; }
+figcaption { font-size: var(--step--1); color: var(--muted); margin-top: 10px; line-height: 1.55; }
+.panel { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.svg-scroll { overflow-x: auto; }
+.cycle { display: block; width: 100%; min-width: 360px; height: auto; }
+.cycle .a { stroke: var(--ph-a); }
+.cycle .c { stroke: var(--ph-c); stroke-dasharray: 2 6; }
+.cycle .t { stroke: var(--ph-t); }
+.cycle .x { stroke: var(--mark); stroke-dasharray: 6 6; }
+.cycle .lbl { fill: var(--text); font-family: var(--font-display); font-size: 19px; }
+.cycle .sub { fill: var(--muted); font-family: var(--font-body); font-size: 14px; }
+.cycle .xlbl { fill: var(--mark); font-family: var(--font-display); font-size: 19px; }
+.cycle .center { fill: var(--muted); font-family: var(--font-body); font-size: 13px; letter-spacing: 0.04em; }
+.cycle .arrow { fill: var(--ph-a); }
+
+/* Follicle field */
+.field { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.field-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.field-controls button { font: inherit; font-size: 0.92rem; background: none; border: 0; border-right: 1px solid var(--line); color: var(--muted); padding: 12px 10px; cursor: pointer; text-align: left; display: grid; gap: 2px; min-width: 0; }
+.field-controls button:last-child { border-right: 0; }
+.field-controls button small { font-family: var(--font-label); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+.field-controls button[aria-pressed="true"] { color: var(--text); background: var(--surface); box-shadow: inset 0 -2px 0 var(--accent); }
+.field-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
+.field-canvas { position: relative; background: var(--field-bg); }
+.field-canvas canvas { display: block; width: 100%; height: 300px; }
+.field-foot { padding: 14px 18px 16px; display: grid; gap: 12px; }
+.field-caption { color: var(--text); margin: 0; min-height: 3.2em; }
+.timebar { display: grid; gap: 6px; }
+.timebar .track { height: 4px; border-radius: 4px; background: var(--accent-soft); overflow: hidden; }
+.timebar .fill { height: 100%; width: 0%; background: var(--accent); }
+.timebar .ends { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); font-family: var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.legend svg { flex: none; }
+.legend .a { fill: var(--ph-a); }
+.legend .c { fill: var(--ph-c); }
+.legend .t { fill: none; stroke: var(--ph-t); stroke-width: 1.6; }
+.legend .m { fill: none; stroke: var(--mark); stroke-width: 1.6; }
+.field-note { font-size: 0.78rem; color: var(--muted); margin: 0; }
+.replay { font: inherit; font-size: 0.85rem; background: none; border: 1px solid var(--line-strong); color: var(--text); border-radius: 980px; padding: 5px 14px; cursor: pointer; justify-self: start; }
+
+/* Timeline */
+.tl { position: relative; list-style: none; margin: 0; padding: 0; }
+.tl li { margin: 0; }
+.tl .when { font-family: var(--font-label); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; display: block; }
+.tl .what { color: var(--text); font-size: 0.98rem; line-height: 1.35; display: block; }
+.gap-note { color: var(--mark); font-family: var(--font-display); font-style: italic; }
+@media (max-width: 599px) {
+  .tl .axis { display: none; }
+  .tl { display: grid; gap: 18px; padding-left: 26px; }
+  .tl::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line-strong); }
+  .tl li { position: relative; }
+  .tl li::before { content: ""; position: absolute; left: -26px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--accent); }
+  .tl li.span::before { border-radius: 4px; background: var(--accent-soft); }
+  .tl li.today::before { background: var(--accent); }
+  .tl .gap-row { position: relative; border-left: 2px dashed var(--mark); padding-left: 12px; margin-left: -20px; }
+  .tl .gap-row::before { display: none; }
+}
+@media (min-width: 600px) {
+  .tl { height: 190px; }
+  .tl .axis { position: absolute; left: 0; right: 0; top: 86px; height: 2px; background: var(--line-strong); }
+  .tl li { position: absolute; }
+  .tl .pt::after { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--accent); top: 79px; }
+  .tl .start { left: 0; top: 0; width: 34%; }
+  .tl .start::after { left: 0; }
+  .tl .shed { left: 82%; top: 0; width: 30%; transform: translateX(-50%); text-align: center; }
+  .tl .shed::after { left: calc(50% - 7px); }
+  .tl .today { right: 0; top: 104px; text-align: right; white-space: nowrap; }
+  .tl .today::after { right: 0; top: -25px; background: var(--accent); }
+  .tl .span { left: 3%; width: 55%; top: 104px; }
+  .tl .span .bar { position: absolute; left: 0; right: 0; top: -22px; height: 8px; border-radius: 8px; background: var(--accent-soft); }
+  .tl .gap-row { left: 0; width: 82%; top: 152px; border-top: 2px dashed var(--mark); padding-top: 6px; text-align: center; }
+  .tl .gap-row::before, .tl .gap-row::after { content: ""; position: absolute; top: -8px; width: 2px; height: 14px; background: var(--mark); }
+  .tl .gap-row::before { left: 0; }
+  .tl .gap-row::after { right: 0; }
+}
+
+/* Practice */
+.practice { background: var(--surface); border-radius: var(--radius); padding: 22px; border: 1px solid var(--line); display: grid; gap: 14px; }
+.practice .k { font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0; }
+.practice label { font-size: var(--step--1); color: var(--muted); }
+textarea { width: 100%; min-height: 130px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 12px 14px; resize: vertical; line-height: 1.55; }
+.btn { font: inherit; font-weight: 500; font-size: 0.95rem; background: var(--accent); color: var(--bg); border: 0; border-radius: 980px; padding: 10px 20px; cursor: pointer; justify-self: start; }
+.btn-quiet { background: none; color: var(--text); border: 1px solid var(--line-strong); }
+.reveal { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.saved { font-size: 0.8rem; color: var(--muted); }
+
+/* Quiz */
+.quiz { display: grid; gap: 18px; }
+.q { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; gap: 12px; }
+.q-num { font-family: var(--font-label); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0; }
+.q-stem { color: var(--text); margin: 0; font-weight: 400; }
+.opts { display: grid; gap: 8px; }
+.opt { font: inherit; font-size: 0.98rem; text-align: left; background: var(--bg); color: var(--text-body); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 11px 14px 11px 44px; cursor: pointer; position: relative; line-height: 1.45; }
+.opt::before { content: attr(data-letter); position: absolute; left: 12px; top: 10px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-strong); font-family: var(--font-label); font-size: 0.7rem; font-weight: 600; display: grid; place-items: center; color: var(--muted); }
+.opt:hover { border-color: var(--accent); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); color: var(--text); }
+.opt.is-right { border-color: var(--ok); }
+.opt.is-right::before { content: "✓"; background: var(--ok); border-color: var(--ok); color: var(--bg); }
+.opt.is-wrong::before { content: "✕"; background: var(--no); border-color: var(--no); color: var(--bg); }
+.fb { border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.96rem; line-height: 1.55; }
+.fb.ok { background: var(--ok-soft); color: var(--text); border-left: 3px solid var(--ok); }
+.fb.no { background: var(--no-soft); color: var(--text); border-left: 3px solid var(--no); }
+.fb b { font-weight: 600; }
+.fb .show-ans { font: inherit; font-size: 0.88rem; background: none; border: 0; color: var(--text); text-decoration: underline; cursor: pointer; padding: 0; margin-left: 6px; }
+
+/* Bridge & footer */
+.bridge { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 2.6em !important; }
+.next { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--band-bg); color: var(--band-fg); border-radius: var(--radius); padding: 18px 20px; }
+.next p { color: var(--band-muted); font-size: 0.9rem; }
+.next strong { color: var(--band-fg); display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; }
+.next button { font: inherit; background: var(--band-accent); color: #1a1814; border: 0; border-radius: 980px; padding: 9px 18px; font-weight: 500; opacity: 0.5; cursor: not-allowed; }
+.sources { font-size: 0.85rem; color: var(--muted); }
+.sources h3 { font-family: var(--font-label); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin: 0 0 8px; }
+.sources ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.sources a { color: inherit; }
+
+@media (max-width: 520px) {
+  .field-canvas canvas { height: 260px; }
+  .field-controls button { font-size: 0.82rem; padding: 10px 8px; }
+  .steps span { font-size: 0.68rem; }
+  .panel { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+
+<div class="proto wrap">
+  <div class="col-wide">
+    <span><strong>Prototype</strong> · Module 1 only · draft for owner review, not approved or published</span>
+    <label for="show-ids"><input type="checkbox" id="show-ids" checked> Show element IDs</label>
+  </div>
+</div>
+
+<header class="band wrap">
+  <div class="col-wide">
+    <p class="eyebrow">AIMT · Free short course · The GLP-1 Hair Shift</p>
+    <p class="eyebrow" style="color: var(--band-muted)">Module 1 of 4</p>
+    <h1>Why Shedding Shows Up Later</h1>
+    <p class="lede">Understand the cycle before trying to explain the change.</p>
+    <div class="steps" aria-label="Course progress: Module 1 of 4">
+      <div class="on"><i></i><span>1 · Timing</span></div>
+      <div><i></i><span>2 · Medication</span></div>
+      <div><i></i><span>3 · The hair</span></div>
+      <div><i></i><span>4 · Conversation</span></div>
+      <div><i></i><span>Final check</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="col">
+    <p>You’ve been seeing Renée every six weeks for two years. You know how she wears her relaxed hair and what she usually needs from an appointment. Today, before you begin her shampoo and style, she brings up something that’s worrying her.</p>
+    <p class="say">“There’s so much more hair in my shower lately.”</p>
+    <p>She’s noticing it during detangling too. She started a weekly weight-loss medication four months ago and has lost weight quickly. The extra shedding began in the past few weeks.</p>
+    <p class="say">“Is the medication making my hair fall out?”</p>
+    <p>Start by giving her concern some room:</p>
+    <blockquote>“I’m glad you mentioned it. Let’s look at when you noticed the change and what was happening before it started.”</blockquote>
+    <p>The first useful piece of science is this: <strong>a hair can stop growing well before it falls out.</strong><sup class="ref">S1</sup> That gap explains why the timing can feel so confusing.</p>
+
+    <h2><span class="num">1.1</span>Every follicle keeps its own schedule</h2>
+    <p>The hairs you work with share a scalp, but their follicles aren’t all doing the same thing at once. Each one moves through its own cycle, on its own schedule.<sup class="ref">S1, S20</sup></p>
+    <p>There are a few terms worth getting comfortable with. Tap any dotted term for a quick reminder.</p>
+    <ul class="terms">
+      <li><strong><button type="button" class="term" data-term="anagen">Anagen</button> is the growing phase.</strong> The follicle produces the hair shaft. On the scalp, this phase usually lasts years.</li>
+      <li><strong><button type="button" class="term" data-term="catagen">Catagen</button> is the transition.</strong> Hair production stops, and the lower part of the follicle becomes smaller.</li>
+      <li><strong><button type="button" class="term" data-term="telogen">Telogen</button> is the resting phase.</strong> The follicle rests, and the old hair may still be held in place.<sup class="ref">S1</sup></li>
+    </ul>
+    <p>The release of an old hair is called <button type="button" class="term" data-term="exogen"><strong>exogen</strong></button>. Release can overlap with other activity in the cycle. It isn’t a fixed final step that has to finish before growth starts again.<sup class="ref">S1</sup></p>
+
+    <div class="block">
+      <div class="block-head"><p class="block-title">The hair cycle</p><span class="el-tag">Image 1-A</span></div>
+      <figure class="panel">
+        <div class="svg-scroll">
+          <svg class="cycle" viewBox="0 0 520 330" role="img" aria-labelledby="cyc-t cyc-d">
+            <title id="cyc-t">The hair cycle</title>
+            <desc id="cyc-d">Diagram of the hair cycle: growing (anagen), transition (catagen) and resting (telogen), with release (exogen) shown overlapping the resting and growing phases.</desc>
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0 0 L10 5 L0 10 z"/></marker>
+            </defs>
+            <path class="a" d="M271.5 60.6 A110 110 0 1 1 161.1 218.2" fill="none" stroke-width="14" stroke-linecap="round" marker-end="url(#ah)"/>
+            <path class="c" d="M155.4 204.0 A110 110 0 0 1 150.6 158.5" fill="none" stroke-width="14" stroke-linecap="round"/>
+            <path class="t" d="M153.3 143.4 A110 110 0 0 1 240.9 61.7" fill="none" stroke-width="5" stroke-linecap="round"/>
+            <path class="x" d="M170.3 70.4 A134 134 0 0 1 331.0 56.4" fill="none" stroke-width="3" stroke-linecap="round"/>
+            <text class="lbl" x="392" y="166">Anagen</text>
+            <text class="sub" x="392" y="187">growing</text>
+            <text class="sub" x="392" y="205">usually years</text>
+            <text class="lbl" x="134" y="180" text-anchor="end">Catagen</text>
+            <text class="sub" x="134" y="200" text-anchor="end">growth stops</text>
+            <text class="lbl" x="160" y="74" text-anchor="end">Telogen</text>
+            <text class="sub" x="160" y="94" text-anchor="end">resting</text>
+            <text class="xlbl" x="336" y="32">Exogen</text>
+            <text class="sub" x="336" y="52">release, which can</text>
+            <text class="sub" x="336" y="70">overlap new growth</text>
+            <text class="center" x="260" y="166" text-anchor="middle">one follicle’s</text>
+            <text class="center" x="260" y="184" text-anchor="middle">cycle</text>
+          </svg>
+        </div>
+        <figcaption>Each follicle moves through this cycle on its own schedule. Phase lengths aren’t drawn to scale.</figcaption>
+      </figure>
+    </div>
+
+    <p>Because every follicle keeps its own schedule, a small share of hairs is always resting and on its way out. That’s why everyone sheds some hair every day.<sup class="ref">S20</sup></p>
+    <p>For Renée’s question, hold on to one distinction: <strong>ending growth</strong> and <strong>releasing the hair</strong> happen at different points.</p>
+
+    <h2><span class="num">1.2</span>Why a big change can stop growth early</h2>
+    <p>Hair follicles are busy, and their work depends on what’s happening in the rest of the body. When the body goes through a significant change, signals such as stress, hormones or not getting enough nutrition can push growing follicles into the transition phase earlier than usual.<sup class="ref">S20</sup></p>
+    <p>Rapid weight loss and inadequate protein intake are among the changes that can come before this kind of shedding. So are a high fever, major surgery and childbirth.<sup class="ref">S1, S2</sup></p>
+    <div class="analogy"><span class="k">Think of it like this</span>Think of a fire drill. On an ordinary day, people in a building come and go on their own schedules. When the alarm sounds, many of them stop what they’re doing at the same moment. A significant change in the body can work like that alarm: many follicles that would have kept growing stop together.</div>
+    <p>It doesn’t take many. Even a few percent more follicles resting than usual can produce shedding that a client notices.<sup class="ref">S20</sup></p>
+
+    <h2><span class="num">1.3</span>Why the shedding shows up later</h2>
+    <p>The hairs that stop growing don’t fall out straight away. They move through the transition and the resting phase first, so the extra shedding may only become noticeable a few months later. The timing varies between people and circumstances.<sup class="ref">S2</sup></p>
+    <p><button type="button" class="term" data-term="te"><strong>Telogen effluvium</strong></button>, often shortened to <strong>TE</strong>, is the clinical term for this form of increased shedding linked to altered cycling. It’s typically <em>diffuse</em>, meaning spread across the scalp.<sup class="ref">S2, S3</sup></p>
+    <div class="analogy"><span class="k">Think of it like this</span>Think of lightning and thunder. The flash comes first, and the sound reaches you later. Here, the gap can be months. The comparison helps you remember the delay. It doesn’t tell you what caused the original change.</div>
+  </div>
+
+  <div class="col-wide block">
+    <div class="block-head"><p class="block-title">Try it · The follicle field</p><span class="el-tag">Interactive 1-A</span></div>
+    <div class="field" id="field">
+      <div class="field-controls" role="group" aria-label="Follicle field steps">
+        <button type="button" id="fs-1" aria-pressed="true"><small>Step 1</small>An ordinary day</button>
+        <button type="button" id="fs-2" aria-pressed="false"><small>Step 2</small>A big change in the body</button>
+        <button type="button" id="fs-3" aria-pressed="false" disabled><small>Step 3</small>Months later</button>
+      </div>
+      <div class="field-canvas">
+        <canvas id="field-canvas" role="img" aria-label="A field of about one hundred follicles, each shown as a dot cycling through growing, transition and resting phases on its own schedule."></canvas>
+      </div>
+      <div class="field-foot">
+        <p class="field-caption" id="field-caption" aria-live="polite">Every follicle keeps its own schedule, so a little shedding is always normal. Watch for the occasional hair being released.</p>
+        <div class="timebar" id="timebar" hidden>
+          <div class="track"><div class="fill" id="timefill"></div></div>
+          <div class="ends"><span>The change</span><span>Later</span></div>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><svg width="14" height="14" aria-hidden="true"><circle class="a" cx="7" cy="7" r="5"/></svg>Growing (anagen)</li>
+          <li><svg width="14" height="14" aria-hidden="true"><circle class="c" cx="7" cy="7" r="3"/><circle class="t" cx="7" cy="7" r="5.5"/></svg>Transition (catagen)</li>
+          <li><svg width="14" height="14" aria-hidden="true"><circle class="t" cx="7" cy="7" r="5"/></svg>Resting (telogen)</li>
+          <li><svg width="16" height="16" aria-hidden="true"><circle class="m" cx="8" cy="8" r="7"/></svg>Stopped together</li>
+        </ul>
+        <div class="row" style="justify-content: space-between">
+          <p class="field-note">Illustration. Not to scale. The time bar has no numbers on purpose: timing varies between people.</p>
+          <button type="button" class="replay" id="fs-replay" hidden>Start again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p>For Renée, the start of her medication, her weight change and her recent shedding all belong on the same timeline. That gives you a reason to look at how they relate.</p>
+
+    <div class="block">
+      <div class="block-head"><p class="block-title">Renée’s timeline</p><span class="el-tag">Image 1-B</span></div>
+      <figure class="panel">
+        <ol class="tl" aria-label="Renée’s timeline">
+          <li class="axis" aria-hidden="true"></li>
+          <li class="pt start"><span class="when">About four months ago</span><span class="what">Started a weekly medication</span></li>
+          <li class="span"><span class="bar" aria-hidden="true"></span><span class="when">Since then</span><span class="what">Weight came off quickly</span></li>
+          <li class="pt shed"><span class="when">Past few weeks</span><span class="what">Extra shedding noticed</span></li>
+          <li class="pt today"><span class="when">Today</span><span class="what">Her appointment</span></li>
+          <li class="gap-row"><span class="gap-note">The gap you’re explaining</span></li>
+        </ol>
+        <figcaption>These times come from what Renée told you. They aren’t a general schedule for any medication.</figcaption>
+      </figure>
+    </div>
+
+    <h2><span class="num">1.4</span>Start with what’s different for her</h2>
+    <p>You may have heard <strong>50–100 hairs a day</strong> given as a broad guide to ordinary shedding.<sup class="ref">S3</sup> It’s a rule of thumb, not a line between normal and abnormal. What matters more is change from this client’s own usual.</p>
+    <p>Ask what she’s finding when she washes or detangles, and when it started to feel different from usual. Then ask whether she’s noticed any change in her part, hairline or overall fullness.</p>
+    <p>Keep two kinds of information separate. “Renée reports more hair during detangling” is her experience. “Her part looks wider than in an earlier photograph” would be your observation, if you actually had that comparison. Both can matter.</p>
+    <p>Suppose she said her part had been widening long before the recent shedding. That would raise another question, because increased shedding can happen alongside another hair-loss process.<sup class="ref">S3</sup> It’s a little like low tide uncovering rocks that were there all along. In this consultation, Renée hasn’t reported a widening part. Treat it as an example of how one more detail could change your thinking.</p>
+
+    <h2><span class="num">Practice</span>Put it into practice</h2>
+    <div class="practice block" id="practice-1">
+      <div class="block-head" style="margin:0"><p class="k">Pause before the feedback</p><span class="el-tag">Pause &amp; reveal</span></div>
+      <p>Explain why Renée might notice shedding now, even though her medication and weight change began earlier. Then think about a second client. Her temples have slowly receded over several years, and she hasn’t noticed any extra shedding. How would your next question be different?</p>
+      <label for="p1-answer">Your answer. Only you can see this, and it stays in this browser.</label>
+      <textarea id="p1-answer" placeholder="Write a few sentences, the way you’d say it in the chair…"></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="p1-reveal" aria-expanded="false" aria-controls="p1-feedback">Show feedback</button>
+        <span class="saved" id="p1-saved" aria-live="polite"></span>
+      </div>
+      <div class="reveal" id="p1-feedback" hidden>
+        <p><strong>Think it through:</strong> A useful answer links the delay to Renée’s history without naming a cause from the timing alone.</p>
+        <blockquote>“Some kinds of shedding show up a few months after a change in the body. That’s why I’m asking about the months before you noticed it. When did the extra shedding first start to feel different for you?”</blockquote>
+        <p>For the second client, start with the slow change itself: “When did you first notice it at your temples, and has it been changing steadily?” A different history calls for a different question. The cycle explanation is useful, but it shouldn’t be forced onto every client.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><p class="block-title">Check your understanding · 3 questions</p><span class="el-tag">Quiz 1</span></div>
+      <div class="quiz" id="quiz-1"></div>
+    </div>
+
+    <div class="bridge">
+      <p>You now have a way to explain the timing. <strong>Reading where a change is happening, and what the scalp shows, adds another layer of hair and scalp expertise.</strong> That’s where deeper training starts to expand what you can notice.</p>
+    </div>
+    <p>Renée considers your explanation.</p>
+    <p class="say">“Okay, that helps me understand why I’m noticing it now. But can the medication be connected?”</p>
+
+    <div class="next block">
+      <div><p>Next</p><strong>Module 2 · “Is It My Medication?”</strong></div>
+      <button type="button" disabled title="Module 2 isn’t in this prototype">Not in this prototype</button>
+    </div>
+
+    <div class="sources block">
+      <h3>Sources for this module</h3>
+      <ol>
+        <li value="1">Natarelli N, Gahoonia N, Sivamani RK. Integrative and Mechanistic Approach to the Hair Growth Cycle and Hair Loss. J Clin Med. 2023;12:893. <a href="https://doi.org/10.3390/jcm12030893">doi.org/10.3390/jcm12030893</a></li>
+        <li value="2">Shrivastava SB. Diffuse hair loss in an adult female: approach to diagnosis and management. Indian J Dermatol Venereol Leprol. 2009;75:20–27. <a href="https://doi.org/10.4103/0378-6323.45215">doi.org/10.4103/0378-6323.45215</a></li>
+        <li value="3">American Academy of Dermatology. Do you have hair loss or hair shedding? <a href="https://www.aad.org/public/diseases/hair-loss/insider/shedding">aad.org</a></li>
+        <li value="20">Oh JW, et al. A Guide to Studying Human Hair Follicle Cycling In Vivo. J Invest Dermatol. 2016. <a href="https://doi.org/10.1038/jid.2015.354">doi.org/10.1038/jid.2015.354</a></li>
+      </ol>
+    </div>
+  </div>
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<script>
+(function () {
+  /* ---------- Element ID toggle ---------- */
+  var idBox = document.getElementById('show-ids');
+  function applyIds() { document.body.classList.toggle('show-ids', idBox.checked); }
+  idBox.addEventListener('change', applyIds); applyIds();
+
+  /* ---------- Glossary ---------- */
+  var GLOSS = {
+    anagen: ['Anagen', 'The growing phase. On the scalp it usually lasts years.'],
+    catagen: ['Catagen', 'The transition, when growth stops and the lower follicle becomes smaller.'],
+    telogen: ['Telogen', 'The resting phase. The old hair may still be held in place.'],
+    exogen: ['Exogen', 'The release of an old hair. It can overlap with new growth.'],
+    te: ['Telogen effluvium (TE)', 'Increased shedding linked to altered cycling, usually spread across the scalp.']
+  };
+  var tip = document.getElementById('tip'), tipFor = null;
+  function hideTip() { tip.hidden = true; if (tipFor) tipFor.setAttribute('aria-expanded', 'false'); tipFor = null; }
+  function showTip(btn) {
+    var g = GLOSS[btn.dataset.term]; if (!g) return;
+    tip.innerHTML = ''; var b = document.createElement('b'); b.textContent = g[0]; tip.appendChild(b); tip.appendChild(document.createTextNode(g[1]));
+    tip.hidden = false;
+    var r = btn.getBoundingClientRect(), tw = tip.offsetWidth;
+    var left = Math.min(Math.max(16, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - tw - 16);
+    tip.style.left = left + 'px'; tip.style.top = (r.bottom + window.scrollY + 8) + 'px';
+    tipFor = btn; btn.setAttribute('aria-expanded', 'true');
+  }
+  document.querySelectorAll('.term').forEach(function (btn) {
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-describedby', 'tip');
+    btn.addEventListener('click', function (e) { e.stopPropagation(); if (tipFor === btn) hideTip(); else showTip(btn); });
+  });
+  document.addEventListener('click', function (e) { if (!tip.contains(e.target)) hideTip(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('resize', hideTip);
+
+  /* ---------- Pause & reveal (draft stays in this browser) ---------- */
+  var KEY = 'glp1-proto-p1';
+  var ta = document.getElementById('p1-answer'), saved = document.getElementById('p1-saved');
+  try { var d = localStorage.getItem(KEY); if (d) { ta.value = d; } } catch (e) {}
+  var tmr;
+  ta.addEventListener('input', function () {
+    clearTimeout(tmr);
+    tmr = setTimeout(function () {
+      try { localStorage.setItem(KEY, ta.value); saved.textContent = 'Draft kept in this browser'; } catch (e) { saved.textContent = ''; }
+    }, 500);
+  });
+  var rv = document.getElementById('p1-reveal'), fb = document.getElementById('p1-feedback');
+  rv.addEventListener('click', function () {
+    var open = fb.hidden; fb.hidden = !open; rv.setAttribute('aria-expanded', String(open));
+    rv.textContent = open ? 'Hide feedback' : 'Show feedback';
+    rv.classList.toggle('btn-quiet', open);
+  });
+
+  /* ---------- Quiz ---------- */
+  var QUIZ = [
+    { stem: 'Renée started her medication four months ago, but the extra shedding began only in the past few weeks. Which explanation fits what you’ve learned?',
+      opts: [
+        ['Hairs that stopped growing earlier are being released now.', true, 'Right. Growth can stop months before a hair is released, so shedding can show up well after the change that set it off.'],
+        ['The medicine takes about four months to reach the follicles.', false, 'It sounds plausible, but it isn’t what the course teaches or what the evidence shows. The delay comes from the hair cycle, not from a medication schedule.'],
+        ['The timing proves the medication caused it.', false, 'Timing puts events on the same timeline, which is a good reason to look at how they relate. On its own, it can’t prove a cause.'],
+        ['Shedding this late means a nutrient deficiency has set in.', false, 'The delay is a feature of the cycle. It doesn’t point to any one cause.']
+      ] },
+    { stem: 'A client says she’s losing “way more than 100 hairs a day.” What’s the most useful way to think about that number?',
+      opts: [
+        ['Over 100 a day means she has TE.', false, 'The number is only a rough guide. It can’t diagnose anything.'],
+        ['50–100 is a rough guide. Change from her own usual matters more.', true, 'Yes. Ask what she’s finding now compared with before, and when it changed.'],
+        ['If it were under 100, there’d be nothing to discuss.', false, 'A change from her usual is worth discussing whatever the count.']
+      ] },
+    { stem: 'Which detail would most change your next question?',
+      opts: [
+        ['She’s noticing more hair when she detangles.', false, 'This fits the timeline you’re already building. It’s useful, but it doesn’t change your direction.'],
+        ['She started the medication four months ago.', false, 'This is already part of the timeline. It’s the reason you’re asking about the months before.'],
+        ['Her temples have been slowly receding for years, since before the shedding started.', true, 'Right. That’s a different pattern with its own history. Increased shedding can happen alongside another process, so ask about it separately.']
+      ] }
+  ];
+  var quizEl = document.getElementById('quiz-1');
+  QUIZ.forEach(function (q, qi) {
+    var box = document.createElement('div'); box.className = 'q';
+    var n = document.createElement('p'); n.className = 'q-num'; n.textContent = 'Question ' + (qi + 1) + ' of ' + QUIZ.length; box.appendChild(n);
+    var s = document.createElement('p'); s.className = 'q-stem'; s.id = 'q1-' + qi + '-stem'; s.textContent = q.stem; box.appendChild(s);
+    var opts = document.createElement('div'); opts.className = 'opts'; opts.setAttribute('role', 'group'); opts.setAttribute('aria-labelledby', s.id);
+    var fbEl = document.createElement('div'); fbEl.setAttribute('aria-live', 'polite');
+    var btns = [];
+    q.opts.forEach(function (o, oi) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.id = 'q1-' + qi + '-' + oi;
+      b.dataset.letter = String.fromCharCode(65 + oi); b.setAttribute('aria-pressed', 'false'); b.textContent = o[0];
+      b.addEventListener('click', function () { choose(oi); });
+      btns.push(b); opts.appendChild(b);
+    });
+    function choose(oi, reveal) {
+      btns.forEach(function (b, bi) {
+        b.setAttribute('aria-pressed', String(bi === oi));
+        b.classList.remove('is-right', 'is-wrong');
+      });
+      var o = q.opts[oi];
+      btns[oi].classList.add(o[1] ? 'is-right' : 'is-wrong');
+      fbEl.innerHTML = '';
+      var f = document.createElement('div'); f.className = 'fb ' + (o[1] ? 'ok' : 'no');
+      var lab = document.createElement('b'); lab.textContent = o[1] ? (reveal ? 'The answer is ' + btns[oi].dataset.letter + '. ' : 'Correct. ') : 'Not quite. ';
+      f.appendChild(lab); f.appendChild(document.createTextNode(o[1] ? o[2].replace(/^(Right|Yes)\.\s*/, '') : o[2]));
+      if (!o[1]) {
+        var sa = document.createElement('button'); sa.type = 'button'; sa.className = 'show-ans'; sa.textContent = 'Try another, or show the answer';
+        sa.addEventListener('click', function () {
+          var ci = q.opts.findIndex(function (x) { return x[1]; }); choose(ci, true); btns[ci].focus();
+        });
+        f.appendChild(sa);
+      }
+      fbEl.appendChild(f);
+    }
+    box.appendChild(opts); box.appendChild(fbEl); quizEl.appendChild(box);
+  });
+
+  /* ---------- Follicle field ---------- */
+  var canvas = document.getElementById('field-canvas');
+  var ctx = canvas.getContext('2d');
+  var caption = document.getElementById('field-caption');
+  var timebar = document.getElementById('timebar'), timefill = document.getElementById('timefill');
+  var b1 = document.getElementById('fs-1'), b2 = document.getElementById('fs-2'), b3 = document.getElementById('fs-3'), replay = document.getElementById('fs-replay');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var CAP = {
+    1: 'Every follicle keeps its own schedule, so a little shedding is always normal. Watch for the occasional hair being released.',
+    2: 'A significant change can push some growing follicles to stop early, at the same time. It doesn’t take many: the ringed follicles have stopped growing, but their hairs haven’t fallen out yet.',
+    3: 'Later, the follicles that stopped together reach release at about the same time. That’s the extra shedding a client notices, the thunder after the lightning.'
+  };
+
+  var COLS = 12, ROWS = 8, N = COLS * ROWS;
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var F = [], strands = [], step = 1, pulse = null, timeP = null, W = 0, H = 0, dpr = 1;
+  var A_MIN = 120, A_MAX = 200, C_DUR = 2.5, T_MIN = 10, T_MAX = 15;
+
+  function makeField() {
+    seed = 7; F = []; strands = [];
+    for (var i = 0; i < N; i++) {
+      var r = rnd(), f = { gx: (i % COLS + 0.5 + (rnd() - 0.5) * 0.45) / COLS, gy: 0.12 + 0.84 * (Math.floor(i / COLS) + 0.5 + (rnd() - 0.5) * 0.35) / ROWS,
+        marked: false, hold: false, halo: 0, sway: rnd() * 6.28 };
+      if (r < 0.86) { f.phase = 'A'; f.dur = A_MIN + rnd() * (A_MAX - A_MIN); f.t = rnd(); }
+      else if (r < 0.88) { f.phase = 'C'; f.dur = C_DUR; f.t = rnd(); }
+      else { f.phase = 'T'; f.dur = T_MIN + rnd() * (T_MAX - T_MIN); f.t = rnd(); }
+      F.push(f);
+    }
+  }
+
+  function colors() {
+    var cs = getComputedStyle(document.documentElement);
+    return { a: cs.getPropertyValue('--ph-a').trim(), c: cs.getPropertyValue('--ph-c').trim(), t: cs.getPropertyValue('--ph-t').trim(),
+      hair: cs.getPropertyValue('--hair').trim(), mark: cs.getPropertyValue('--mark').trim(), bg: cs.getPropertyValue('--field-bg').trim() };
+  }
+
+  function size() {
+    var r = canvas.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function hairLen(f, cell) {
+    if (f.phase === 'A') return cell * (0.12 + 0.42 * f.t);
+    return cell * 0.54;
+  }
+
+  function release(f, cell, C) {
+    var x = f.gx * W, y = f.gy * H;
+    strands.push({ x: x, y: y, len: hairLen(f, cell), rot: 0, vr: (rnd() - 0.5) * 1.4, vy: 14 + rnd() * 10, vx: (rnd() - 0.5) * 10, life: 0, marked: f.marked });
+    f.phase = 'A'; f.t = 0; f.dur = A_MIN + rnd() * (A_MAX - A_MIN);
+    if (f.marked) { f.marked = false; f.halo = 1; }
+  }
+
+  function update(dt) {
+    var cell = Math.min(W / COLS, H / ROWS);
+    for (var i = 0; i < N; i++) {
+      var f = F[i];
+      if (f.halo > 0 && !f.marked) f.halo = Math.max(0, f.halo - dt * 0.4);
+      if (f.hold) {
+        if (f.phase === 'C') { f.t += dt / f.dur; if (f.t >= 1) { f.phase = 'T'; f.t = 0; f.dur = 12; } }
+        else if (f.phase === 'T') { f.t = Math.min(f.t + dt / f.dur, 0.35); }
+        continue;
+      }
+      f.t += dt / f.dur;
+      if (f.t >= 1) {
+        if (f.phase === 'A') { f.phase = 'C'; f.t = 0; f.dur = C_DUR; }
+        else if (f.phase === 'C') { f.phase = 'T'; f.t = 0; f.dur = T_MIN + rnd() * (T_MAX - T_MIN); }
+        else { release(f, cell); }
+      }
+    }
+    for (var s = strands.length - 1; s >= 0; s--) {
+      var st = strands[s]; st.life += dt / 2.6; st.y += st.vy * dt; st.x += st.vx * dt; st.rot += st.vr * dt;
+      if (st.life >= 1) strands.splice(s, 1);
+    }
+    var now = performance.now();
+    if (pulse) { pulse.x = -0.1 + (now - pulse.t0) / 1000 * pulse.speed; hitPulse(); if (pulse.x > 1.15) { pulse = null; b3.disabled = false; } }
+    if (timeP) {
+      timeP.p = Math.min(1, (now - timeP.t0) / (timeP.dur * 1000)); timefill.style.width = (timeP.p * 100) + '%';
+      if (timeP.p >= 1 && !timeP.done) { timeP.done = true; releaseMarked(); }
+    }
+  }
+
+  function draw(C, staticStrands) {
+    ctx.clearRect(0, 0, W, H);
+    var cell = Math.min(W / COLS, H / ROWS), r = Math.max(2.5, cell * 0.13);
+    if (pulse) {
+      var px = pulse.x * W, g = ctx.createLinearGradient(px - 60, 0, px + 60, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, C.mark); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 0.18; ctx.fillStyle = g; ctx.fillRect(px - 60, 0, 120, H); ctx.globalAlpha = 1;
+    }
+    ctx.lineCap = 'round';
+    for (var i = 0; i < N; i++) {
+      var f = F[i], x = f.gx * W, y = f.gy * H, L = hairLen(f, cell);
+      var bend = Math.sin(f.sway) * cell * 0.06;
+      ctx.strokeStyle = C.hair; ctx.lineWidth = Math.max(1, cell * 0.035); ctx.globalAlpha = f.phase === 'T' ? 0.6 : 0.85;
+      ctx.beginPath(); ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x + bend, y - r - L * 0.6, x + bend * 1.6, y - r - L); ctx.stroke();
+      ctx.globalAlpha = 1;
+      if (f.phase === 'A') { ctx.fillStyle = C.a; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
+      else if (f.phase === 'C') {
+        ctx.strokeStyle = C.t; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.stroke();
+        ctx.fillStyle = C.c; ctx.beginPath(); ctx.arc(x, y, r * 0.55, 0, 6.283); ctx.fill();
+      } else { ctx.strokeStyle = C.t; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.stroke(); }
+      if (f.marked || f.halo > 0) {
+        ctx.globalAlpha = f.marked ? 1 : f.halo; ctx.strokeStyle = C.mark; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 6.283); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+    }
+    var list = staticStrands || strands;
+    for (var s = 0; s < list.length; s++) {
+      var st = list[s], a = staticStrands ? 0.9 : Math.max(0, 1 - st.life);
+      ctx.globalAlpha = a; ctx.strokeStyle = st.marked ? C.mark : C.hair; ctx.lineWidth = Math.max(1.2, cell * 0.04);
+      ctx.save(); ctx.translate(st.x, st.y); ctx.rotate(st.rot);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(st.len * 0.15, -st.len * 0.5, 0, -st.len); ctx.stroke();
+      ctx.fillStyle = st.marked ? C.mark : C.hair; ctx.beginPath(); ctx.arc(0, 0, Math.max(1.6, cell * 0.05), 0, 6.283); ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  var chosen = [];
+  function chooseStopped() {
+    var growing = []; for (var i = 0; i < N; i++) if (F[i].phase === 'A' && F[i].t > 0.25) growing.push(i);
+    chosen = [];
+    var want = 6; // about 6 of 96, a few percent; illustrative
+    while (chosen.length < want && growing.length) { var k = Math.floor(rnd() * growing.length); chosen.push(growing.splice(k, 1)[0]); }
+  }
+  function stopFollicle(i) { var f = F[i]; if (f.marked) return; f.marked = true; f.hold = true; f.phase = 'C'; f.t = 0; f.dur = C_DUR; }
+  function hitPulse() { chosen.forEach(function (i) { if (F[i].gx <= pulse.x) stopFollicle(i); }); }
+  function releaseMarked() {
+    var cell = Math.min(W / COLS, H / ROWS);
+    chosen.forEach(function (i, n) {
+      setTimeout(function () { var f = F[i]; f.hold = false; release(f, cell); }, reduce ? 0 : n * 110);
+    });
+    caption.textContent = CAP[3]; replay.hidden = false;
+  }
+
+  function setStep(n) {
+    step = n;
+    [b1, b2, b3].forEach(function (b, i) { b.setAttribute('aria-pressed', String(i + 1 === n)); });
+    caption.textContent = n === 3 ? 'Time passes…' : CAP[n];
+    if (n === 1) { makeField(); timebar.hidden = true; timefill.style.width = '0%'; timeP = null; pulse = null; b3.disabled = true; replay.hidden = true; b2.disabled = false; }
+    if (n === 2) {
+      chooseStopped(); b2.disabled = true; timebar.hidden = true;
+      if (reduce) { chosen.forEach(function (i) { stopFollicle(i); F[i].phase = 'T'; F[i].t = 0.2; }); b3.disabled = false; }
+      else { b3.disabled = true; pulse = { x: -0.1, speed: 0.75, t0: performance.now() }; }
+    }
+    if (n === 3) {
+      b3.disabled = true; timebar.hidden = false; pulse = null; chosen.forEach(function (i) { stopFollicle(i); });
+      if (reduce) { timefill.style.width = '100%'; renderStaticRelease(); return; }
+      timeP = { p: 0, dur: 4, done: false, t0: performance.now() };
+    }
+    if (reduce) draw(colors());
+  }
+
+  function renderStaticRelease() {
+    var cell = Math.min(W / COLS, H / ROWS), list = [];
+    chosen.forEach(function (i) {
+      var f = F[i];
+      list.push({ x: f.gx * W + cell * 0.25, y: f.gy * H + cell * 0.32, len: cell * 0.5, rot: 1.35, marked: true });
+      f.hold = false; f.marked = false; f.halo = 1; f.phase = 'A'; f.t = 0;
+    });
+    caption.textContent = CAP[3]; replay.hidden = false;
+    draw(colors(), list);
+  }
+
+  b1.addEventListener('click', function () { setStep(1); });
+  b2.addEventListener('click', function () { if (step === 1) setStep(2); });
+  b3.addEventListener('click', function () { if (step === 2) setStep(3); });
+  replay.addEventListener('click', function () { setStep(1); b1.focus(); });
+
+  var last = 0, running = false, visible = true, C = null, cTick = 0;
+  function frame(ts) {
+    if (!running) return;
+    var dt = last ? Math.min(0.25, (ts - last) / 1000) : 0; last = ts;
+    cTick -= dt; if (!C || cTick <= 0) { C = colors(); cTick = 1; }
+    update(dt); draw(C);
+    requestAnimationFrame(frame);
+  }
+  function start() { if (reduce || running || !visible) return; running = true; last = 0; requestAnimationFrame(frame); }
+  function stop() { running = false; }
+
+  size(); makeField(); draw(colors());
+  // Seed one visible strand so the still frame (and thumbnails) show a release.
+  (function () { var cell = Math.min(W / COLS, H / ROWS); for (var i = 0; i < N; i++) if (F[i].phase === 'T' && F[i].t > 0.6) { release(F[i], cell); strands[strands.length - 1].life = 0.3; break; } draw(colors()); })();
+  window.addEventListener('resize', function () { size(); draw(colors()); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(canvas);
+  } else start();
+  start();
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq.addEventListener) mq.addEventListener('change', function () { C = colors(); draw(C); });
+})();
+</script>
+
+</html>

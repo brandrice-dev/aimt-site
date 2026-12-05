@@ -35,6 +35,7 @@ This replaces the old Lesson 3 conversation / Lesson 4 care allocation. It also 
 | [LESSON_2_EDIT.md](LESSON_2_EDIT.md) | Synchronized convenience excerpt of canonical Module 2 |
 | [LESSON_1_REFERENCE.md](LESSON_1_REFERENCE.md) | Earlier warm voice reference and inherited source history; the complete draft now controls sequence |
 | [LESSON_2_DRAFT.md](LESSON_2_DRAFT.md) | Original draft retained for comparison; not the current review copy |
+| [claude-combined/](claude-combined/README.md) | Claude's parallel combined course, quiz/interactive/image spec and clickable Module 1 prototype, for owner comparison with COURSE_DRAFT.md |
 
 Read the repository’s current AGENTS.md, CLAUDE.md and owner-approved delivery standard as usual. This folder supplies course-specific guidance within them.
 
