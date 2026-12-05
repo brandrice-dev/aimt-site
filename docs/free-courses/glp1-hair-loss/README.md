@@ -7,6 +7,8 @@
 
 ## Read this first
 
+**Latest web-design work:** [open the Module 1 interaction preview](https://docs-glp1-course-authoring.aimt-site.pages.dev/glp1-design-preview), based on the newer executable work in [claude-combined](claude-combined/README.md). The [UI and release plan](claude-combined/UI_AND_RELEASE_PLAN.md) explains the quiz/interaction direction and recommended home at `/glp1-hair-shift`. This is a working-branch design preview, not the completed four-module website. Manuscript comparison files remain below.
+
 [**COURSE_DRAFT.md**](COURSE_DRAFT.md) is the complete combined course, drawing on both full versions. It contains all four modules, practice and feedback, the full consultation, a later follow-up exercise, sources and separate reviewer notes.
 
 The [Client Conversation Guide](CLIENT_CONVERSATION_GUIDE.md) is the matching quick reference. [SYNTHESIS_NOTES.md](SYNTHESIS_NOTES.md) explains the comparison and links the unchanged Claude source files.
@@ -74,4 +76,5 @@ The five uploaded Claude drafts are preserved unchanged in [source-materials/cla
 5. Preserve original drafts and prior revisions in Git history.
 6. Use the existing review and release process. A working draft is not a live course.
 
-PR descriptions hold delivery receipts. No website, enrollment route, automation or new Foundations product is created by this authoring work.
+PR descriptions hold delivery receipts. The temporary Module 1 design preview is available only on the authoring-branch hostname; it is unlisted and public by link. No production classroom, enrollment route, automation or new Foundations product has been released.
+
