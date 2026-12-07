@@ -520,9 +520,9 @@ Over these four modules, you’ve learned to:
 
 The guide below gathers the sequence and questions you’ve practiced. Keep it at your station.
 
-<!-- Print layout not yet produced. Do not advertise a PDF or "one page" until a laid-out version exists and has been checked. -->
+<!-- Printable HTML guide is implemented in prototype/glp1-client-conversation-guide.html and embedded in the four-module preview. Browser printing can save a PDF; no separate pre-generated PDF or one-page claim is made. -->
 
-`[GUIDE: GLP-1 & Hair — Client Conversation Guide · print layout to come]`
+`[GUIDE: GLP-1 & Hair — Client Conversation Guide · printable HTML in the course preview]`
 
 ### Where this skill can take you
 

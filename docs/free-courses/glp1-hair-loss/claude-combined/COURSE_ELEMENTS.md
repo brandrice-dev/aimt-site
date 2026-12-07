@@ -2,7 +2,7 @@
 
 *This spec goes with `COMBINED_COURSE.md`. Each element below has a matching marker in the course, such as `[QUIZ 1 …]` or `[IMAGE 2-B …]`. Prepared December 2, 2026. Not AIMT_APPROVED.*
 
-**Current UI reference:** use the actual learner-course components documented in [UI_AND_RELEASE_PLAN.md](UI_AND_RELEASE_PLAN.md) and applied in the [course-aligned Module 1 prototype](prototype/glp1-module-1-prototype.html). The public-site palette alone is not the course design system. The earlier custom header, quiz frame and dark-theme controls are superseded. The authored question/answer/feedback content below is unchanged. Later-module interactions are still specifications, not implemented web pages.
+**Current UI reference:** use the actual learner-course components documented in [UI_AND_RELEASE_PLAN.md](UI_AND_RELEASE_PLAN.md) and applied in the [four-module classroom](prototype/glp1-course-prototype.html). The public-site palette alone is not the course design system. The earlier custom header, quiz frame and dark-theme controls are superseded. The authored question/answer/feedback content below is unchanged. The classroom now implements all four modules and the authored activity feedback. Sorting/matching use choice-button steppers, and choose-all uses an explicit check step. The active visual status and replacement briefs are in [IMAGE_PLAN.md](IMAGE_PLAN.md); deferred photos/charts are recommendations, not broken learner placeholders.
 
 **How to read this:**
 - **Sections 1–3** cover the inventory, the rules and the reusable parts.
@@ -20,11 +20,11 @@
 | **Pause & reveal** | Interactive (reused) | Every "Pause before the feedback" and "Pause and answer" block | Learner writes a response, then reveals the feedback | Small | Must |
 | **Glossary** | Interactive (reused) | First use of each term | Tap a term to see a one-line definition | Small | Should |
 | IMAGE 1-A | Illustration (PNG) | 1.1 | Follicle cross-sections showing growth, transition, rest and release | Small | Must |
-| IMAGE 1-B | Diagram (SVG) | End of 1.3 | Renée's timeline, with the gap marked | Small | Must |
+| IMAGE 1-B | Diagram (HTML) | End of 1.3 | Renée's timeline, with the gap marked | Small | Must |
 | QUIZ 1 | 3 multiple choice | Before the Module 1 bridge | Delay, the 50–100 rule, distribution | Small | Must |
 | IMAGE 2-A | Chart (SVG) | After the label table | "Out of 100 people" dot arrays, one panel per trial program | Small | Should (waits on label ingest) |
 | INTERACTIVE 2-B | Sort | End of 2.1 | **What the studies show / don't show** | Small | Must |
-| IMAGE 2-B | Diagram (SVG) | After the 4-step pathway | Solid arrows for established links, dashed for proposed | Small | Must |
+| IMAGE 2-B | Diagram (HTML) | In the 4-step pathway | Static numbered sequence; evidence-strength arrows deferred | Small | Must |
 | QUIZ 2 | 2 multiple choice (plus the sort) | Before the Module 2 bridge | Best reply; the least-settled link | Small | Must |
 | IMAGE 3-A | Illustration | 3.1 | A whole shed strand next to a broken piece | Small | Must |
 | INTERACTIVE 3-A | Match | End of 3.2 | **Clue → question** | Small | Should |
@@ -62,7 +62,7 @@
 
 **Images: art direction** (from `docs/AIMT-Art-Direction-Brief.md`)
 - Grade and palette:
-  - images sit on the site's near-black warm background (#1a1814), with taupe accent (#a3968d), warm neutrals and skin tones;
+  - lesson figures sit within the approved warm-ivory learner surface; photographs use the brand's warm neutrals and natural skin tones;
   - no saturated blues, greens or pinks;
   - one consistent grade: slightly lifted blacks, warm midtones, low-medium contrast.
 - No text baked into photos. Diagrams use **live SVG text** in the site's fonts, so they stay sharp, translatable and readable by screen readers. IMAGE 1-A is an explicit exception: use the owner-supplied raster illustration unchanged, with descriptive alt text and a full-size view for its embedded labels.
@@ -204,6 +204,8 @@ The follicle-field demo was removed after design review. Do not implement the fo
 **Email fallback:** the list with answers shown under a "Check yourself" heading.
 
 ### IMAGE 2-B · A possible pathway
+
+**Current implementation:** a static numbered HTML sequence, using the manuscript's four steps and nearby uncertainty paragraph. The older solid/dashed-arrow proposal below is deferred; it is not implemented or independently reviewed.
 - **Placement:** directly after the four numbered steps in 2.2.
 - **Content:** four boxes left to right, matching the steps word for word.
   - **Solid** arrows for links the course presents as established: treatment → appetite/eating; eating less → weight change and harder-to-meet nutritional needs.
@@ -375,6 +377,8 @@ The two "trap" cards are deliberate: "feels rougher" (her report versus your fin
 ## 8. Final check and Course check
 
 ### INTERACTIVE F-A · Compare the photos
+
+**Current implementation:** the fictional later visit is presented with its stated comparison and three written reflections. No clinical photograph or invented before/after evidence is supplied. The paired illustration remains a recommendation in IMAGE_PLAN.md.
 - **Placement:** in the Final check, after "Her part does look wider."
 - **Content:** two illustrated top-down views of a center part, drawn in the same style, light and framing, labeled "First visit" and "Today". The part in "Today" is slightly wider. Show them side by side, or with a drag slider (tap-friendly) that wipes from one to the other.
 - **Label:** "Illustration. Not a real client."

@@ -1,9 +1,9 @@
-// Temporary Module 1 design preview on the existing GLP-1 authoring branch.
+// Temporary four-module course preview on the existing GLP-1 authoring branch.
 // Keep this route out of _routes.json: the exact Function takes precedence
 // over the default-deny catchall without exposing the surrounding docs/ tree.
 const PREVIEW_ORIGIN = 'https://docs-glp1-course-authoring.aimt-site.pages.dev';
 const PREVIEW_PATH = '/glp1-design-preview';
-const ASSET_PATH = '/docs/free-courses/glp1-hair-loss/claude-combined/prototype/glp1-module-1-prototype';
+const ASSET_PATH = '/docs/free-courses/glp1-hair-loss/claude-combined/prototype/glp1-course-prototype';
 
 function reply(request, body, status, contentType = 'text/plain; charset=utf-8', extraHeaders = {}) {
   return new Response(request.method === 'HEAD' ? null : body, {
@@ -23,7 +23,7 @@ function isPreviewDocument(html) {
   // The title is the current prototype's identity, not a published course claim.
   return /^\s*<!doctype\s+html\s*>/i.test(html)
     && /<html(?:\s|>)/i.test(html)
-    && /<title\b[^>]*>\s*The GLP-1 Hair Shift · Module 1 Design Preview \| AIMT\s*<\/title\s*>/i.test(html)
+    && /<title\b[^>]*>\s*The GLP-1 Hair Shift · Course Preview \| AIMT\s*<\/title\s*>/i.test(html)
     && /<\/html\s*>/i.test(html);
 }
 

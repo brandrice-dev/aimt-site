@@ -1,22 +1,24 @@
 # The GLP-1 Hair Shift — interaction design and course placement
 
-This is the design and integration plan for the free course. Delivery receipts and verification results belong in [PR #177](https://github.com/brandrice-dev/aimt-site/pull/177). The course remains a working draft until AIMT's existing content review and release process are complete.
+This is the design and integration plan for the free course. Delivery receipts and verification results belong in [PR #177](https://github.com/brandrice-dev/aimt-site/pull/177). The course remains a working draft until AIMT's existing content review and release process are complete. [IMAGE_PLAN.md](IMAGE_PLAN.md) records implemented figures and recommended imagery.
 
 ## Current starting point
 
-The latest executable course work is [the Module 1 prototype](prototype/glp1-module-1-prototype.html), alongside [COMBINED_COURSE.md](COMBINED_COURSE.md) and [COURSE_ELEMENTS.md](COURSE_ELEMENTS.md). The full manuscript and interaction specifications cover four modules; the HTML currently implements Module 1 only. The separate [COURSE_DRAFT.md](../COURSE_DRAFT.md) remains available for editorial comparison.
+The latest executable course is [the four-module classroom](prototype/glp1-course-prototype.html), alongside [COMBINED_COURSE.md](COMBINED_COURSE.md) and [COURSE_ELEMENTS.md](COURSE_ELEMENTS.md). All four modules, the full consultation, later follow-up, authored knowledge checks and applied activities, optional reflections, course close and printable/downloadable guide are implemented. The [original Module 1 prototype](prototype/glp1-module-1-prototype.html) remains a design reference, not the served page.
 
-This pass refines the existing prototype. It does not rewrite the manuscript, change the quiz questions or per-option teaching feedback, or claim that Modules 2–4 have been built.
+The classroom preserves the manuscript and authored answer feedback. Sorting and clue matching use keyboard-accessible choice buttons with one situation at a time; choose-all exercises have an explicit check step. No quiz blocks navigation. Nine activity groups contain 38 questions/statements; eight optional reflections retain editable drafts. Course completion is voluntary progress, not assessed competence.
+
+The versioned `aimt-glp1-course-v1` state stores current view, marked-complete modules, draft text, feedback reveals, selected responses and activity positions in this browser. Storage reads/writes are guarded; unavailable storage leaves an in-memory session usable. The existing `glp1-proto-p1` draft migrates only when no new course record exists. Nothing is transmitted. The guide is available as a course view, browser print/save-as-PDF and a real standalone HTML download.
 
 **Working design preview:** https://docs-glp1-course-authoring.aimt-site.pages.dev/glp1-design-preview
 
-The preview is public to someone with the link, unlisted and marked noindex. It is not a private or authenticated environment. A temporary, exact-host Pages Function serves only this prototype. Other hosts, including production, return 404. The surrounding `docs/` tree remains blocked. The preview contains fictional course material and no student records, capture form or analytics.
+The preview is public to someone with the link, unlisted and marked noindex. It is not a private or authenticated environment. A temporary, exact-host Pages Function serves only the complete classroom prototype. Other hosts, including production, return 404. The surrounding `docs/` tree remains blocked. The preview contains fictional course material and no student records, capture form or analytics.
 
 ## The governing course design
 
 The free course inherits the **learner interface**, not a reinterpretation of the public marketing pages. The earlier custom header, oversized serif headings, quiz frame and dark-theme controls were rejected. Do not use them as a template.
 
-The component reference is `headspa-mastery.html` at main commit `7a7faf747a0ad752b3e6add8acb1199b57ff5ae4`, together with `assets/css/aimt-design-system.css` and the **Course foundation consistency** and **AIMT Callout System** decisions in `docs/course-audit/00-global-decisions.md`. The actual private learner snapshot pinned in `scripts/_lib/private-course-snapshot.mjs` uses the same stylesheet. This reference is newer than `course-audit-build`; historical freeze notes and stale font descriptions do not override the shipped interface. Recheck the current approved source before implementing later modules.
+The component reference is `headspa-mastery.html` at main commit `7a7faf747a0ad752b3e6add8acb1199b57ff5ae4`, together with `assets/css/aimt-design-system.css` and the **Course foundation consistency** and **AIMT Callout System** decisions in `docs/course-audit/00-global-decisions.md`. The actual private learner snapshot pinned in `scripts/_lib/private-course-snapshot.mjs` uses the same stylesheet. This reference is newer than `course-audit-build`; historical freeze notes and stale font descriptions do not override the shipped interface. Main was rechecked before the four-module build and remains at this reference commit.
 
 | Foundation | Reuse from the course |
 |---|---|
@@ -57,7 +59,7 @@ The hair-cycle figure uses the owner-supplied `Exogen follicle anatomy correctio
 
 Renée's timeline uses a vertical sequence within the course's established reading width, with the same information at every screen size.
 
-### Applying this to the remaining modules
+### Shared patterns implemented in Modules 2–4
 
 | Authored activity | Use the same visual language this way |
 |---|---|
@@ -95,7 +97,7 @@ This is contact capture for free education, not paid entitlement verification. R
 | Accepted course identifier | The endpoint and `free_tool_leads.tool` database constraint accept only `service-cost` and `first-service-blueprint` | Extend both together with a reviewed migration that preserves existing rows. The database change must be applied separately. |
 | Lead management | Admin labels name the two existing tools | Add the course label and verify the stored record appears correctly. |
 | Return email | The current free-tools endpoint does not send one | Implement and test the actual email before promising delivery. Keep access/return email distinct from optional marketing. |
-| Progress | The prototype saves one written response only | Add a versioned free-course state with current module and reviewed/completed steps. Explain that this first version resumes in the same browser. |
+| Progress | Implemented versioned state for current module, voluntary completion, practice and responses | Verify release behavior and retain honest same-browser wording; cross-device syncing remains outside this version. |
 | Privacy | Current copy names the existing free tools | Update alongside the actual course collection, saving and email behavior. |
 
 Do not promise cross-device syncing or automatic course emails until those behaviors exist and have been tested. Keep written practice responses and quiz answers out of contact records and analytics.
@@ -109,10 +111,10 @@ Use the course's actual contact records for registration counts. If the launch i
 ## Build and release sequence
 
 1. **Review the course-aligned Module 1 implementation.** The current approved learner components above govern later work; the prototype demonstrates their application to this free course. Preserve the course's useful human voice.
-2. **Build the complete classroom.** Implement the selected four-module manuscript, remaining quizzes/interactions, module navigation, honest progress/resume behavior, completion page and final Client Conversation Guide. Check that every promised resource exists.
+2. **Review the complete classroom (implemented).** Inspect the four modules, authored quizzes/interactions, navigation, browser progress/resume, course close and Client Conversation Guide. The guide download is HTML; printing can save a PDF. Review the visual recommendations in IMAGE_PLAN.md before final asset production.
 3. **Connect capture, return and discovery.** Complete the endpoint/database/admin/privacy work above, the real return email, and the free-tools/catalog entries. The final education CTA must reflect the availability of Hair Loss & Scalp Certification at release.
 4. **Prepare the public route.** Add the completed root page and the exact `/glp1-hair-shift`, `/glp1-hair-shift.html` and `/glp1-hair-shift/` allowlist entries. Keep the rest of `docs/` and paid assets protected. The inspected routes file has 91 combined rules; these three would make 94, subject to rechecking concurrent changes. Add the canonical URL and sitemap entry for the released course. Remove the temporary design-preview handler when its purpose is finished.
 5. **Verify the actual branch page.** Check the complete path from entry through contact capture, return email, all modules, feedback, reload/resume, completion and guide access. Inspect desktop and phone layouts, keyboard focus, reduced motion and storage failures. Run the existing public-surface checks. Complete the standing course evidence/editorial review.
 6. **Approve and release the identified version.** Apply the reviewed database migration separately, then merge the approved site change to `main` for Cloudflare deployment. Check the actual live course and contact/return flow after deployment.
 
-The current design work completes the first implementation pass. It does not represent a finished four-module web course or authorize production publication.
+The four-module classroom is implemented as a working branch preview. Its scientific review, capture/return/discovery integration and owner-approved production release remain separate gates. See PR #177 for actual verification receipts.

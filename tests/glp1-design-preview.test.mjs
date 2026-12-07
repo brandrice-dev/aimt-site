@@ -8,8 +8,8 @@ const { onRequest } = await import(`data:text/javascript;base64,${Buffer.from(so
 
 const ORIGIN = 'https://docs-glp1-course-authoring.aimt-site.pages.dev';
 const PREVIEW_URL = `${ORIGIN}/glp1-design-preview`;
-const ASSET_URL = `${ORIGIN}/docs/free-courses/glp1-hair-loss/claude-combined/prototype/glp1-module-1-prototype`;
-const HTML = '<!doctype html><html lang="en"><head><title>The GLP-1 Hair Shift · Module 1 Design Preview | AIMT</title></head><body><p>Prototype · Module 1 only</p></body></html>';
+const ASSET_URL = `${ORIGIN}/docs/free-courses/glp1-hair-loss/claude-combined/prototype/glp1-course-prototype`;
+const HTML = '<!doctype html><html lang="en"><head><title>The GLP-1 Hair Shift · Course Preview | AIMT</title></head><body><p>Working preview · Four modules</p></body></html>';
 
 function assetResponse(html = HTML, options = {}) {
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' }, ...options });
@@ -155,8 +155,8 @@ test('rejects missing or non-HTML content types', async () => {
 test('rejects fallback pages, fragments and malformed documents returned with status 200', async () => {
   for (const html of [
     '<!doctype html><html><head><title>Page not found</title></head><body>Not found</body></html>',
-    '<title>The GLP-1 Hair Shift · Module 1 Design Preview | AIMT</title>',
-    '<!doctype html><html><head><title>The GLP-1 Hair Shift · Module 1 Design Preview | AIMT</title></head><body>Truncated',
+    '<title>The GLP-1 Hair Shift · Course Preview | AIMT</title>',
+    '<!doctype html><html><head><title>The GLP-1 Hair Shift · Course Preview | AIMT</title></head><body>Truncated',
     '{"message":"not HTML"}',
   ]) {
     const { env } = harness(() => assetResponse(html));
@@ -186,7 +186,7 @@ test('missing binding, fetch rejection and body-read failure produce neutral 503
 
 test('accepts the actual prototype file without changing its bytes', async () => {
   const html = await readFile(new globalThis.URL(
-    '../docs/free-courses/glp1-hair-loss/claude-combined/prototype/glp1-module-1-prototype.html',
+    '../docs/free-courses/glp1-hair-loss/claude-combined/prototype/glp1-course-prototype.html',
     import.meta.url,
   ), 'utf8');
   const { env } = harness(() => assetResponse(html));
