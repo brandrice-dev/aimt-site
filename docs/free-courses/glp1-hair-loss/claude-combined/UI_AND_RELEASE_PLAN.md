@@ -53,7 +53,7 @@ Feedback can be opened without typing. These reflections support thinking; they 
 
 The follicle-field animation has been removed after design review. Its canvas, playback controls, legend and still-image version are not part of the course. Keep the explanation moving directly from the lightning-and-thunder analogy into Renée’s timeline. The cycle diagram, timeline, written practice and knowledge check provide the learning sequence; do not rebuild the removed demo from an older specification.
 
-The hair-cycle figure uses the owner-supplied `FOLLICLE-03 Hair Life Cycle.jpg` unchanged at `/assets/images/education/glp1-hair-life-cycle.jpg`. Show the complete image at the available figure width, preserve its aspect ratio and provide a full-size link for phone readers. Descriptive alt text includes the printed phase labels and ranges. The caption keeps the ranges approximate and explains that exogen can overlap with new growth. The former SVG loop, separate phase key and outer-arc caption are superseded.
+The hair-cycle figure uses the owner-supplied `Exogen follicle anatomy correction(1).png` unchanged at `/assets/images/education/glp1-hair-life-cycle.png` (1448 × 1086 pixels). Show the complete image at the available figure width, preserve its aspect ratio and provide a full-size link for phone readers. Descriptive alt text includes the printed phase labels and ranges. The caption keeps the ranges approximate and explains that exogen can overlap with new growth. The former SVG loop, separate phase key, outer-arc caption and earlier JPG are superseded.
 
 Renée's timeline uses a vertical sequence within the course's established reading width, with the same information at every screen size.
 

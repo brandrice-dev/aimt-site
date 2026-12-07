@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | **Pause & reveal** | Interactive (reused) | Every "Pause before the feedback" and "Pause and answer" block | Learner writes a response, then reveals the feedback | Small | Must |
 | **Glossary** | Interactive (reused) | First use of each term | Tap a term to see a one-line definition | Small | Should |
-| IMAGE 1-A | Illustration (JPG) | 1.1 | Follicle cross-sections showing growth, transition, rest and release | Small | Must |
+| IMAGE 1-A | Illustration (PNG) | 1.1 | Follicle cross-sections showing growth, transition, rest and release | Small | Must |
 | IMAGE 1-B | Diagram (SVG) | End of 1.3 | Renée's timeline, with the gap marked | Small | Must |
 | QUIZ 1 | 3 multiple choice | Before the Module 1 bridge | Delay, the 50–100 rule, distribution | Small | Must |
 | IMAGE 2-A | Chart (SVG) | After the label table | "Out of 100 people" dot arrays, one panel per trial program | Small | Should (waits on label ingest) |
@@ -126,13 +126,13 @@ Tap a dotted-underlined term to see a one-line definition. Terms, all already de
 
 ### IMAGE 1-A · The hair cycle
 - **Placement:** in 1.1, after the exogen paragraph.
-- **Source:** owner-supplied `FOLLICLE-03 Hair Life Cycle.jpg`, 840 × 621 pixels. Preserve the complete image and its original bytes; no cropping, recoloring or generated replacement.
+- **Source:** owner-supplied `Exogen follicle anatomy correction(1).png`, 1448 × 1086 pixels. Preserve the complete image and its original bytes; no cropping, recoloring or generated replacement. This version supersedes the previously supplied JPG.
 - **Content:** anatomical illustrations of anagen, catagen, telogen and exogen, including the phase-length labels already present in the supplied artwork. The four-panel arrangement is illustrative; keep the lesson's explanation that release can overlap with new growth.
 - **Caption:** "Each follicle follows its own schedule. The phase lengths shown are approximate. Exogen is release and can overlap with new growth."
-- **Alt text:** "Illustrated scalp cross-sections showing anagen (growth, 2–6 years), catagen (transition, 1–2 weeks), telogen (resting, 3–4 months) and exogen (shedding)."
+- **Alt text:** "Simplified scalp cross-sections showing anagen (growth, 2–6 years), catagen (transition, 2–3 weeks), telogen (resting, 3–4 months) and exogen (shedding)."
 - **Display:** full available figure width with the original aspect ratio; a clearly labelled full-size link opens the original image in a new tab. Do not apply the retired SVG's small-screen maximum width.
-- **File:** `/assets/images/education/glp1-hair-life-cycle.jpg`
-- **Provenance:** the JPG's Git blob SHA is `c322a7cf2e5259a6eabaaf71b3683ab828321314`, matching the supplied file. This replacement does not inherit the separate Education Library hair-cycle illustration's review record or change the course's existing review status.
+- **File:** `/assets/images/education/glp1-hair-life-cycle.png`
+- **Provenance:** the PNG's Git blob SHA is `e2e090689457edf4bc07cdeea5cb2ad7cbb1ccde`, matching the supplied file. This replacement does not inherit the separate Education Library hair-cycle illustration's review record or change the course's existing review status.
 
 ### INTERACTIVE 1-A · Removed from the current course
 
