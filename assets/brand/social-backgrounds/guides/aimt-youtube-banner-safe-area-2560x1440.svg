@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<path d="M0 0H2560V1440H0Z M510 510V930H2050V510Z" fill="#1a1814" fill-opacity="0.62" fill-rule="evenodd"/>
+<rect x="510" y="510" width="1540" height="420" fill="none" stroke="#faf8f5" stroke-width="3" stroke-dasharray="16 12"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#faf8f5">
+<text x="80" y="122" font-size="42" font-weight="bold">YOUTUBE BANNER / GUIDE ONLY</text>
+<text x="80" y="170" font-size="29">2560 × 1440 canvas · centered 1540 × 420 conservative text area</text>
+<text x="1280" y="720" text-anchor="middle" font-size="36" letter-spacing="2">ESSENTIAL TEXT + LOGOS</text>
+<text x="1280" y="768" text-anchor="middle" font-size="26">1540 × 420 PX</text>
+<text x="80" y="1360" font-size="29">Derived from YouTube guidance. Keep this overlay out of the final upload.</text>
+</g></svg>

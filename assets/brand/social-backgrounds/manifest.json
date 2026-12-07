@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-07",
+  "backgroundCount": 36,
+  "dimensions": [
+    {
+      "id": "youtube-banner",
+      "label": "YouTube channel banner",
+      "width": 2560,
+      "height": 1440,
+      "use": "Channel art; keep essential content inside the separate safe-area guide.",
+      "maxBytes": 6000000
+    },
+    {
+      "id": "youtube-thumbnail",
+      "label": "YouTube thumbnail · 4K",
+      "width": 3840,
+      "height": 2160,
+      "use": "Current recommended landscape thumbnail canvas; also a landscape video background."
+    },
+    {
+      "id": "youtube-thumbnail-small",
+      "label": "YouTube thumbnail · compact",
+      "width": 1280,
+      "height": 720,
+      "use": "Lightweight 16:9 derivative of the 4K thumbnail background."
+    },
+    {
+      "id": "square-post-youtube-community",
+      "label": "Square post / YouTube community",
+      "width": 1080,
+      "height": 1080,
+      "use": "Universal square social post and YouTube community image; 1080 pixels is a production choice."
+    },
+    {
+      "id": "feed-portrait",
+      "label": "Portrait feed / carousel · 4:5",
+      "width": 1080,
+      "height": 1350,
+      "use": "General organic portrait posts and carousels; a production canvas, not the higher-resolution Meta ad recommendation."
+    },
+    {
+      "id": "instagram-tall-post",
+      "label": "Instagram tall post · 3:4",
+      "width": 1080,
+      "height": 1440,
+      "use": "Optional tall organic feed version; check the chosen publishing tool's crop support."
+    },
+    {
+      "id": "stories-reels-shorts",
+      "label": "Stories / Reels / Shorts · 9:16",
+      "width": 1080,
+      "height": 1920,
+      "use": "Full-screen vertical background; review platform UI overlays before publishing."
+    },
+    {
+      "id": "landscape-post",
+      "label": "Landscape social post",
+      "width": 1200,
+      "height": 628,
+      "use": "LinkedIn and Facebook landscape image canvas."
+    },
+    {
+      "id": "facebook-cover",
+      "label": "Facebook Page cover · 2×",
+      "width": 1702,
+      "height": 630,
+      "use": "2× production export of Meta's 851×315 recommendation; review mobile and desktop crop."
+    },
+    {
+      "id": "linkedin-company-cover",
+      "label": "LinkedIn company cover",
+      "width": 1512,
+      "height": 256,
+      "use": "Current company Page cover dimensions; keep key content centered.",
+      "maxBytes": 3000000
+    },
+    {
+      "id": "x-header",
+      "label": "X profile header",
+      "width": 1500,
+      "height": 500,
+      "use": "Allow for top/bottom crop and lower-left profile-picture overlap."
+    },
+    {
+      "id": "pinterest-pin",
+      "label": "Pinterest Pin · 2:3",
+      "width": 1000,
+      "height": 1500,
+      "use": "Standard portrait Pin canvas."
+    }
+  ],
+  "masters": [
+    {
+      "path": "masters/aimt-oxblood-matte-master.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2197218,
+      "sha256": "4d52b1844d89084a6d4911d2a6b3b7d21c1cdaad628882b64811bee6f3bff724"
+    },
+    {
+      "path": "masters/aimt-graphite-oxblood-master.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1911183,
+      "sha256": "e18cb66a586c9c115287ce4f3f25bc9df2d9721c0c32742c243da6361c41b2a2"
+    }
+  ],
+  "nativeMark": {
+    "path": "source/aimt-orbital-mark.svg",
+    "sha256": "73231958d207f7c4fb71909f02fb5d3d7f813a763400e4aa8e823bf5e742e66f",
+    "canonicalRepositoryPath": "assets/brand/aimt-orbital-mark.svg"
+  },
+  "export": {
+    "format": "JPEG",
+    "quality": 94,
+    "chromaSubsampling": "4:4:4",
+    "colorspace": "sRGB",
+    "resize": "Lanczos cover crop, centered; exports larger than the source are resampled, not native-resolution generations",
+    "motif": "Canonical geometry placed per output canvas after crop",
+    "palette": "Oxblood #38141C is the creative palette anchor; textured pixels vary naturally"
+  },
+  "files": [
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "youtube-banner",
+      "width": 2560,
+      "height": 1440,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "maxBytes": 6000000,
+      "path": "01-oxblood-matte/aimt-oxblood-matte-youtube-banner-2560x1440.jpg",
+      "bytes": 716418,
+      "sha256": "8b0dd7f026d58fd31e1a33a92a48c26428e3bdbf07f7b02fc4d0649484daa2ae",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "youtube-thumbnail",
+      "width": 3840,
+      "height": 2160,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "path": "01-oxblood-matte/aimt-oxblood-matte-youtube-thumbnail-3840x2160.jpg",
+      "bytes": 1478869,
+      "sha256": "edbfae45995903dea304f5a9b6aa297286efb5eea08854dcc7014b5378e008a8",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "youtube-thumbnail-small",
+      "width": 1280,
+      "height": 720,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "path": "01-oxblood-matte/aimt-oxblood-matte-youtube-thumbnail-small-1280x720.jpg",
+      "bytes": 164013,
+      "sha256": "2a000db683a134a9294de2250b7a1dfc2268a471930614c0db3713ff328c5d53",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "square-post-youtube-community",
+      "width": 1080,
+      "height": 1080,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "path": "01-oxblood-matte/aimt-oxblood-matte-square-post-youtube-community-1080x1080.jpg",
+      "bytes": 231658,
+      "sha256": "071371d50bb57beb435b20b96247a9a6ff271275cb1fd25643b0a175d43ba4e5",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "feed-portrait",
+      "width": 1080,
+      "height": 1350,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "path": "01-oxblood-matte/aimt-oxblood-matte-feed-portrait-1080x1350.jpg",
+      "bytes": 287088,
+      "sha256": "19a1b151d8b5b8158756f0ba932e9f9bf20cb4c19882a5a6fee6c69e8f9d9d7a",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "instagram-tall-post",
+      "width": 1080,
+      "height": 1440,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "path": "01-oxblood-matte/aimt-oxblood-matte-instagram-tall-post-1080x1440.jpg",
+      "bytes": 304054,
+      "sha256": "159a4503d78eb47207e412b8b2e34fc7fcd7dffe642c108b273bcf9317016f38",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "stories-reels-shorts",
+      "width": 1080,
+      "height": 1920,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "path": "01-oxblood-matte/aimt-oxblood-matte-stories-reels-shorts-1080x1920.jpg",
+      "bytes": 386309,
+      "sha256": "4c2751bab875e643d5dbd8a41b5cc16966160bfd3bfcd2e3dec89bda5c3a70c9",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "landscape-post",
+      "width": 1200,
+      "height": 628,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "path": "01-oxblood-matte/aimt-oxblood-matte-landscape-post-1200x628.jpg",
+      "bytes": 131224,
+      "sha256": "5e303466156fe14bfdc224ca1a5bd1cd24961af58b79f2818f92186c74ee1b6c",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "facebook-cover",
+      "width": 1702,
+      "height": 630,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "path": "01-oxblood-matte/aimt-oxblood-matte-facebook-cover-1702x630.jpg",
+      "bytes": 210834,
+      "sha256": "9641a23d665973cad526b4773c5b1ffc8906846981ccf0ead68d427100a8359d",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "linkedin-company-cover",
+      "width": 1512,
+      "height": 256,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "maxBytes": 3000000,
+      "path": "01-oxblood-matte/aimt-oxblood-matte-linkedin-company-cover-1512x256.jpg",
+      "bytes": 73560,
+      "sha256": "e22448435980c9acd1af8aa100b01b0aec920980583501c624c8d5b27e87cecd",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "x-header",
+      "width": 1500,
+      "height": 500,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "path": "01-oxblood-matte/aimt-oxblood-matte-x-header-1500x500.jpg",
+      "bytes": 143007,
+      "sha256": "b6bb7363df7b1c8b0d105aaec5fa2bf87f011d32694b4aaa0b47aa671ffb8675",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-matte",
+      "format": "pinterest-pin",
+      "width": 1000,
+      "height": 1500,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "path": "01-oxblood-matte/aimt-oxblood-matte-pinterest-pin-1000x1500.jpg",
+      "bytes": 293026,
+      "sha256": "a6e26c16d37a58849ae4a7976e9133a3481b1db534677d66835d827428a87da5",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "youtube-banner",
+      "width": 2560,
+      "height": 1440,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "maxBytes": 6000000,
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-youtube-banner-2560x1440.jpg",
+      "bytes": 721053,
+      "sha256": "7b9702c834b809659227d2d1f302f663b3e1a8d01719185a8a8454013d5e4174",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "youtube-thumbnail",
+      "width": 3840,
+      "height": 2160,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-youtube-thumbnail-3840x2160.jpg",
+      "bytes": 1484897,
+      "sha256": "0b0ec281d74ea6258a15d4ed782eaec8db8f62187749f475b13d053c1dd11951",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "youtube-thumbnail-small",
+      "width": 1280,
+      "height": 720,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-youtube-thumbnail-small-1280x720.jpg",
+      "bytes": 167234,
+      "sha256": "8bf7ef198570cf90ed516c9769283433aec22dd00d3e0fb4f3bb2772bfb7e808",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "square-post-youtube-community",
+      "width": 1080,
+      "height": 1080,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-square-post-youtube-community-1080x1080.jpg",
+      "bytes": 234687,
+      "sha256": "cac6557cc66e697a60c254cdbcec588fa34e67518361702d00df610baf18dc8d",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "feed-portrait",
+      "width": 1080,
+      "height": 1350,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-feed-portrait-1080x1350.jpg",
+      "bytes": 289772,
+      "sha256": "30ea02453afef35952dd318b6401e673350d9b91ef3d9f21097cef489134e82a",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "instagram-tall-post",
+      "width": 1080,
+      "height": 1440,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-instagram-tall-post-1080x1440.jpg",
+      "bytes": 306482,
+      "sha256": "2a340bc5cb63bfe3c99568622b46aa625f9495ee15550e3c3d8dd2869aa4cbd0",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "stories-reels-shorts",
+      "width": 1080,
+      "height": 1920,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-stories-reels-shorts-1080x1920.jpg",
+      "bytes": 388909,
+      "sha256": "dac8a300978d737fff1ad85a451b069792cfd020d496f4cbf21febd577e354b0",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "landscape-post",
+      "width": 1200,
+      "height": 628,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-landscape-post-1200x628.jpg",
+      "bytes": 134421,
+      "sha256": "91dbbb851e8a58cde607602e315ab68556574f418fe6b125ff11d4e0f9b4aec4",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "facebook-cover",
+      "width": 1702,
+      "height": 630,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-facebook-cover-1702x630.jpg",
+      "bytes": 213837,
+      "sha256": "6e197e250b6f9022b069b67e07301bf6522c521b90e5e6a2e1c55658595d48a7",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "linkedin-company-cover",
+      "width": 1512,
+      "height": 256,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "maxBytes": 3000000,
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-linkedin-company-cover-1512x256.jpg",
+      "bytes": 74800,
+      "sha256": "1e7d3ec0ee0aac7e2541d6b02b9cd63edb4e706a9b4912c03c10a5d34047b311",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "x-header",
+      "width": 1500,
+      "height": 500,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-x-header-1500x500.jpg",
+      "bytes": 145667,
+      "sha256": "87512d418f492a1d5efeca731dcf794d65263fe0f5b9971febcb68bcca0f3028",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "oxblood-orbital",
+      "format": "pinterest-pin",
+      "width": 1000,
+      "height": 1500,
+      "sourceMaster": "masters/aimt-oxblood-matte-master.png",
+      "nativeOverlay": "source/aimt-orbital-mark.svg",
+      "path": "02-oxblood-orbital/aimt-oxblood-orbital-pinterest-pin-1000x1500.jpg",
+      "bytes": 295470,
+      "sha256": "9e0c38adce8962b9caeb86a7be9ff59de54e266814e67d2e6b8f57d14f0de98d",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "youtube-banner",
+      "width": 2560,
+      "height": 1440,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "maxBytes": 6000000,
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-youtube-banner-2560x1440.jpg",
+      "bytes": 566668,
+      "sha256": "f2b46130beedbeaac947d6dfac18b82bec80316c8f7c12d64df93063a61d560e",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "youtube-thumbnail",
+      "width": 3840,
+      "height": 2160,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-youtube-thumbnail-3840x2160.jpg",
+      "bytes": 1220727,
+      "sha256": "35864a3b376e53912b96f93293288183d94e5acc852a847b4f9f459104bc8288",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "youtube-thumbnail-small",
+      "width": 1280,
+      "height": 720,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-youtube-thumbnail-small-1280x720.jpg",
+      "bytes": 116948,
+      "sha256": "e5ee88eef65b4950765b5d5e8c94fedc5c5e3cfb4eeb6564b985de81fe9ca8d8",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "square-post-youtube-community",
+      "width": 1080,
+      "height": 1080,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-square-post-youtube-community-1080x1080.jpg",
+      "bytes": 174577,
+      "sha256": "1fff2c36994bc7bb56e825e4568f791c4b4bc0692c5b90d88380a1e2bffb3e0a",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "feed-portrait",
+      "width": 1080,
+      "height": 1350,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-feed-portrait-1080x1350.jpg",
+      "bytes": 226717,
+      "sha256": "53ce8596602504fa677696d95486d121184198d50597f1fecced4cb9de700cde",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "instagram-tall-post",
+      "width": 1080,
+      "height": 1440,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-instagram-tall-post-1080x1440.jpg",
+      "bytes": 242531,
+      "sha256": "3706087f51b91c5b35be3178a886c2973a39586ccc72ba6ff579e85f7a728395",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "stories-reels-shorts",
+      "width": 1080,
+      "height": 1920,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-stories-reels-shorts-1080x1920.jpg",
+      "bytes": 320199,
+      "sha256": "0a81ee4c614f3f70398a78f9ccbcc5e3f502b365846c4acd7f2eb59221ecfc58",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "landscape-post",
+      "width": 1200,
+      "height": 628,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-landscape-post-1200x628.jpg",
+      "bytes": 94269,
+      "sha256": "871738b105b2e759c8c8a576df1213cf31f2db8f401ab1d22b02b23c5e57666b",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "facebook-cover",
+      "width": 1702,
+      "height": 630,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-facebook-cover-1702x630.jpg",
+      "bytes": 162392,
+      "sha256": "7c4a9e05bf7671aa07d7ff2e592b0e42036070a2977490ca76aaa598f5d85c19",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "linkedin-company-cover",
+      "width": 1512,
+      "height": 256,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "maxBytes": 3000000,
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-linkedin-company-cover-1512x256.jpg",
+      "bytes": 57196,
+      "sha256": "dc6647c401533339b0afa417725e5cb934f3cc6d98424dc88acd8210b605ea93",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "x-header",
+      "width": 1500,
+      "height": 500,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-x-header-1500x500.jpg",
+      "bytes": 108422,
+      "sha256": "3a133cd2c1fd164e8472d65d091f01137aa07fb3d0b285b7d060d049f700ad3d",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "background",
+      "style": "graphite-oxblood",
+      "format": "pinterest-pin",
+      "width": 1000,
+      "height": 1500,
+      "sourceMaster": "masters/aimt-graphite-oxblood-master.png",
+      "path": "03-graphite-oxblood/aimt-graphite-oxblood-pinterest-pin-1000x1500.jpg",
+      "bytes": 235311,
+      "sha256": "c25e0f3cd0c81bf89444327cff1d7686d017a5ba878c6e9915583553b824ce9d",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "guide-overlay",
+      "guide": "youtube-banner-safe-area",
+      "width": 2560,
+      "height": 1440,
+      "svg": "guides/aimt-youtube-banner-safe-area-2560x1440.svg",
+      "safeRectangle": {
+        "x": 510,
+        "y": 510,
+        "width": 1540,
+        "height": 420
+      },
+      "note": "Conservative centered guide derived from YouTube's 1235×338 safe area at a 2048×1152 minimum canvas; not an exact quoted 2560-pixel specification.",
+      "path": "guides/aimt-youtube-banner-safe-area-2560x1440.png",
+      "bytes": 116222,
+      "sha256": "d384ab778db35e2f9b4c2c020a2305f53de333cdb01c49577b05f6a7a1591a22",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "guide-overlay",
+      "guide": "vertical-meta-ad-placement",
+      "width": 1080,
+      "height": 1920,
+      "svg": "guides/aimt-vertical-meta-ad-placement-1080x1920.svg",
+      "safeRectangle": {
+        "x": 65,
+        "y": 269,
+        "width": 950,
+        "height": 979
+      },
+      "note": "Conservative rounding of Meta ad guidance: 14% top, 35% bottom and 6% sides. Not a universal organic safe zone.",
+      "path": "guides/aimt-vertical-meta-ad-placement-1080x1920.png",
+      "bytes": 70778,
+      "sha256": "8934c322dedbeb8e276cfab945f5309c634e6e89dbe5e75f2a9e64a6a5c792cc",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "contact-sheet",
+      "width": 1792,
+      "height": 3672,
+      "path": "previews/aimt-all-36-backgrounds-contact-sheet.jpg",
+      "bytes": 667229,
+      "sha256": "3906f68172e335db58fc5250ff0774752b8bf18591e1f105b972f6b7bcddc165",
+      "colorspace": "sRGB"
+    },
+    {
+      "kind": "overview",
+      "width": 1344,
+      "height": 1224,
+      "path": "previews/aimt-three-styles-overview.jpg",
+      "bytes": 211127,
+      "sha256": "6a9ff26b08618273713bcd4bcb0e0484ac98ef3dbbab28e6fe3c9b9ce8889ed5",
+      "colorspace": "sRGB"
+    }
+  ]
+}

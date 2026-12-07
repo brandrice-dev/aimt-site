@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-07",
+  "formats": [
+    {"id":"youtube-banner","label":"YouTube channel banner","width":2560,"height":1440,"use":"Channel art; keep essential content inside the separate safe-area guide.","maxBytes":6000000},
+    {"id":"youtube-thumbnail","label":"YouTube thumbnail · 4K","width":3840,"height":2160,"use":"Current recommended landscape thumbnail canvas; also a landscape video background."},
+    {"id":"youtube-thumbnail-small","label":"YouTube thumbnail · compact","width":1280,"height":720,"use":"Lightweight 16:9 derivative of the 4K thumbnail background."},
+    {"id":"square-post-youtube-community","label":"Square post / YouTube community","width":1080,"height":1080,"use":"Universal square social post and YouTube community image; 1080 pixels is a production choice."},
+    {"id":"feed-portrait","label":"Portrait feed / carousel · 4:5","width":1080,"height":1350,"use":"General organic portrait posts and carousels; a production canvas, not the higher-resolution Meta ad recommendation."},
+    {"id":"instagram-tall-post","label":"Instagram tall post · 3:4","width":1080,"height":1440,"use":"Optional tall organic feed version; check the chosen publishing tool's crop support."},
+    {"id":"stories-reels-shorts","label":"Stories / Reels / Shorts · 9:16","width":1080,"height":1920,"use":"Full-screen vertical background; review platform UI overlays before publishing."},
+    {"id":"landscape-post","label":"Landscape social post","width":1200,"height":628,"use":"LinkedIn and Facebook landscape image canvas."},
+    {"id":"facebook-cover","label":"Facebook Page cover · 2×","width":1702,"height":630,"use":"2× production export of Meta's 851×315 recommendation; review mobile and desktop crop."},
+    {"id":"linkedin-company-cover","label":"LinkedIn company cover","width":1512,"height":256,"use":"Current company Page cover dimensions; keep key content centered.","maxBytes":3000000},
+    {"id":"x-header","label":"X profile header","width":1500,"height":500,"use":"Allow for top/bottom crop and lower-left profile-picture overlap."},
+    {"id":"pinterest-pin","label":"Pinterest Pin · 2:3","width":1000,"height":1500,"use":"Standard portrait Pin canvas."}
+  ],
+  "guides": [
+    {"id":"youtube-banner-safe-area","width":2560,"height":1440,"x":510,"y":510,"safeWidth":1540,"safeHeight":420,"note":"Conservative centered guide derived from YouTube's 1235×338 safe area at a 2048×1152 minimum canvas; not an exact quoted 2560-pixel specification."},
+    {"id":"vertical-meta-ad-placement","width":1080,"height":1920,"x":65,"y":269,"safeWidth":950,"safeHeight":979,"note":"Conservative rounding of Meta ad guidance: 14% top, 35% bottom and 6% sides. Not a universal organic safe zone."}
+  ]
+}
