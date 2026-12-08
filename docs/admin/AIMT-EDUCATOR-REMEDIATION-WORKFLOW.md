@@ -1,7 +1,7 @@
 # AIMT Educator Remediation Workflow
 
 **Audience:** AIMT educators operating through an authorized owner/admin account.
-**Status (December 8, 2026):** Candidate implementation and release verification pending. The workspace, private storage, reference import and authorization controls described here must be deployed and verified before being treated as available in production. This document does not authorize a deployment, change a student's score or unlock an attempt.
+**Status (December 8, 2026):** Released through [PR #180](https://github.com/brandrice-dev/aimt-site/pull/180). The production owner workspace displayed assessment evidence and private examples, saved and reloaded in-progress notes, and kept Attempt 4 authorization disabled while the session remained incomplete. A real authorization and student retake start await a genuine educator session and readiness decision; they were not exercised during release verification. This document does not itself change a student's score or unlock an attempt.
 
 ## Purpose and authority
 
@@ -88,17 +88,21 @@ Adapt the bracketed information to the actual evidence:
 Avoid promising a pass, attributing intent to an omitted answer, or sending the exact exam answer for memorization. Send a separate confirmation after authorization is actually recorded.
 
 
-## Release and recovery for this candidate
+## Release verification and recovery
 
-Delivery record: [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179), with exact commit and test receipts in the linked implementation PR.
+Delivery record: [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179) and [PR #180](https://github.com/brandrice-dev/aimt-site/pull/180). The authorized release merged as `7554826af657f16d5c1cc90d1d759c9b1989dc8d`; its tree `347a4b4b54541c292064909ae4f737630e06c239` exactly matches reviewed candidate `42490f514b462d64d33017b36af83d0e18aa07da`.
 
-Before releasing the updated Functions, apply and read back both additive migrations in the intended environment:
+Both additive migrations were applied and verified in production before the updated Functions were released:
 
 1. `20261208160143_educator_review_workspace.sql` — private reviews/references, readiness and authorization transactions.
 2. `20261208160203_certification_case_evidence.sql` — private case evidence and per-case draft/evaluation transactions.
 
-Verify that student/anonymous roles cannot read the new tables or execute their RPCs, and that the service role has only the intended grants. Deploy the reviewed commit only with the established release authorization. Import the owner-reviewed private reference JSON through the educator workspace; public source files do not supply these examples. Validate the save/reload, separate authorization and student next-action flow in the target environment. Never use an actual learner's record as a disposable test or mark a session completed before it occurs.
+Production role/grant checks confirmed the private storage boundary. [Cloudflare check 147643572828](https://github.com/brandrice-dev/aimt-site/runs/147643572828) reported success for the exact merge at 17:01:40 UTC (12:01:40 p.m. Eastern); deployment ID `836c7e2e-08ed-4c02-adff-d797ef692fb8`. The owner workspace at [the production admin page](https://aimtrichology.com/admin) displayed exact responses, matching rubrics, installed examples and the legacy-detail warning. Useful in-progress notes were saved and reloaded with all four text fields matching. The session-completed flag stayed false, and Attempt 4 authorization stayed disabled.
 
-No paid model calls were authorized for this build. Before treating the changed evaluator prompt/schema as semantically validated, obtain a bounded live-model evaluation authorization and test representative complete, incomplete and unsafe answers. Synthetic tests do not establish live grading accuracy.
+Nineteen private reference examples were installed through the existing protected import RPC, with provenance explicitly recording AI review under delegated owner approval. Answer text was unchanged, and the import produced a metadata-only audit record. This verifies the import transaction and displayed examples; it does not claim that the browser file-picker import path was exercised end to end.
+
+The owner authorized one live synthetic calibration, capped at $0.50 for the run and $0.50 total. [Run 48112765123](https://github.com/brandrice-dev/aimt-site/actions/runs/48112765123) passed all three complete/incomplete/unsafe fixtures through the exact reviewed grader: three provider calls, zero retries, $0.029458 estimated from reported usage (not an invoice). The single-run authorization is consumed; no repeat run is authorized. This is bounded synthetic evidence, not a validation of every examination item or a retrospective regrade.
+
+No real retake was authorized or started, no session was marked complete, and no grade or student email was changed or sent. Historical assessment hashes remained unchanged. Complete the genuine educator session and record readiness before separately authorizing Attempt 4; the resulting real student start remains an unexercised production path. Never use an actual learner's record as disposable test data. For any future environment, apply the migrations and verify grants before releasing Functions.
 
 If application rollback is needed, restore the prior application revision and preserve the private tables/evidence. Do not drop accumulated records, change historical grades or broaden student grants. Missing new RPCs make the updated submission path fail closed; therefore the migration must precede the Function release. Local PostgreSQL-engine tests prove transaction and role behavior in the test fixture, not the production Supabase environment or multi-connection timing.
