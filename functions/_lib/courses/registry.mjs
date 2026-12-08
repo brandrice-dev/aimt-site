@@ -15,7 +15,7 @@
 // progress rows — never rename or remove them; add new versions alongside
 // (see assessment-config.mjs, standard Section 15).
 
-import { getAssessmentConfig, ASSESSMENT_VERSION_V1 } from '../certification/assessment-config.mjs';
+import { getAssessmentConfig, ASSESSMENT_VERSION_V1, ASSESSMENT_VERSION_V2, CURRENT_ASSESSMENT_VERSION } from '../certification/assessment-config.mjs';
 import { CRITICAL_DOMAIN_CONFIG_VERSION } from '../certification/critical-domains.mjs';
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -44,11 +44,11 @@ const HEADSPA_MASTERY = {
     finalAssessment: 12,
   },
   assessment: {
-    current: ASSESSMENT_VERSION_V1,
+    current: CURRENT_ASSESSMENT_VERSION,
     // Every version ever used to score a Head Spa attempt. Append only.
-    versions: [ASSESSMENT_VERSION_V1],
+    versions: [ASSESSMENT_VERSION_V1, ASSESSMENT_VERSION_V2],
     criticalDomainConfigVersion: CRITICAL_DOMAIN_CONFIG_VERSION,
-    bankVersion: 'headspa-fe-bank-v1-2026-08-26',
+    bankVersion: getAssessmentConfig(CURRENT_ASSESSMENT_VERSION).bankVersion,
   },
   resources: {
     coursePage: '/headspa-mastery.html',

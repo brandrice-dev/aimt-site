@@ -117,7 +117,8 @@ async function call(db, handler, user, body) {
 
 function addAttempt(db, attemptNumber, decision, criticalDomainResults = CLEARED, user = STUDENT) {
   const row = {
-    id: `att-${user.id}-${attemptNumber}`, user_id: user.id, course_slug: COURSE, assessment_version: 'headspa-fe-assessment-v1', attempt_number: attemptNumber,
+    id: `att-${user.id}-${attemptNumber}`, user_id: user.id, course_slug: COURSE, assessment_version: 'headspa-fe-assessment-v1',
+    standard_version: 'aimt-certification-standard-v1', bank_version: 'headspa-fe-bank-v1-2026-08-26', attempt_number: attemptNumber,
     status: decision ? 'scored' : 'in_progress', certification_decision: decision, critical_domain_results: criticalDomainResults,
     part1_selected_ids: [], part2_selected_ids: [], part3_selected_ids: [], part1_responses: {},
   };

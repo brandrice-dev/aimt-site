@@ -130,8 +130,8 @@ test('private evidence contains exact criterion detail plus unchanged determinis
   await assert.rejects(buildPrivateCaseEvidence({ caseDef, responses, scored, cadenceEvaluatedParts: {} }), /incomplete/);
 });
 
-test('classification and multi-select still use the original all-or-nothing scoring rule', () => {
-  const classificationCase = getProductionBanks().caseBank.find((c) => c.id === 'CASE-08');
+test('legacy classification and multi-select keep the original all-or-nothing scoring rule', () => {
+  const classificationCase = getProductionBanks('headspa-fe-assessment-v1').caseBank.find((c) => c.id === 'CASE-08');
   const answers = Object.fromEntries(classificationCase.parts.map((p) => [p.id, structuredClone(p.correctAnswer)]));
   const classificationPart = classificationCase.parts.find((p) => p.type === 'classification');
   const key = Object.keys(answers[classificationPart.id])[0];

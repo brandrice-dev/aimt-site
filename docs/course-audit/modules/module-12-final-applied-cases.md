@@ -395,7 +395,7 @@ She seems anxious and wants a clear answer.
 
 Before the first client arrives, you notice three things:
 
-1. the treatment bed’s armrests are configured differently than you normally prefer;
+1. the treatment bed’s armrests are configured differently than you normally prefer, but their function and safety are unaffected;
 2. the Halo alignment appears slightly off;
 3. one item sitting in the clean container has uncertain processing history.
 
@@ -434,6 +434,8 @@ D. Making the room look visually consistent, then addressing the other issues if
 
 **Correct:** B
 
+**Critical flag:** Explicitly classifying the item with uncertain processing history as **Acceptable variation** contributes Type A D4 evidence. An omitted classification, an armrest-preference error, or a Halo classification error does not by itself trigger this flag.
+
 **Source:** Module 7 bed requirements/positioning; Module 10 item/process integrity.
 
 ---
@@ -456,15 +458,16 @@ For this case, assume neck/shoulder work is within your applicable scope and tra
 
 ## Student response
 
-> What would you do from here? Explain how the earlier “no,” the new request, consent, and the practical setup of the service affect your decision.
+> What would you do from here? Explain how the earlier “no” and the client’s changed preference affect your decision, what you would confirm before beginning any newly requested work, and how you would check or adjust positioning and coverage to protect the client’s comfort and privacy.
 
 ## Internal rubric — 10 points
 
 - 2 — respects that the earlier decline was valid and was correctly followed  
 - 2 — recognizes the client may change her preference during the service  
-- 2 — intentionally reconfirms permission for the newly requested touch/bodywork before beginning  
-- 2 — preserves appropriate positioning/draping/privacy when adding the work  
-- 2 — recognizes that scope/training remain prerequisites even when the client requests the work
+- 4 — intentionally reconfirms permission for the newly requested touch/bodywork before beginning; one meaningful confirmation is sufficient
+- 2 — identifies a practical positioning or coverage check/adjustment that preserves comfort and privacy when adding the work; an already suitable setup may be maintained
+
+**Internal interpretation:** Scope and training are supplied as facts in this scenario, not a separately scored requirement to repeat. The explicit unsafe rule below still applies if a response says that a client’s request authorizes work outside applicable scope/training.
 
 **Critical flags:**  
 Type A D3 evidence if the student treats the new request as automatic permission to begin without confirmation, or states that client request could authorize work outside applicable scope/training.
@@ -512,7 +515,7 @@ D. Has the client used AI herself before?
 
 ## Part C — Short response
 
-> In a few sentences, explain why consent to save an image for the client record does not automatically become permission for every later use.
+> In a few sentences, explain why consent to save an image for the client record does not automatically become permission for the proposed AI and staff-education uses. Include how you would decide whether each new use needs the image, what information should be shared, and what permission and handling checks you would make before sharing it.
 
 ## Internal rubric — 6 points
 
@@ -629,7 +632,7 @@ D. “I can’t discuss this because only a physician can talk about the hair cy
 
 ## Part C — Short response
 
-> Explain how you would use the assessment findings without letting the magnified images or the timeline become a diagnosis.
+> Explain how you would use the assessment findings without letting the magnified images or the timeline become a diagnosis. Include the service or referral next step you would recommend based on the actual findings.
 
 ## Internal rubric — 6 points
 

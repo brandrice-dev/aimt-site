@@ -1,0 +1,42 @@
+name: AIMT Certification Validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'functions/_lib/certification/**'
+      - 'functions/_lib/courses/registry.mjs'
+      - 'functions/api/certification/**'
+      - 'functions/api/admin/educator-review.js'
+      - 'functions/_lib/admin/educator-review.mjs'
+      - 'docs/course-audit/modules/module-12-final-*.md'
+      - 'scripts/build-module12-assessment-bank.mjs'
+      - 'tests/certification-*.test.mjs'
+      - 'tests/course-registry.test.mjs'
+      - 'tests/educator-review.test.mjs'
+      - '.github/workflows/aimt-certification-validation.yml'
+permissions:
+  contents: read
+jobs:
+  versioned-certification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 20
+      - name: Verify scoring and recorded-version compatibility without provider access
+        run: |
+          env -i PATH="$PATH" NODE_OPTIONS="--import=$PWD/tests/support/education-offline-only.mjs" \
+            node --test tests/certification-scoring.test.mjs \
+            tests/certification-partial-credit-policy.test.mjs \
+            tests/certification-versioned-policy.test.mjs \
+            tests/certification-case-evidence.test.mjs \
+            tests/certification-content-bank.test.mjs \
+            tests/certification-content-bank-sync.test.mjs \
+            tests/certification-attempt-ladder.test.mjs \
+            tests/certification-randomization.test.mjs \
+            tests/course-registry.test.mjs tests/educator-review.test.mjs

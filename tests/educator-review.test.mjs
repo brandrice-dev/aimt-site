@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { onRequestGet, onRequestPost } from '../functions/api/admin/educator-review.js';
 import { getProductionBanks } from '../functions/_lib/certification/content-bank.mjs';
-import { getCurrentAssessmentConfig } from '../functions/_lib/certification/assessment-config.mjs';
+import { getCurrentAssessmentConfig, getAssessmentConfig, ASSESSMENT_VERSION_V1 } from '../functions/_lib/certification/assessment-config.mjs';
 import { matchesReviewBank, normalizeReferenceImport, normalizeReview, projectEducatorAttempt } from '../functions/_lib/admin/educator-review.mjs';
 import { fingerprintCaseEvidence } from '../functions/_lib/certification/case-evaluation-evidence.mjs';
 
@@ -84,6 +84,52 @@ test('private GET is explicitly student/request/course scoped and never reads ge
       assert.equal(call.query.get('user_id'), 'eq.' + STUDENT); assert.equal(call.query.get('course_slug'), 'eq.' + config.courseSlug);
     }
     assert.ok(!s.calls.some(call => /course_progress|cadence_messages|auth\/v1\/admin/.test(call.path)));
+  });
+});
+
+test('historical V1 review, reference import and readiness still work after the V2 switch', async () => {
+  const legacy = getAssessmentConfig(ASSESSMENT_VERSION_V1);
+  const oldBank = getProductionBanks(ASSESSMENT_VERSION_V1);
+  const partId = oldBank.caseBank.find((item) => item.id === 'CASE-09').parts[0].id;
+  const s = state({ review: { revision: 1, review: notes() } });
+  Object.assign(s.attempts[0], { assessment_version: legacy.assessmentVersion, bank_version: legacy.bankVersion,
+    part2_selected_ids: ['CASE-09'], part2_case_state: { 'CASE-09': { submitted: true, score: 0.7, responses: { [partId]: 'Synthetic historical response.' } } } });
+  const entry = { course_slug: legacy.courseSlug, assessment_version: legacy.assessmentVersion, standard_version: legacy.standardVersion,
+    bank_version: legacy.bankVersion, item_id: 'CASE-09', part_id: partId, example_answer: 'Synthetic historical educator reference.',
+    reference_version: 'synthetic-v1', source_ref: 'synthetic-review', reviewed_at: '2026-01-01T12:00:00Z' };
+  s.references = [entry];
+  await withState(s, async () => {
+    const result = await onRequestGet({ request: getRequest(), env });
+    assert.equal(result.status, 200);
+    const data = await result.json();
+    assert.equal(data.canEdit, true);
+    assert.equal(data.canAuthorize, true);
+    assert.equal(data.attempts[0].bankSupported, true);
+    assert.equal(data.attempts[0].cases[0].parts[0].rubric.criteria.length, 5);
+    assert.equal(data.attempts[0].cases[0].parts[0].prompt, oldBank.caseBank.find((item) => item.id === 'CASE-09').parts[0].prompt);
+    assert.equal(data.attempts[0].cases[0].parts[0].reference.exampleAnswer, entry.example_answer);
+    const imported = await onRequestPost({ request: postRequest({ action: 'import_references', confirm: true, entries: [entry] }), env });
+    assert.equal(imported.status, 200);
+    assert.equal(s.rpcBody.p_entries[0].assessment_version, legacy.assessmentVersion);
+    const authorized = await onRequestPost({ request: postRequest({ ...scope, action: 'authorize_attempt4', confirm: true, expectedRevision: 1 }), env });
+    assert.equal(authorized.status, 200);
+    assert.equal(s.rpcBody.p_action, 'authorize_attempt4');
+  });
+});
+
+test('mixed historical/current attempts show their own rubrics without substituting references', async () => {
+  const legacy = getAssessmentConfig(ASSESSMENT_VERSION_V1);
+  const s = state();
+  const current = { ...s.attempts[0], part2_selected_ids: ['CASE-09'], part2_case_state: {} };
+  s.attempts = [current, { ...current, id: OTHER, attempt_number: 2, assessment_version: legacy.assessmentVersion, bank_version: legacy.bankVersion }];
+  await withState(s, async () => {
+    const result = await onRequestGet({ request: getRequest(), env });
+    const data = await result.json();
+    assert.equal(result.status, 200);
+    assert.equal(data.attempts[0].cases[0].parts[0].rubric.criteria.length, 4);
+    assert.equal(data.attempts[1].cases[0].parts[0].rubric.criteria.length, 5);
+    assert.ok(data.attempts.every((attempt) => attempt.bankSupported));
+    assert.ok(s.calls.every((call) => call.method === 'GET'));
   });
 });
 

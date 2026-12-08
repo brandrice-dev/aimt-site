@@ -1,5 +1,9 @@
 # Module Audit Index
 
+## December 8, 2026 — proportionate scoring candidate
+
+The owner-authorized follow-up in [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179) adds assessment/bank V2 with proportionate case credit and clearer prompts. V1 content, scoring, in-progress attempts, and private educator references remain available under their original identity. Institutional thresholds, weights, and critical-domain definitions remain unchanged; CASE-08 gains one explicitly documented unsafe sanitation classification trigger. This is a candidate implementation; the PR #180 production receipts below do not establish deployment or validation of V2. See [traceability](module-12-content-traceability.md) and the [educator workflow](../../admin/AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md) for the scoring and historical-review distinctions.
+
 ## December 8, 2026 — educator remediation release and observed verification
 
 Delivery record: [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179). Owner-authorized scope: protect educator review and notes, separately authorize the fourth assessment, fix the student next action, and make future written-case scores traceable to the existing rubric.
