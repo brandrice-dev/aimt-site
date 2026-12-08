@@ -1,5 +1,7 @@
 # AIMT Multi-Course Foundation — Phase 1
 
+**December 8, 2026 follow-up:** the proportionate-scoring candidate in [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179) appends `headspa-fe-assessment-v2` and selects it for new attempts, with bank `headspa-fe-bank-v2-2026-12-08`. V1 and its original bank remain supported for recorded/in-progress attempts. All assessment content routes resolve the full stored course/assessment/standard/bank identity. The Phase 1 table and delivery statements below describe that earlier implementation, not the current candidate's release status. No additional course is introduced.
+
 Branch `feature/multi-course-foundation-phase1`, cut from `main` at `3dc70bb`
 (after PR #114). Nothing has been merged or deployed, and no migration is
 involved.

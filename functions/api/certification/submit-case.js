@@ -19,10 +19,9 @@
    ═══════════════════════════════════════════════════════════════ */
 
 import { json, hasSupabaseEnv, resolveUser, supabaseRest, COURSE_SLUG } from '../../_lib/certification/auth.mjs';
-import { resolveAssessmentConfig } from '../../_lib/courses/registry.mjs';
-import { getProductionBanks } from '../../_lib/certification/content-bank.mjs';
+import { resolveAttemptContent } from '../../_lib/certification/attempt-content.mjs';
 import { isApprovedForProduction } from '../../_lib/certification/content-schema.mjs';
-import { scoreCaseSubmission } from '../../_lib/certification/scoring.mjs';
+import { scoreCaseSubmission, validateCaseScoringInputs } from '../../_lib/certification/scoring.mjs';
 import { evaluateStructuredCasePart } from '../../_lib/certification/cadence-grader.mjs';
 import { buildPrivateCaseEvidence } from '../../_lib/certification/case-evaluation-evidence.mjs';
 import { checkRateLimit } from '../../_lib/cadence/rate-limit.mjs';
@@ -78,17 +77,22 @@ export async function onRequestPost(context) {
     return json({ error: 'This case is already being evaluated. Please wait a moment.', inFlight: true }, 409);
   }
 
-  const banks = getProductionBanks();
-  const resolved = resolveAssessmentConfig(attempt.course_slug, attempt.assessment_version);
+  const resolved = resolveAttemptContent(attempt);
   // Never label a current-bank evaluation as an unsupported historical bank.
   // Historical submitted cases above remain immutable and replayable.
-  if (!resolved.ok || attempt.course_slug !== COURSE_SLUG ||
-      attempt.standard_version !== resolved.config.standardVersion ||
-      attempt.bank_version !== resolved.config.bankVersion || attempt.bank_version !== banks.bankVersion) {
+  if (!resolved.ok || attempt.course_slug !== COURSE_SLUG) {
     return json({ error: 'The assessment version for this attempt is unavailable. Please contact AIMT before submitting.' }, 503);
   }
+  const { banks, config } = resolved;
   const caseDef = banks.caseBank.find((c) => c.id === caseId);
   if (!isApprovedForProduction(caseDef)) return json({ error: 'Assessment content unavailable.' }, 503);
+  try {
+    validateCaseScoringInputs(caseDef, responses || {}, { scoringPolicy: config.partII.scoringPolicy });
+  } catch (error) {
+    return json({ error: error.code === 'INVALID_CASE_SCORING_RESPONSE'
+      ? 'One or more case selections are invalid. Refresh the assessment and try again.'
+      : 'Assessment scoring is unavailable. Please contact AIMT.' }, error.code === 'INVALID_CASE_SCORING_RESPONSE' ? 400 : 503);
+  }
 
   // Service-only row-locked CAS merges this case into the current map and
   // saves the response before any provider call. Never overwrite sibling
@@ -125,6 +129,7 @@ export async function onRequestPost(context) {
   let privateEvidence;
   try {
     if (!finalResponses || typeof finalResponses !== 'object' || Array.isArray(finalResponses)) throw new Error('Invalid saved responses');
+    validateCaseScoringInputs(caseDef, finalResponses, { scoringPolicy: config.partII.scoringPolicy });
     for (const part of caseDef.parts) {
       if (part.type === 'structured-short-response') {
         const studentText = String(finalResponses[part.id] || '');
@@ -135,7 +140,7 @@ export async function onRequestPost(context) {
         });
       }
     }
-    scored = scoreCaseSubmission(caseDef, finalResponses, { cadenceEvaluatedParts });
+    scored = scoreCaseSubmission(caseDef, finalResponses, { cadenceEvaluatedParts, scoringPolicy: config.partII.scoringPolicy });
     privateEvidence = await buildPrivateCaseEvidence({ caseDef, responses: finalResponses, scored, cadenceEvaluatedParts });
   } catch (_) {
     await releaseClaim();

@@ -7,6 +7,8 @@
 
 After an unsuccessful third final assessment, identify the actual learning gap, teach it, document the student's independent understanding and decide whether to authorize a fourth assessment. Certification remains pending during this process.
 
+First check a credible scoring or question concern using the procedure below. A new grading policy does not itself change an older result, and a genuine assessment defect should be reviewed before prescribing another examination.
+
 The [Certification & Assessment Standard](../course-audit/00-aimt-certification-assessment-standard.md) governs the competency requirements, remediation ladder, appeals and feedback boundaries (§§3–5, 8–12, 15). The [Admin MVP specification](AIMT-ADMIN-MVP-SPEC.md) governs staff authorization, audit records and narrow educator access (§§5–6, 10, 15). The [Module 12 implementation authority](../course-audit/modules/module-12.md) describes the assessment and server-controlled attempt state.
 
 ## 1. Open the correct record
@@ -29,6 +31,18 @@ Review the component scores, selected questions/cases, exact stored responses an
 | Suspected flawed question, scoring misunderstanding or technical issue | Record the concern for assessment review. A review may correct a demonstrated defect; it does not waive an unmet competency. |
 
 A high overall score does not override a component minimum. Conversely, an ordinary missed detail is not automatically an unsafe decision or a failed critical domain.
+
+### Review a suspected assessment defect before prescribing a retake
+
+1. **Identify the record.** Preserve the submitted response, attempt and item IDs, stored assessment/bank/rubric version, original scores and critical-domain results. Review against that version; do not substitute today's prompt or reconstruct missing historical grader reasons.
+2. **Name the issue.** Separate a missing required decision from equivalent wording, a prompt that did not disclose what was being assessed, a condition already given in the scenario, an incorrect scoring rule or a technical failure. Cite the specific criterion and response evidence. Avoid guessing intent from an omission.
+3. **Compare consistently.** Recalculate objective scoring where possible and map written evidence to the approved criteria. Label a calculation under a later policy as a comparison, not an official new result. Apply the same correction rationale to materially equivalent cases; a desired pass outcome is not a rationale.
+4. **Record the decision.** An authorized owner review must identify the defect, original and proposed results, all five gate outcomes, applicable policy, reviewer/date and grounds for approving or declining a correction. Preserve the original attempt alongside any approved correction/addendum. The current educator notes and authorization buttons do not change grades; do not mark a correction complete until it has an authoritative recorded outcome.
+5. **Choose the next step from the remaining evidence.** If an approved correction demonstrates every certification requirement from the existing work, a fourth attempt is unnecessary. If genuine gaps remain, teach and check those gaps, then follow the existing session/readiness/authorization steps for a fresh comprehensive Attempt 4. Do not replace those steps with an automatic pass or automatic fifth attempt.
+
+Keep internal evidence, exact keys and examples in the protected educator record. `certification_review_requests.resolution_notes` is readable by the learner through its own-row access policy; use only a learner-appropriate explanation there. Tell the learner a result is under review until the outcome is actually recorded, without promising a pass or a retake in advance.
+
+**V2 status (December 8, 2026):** The owner authorized versioned partial credit and focused prompt/rubric corrections; the candidate is implemented, locally tested and independently reviewed, with production release pending in [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179). The [traceability addendum](../course-audit/modules/module-12-content-traceability.md#december-8-2026--v2-scoring-and-wording-addendum) explains the policy. Earlier attempts retain V1 interpretation. Private reference examples must match the attempt's actual version; an existing example does not automatically become a reviewed V2 example.
 
 ## 3. Use staff examples appropriately
 

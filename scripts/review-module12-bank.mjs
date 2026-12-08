@@ -690,7 +690,13 @@ ${siteStyle}
         if (!caseDef) { json(res, 404, { error: 'Unknown case.' }); return; }
         const cadenceEvaluatedParts = {};
         for (const part of caseDef.parts) if (part.type === 'structured-short-response') cadenceEvaluatedParts[part.id] = mockEvaluateStructuredCasePart();
-        const scored = scoreCaseSubmission(caseDef, parsed.responses || {}, { cadenceEvaluatedParts });
+        let scored;
+        try {
+          scored = scoreCaseSubmission(caseDef, parsed.responses || {}, { cadenceEvaluatedParts, scoringPolicy: config.partII.scoringPolicy });
+        } catch (error) {
+          json(res, 400, { error: error.message });
+          return;
+        }
         session.part2.state[caseDef.id] = { submitted: true, score: scored.percent, evidencePoints: scored.evidencePoints };
         const allSubmitted = session.part2.cases.every((c) => session.part2.state[c.id] && session.part2.state[c.id].submitted);
         if (allSubmitted) session.part2Locked = true;

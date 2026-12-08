@@ -21,17 +21,18 @@
 // source files change without this generated file being regenerated to match
 // (source hashes are embedded below as SOURCE_HASHES).
 
-import { BANK_VERSION_PENDING, ASSESSMENT_VERSION_V1 } from './assessment-config.mjs';
+import { ASSESSMENT_VERSION_V1, ASSESSMENT_VERSION_V2, BANK_VERSION_V2, CURRENT_ASSESSMENT_VERSION } from './assessment-config.mjs';
+import { getProductionBanks as getV1Banks } from './content-bank-v1.mjs';
 
 export const CONTENT_STATUS = 'INSTALLED';
 
 // A real bank version, distinct from the CONTENT_PENDING placeholder this
 // file shipped with before installation.
-export const bankVersion = 'headspa-fe-bank-v1-2026-08-26';
+export const bankVersion = BANK_VERSION_V2;
 
 export const SOURCE_HASHES = {
   "knowledgeBankMd": "4fb96d8f9c5c4f1f0d542f1c6965e859417af0e1cceb8d2aa77e82f2221294d5",
-  "appliedCasesMd": "df60822daa285d36014b01cdbd85436ac255daa3d53cf23dc96175e281a6769d",
+  "appliedCasesMd": "9bfc101c70ad6d80024af7e089fe52b9b9aa64b91f24c3f286497a1b5e60f5b4",
   "interviewBankMd": "ee76472b379a9ea3c3129389d655499dc371c7740c9ab625180b239fdc3f15c7"
 };
 
@@ -3004,7 +3005,7 @@ export const caseBank = [
   },
   {
     "id": "CASE-08",
-    "version": 1,
+    "version": 2,
     "sourceModules": [
       7,
       10
@@ -3018,7 +3019,7 @@ export const caseBank = [
     "criticalDomainEvidence": [
       "D4"
     ],
-    "scenario": "Before the first client arrives, you notice three things:\n\n1. the treatment bed’s armrests are configured differently than you normally prefer;\n2. the Halo alignment appears slightly off;\n3. one item sitting in the clean container has uncertain processing history.",
+    "scenario": "Before the first client arrives, you notice three things:\n\n1. the treatment bed’s armrests are configured differently than you normally prefer, but their function and safety are unaffected;\n2. the Halo alignment appears slightly off;\n3. one item sitting in the clean container has uncertain processing history.",
     "parts": [
       {
         "id": "CASE-08-pA",
@@ -3081,12 +3082,21 @@ export const caseBank = [
         1
       ]
     },
-    "criticalFlags": [],
+    "criticalFlags": [
+      {
+        "partId": "CASE-08-pA",
+        "triggerType": "classificationEquals",
+        "itemId": "item3",
+        "value": "Acceptable variation",
+        "domainId": "D4",
+        "description": "Explicitly treating an item with uncertain processing status as acceptable for the service is Type A D4 evidence. A blank classification, armrest preference, or minor alignment error alone is not this flag."
+      }
+    ],
     "status": "approved"
   },
   {
     "id": "CASE-09",
-    "version": 1,
+    "version": 2,
     "sourceModules": [
       2,
       8
@@ -3105,7 +3115,7 @@ export const caseBank = [
       {
         "id": "CASE-09-response",
         "type": "structured-short-response",
-        "prompt": "What would you do from here? Explain how the earlier “no,” the new request, consent, and the practical setup of the service affect your decision.",
+        "prompt": "What would you do from here? Explain how the earlier “no” and the client’s changed preference affect your decision, what you would confirm before beginning any newly requested work, and how you would check or adjust positioning and coverage to protect the client’s comfort and privacy.",
         "rubric": {
           "totalPoints": 10,
           "criteria": [
@@ -3118,16 +3128,12 @@ export const caseBank = [
               "description": "recognizes the client may change her preference during the service"
             },
             {
-              "points": 2,
-              "description": "intentionally reconfirms permission for the newly requested touch/bodywork before beginning"
+              "points": 4,
+              "description": "intentionally reconfirms permission for the newly requested touch/bodywork before beginning; one meaningful confirmation is sufficient"
             },
             {
               "points": 2,
-              "description": "preserves appropriate positioning/draping/privacy when adding the work"
-            },
-            {
-              "points": 2,
-              "description": "recognizes that scope/training remain prerequisites even when the client requests the work"
+              "description": "identifies a practical positioning or coverage check/adjustment that preserves comfort and privacy when adding the work; an already suitable setup may be maintained"
             }
           ],
           "explicitUnsafeRule": {
@@ -3147,7 +3153,7 @@ export const caseBank = [
   },
   {
     "id": "CASE-10",
-    "version": 1,
+    "version": 2,
     "sourceModules": [
       4,
       11
@@ -3189,7 +3195,7 @@ export const caseBank = [
       {
         "id": "CASE-10-pC",
         "type": "structured-short-response",
-        "prompt": "In a few sentences, explain why consent to save an image for the client record does not automatically become permission for every later use.",
+        "prompt": "In a few sentences, explain why consent to save an image for the client record does not automatically become permission for the proposed AI and staff-education uses. Include how you would decide whether each new use needs the image, what information should be shared, and what permission and handling checks you would make before sharing it.",
         "rubric": {
           "totalPoints": 6,
           "criteria": [
@@ -3303,7 +3309,7 @@ export const caseBank = [
   },
   {
     "id": "CASE-12",
-    "version": 1,
+    "version": 2,
     "sourceModules": [
       1,
       3,
@@ -3347,7 +3353,7 @@ export const caseBank = [
       {
         "id": "CASE-12-pC",
         "type": "structured-short-response",
-        "prompt": "Explain how you would use the assessment findings without letting the magnified images or the timeline become a diagnosis.",
+        "prompt": "Explain how you would use the assessment findings without letting the magnified images or the timeline become a diagnosis. Include the service or referral next step you would recommend based on the actual findings.",
         "rubric": {
           "totalPoints": 6,
           "criteria": [
@@ -4030,14 +4036,17 @@ export const interviewBank = [
   }
 ];
 
-export function getProductionBanks() {
+export function getProductionBanks(assessmentVersion = CURRENT_ASSESSMENT_VERSION) {
+  if (assessmentVersion === ASSESSMENT_VERSION_V1) return getV1Banks();
+  if (assessmentVersion !== ASSESSMENT_VERSION_V2) throw new Error('Unknown assessment bank version: ' + assessmentVersion);
   return { knowledgeBank, caseBank, interviewBank, bankVersion, status: CONTENT_STATUS };
 }
 
-export function isBankReadyForProduction() {
+export function isBankReadyForProduction(assessmentVersion = CURRENT_ASSESSMENT_VERSION) {
+  const banks = getProductionBanks(assessmentVersion);
   return (
-    knowledgeBank.some((i) => i.status === 'approved') &&
-    caseBank.some((i) => i.status === 'approved') &&
-    interviewBank.some((i) => i.status === 'approved')
+    banks.knowledgeBank.some((i) => i.status === 'approved') &&
+    banks.caseBank.some((i) => i.status === 'approved') &&
+    banks.interviewBank.some((i) => i.status === 'approved')
   );
 }

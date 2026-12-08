@@ -7,7 +7,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 import { json, hasSupabaseEnv, resolveUser, supabaseRest } from '../../_lib/certification/auth.mjs';
-import { getProductionBanks } from '../../_lib/certification/content-bank.mjs';
+import { resolveAttemptContent } from '../../_lib/certification/attempt-content.mjs';
 import { projectCaseForClient, projectInterviewItemForClient } from '../../_lib/certification/content-schema.mjs';
 import { findNextInterview } from '../../_lib/certification/interview-progression.mjs';
 
@@ -28,7 +28,9 @@ export async function onRequestGet(context) {
   if (!res.ok || !Array.isArray(res.body) || !res.body.length) return json({ error: 'Attempt not found.' }, 404);
   const attempt = res.body[0];
 
-  const banks = getProductionBanks();
+  const resolved = resolveAttemptContent(attempt);
+  if (!resolved.ok) return json({ error: 'The recorded assessment content is unavailable. Please contact AIMT.' }, 503);
+  const banks = resolved.banks;
 
   if (part === '2') {
     if (attempt.status === 'in_progress') return json({ error: 'Submit Part I before starting Part II.' }, 409);

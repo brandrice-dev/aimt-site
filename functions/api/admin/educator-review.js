@@ -2,8 +2,7 @@
 // educator decisions. Never mounted on a student API or public JSON route.
 import { resolveAdmin } from '../../_lib/admin/auth.mjs';
 import { supabaseRest } from '../../_lib/certification/auth.mjs';
-import { getProductionBanks } from '../../_lib/certification/content-bank.mjs';
-import { getCurrentAssessmentConfig } from '../../_lib/certification/assessment-config.mjs';
+import { resolveAttemptContent } from '../../_lib/certification/attempt-content.mjs';
 import {
   EducatorReviewError, validateReviewScope, validateRevision, normalizeReview,
   readinessIssue, matchesReviewBank, projectEducatorAttempt, normalizeReferenceImport,
@@ -54,13 +53,14 @@ async function loadReviewContext(env, scope) {
   return { request, attempts, review: reviews[0] || null };
 }
 
-function eligibilityIssue(context, bank, config) {
+function eligibilityIssue(context) {
   const { request, attempts } = context;
   const latest = attempts[0];
   if (!latest || latest.id !== request.attempt_id || latest.attempt_number !== 3 || latest.status !== 'scored' || latest.certification_decision !== 'not_yet_passed' || attempts.some((row) => row.certification_decision === 'pass')) {
     return 'Authorization is available only for the latest scored, unsuccessful third attempt.';
   }
-  if (!matchesReviewBank(latest, bank, config)) return 'The recorded assessment version needs a matching educator review bank before authorization.';
+  const recorded = resolveAttemptContent(latest);
+  if (!recorded.ok || !matchesReviewBank(latest, recorded.banks, recorded.config)) return 'The recorded assessment version needs a matching educator review bank before authorization.';
   return null;
 }
 
@@ -81,8 +81,6 @@ export async function onRequestGet({ request, env }) {
     const scope = validateReviewScope(Object.fromEntries(url.searchParams));
     const context = await loadReviewContext(env, scope);
     const scored = context.attempts.filter((row) => row.status === 'scored');
-    const bank = getProductionBanks();
-    const config = getCurrentAssessmentConfig();
     const versions = [...new Set(scored.map((row) => row.bank_version))];
     const [references, evaluations] = await Promise.all([
       versions.length ? readRows(env, 'certification_educator_references', {
@@ -95,10 +93,13 @@ export async function onRequestGet({ request, env }) {
         user_id: `eq.${scope.userId}`, course_slug: `eq.${scope.courseSlug}`, attempt_id: `in.(${scored.map((row) => row.id).join(',')})`, limit: '100',
       }, { setup: true }) : [],
     ]);
-    const issue = eligibilityIssue(context, bank, config);
+    const issue = eligibilityIssue(context);
     return privateJson({
       request: context.request, review: context.review,
-      attempts: await Promise.all(scored.map((attempt) => projectEducatorAttempt(attempt, { bank, config, references, evaluations }))),
+      attempts: await Promise.all(scored.map((attempt) => {
+        const recorded = resolveAttemptContent(attempt);
+        return projectEducatorAttempt(attempt, { bank: recorded.banks, config: recorded.config, references, evaluations });
+      })),
       canEdit: !context.request.attempt4_authorized && !issue,
       canAuthorize: !context.request.attempt4_authorized && !issue && !readinessIssue(context.review?.review),
       authorizationIssue: context.request.attempt4_authorized ? 'Attempt four has already been authorized.' : issue || readinessIssue(context.review?.review),
@@ -118,11 +119,11 @@ export async function onRequestPost({ request, env }) {
     let body;
     try { body = JSON.parse(raw); } catch { throw new EducatorReviewError('Invalid request body.'); }
     if (!body || typeof body !== 'object' || Array.isArray(body)) throw new EducatorReviewError('Invalid request body.');
-    const bank = getProductionBanks();
-    const config = getCurrentAssessmentConfig();
     if (body.action === 'import_references') {
       if (body.confirm !== true) throw new EducatorReviewError('Explicit review and confirmation are required before installing educator examples.');
-      const entries = normalizeReferenceImport(body.entries, bank, config);
+      const recorded = resolveAttemptContent(body.entries?.[0]);
+      if (!recorded.ok) throw new EducatorReviewError('Examples must identify a supported course, assessment, standard, and bank version.');
+      const entries = normalizeReferenceImport(body.entries, recorded.banks, recorded.config);
       const result = await supabaseRest(env, 'rpc/admin_import_educator_references', {
         method: 'POST', body: JSON.stringify({ p_actor_user_id: identity.actor.user.id, p_actor_email: identity.actor.user.email || null, p_entries: entries }),
       });
@@ -136,7 +137,7 @@ export async function onRequestPost({ request, env }) {
     const revision = validateRevision(body.expectedRevision, { authorization: authorize });
     const context = await loadReviewContext(env, scope);
     if (context.request.attempt4_authorized) throw new EducatorReviewError('Attempt four is already authorized. The saved review is preserved.', 409);
-    const issue = eligibilityIssue(context, bank, config);
+    const issue = eligibilityIssue(context);
     if (issue) throw new EducatorReviewError(issue, 409);
     if ((context.review?.revision || 0) !== revision) throw new EducatorReviewError('Another educator saved this review. Reload before continuing.', 409);
     const review = authorize ? null : normalizeReview(body.review);

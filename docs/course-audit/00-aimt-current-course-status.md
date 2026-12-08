@@ -1,5 +1,11 @@
 # AIMT Current Course Status
 
+## December 8, 2026 — V2 scoring fairness candidate
+
+The owner authorized versioned partial credit for multi-select/classification and focused CASE-08/09/10/12 wording/rubric corrections. **IMPLEMENTED and locally TESTED; independent code review is complete and V2 production release is pending** in [delivery #179](https://github.com/brandrice-dev/aimt-site/issues/179). Assessment/bank V2 preserve V1 content, scoring and historical interpretation. Institutional weights, thresholds, critical-domain definitions/evidence bar and remediation ladder remain unchanged; a narrow new CASE-08 item-level unsafe encoding is explicitly recorded in the [traceability addendum](modules/module-12-content-traceability.md#december-8-2026--v2-scoring-and-wording-addendum).
+
+No historical result changes merely because V2 exists. The [educator workflow](../admin/AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md#review-a-suspected-assessment-defect-before-prescribing-a-retake) now separates a documented assessment correction from genuine competency remediation. This candidate has no new paid-call authorization or production-grade changes. The release receipts below describe PR #180, not V2 validation.
+
 ## December 8, 2026 — educator remediation release and observed verification
 
 Delivery record: [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179). Owner-authorized scope: protect educator review and notes, separately authorize the fourth assessment, fix the student next action, and make future written-case scores traceable to the existing rubric.
