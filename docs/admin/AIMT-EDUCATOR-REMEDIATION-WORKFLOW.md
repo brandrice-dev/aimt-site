@@ -1,7 +1,9 @@
 # AIMT Educator Remediation Workflow
 
 **Audience:** AIMT educators operating through an authorized owner/admin account.
-**Status (December 8, 2026):** Released through [PR #180](https://github.com/brandrice-dev/aimt-site/pull/180). The production owner workspace displayed assessment evidence and private examples, saved and reloaded in-progress notes, and kept Attempt 4 authorization disabled while the session remained incomplete. A real authorization and student retake start await a genuine educator session and readiness decision; they were not exercised during release verification. This document does not itself change a student's score or unlock an attempt.
+**Original educator-release status (December 8, 2026):** Released through [PR #180](https://github.com/brandrice-dev/aimt-site/pull/180). The production owner workspace displayed assessment evidence and private examples, saved and reloaded in-progress notes, and kept Attempt 4 authorization disabled while the session remained incomplete. A real authorization and student retake start await a genuine educator session and readiness decision; they were not exercised during release verification. This document does not itself change a student's score or unlock an attempt.
+
+**Reviewed-result correction addendum (December 8, 2026): IMPLEMENTED and locally TESTED — NOT DEPLOYED.** The owner authorized the narrowly scoped correction workflow below in [delivery #179](https://github.com/brandrice-dev/aimt-site/issues/179). The candidate has local scorer, endpoint, PostgreSQL-engine and desktop/phone browser evidence; production migration and release approval remain separate. Current independent-review receipts are in the delivery record. The earlier release receipts do not verify this new action.
 
 ## Purpose and authority
 
@@ -42,7 +44,25 @@ A high overall score does not override a component minimum. Conversely, an ordin
 
 Keep internal evidence, exact keys and examples in the protected educator record. `certification_review_requests.resolution_notes` is readable by the learner through its own-row access policy; use only a learner-appropriate explanation there. Tell the learner a result is under review until the outcome is actually recorded, without promising a pass or a retake in advance.
 
-**V2 status (December 8, 2026):** The owner authorized versioned partial credit and focused prompt/rubric corrections; the candidate is implemented, locally tested and independently reviewed, with production release pending in [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179). The [traceability addendum](../course-audit/modules/module-12-content-traceability.md#december-8-2026--v2-scoring-and-wording-addendum) explains the policy. Earlier attempts retain V1 interpretation. Private reference examples must match the attempt's actual version; an existing example does not automatically become a reviewed V2 example.
+**V2 status (December 8, 2026):** The owner authorized versioned partial credit and focused prompt/rubric corrections; V2 was owner-approved and released through [PR #182](https://github.com/brandrice-dev/aimt-site/pull/182), with deployment and private-reference receipts in [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179). The [traceability addendum](../course-audit/modules/module-12-content-traceability.md#december-8-2026--v2-scoring-and-wording-addendum) explains the policy. Earlier attempts retain V1 interpretation. Private reference examples must match the attempt's actual version; an existing example does not automatically become a reviewed V2 example.
+
+### December 8, 2026 — approving a reviewed scoring correction (not deployed)
+
+This implements the assessment-review route in Standard §9. Its fixed policy, `headspa-v1-partial-credit-review-v1`, applies the approved deterministic partial-credit calculation to eligible original V1 submissions. It preserves the original written and interview contributions; later V2 prompts/rubrics and new practice answers cannot supply points. An educator cannot enter an arbitrary score or waive a failed requirement.
+
+The intended owner/admin sequence is:
+
+1. Open **Admin → Students → the student → Educator workspace → Open educator review**. Confirm the exact course, request and original attempt; inspect the stored answers and the identified scoring concern.
+2. Complete an actual educator check-in and record its date, independent demonstration, remaining gaps, teaching and review plan. A phone check-in may support this scoring review. Choose **Ready to approve a reviewed scoring correction**, then **Save educator notes**. Saving notes alone changes no result.
+3. Choose **Preview reviewed result**. Review the fixed policy, original/corrected comparison and every gate: Knowledge at least 75%, Applied Cases at least 75%, Interview at least 80%, weighted overall at least 80%, and all critical domains cleared. The server must produce a passing preview before approval is available; unsupported, inconsistent or stale records require investigation.
+4. Enter the specific reason for the correction, then choose **Approve reviewed result** and confirm the student and attempt. The server rechecks the saved review, original evidence, policy and preview before atomically recording the decision. Changed notes or evidence require a fresh preview; do not assume a failed or stale approval succeeded.
+5. Confirm the recorded reviewed outcome, then use the existing **Issue Certificate** action separately when ordinary eligibility checks permit. A corrected existing result that meets all requirements needs no Attempt 4. Approval does not itself issue a certificate or send a student email.
+
+The private correction ledger retains the original snapshot, reviewer, date, reason, policy and computed result. The canonical result summary is amended while original V1 answers, per-case scores and version identity remain intact. The learner and broader audit views receive only safe provenance; never place private snapshots, answer keys or educator evidence in learner-readable resolution notes or public records.
+
+If the fixed correction cannot establish every requirement, address the actual remaining gaps. The ordinary Attempt 4 route below still requires the live-video remediation session specified in Standard §8, documented readiness and separate authorization. A phone scoring-review check-in must not be represented as that live-video session. Neither route permits an automatic fifth attempt or adds exam points for successful practice.
+
+Suggested explanation while review is pending: “We are checking whether the recorded scoring fairly reflects your submitted work. We will review the specific concerns together. If the approved correction shows that every requirement was already met, another full assessment will not be needed; otherwise, I will explain the remaining competency and next step.”
 
 ## 3. Use staff examples appropriately
 

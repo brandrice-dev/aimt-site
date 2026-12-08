@@ -1425,6 +1425,7 @@
     html += bodyHtml;
     html += '<div class="m12x-result-standard">Certification standard: ' + Math.round(t.minimums.overall * 100) + '% overall, every component minimum, and all critical competency areas.</div>';
     html += '<div class="m12x-result-meta">Attempt ' + esc(String(review.attemptNumber)) + (review.decisionAt ? ' · ' + esc(new Date(review.decisionAt).toLocaleDateString()) : '') + '</div>';
+    if (review.decision === 'pass' && review.resultReview) html += '<p class="m12x-result-meta">Passed after assessment review. These scores reflect the approved scoring correction.</p>';
     html += '</div></div></div>';
 
     html += '<div class="m12x-domain-grid">';

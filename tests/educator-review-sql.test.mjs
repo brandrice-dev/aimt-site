@@ -34,6 +34,7 @@ test('private educator SQL transactions and role boundaries', { skip: modulePath
   }
   await db.exec('grant all on all tables in schema public to service_role; grant select on public.certification_educator_requests to authenticated;');
   await db.exec(await readFile(new URL('../supabase/migrations/20261208160143_educator_review_workspace.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../supabase/migrations/20261208205035_certification_result_correction.sql', import.meta.url), 'utf8'));
 
   async function seed() {
     await db.exec(`reset role;

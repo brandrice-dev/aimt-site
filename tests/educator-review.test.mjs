@@ -36,11 +36,13 @@ function mockFetch(s) {
     }
     if (url.pathname === '/rest/v1/admin_users') return response(s.role ? [{ user_id: OWNER, role: s.role, active: s.active }] : []);
     if (url.pathname === '/rest/v1/certification_educator_requests') {
+      if (url.searchParams.get('attempt4_authorized') === 'eq.true') return response(s.request?.attempt4_authorized ? [s.request] : []);
       const match = s.request && url.searchParams.get('id') === 'eq.' + s.request.id && url.searchParams.get('user_id') === 'eq.' + s.request.user_id && url.searchParams.get('course_slug') === 'eq.' + s.request.course_slug;
       return response(match ? [s.request] : []);
     }
     if (url.pathname === '/rest/v1/certification_attempts') return response(s.attempts);
     if (url.pathname === '/rest/v1/certification_educator_reviews') return s.storageDown ? response({ code: '42P01' }, 404) : response(s.review ? [s.review] : []);
+    if (url.pathname === '/rest/v1/certification_result_corrections') return response([]);
     if (url.pathname === '/rest/v1/certification_educator_references') return response(s.references);
     if (url.pathname === '/rest/v1/certification_case_evaluations') return response(s.evaluations);
     if (url.pathname.startsWith('/rest/v1/rpc/admin_')) {

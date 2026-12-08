@@ -807,3 +807,14 @@ are already done on the environment under test.
   irreversible-in-effect once real accounts start relying on them.
 - Anything about Cadence, Listen Mode, or course content — entirely
   unrelated systems.
+
+## December 8, 2026 — reviewed-result correction release addendum (not deployed)
+
+**IMPLEMENTED and locally TESTED — NOT DEPLOYED.** This addendum describes the release order for the owner-authorized correction in [delivery #179](https://github.com/brandrice-dev/aimt-site/issues/179); local verification receipts are in that record. This addendum records no completed production migration, live approval or deployment. Earlier activation and PR #180 receipts do not establish this feature's readiness.
+
+1. Complete the scoped implementation, offline validation and independent review. Review the exact candidate and migration before requesting the applicable production release approval. This feature requires no paid grading call; the earlier single-run provider authorization is consumed.
+2. Apply `supabase/migrations/20261208205035_certification_result_correction.sql` **before releasing its Functions**. Verify the private correction ledger and RPC grants in the actual target environment: anonymous and ordinary authenticated callers cannot read/write private snapshots or execute the privileged transaction; the endpoint separately requires an active owner/admin. Support access must not expose correction evidence through the broader audit endpoint.
+3. Confirm the reviewed production application revision and non-mutating owner UI behavior. A branch preview shares production Supabase unless independently configured otherwise; it is not disposable learner test data. Do not mark a real check-in complete or approve a real result to exercise the controls.
+4. For a genuine review, follow the [educator procedure](AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md#december-8-2026--approving-a-reviewed-scoring-correction-not-deployed): completed saved check-in, fixed-policy passing preview, specific reason, explicit approval and separate normal certificate issuance. Verify the recorded result and safe audit provenance without exporting private snapshots into release receipts.
+
+If rollback is needed, disable or hide the correction action and use a compatible application revision. Preserve the private ledger and canonical results already legitimately approved; do not delete the migration records, restore an obsolete failing summary over an earned pass, or broaden grants. Record deployment, observed behavior and any unexercised path separately in the delivery record.

@@ -8,11 +8,16 @@ on:
       - 'functions/api/certification/**'
       - 'functions/api/admin/educator-review.js'
       - 'functions/_lib/admin/educator-review.mjs'
+      - 'functions/_lib/admin/result-correction.mjs'
+      - 'supabase/migrations/*certification_result_correction.sql'
       - 'docs/course-audit/modules/module-12-final-*.md'
       - 'scripts/build-module12-assessment-bank.mjs'
       - 'tests/certification-*.test.mjs'
       - 'tests/course-registry.test.mjs'
       - 'tests/educator-review.test.mjs'
+      - 'tests/reviewed-result-endpoint.test.mjs'
+      - 'tests/certificate-auto-issuance.test.mjs'
+      - 'tests/fixtures/result-correction-fixture.mjs'
       - '.github/workflows/aimt-certification-validation.yml'
 permissions:
   contents: read
@@ -39,4 +44,15 @@ jobs:
             tests/certification-content-bank-sync.test.mjs \
             tests/certification-attempt-ladder.test.mjs \
             tests/certification-randomization.test.mjs \
+            tests/certification-result-correction.test.mjs \
+            tests/reviewed-result-endpoint.test.mjs \
+            tests/certificate-auto-issuance.test.mjs \
             tests/course-registry.test.mjs tests/educator-review.test.mjs
+      - name: Install isolated PostgreSQL verifier outside the website
+        run: npm install --prefix "$RUNNER_TEMP/aimt-correction-verifier" --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.3.14
+      - name: Verify private correction transaction and existing educator authorization
+        run: |
+          env -i PATH="$PATH" \
+            AIMT_PGLITE_MODULE="$RUNNER_TEMP/aimt-correction-verifier/node_modules/@electric-sql/pglite/dist/index.js" \
+            NODE_OPTIONS="--import=$PWD/tests/support/education-offline-only.mjs" \
+            node --test tests/certification-result-correction-sql.test.mjs tests/educator-review-sql.test.mjs
