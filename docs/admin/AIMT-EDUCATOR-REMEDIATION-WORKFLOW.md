@@ -3,7 +3,7 @@
 **Audience:** AIMT educators operating through an authorized owner/admin account.
 **Original educator-release status (December 8, 2026):** Released through [PR #180](https://github.com/brandrice-dev/aimt-site/pull/180). The production owner workspace displayed assessment evidence and private examples, saved and reloaded in-progress notes, and kept Attempt 4 authorization disabled while the session remained incomplete. A real authorization and student retake start await a genuine educator session and readiness decision; they were not exercised during release verification. This document does not itself change a student's score or unlock an attempt.
 
-**Reviewed-result correction addendum (December 8, 2026): IMPLEMENTED and locally TESTED — NOT DEPLOYED.** The owner authorized the narrowly scoped correction workflow below in [delivery #179](https://github.com/brandrice-dev/aimt-site/issues/179). The candidate has local scorer, endpoint, PostgreSQL-engine and desktop/phone browser evidence; production migration and release approval remain separate. Current independent-review receipts are in the delivery record. The earlier release receipts do not verify this new action.
+**Reviewed-result correction release (December 8, 2026): DEPLOYED through owner-approved [PR #183](https://github.com/brandrice-dev/aimt-site/pull/183).** Local scorer, endpoint, PostgreSQL-engine and desktop/phone browser checks passed. The production migration, private grants/RLS and exact RPC definitions were verified, followed by a read-only authenticated owner UI check. No genuine check-in completion, correction preview/approval or certificate issuance was performed for verification. [Delivery #179](https://github.com/brandrice-dev/aimt-site/issues/179) holds the receipts, newest follow-up observations and remaining limits.
 
 ## Purpose and authority
 
@@ -46,11 +46,11 @@ Keep internal evidence, exact keys and examples in the protected educator record
 
 **V2 status (December 8, 2026):** The owner authorized versioned partial credit and focused prompt/rubric corrections; V2 was owner-approved and released through [PR #182](https://github.com/brandrice-dev/aimt-site/pull/182), with deployment and private-reference receipts in [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179). The [traceability addendum](../course-audit/modules/module-12-content-traceability.md#december-8-2026--v2-scoring-and-wording-addendum) explains the policy. Earlier attempts retain V1 interpretation. Private reference examples must match the attempt's actual version; an existing example does not automatically become a reviewed V2 example.
 
-### December 8, 2026 — approving a reviewed scoring correction (not deployed)
+### December 8, 2026 — approving a reviewed scoring correction
 
 This implements the assessment-review route in Standard §9. Its fixed policy, `headspa-v1-partial-credit-review-v1`, applies the approved deterministic partial-credit calculation to eligible original V1 submissions. It preserves the original written and interview contributions; later V2 prompts/rubrics and new practice answers cannot supply points. An educator cannot enter an arbitrary score or waive a failed requirement.
 
-The intended owner/admin sequence is:
+The owner/admin sequence is:
 
 1. Open **Admin → Students → the student → Educator workspace → Open educator review**. Confirm the exact course, request and original attempt; inspect the stored answers and the identified scoring concern.
 2. Complete an actual educator check-in and record its date, independent demonstration, remaining gaps, teaching and review plan. A phone check-in may support this scoring review. Choose **Ready to approve a reviewed scoring correction**, then **Save educator notes**. Saving notes alone changes no result.
@@ -63,6 +63,10 @@ The private correction ledger retains the original snapshot, reviewer, date, rea
 If the fixed correction cannot establish every requirement, address the actual remaining gaps. The ordinary Attempt 4 route below still requires the live-video remediation session specified in Standard §8, documented readiness and separate authorization. A phone scoring-review check-in must not be represented as that live-video session. Neither route permits an automatic fifth attempt or adds exam points for successful practice.
 
 Suggested explanation while review is pending: “We are checking whether the recorded scoring fairly reflects your submitted work. We will review the specific concerns together. If the approved correction shows that every requirement was already met, another full assessment will not be needed; otherwise, I will explain the remaining competency and next step.”
+
+**Release receipt:** [PR #183](https://github.com/brandrice-dev/aimt-site/pull/183) merged as `19b2ea0f3d637c695a4cd1f51b9c723f16d9c047` from approved head `1673227bd51f422b1917c69626a507bd68bc9bc1`; tree `5c468e396a6cdfd0de91fcc6218b3fa3e079cc53` matches the reviewed candidate. [Cloudflare check 147862567732](https://github.com/brandrice-dev/aimt-site/runs/147862567732) succeeded at 22:18:52 UTC (5:18:52 p.m. Eastern), deployment `672e2e71-77e3-42bc-ab0a-0396a8547acf`. The repository SQL `20261208205035_certification_result_correction.sql` was applied before Functions release; Supabase recorded it as migration version `20261208221703`, name `certification_result_correction`. Live checks confirmed the private ledger's RLS/grants, service-only RPC access and exact approved function definitions.
+
+**Authenticated observation at release:** After secure sign-in, the owner opened an existing educator review in [production Admin](https://aimtrichology.com/admin). The new **Ready to approve a reviewed scoring correction** option, correction panel and phone-versus-live-video guidance were visible. The completed-check-in box remained unchecked, the decision remained **Review in progress**, and all four saved note fields were intact. **Preview reviewed result** and **Authorize attempt four** were both disabled. Original attempt scores and **Not issued** certificate status remained visible. This was read-only: no notes were saved, check-in marked completed, correction previewed/approved, retake authorized, certificate issued or student email sent. Checked assessment, educator-note and request hashes remained unchanged; no correction ledger row or attempt provenance marker was created. New provider spend was $0. The completed-review-to-approval/issuance path remains unexercised on a genuine record; issue #179 records subsequent verification.
 
 ## 3. Use staff examples appropriately
 
