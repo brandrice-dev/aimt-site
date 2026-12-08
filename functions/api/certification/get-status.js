@@ -79,8 +79,15 @@ export async function onRequestGet(context) {
   }
 
   let educatorRequest = null;
-  if (ladder.blockedReason === 'educator_authorization_required' || ladder.blockedReason === 'individual_aimt_review') {
-    educatorRequest = gate.educatorRequests[0] || null; // newest first
+  if (state === 'D' && latestFinalized && latestFinalized.attempt_number >= 3) {
+    const latestRequest = gate.educatorRequests.find((row) => row.attempt_id === latestFinalized.id) || null; // newest matching request first
+    // Keep the request visible after authorization, and project only safe
+    // status fields. Private staff notes/evidence never belong in this API.
+    educatorRequest = latestRequest ? {
+      status: latestRequest.status,
+      attempt4_authorized: latestRequest.attempt4_authorized === true,
+      requested_at: latestRequest.requested_at,
+    } : null;
   }
 
   return json({

@@ -138,7 +138,7 @@ export async function fetchLadderGateRows(env, userId, courseSlug = COURSE_SLUG)
       ...scope,
     })}`),
     supabaseRest(env, `certification_educator_requests?${new URLSearchParams({
-      select: 'status,attempt4_authorized,requested_at',
+      select: 'attempt_id,status,attempt4_authorized,requested_at',
       ...scope,
       order: 'requested_at.desc',
     })}`),
