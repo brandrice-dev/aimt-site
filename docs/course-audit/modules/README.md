@@ -1,8 +1,12 @@
 # Module Audit Index
 
-## December 8, 2026 — proportionate scoring candidate
+## December 8, 2026 — reviewed-result correction candidate (not deployed)
 
-The owner-authorized follow-up in [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179) adds assessment/bank V2 with proportionate case credit and clearer prompts. V1 content, scoring, in-progress attempts, and private educator references remain available under their original identity. Institutional thresholds, weights, and critical-domain definitions remain unchanged; CASE-08 gains one explicitly documented unsafe sanitation classification trigger. This is a candidate implementation; the PR #180 production receipts below do not establish deployment or validation of V2. See [traceability](module-12-content-traceability.md) and the [educator workflow](../../admin/AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md) for the scoring and historical-review distinctions.
+**IMPLEMENTED and locally TESTED — NOT DEPLOYED. Current independent-review and release receipts remain in delivery #179.** The owner-authorized follow-up in [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179) adds a protected, explicit approval of a fixed V1 partial-credit correction after a completed educator check-in and passing five-gate preview. Original answers, case scores and versions remain intact; a private ledger preserves the original snapshot while the canonical result summary records an approved correction. This changes neither the institutional standard nor the published assessment bank. See the [educator workflow](../../admin/AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md#december-8-2026--approving-a-reviewed-scoring-correction-not-deployed) for correction versus fresh Attempt 4 and separate certificate issuance. Earlier release receipts do not verify this new action.
+
+## December 8, 2026 — proportionate scoring release
+
+The owner-authorized follow-up in [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179) adds assessment/bank V2 with proportionate case credit and clearer prompts. V1 content, scoring, in-progress attempts, and private educator references remain available under their original identity. Institutional thresholds, weights, and critical-domain definitions remain unchanged; CASE-08 gains one explicitly documented unsafe sanitation classification trigger. V2 was owner-approved and released through [PR #182](https://github.com/brandrice-dev/aimt-site/pull/182); its deployment/reference receipts are in issue #179. The PR #180 receipts below describe the earlier educator release. See [traceability](module-12-content-traceability.md) and the [educator workflow](../../admin/AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md) for the scoring and historical-review distinctions.
 
 ## December 8, 2026 — educator remediation release and observed verification
 

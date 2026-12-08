@@ -26,13 +26,16 @@ export async function onRequestGet(context) {
   const attemptsRes = await supabaseRest(
     env,
     `certification_attempts?${new URLSearchParams({
-      select: 'id,attempt_number,status,certification_decision,critical_domain_results,knowledge_score,applied_cases_score,interview_score,overall_score,decision_at,started_at,assessment_version',
+      select: 'id,attempt_number,status,certification_decision,critical_domain_results,knowledge_score,applied_cases_score,interview_score,overall_score,decision_at,started_at,assessment_version,result_correction_id,result_correction_policy,result_corrected_at',
       user_id: `eq.${user.id}`,
       course_slug: `eq.${COURSE_SLUG}`,
       order: 'attempt_number.asc',
     })}`
   );
-  const rows = attemptsRes.ok && Array.isArray(attemptsRes.body) ? attemptsRes.body : [];
+  if (!attemptsRes.ok || !Array.isArray(attemptsRes.body)) {
+    return json({ error: 'We couldn’t verify your assessment record right now. Please try again in a moment.', retryable: true }, 503);
+  }
+  const rows = attemptsRes.body;
 
   const current = resolveCurrentAssessmentConfig(COURSE_SLUG);
   if (!current.ok) return json({ error: 'Assessment configuration unavailable.' }, 500);
@@ -125,6 +128,11 @@ export async function onRequestGet(context) {
           })(),
           criticalDomainResults: latestFinalized.critical_domain_results,
           decisionAt: latestFinalized.decision_at,
+          // Public provenance only. The private correction ledger, original
+          // snapshot and educator rationale are never read by this route.
+          resultReview: latestFinalized.result_correction_id && latestFinalized.certification_decision === 'pass'
+            ? { policy: latestFinalized.result_correction_policy, approvedAt: latestFinalized.result_corrected_at }
+            : null,
         }
       : null,
     remediation,

@@ -7,7 +7,7 @@ export const EDUCATOR_COURSE_SLUG = 'headspa-mastery';
 export const EDUCATOR_REVIEW_SCHEMA = 'aimt-educator-review-v1';
 export const MAX_REFERENCE_IMPORT = 20;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const DECISIONS = new Set(['review_in_progress', 'further_review', 'ready_for_attempt4']);
+const DECISIONS = new Set(['review_in_progress', 'further_review', 'ready_for_attempt4', 'ready_for_result_correction']);
 const NOTE_FIELDS = ['independentDemonstration', 'gaps', 'teaching', 'reviewPlan'];
 
 export class EducatorReviewError extends Error {
@@ -55,6 +55,10 @@ export function normalizeReview(input, now = Date.now()) {
   if (review.decision === 'ready_for_attempt4') {
     const reason = readinessIssue(review);
     if (reason) throw new EducatorReviewError(reason);
+  }
+  if (review.decision === 'ready_for_result_correction' && (!review.sessionCompleted || !review.sessionAt ||
+      !review.independentDemonstration || !review.teaching || !review.reviewPlan)) {
+    throw new EducatorReviewError('Complete the check-in and save its independent evidence, teaching and review decision before marking a result ready for correction.');
   }
   return review;
 }
