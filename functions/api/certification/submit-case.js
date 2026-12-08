@@ -18,12 +18,15 @@
    consumes a case submission or looks like a failed evaluation.
    ═══════════════════════════════════════════════════════════════ */
 
-import { json, hasSupabaseEnv, resolveUser, supabaseRest } from '../../_lib/certification/auth.mjs';
+import { json, hasSupabaseEnv, resolveUser, supabaseRest, COURSE_SLUG } from '../../_lib/certification/auth.mjs';
+import { resolveAssessmentConfig } from '../../_lib/courses/registry.mjs';
 import { getProductionBanks } from '../../_lib/certification/content-bank.mjs';
-import { scoreCaseSubmission, computeAppliedCasesComponent } from '../../_lib/certification/scoring.mjs';
+import { isApprovedForProduction } from '../../_lib/certification/content-schema.mjs';
+import { scoreCaseSubmission } from '../../_lib/certification/scoring.mjs';
 import { evaluateStructuredCasePart } from '../../_lib/certification/cadence-grader.mjs';
+import { buildPrivateCaseEvidence } from '../../_lib/certification/case-evaluation-evidence.mjs';
 import { checkRateLimit } from '../../_lib/cadence/rate-limit.mjs';
-import { isTurnLockActive, claimTurnLock, releaseTurnLock, casPatchSucceeded, jsonLockFieldFilterKey } from '../../_lib/cadence/turn-lock.mjs';
+import { isTurnLockActive, claimTurnLock } from '../../_lib/cadence/turn-lock.mjs';
 
 // A full attempt only ever submits 4 cases; generous on purpose so a
 // legitimate retry after a network hiccup is never mistaken for abuse.
@@ -52,20 +55,23 @@ export async function onRequestPost(context) {
     return json({ error: 'Invalid request body.' }, 400);
   }
   const { attemptId, caseId, responses } = body || {};
-  if (!attemptId || !caseId) return json({ error: 'Invalid request.' }, 400);
+  if (!attemptId || typeof caseId !== 'string' || !caseId ||
+      (responses !== undefined && (responses === null || typeof responses !== 'object' || Array.isArray(responses)))) {
+    return json({ error: 'Invalid request.' }, 400);
+  }
 
   const params = new URLSearchParams({ select: '*', id: `eq.${attemptId}`, user_id: `eq.${user.id}`, limit: '1' });
   const res = await supabaseRest(env, `certification_attempts?${params}`);
   if (!res.ok || !Array.isArray(res.body) || !res.body.length) return json({ error: 'Attempt not found.' }, 404);
   const attempt = res.body[0];
 
-  if (attempt.status !== 'part1_locked') return json({ error: 'Part II is not currently active for this attempt.' }, 409);
   if (!(attempt.part2_selected_ids || []).includes(caseId)) return json({ error: 'Unknown case for this attempt.' }, 400);
 
   const caseState = { ...(attempt.part2_case_state || {}) };
   if (caseState[caseId] && caseState[caseId].submitted) {
-    return json({ locked: true, alreadySubmitted: true, caseScore: caseState[caseId].score });
+    return json({ locked: true, alreadySubmitted: true, caseScore: caseState[caseId].score, part2Complete: attempt.status !== 'part1_locked' });
   }
+  if (attempt.status !== 'part1_locked') return json({ error: 'Part II is not currently active for this attempt.' }, 409);
 
   const priorInFlight = (caseState[caseId] && caseState[caseId].evalInFlightAt) || null;
   if (isTurnLockActive(priorInFlight)) {
@@ -73,35 +79,52 @@ export async function onRequestPost(context) {
   }
 
   const banks = getProductionBanks();
+  const resolved = resolveAssessmentConfig(attempt.course_slug, attempt.assessment_version);
+  // Never label a current-bank evaluation as an unsupported historical bank.
+  // Historical submitted cases above remain immutable and replayable.
+  if (!resolved.ok || attempt.course_slug !== COURSE_SLUG ||
+      attempt.standard_version !== resolved.config.standardVersion ||
+      attempt.bank_version !== resolved.config.bankVersion || attempt.bank_version !== banks.bankVersion) {
+    return json({ error: 'The assessment version for this attempt is unavailable. Please contact AIMT before submitting.' }, 503);
+  }
   const caseDef = banks.caseBank.find((c) => c.id === caseId);
-  if (!caseDef) return json({ error: 'Assessment content unavailable.' }, 503);
+  if (!isApprovedForProduction(caseDef)) return json({ error: 'Assessment content unavailable.' }, 503);
 
-  // Claim the in-flight lock atomically before calling Cadence: the
-  // conditional filter below only applies this PATCH if evalInFlightAt still
-  // equals what we just read, so a near-simultaneous second request for the
-  // SAME case either sees the lock on its own read above, or -- if it raced
-  // past that read -- loses this compare-and-swap, rather than both
-  // requests reaching Cadence and racing to write the result.
-  const claimedCaseEntry = { ...(caseState[caseId] || { submitted: false, responses: {} }), evalInFlightAt: claimTurnLock() };
-  const claimParams = new URLSearchParams({ id: `eq.${attemptId}` });
-  claimParams.set(
-    jsonLockFieldFilterKey('part2_case_state', caseId, 'evalInFlightAt'),
-    priorInFlight ? `eq.${priorInFlight}` : 'is.null'
-  );
-  const claim = await supabaseRest(env, `certification_attempts?${claimParams}`, {
-    method: 'PATCH',
-    headers: { Prefer: 'return=representation' },
-    body: JSON.stringify({ part2_case_state: { ...caseState, [caseId]: claimedCaseEntry } }),
-  });
-  if (!casPatchSucceeded(claim)) {
+  // Service-only row-locked CAS merges this case into the current map and
+  // saves the response before any provider call. Never overwrite sibling
+  // cases from this request's older snapshot.
+  const lockToken = claimTurnLock();
+  const identity = { p_attempt_id: attemptId, p_user_id: user.id, p_case_id: caseId, p_lock_token: lockToken };
+  let claim;
+  try {
+    claim = await supabaseRest(env, 'rpc/certification_claim_case_evaluation', {
+      method: 'POST',
+      body: JSON.stringify({ ...identity, p_previous_lock: priorInFlight, p_responses: responses || {} }),
+    });
+  } catch (_) {
+    return json({ error: 'Could not save the case for evaluation. Please retry submitting.' }, 503);
+  }
+  if (!claim.ok || !claim.body) return json({ error: 'Could not save the case for evaluation. Please retry submitting.' }, 503);
+  if (!claim.body.ok) {
     return json({ error: 'This case is already being evaluated. Please wait a moment.', inFlight: true }, 409);
   }
-  caseState[caseId] = claimedCaseEntry;
-
-  const finalResponses = { ...((caseState[caseId] && caseState[caseId].responses) || {}), ...(responses || {}) };
+  if (claim.body.alreadySubmitted) {
+    return json({ locked: true, alreadySubmitted: true, caseScore: claim.body.caseScore, part2Complete: claim.body.part2Complete });
+  }
+  const finalResponses = claim.body.responses;
+  async function releaseClaim() {
+    // A late failed evaluator may only release its own token. If another
+    // request already reclaimed or committed, this RPC changes nothing.
+    try {
+      await supabaseRest(env, 'rpc/certification_release_case_evaluation', { method: 'POST', body: JSON.stringify(identity) });
+    } catch (_) { /* The existing stale-lock timeout still permits retry. */ }
+  }
 
   const cadenceEvaluatedParts = {};
+  let scored;
+  let privateEvidence;
   try {
+    if (!finalResponses || typeof finalResponses !== 'object' || Array.isArray(finalResponses)) throw new Error('Invalid saved responses');
     for (const part of caseDef.parts) {
       if (part.type === 'structured-short-response') {
         const studentText = String(finalResponses[part.id] || '');
@@ -112,41 +135,32 @@ export async function onRequestPost(context) {
         });
       }
     }
-  } catch (e) {
-    // Preserve the student's submitted response and release the lock; do
-    // not lock or falsely score on evaluator failure.
-    caseState[caseId] = { submitted: false, responses: finalResponses, evalInFlightAt: releaseTurnLock() };
-    await supabaseRest(env, `certification_attempts?id=eq.${attemptId}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ part2_case_state: caseState }),
-    });
+    scored = scoreCaseSubmission(caseDef, finalResponses, { cadenceEvaluatedParts });
+    privateEvidence = await buildPrivateCaseEvidence({ caseDef, responses: finalResponses, scored, cadenceEvaluatedParts });
+  } catch (_) {
+    await releaseClaim();
     return json({ error: 'Evaluation temporarily unavailable — your response was saved. Please retry submitting.' }, 502);
   }
 
-  const scored = scoreCaseSubmission(caseDef, finalResponses, { cadenceEvaluatedParts });
   const lastEvaluated = Object.values(cadenceEvaluatedParts).find((p) => p && p.modelInfo);
   const lastGradedWith = lastEvaluated
-    ? { provider: lastEvaluated.modelInfo.provider, modelName: lastEvaluated.modelInfo.modelName, status: lastEvaluated.modelInfo.status, registryVersion: lastEvaluated.modelInfo.registryVersion, at: new Date().toISOString() }
+    ? { provider: lastEvaluated.modelInfo.provider, modelName: lastEvaluated.modelInfo.modelName, status: lastEvaluated.modelInfo.status, registryVersion: lastEvaluated.modelInfo.registryVersion, evaluatorVersion: lastEvaluated.evaluatorVersion, rubricFingerprint: privateEvidence.rubric_fingerprint, at: new Date().toISOString() }
     : null;
-  caseState[caseId] = { submitted: true, responses: finalResponses, score: scored.percent, evidencePoints: scored.evidencePoints, submittedAt: new Date().toISOString(), lastGradedWith, evalInFlightAt: releaseTurnLock() };
-
-  const allSelected = attempt.part2_selected_ids || [];
-  const allSubmitted = allSelected.every((id) => caseState[id] && caseState[id].submitted);
-
-  const updateBody = { part2_case_state: caseState };
-  if (allSubmitted) {
-    const caseResults = allSelected.map((id) => ({ caseId: id, percent: caseState[id].score }));
-    const component = computeAppliedCasesComponent(caseResults);
-    updateBody.status = 'part2_locked';
-    updateBody.part2_submitted_at = new Date().toISOString();
-    updateBody.applied_cases_score = component.percent;
+  let update;
+  try {
+    update = await supabaseRest(env, 'rpc/certification_finalize_case_evaluation', {
+      method: 'POST',
+      body: JSON.stringify({ ...identity, p_case_score: scored.percent, p_evidence_points: scored.evidencePoints,
+        p_last_graded_with: lastGradedWith, p_evaluation: privateEvidence }),
+    });
+  } catch (_) {
+    // The commit may have succeeded even if its response was lost. A retry
+    // replays the immutable result; releaseClaim cannot erase a submitted case.
   }
-
-  const update = await supabaseRest(env, `certification_attempts?id=eq.${attemptId}`, {
-    method: 'PATCH',
-    body: JSON.stringify(updateBody),
-  });
-  if (!update.ok) return json({ error: 'Could not submit case.' }, 500);
-
-  return json({ locked: true, alreadySubmitted: false, caseScore: scored.percent, part2Complete: allSubmitted });
+  if (!update || !update.ok || !update.body) {
+    await releaseClaim();
+    return json({ error: 'Could not confirm the case submission — your response was saved. Please retry submitting.' }, 502);
+  }
+  if (!update.body.ok) return json({ error: 'This case evaluation was superseded. Please refresh before retrying.', inFlight: true }, 409);
+  return json({ locked: true, alreadySubmitted: !!update.body.alreadySubmitted, caseScore: update.body.caseScore, part2Complete: update.body.part2Complete });
 }

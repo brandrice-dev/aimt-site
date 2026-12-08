@@ -860,3 +860,12 @@ markup. Same disposition as the original finding: low severity, not
 urgent, no code changed — Phase 5 (§15) is the right place to address it,
 alongside the server-side `COURSE_SLUG`-threading work already documented
 above.
+
+
+## December 8, 2026 — authorized educator-workspace addendum
+
+[Delivery #179](https://github.com/brandrice-dev/aimt-site/issues/179) implements the owner-requested educator feature previously deferred in §15. This is a narrowly scoped owner/admin capability: exact submitted certification evidence, version-matched criteria, private structured notes, privately reviewed reference examples, and a separately confirmed Attempt 4 authorization. Support accounts retain their existing operational view and cannot access the new endpoint.
+
+Notes, examples and detailed case evaluations live in service-only tables, not in the student's own-row-readable attempt/request fields. Mutations require a current active actor, exact student/course/request binding, saved revision and atomic metadata-only audit. Saving notes is not authorization; neither action alters scores or grants certification. Unknown historical versions preserve raw evidence without substituting the current rubric. Stored grading evidence is checked against the actual case and response before display. Sign-out, role changes and authorization loss clear private drawer content and invalidate pending loads.
+
+The [educator workflow](AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md) is the operational guide. This addendum describes a locally tested candidate; it does not claim a production migration, deployment or live verification. Existing release authority is unchanged.

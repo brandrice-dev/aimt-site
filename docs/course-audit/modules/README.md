@@ -1,5 +1,18 @@
 # Module Audit Index
 
+## December 8, 2026 — educator remediation implementation candidate
+
+Delivery record: [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179). Owner-authorized scope: protect educator review and notes, separately authorize the fourth assessment, fix the student next action, and make future written-case scores traceable to the existing rubric.
+
+- **Document review:** all 374 tracked Markdown/text documents retrieved and screened (191 Markdown, 183 text); governing documents read and relevant specification/history sections reviewed. This is not a claim that every historical paragraph was manually reread.
+- **IMPLEMENTED:** owner/admin educator workspace with exact submitted responses, version-matched criteria, private notes, immutable private reference import and separate audited Attempt 4 authorization; criterion-based written-case evaluation with validated quotations, server-computed totals and private evidence; per-case transactional saves/locks; student actions derived from the real ladder.
+- **Preserved:** component thresholds and weights, critical-domain gates, bank wording/version, deterministic all-or-nothing scoring, historical results, fresh full reassessment and no automatic Attempt 5. No learner-specific material or full new staff examples is checked into this public repository.
+- **TESTED:** 90/90 focused Node/PostgreSQL-engine/Chromium tests; existing results/review/Part III-remediation suites 38/38, 52/52 and 64/64. Concurrency suite 77/78: its sole failure is the unchanged historical assertion that `headspa-mastery.html` defines `MODULE_CHECKPOINTS`; pinned main also lacks that symbol. Independent review resolved private-DOM lifecycle, stale-request projection and evidence-integrity findings. No outstanding P1/P2 finding in this scoped review.
+- **Not deployed or production-verified:** two additive migrations must precede updated Functions. No production mutation, actual retake authorization, historical regrade, student email or paid model call was performed. The changed prompt/schema has not been calibrated with the live model; deterministic tests establish contracts and persistence, not semantic model quality.
+
+Use the [educator workflow](../../admin/AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md) for operational steps. Exact release receipts, limitations and the authorized next step are maintained in the delivery PR linked from issue #179. Historical status entries below remain historical snapshots.
+
+
 Tracks per-module audit progress. Each module gets a `module-XX-source.md`
 (verbatim extraction) and a `module-XX.md` (approved specification, filled
 in only after external audit). See [`../00-global-decisions.md`](../00-global-decisions.md)
