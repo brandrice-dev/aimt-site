@@ -1,0 +1,40 @@
+name: AIMT GLP-1 Classroom Responsive Browser Smoke
+on:
+  pull_request:
+    branches: [main, docs/glp1-course-authoring]
+    paths:
+      - 'glp1-hair-shift.html'
+      - 'assets/css/aimt-course-classroom-preview.css'
+      - 'assets/js/aimt-course-classroom-preview.js'
+      - 'docs/free-courses/shared/glp1-classroom-frame.html'
+      - 'tests/glp1-classroom-browser-smoke.*'
+      - '.github/workflows/glp1-classroom-browser-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 20
+      - name: Check bundled Chromium/Chrome
+        run: command -v google-chrome || command -v chromium
+      - name: Check responsive lessons, course contents, focus and print styles
+        run: |
+          if command -v google-chrome >/dev/null; then
+            CHROME_BIN="$(command -v google-chrome)" node tests/glp1-classroom-browser-smoke.mjs
+          else
+            CHROME_BIN="$(command -v chromium)" node tests/glp1-classroom-browser-smoke.mjs
+          fi
+      - name: Keep responsive screenshots and browser reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: glp1-classroom-responsive-preview
+          path: artifacts/glp1-classroom-preview/
+          retention-days: 7
