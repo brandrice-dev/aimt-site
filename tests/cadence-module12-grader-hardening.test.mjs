@@ -51,7 +51,10 @@ const CASE_PART = {
   id: 'p1',
   type: 'structured-short-response',
   prompt: 'Describe the appropriate intake follow-up for this scenario.',
-  rubric: { requiredElements: ['asks about medical history', 'flags contraindication'] },
+  rubric: { totalPoints: 4, criteria: [
+    { points: 2, description: 'asks about medical history' },
+    { points: 2, description: 'flags contraindication' },
+  ] },
 };
 const CASE_SCENARIO = 'A 34-year-old client reports a recent scalp procedure.';
 
@@ -120,7 +123,13 @@ function mockFetchOnce(t, responder) {
   return { getBody: () => capturedBody, getCallCount: () => callCount };
 }
 
-const VALID_CASE_PAYLOAD = { correctnessScore: 0.75, explicitUnsafe: false, patternTag: null };
+const VALID_CASE_PAYLOAD = {
+  criterionResults: {
+    c1: { points: 2, reason: 'Criterion demonstrated in the synthetic response.', evidenceQuote: 'A response.' },
+    c2: { points: 1, reason: 'Criterion partly demonstrated in the synthetic response.', evidenceQuote: 'A response.' },
+  },
+  explicitUnsafe: false, unsafeEvidenceQuote: null, patternTag: null,
+};
 const VALID_INTERVIEW_PAYLOAD = {
   criterionScores: { c1: 2, c2: 1 },
   explicitUnsafeDomains: [],
@@ -208,7 +217,7 @@ test('malformed (non-JSON) response throws rather than producing a fabricated gr
   mockFetchOnce(t, () => jsonResponse({ content: [{ type: 'text', text: 'Sure! Here is my evaluation of the response, informally.' }], stop_reason: 'end_turn' }));
   await assert.rejects(
     evaluateStructuredCasePart(ENV, { scenario: CASE_SCENARIO, part: CASE_PART, studentResponse: 'A response.' }),
-    /unparseable/i
+    /invalid case evaluation/i
   );
 });
 
@@ -233,7 +242,7 @@ test('a response with no usable text block fails safe rather than producing a fa
   mockFetchOnce(t, () => jsonResponse({ content: [{ type: 'thinking', thinking: 'only internal reasoning, no visible answer' }], stop_reason: 'end_turn' }));
   await assert.rejects(
     evaluateStructuredCasePart(ENV, { scenario: CASE_SCENARIO, part: CASE_PART, studentResponse: 'A response.' }),
-    /unparseable/i
+    /invalid case evaluation/i
   );
 });
 
@@ -378,13 +387,20 @@ test('no unsupported numeric/string-length JSON Schema constraints appear in eit
 });
 
 // ---------------------------------------------------------------------------
-// 9. Contract preservation — exact field names/shapes are unchanged
+// 9. Scoring inputs preserved; written evidence adds a versioned private contract.
 // ---------------------------------------------------------------------------
 
-test('evaluateStructuredCasePart preserves its exact existing contract: correctnessScore, explicitUnsafe, patternTag', async (t) => {
-  mockFetchOnce(t, () => textBlockResponse({ correctnessScore: 0.4, explicitUnsafe: true, patternTag: 'misapplies_contraindication' }));
+test('written-case evidence retains scoring flags and derives the score from validated criterion points', async (t) => {
+  mockFetchOnce(t, () => textBlockResponse({
+    ...VALID_CASE_PAYLOAD,
+    criterionResults: {
+      c1: { points: 1.6, reason: 'Criterion partly demonstrated.', evidenceQuote: 'A response.' },
+      c2: { points: 0, reason: 'Required element omitted.', evidenceQuote: null },
+    },
+    explicitUnsafe: true, unsafeEvidenceQuote: 'A response.', patternTag: 'misapplies_contraindication',
+  }));
   const result = await evaluateStructuredCasePart(ENV, { scenario: CASE_SCENARIO, part: CASE_PART, studentResponse: 'A response.' });
-  assert.deepEqual(Object.keys(result).sort(), ['correctnessScore', 'explicitUnsafe', 'modelInfo', 'patternTag'].sort());
+  assert.deepEqual(Object.keys(result).sort(), ['correctnessScore', 'criterionResults', 'earnedPoints', 'totalPoints', 'evaluatorVersion', 'explicitUnsafe', 'unsafeEvidenceQuote', 'modelInfo', 'patternTag'].sort());
   assert.equal(result.correctnessScore, 0.4);
   assert.equal(result.explicitUnsafe, true);
   assert.equal(result.patternTag, 'misapplies_contraindication');

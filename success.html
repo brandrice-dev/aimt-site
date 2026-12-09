@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/aimt-design-system.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/aimt-meta.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -52,6 +53,9 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  /* Match the existing Student Access identity photograph and dark scrim. */
+  background: linear-gradient(135deg, rgba(15,13,10,0.65), rgba(15,13,10,0.78)),
+    url('/assets/images/marketing/public/student-access-suds.webp') 62% center / cover no-repeat;
 }
 .card-setup-col {
   padding: clamp(2rem, 4vw, 3rem);
@@ -699,6 +703,9 @@ body {
         });
 
         const data = await response.json().catch(() => ({}));
+        if (response.ok && data.ok === true && window.AIMTMeta) {
+          window.AIMTMeta.paidPurchase(checkoutSessionId, { amount_total: data.amount_total, currency: data.currency });
+        }
         if (response.ok) {
           clearPendingCheckoutSession();
           void logAimtEvent('success_claim_course_access_success', {
@@ -742,6 +749,17 @@ body {
       messageBox.textContent = message;
       messageBox.style.display = 'block';
       errorBox.style.display = 'none';
+    }
+
+    // An existing logged-in account must not claim a purchase made by a
+    // different email. Explain the account switch; keep the server-side
+    // purchaser identity check unchanged.
+    function isDifferentPurchaseAccount(error) {
+      return error === 'This checkout session does not belong to your account.';
+    }
+    function showDifferentPurchaseAccount() {
+      showMessage('You are signed in with a different AIMT account than the one used at checkout. Sign out of this account, then sign in through Student Access with the email used for your purchase.');
+      showNextStep('Different account signed in?', 'Open My AIMT to sign out, then return to Student Access using your checkout email. Your payment is already confirmed.', 'my-aimt.html', 'Open My AIMT to sign out');
     }
 
     function clearNotices() {
@@ -790,8 +808,12 @@ body {
         if (!claim.ok) {
           clearNotices();
           hideSuccessPanel();
-          showMessage('Your AIMT session is active, but course access is still syncing. Continue through Student Access and this browser will retry the entitlement handoff there.');
-          showNextStep('Access still syncing?', 'Use Student Access with this same email to complete course entry once the entitlement handoff finishes.', COURSE_SIGNIN_URL, 'Go to Student Access');
+          if (isDifferentPurchaseAccount(claim.error)) {
+            showDifferentPurchaseAccount();
+          } else {
+            showMessage('Your AIMT session is active, but course access is still syncing. Continue through Student Access and this browser will retry the entitlement handoff there.');
+            showNextStep('Access still syncing?', 'Use Student Access with this same email to complete course entry once the entitlement handoff finishes.', COURSE_SIGNIN_URL, 'Go to Student Access');
+          }
           setSubmitState('Create My AIMT Account →', false);
           return;
         }
@@ -889,9 +911,14 @@ body {
         }
         if (!claim.ok && !claim.skipped) {
           clearNotices();
-          showSuccessPanel('Account created.', 'Your AIMT account is ready, but course access is still syncing.');
-          showMessage('Use Student Access with this same email to complete entry once the entitlement handoff finishes.');
-          showNextStep('Access still syncing?', 'Student Access will retry the entitlement recovery in this browser using your purchase session.', COURSE_SIGNIN_URL, 'Go to Student Access');
+          if (isDifferentPurchaseAccount(claim.error)) {
+            hideSuccessPanel();
+            showDifferentPurchaseAccount();
+          } else {
+            showSuccessPanel('Account created.', 'Your AIMT account is ready, but course access is still syncing.');
+            showMessage('Use Student Access with this same email to complete entry once the entitlement handoff finishes.');
+            showNextStep('Access still syncing?', 'Student Access will retry the entitlement recovery in this browser using your purchase session.', COURSE_SIGNIN_URL, 'Go to Student Access');
+          }
           return;
         }
 

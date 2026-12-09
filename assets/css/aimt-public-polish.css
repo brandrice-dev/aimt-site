@@ -56,3 +56,12 @@
 .enroll-package .enroll-package-applied{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 .8rem;padding:.3rem .65rem;border-radius:999px;background:#dfeee4;color:#23563b;font-family:var(--aimt-font-mont);font-size:.7rem;font-weight:600;line-height:1.4}
 .enroll-package .enroll-package-applied[hidden]{display:none}
 .enroll-package-applied span{display:inline-flex;align-items:center;justify-content:center;width:1.05rem;height:1.05rem;border-radius:50%;background:#2d6a48;color:#fff;font-size:.75rem}
+
+/* Private Head Spa course index: keep the My AIMT return link with the
+   right-side navigation, rather than stranded in the center of the top bar.
+   This stylesheet is loaded by the authenticated private course document. */
+#courseHome .ch-topbar > .brand-dash-link{margin-left:auto;text-align:right}
+@media(max-width:600px){
+ #courseHome .ch-topbar{flex-wrap:wrap}
+ #courseHome .ch-topbar > .brand-dash-link{margin-left:auto}
+}

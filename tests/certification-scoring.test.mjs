@@ -10,6 +10,9 @@ import {
   computeOverallWeighted,
   evaluateCriticalDomains,
   determineCertificationDecision,
+  CASE_SCORING_POLICY_V1,
+  CASE_SCORING_POLICY_V2,
+  validateCaseScoringInputs,
 } from '../functions/_lib/certification/scoring.mjs';
 import { getCurrentAssessmentConfig } from '../functions/_lib/certification/assessment-config.mjs';
 import { HEAD_SPA_CRITICAL_DOMAINS } from '../functions/_lib/certification/critical-domains.mjs';
@@ -242,6 +245,28 @@ function fixtureKnowledgeItem(overrides) {
 
   const component = computeAppliedCasesComponent([r1, r2]);
   check('Applied cases aggregation', 'Component averages case percents', component.percent === 1);
+})();
+
+// ---- Versioned deterministic policy (legacy remains the default) ----
+(function versionedDeterministicPolicyTest() {
+  const caseDef = { id: 'POLICY-FIXTURE', criticalDomainEvidence: [],
+    parts: [{ id: 'select', type: 'multi-select', choices: ['First', 'Second', 'Third', 'Distractor'], correctAnswer: [0, 1, 2] }] };
+  const response = { select: [0, 1] };
+  const legacy = scoreCaseSubmission(caseDef, response);
+  const explicitLegacy = scoreCaseSubmission(caseDef, response, { scoringPolicy: CASE_SCORING_POLICY_V1 });
+  const revised = scoreCaseSubmission(caseDef, response, { scoringPolicy: CASE_SCORING_POLICY_V2 });
+  check('Versioned case scoring', 'Legacy default and explicit V1 retain exact match', legacy.percent === 0 && explicitLegacy.percent === 0);
+  check('Versioned case scoring', 'Only explicit V2 grants proportional credit', Math.abs(revised.percent - 2 / 3) < 1e-9);
+  check('Versioned case scoring', 'All-selected and blank receive zero under V2',
+    scoreCaseSubmission(caseDef, { select: [0, 1, 2, 3] }, { scoringPolicy: CASE_SCORING_POLICY_V2 }).percent === 0 &&
+    scoreCaseSubmission(caseDef, {}, { scoringPolicy: CASE_SCORING_POLICY_V2 }).percent === 0);
+  let unknownPolicy = false;
+  let unknownOption = false;
+  try { scoreCaseSubmission(caseDef, response, { scoringPolicy: 'unregistered-policy' }); }
+  catch (error) { unknownPolicy = error.code === 'UNSUPPORTED_CASE_SCORING_POLICY'; }
+  try { validateCaseScoringInputs(caseDef, { select: [99] }, { scoringPolicy: CASE_SCORING_POLICY_V2 }); }
+  catch (error) { unknownOption = error.code === 'INVALID_CASE_SCORING_RESPONSE'; }
+  check('Versioned case scoring', 'Unknown policies and unknown V2 options fail closed', unknownPolicy && unknownOption);
 })();
 
 // ---- Report ----

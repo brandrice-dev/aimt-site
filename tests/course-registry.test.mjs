@@ -13,14 +13,17 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import {
   courseRegistry, createCourseRegistry, getCourse, listCourses,
   resolveAssessmentConfig, resolveCurrentAssessmentConfig, requiredModulesForFinalAssessment,
 } from '../functions/_lib/courses/registry.mjs';
-import { getAssessmentConfig, ASSESSMENT_VERSION_V1, STANDARD_VERSION_V1 } from '../functions/_lib/certification/assessment-config.mjs';
+import { getAssessmentConfig, ASSESSMENT_VERSION_V1, ASSESSMENT_VERSION_V2, STANDARD_VERSION_V1 } from '../functions/_lib/certification/assessment-config.mjs';
 import { CRITICAL_DOMAIN_CONFIG_VERSION } from '../functions/_lib/certification/critical-domains.mjs';
-import { bankVersion as installedBankVersion } from '../functions/_lib/certification/content-bank.mjs';
+import { getProductionBanks } from '../functions/_lib/certification/content-bank.mjs';
 import { COURSE_SLUG, hasCompletedInstructionalModules } from '../functions/_lib/certification/auth.mjs';
 import { CREDENTIAL_PREFIX } from '../functions/_lib/certification/certificate-issuance.mjs';
 import { onRequestPost as finalizeAssessment } from '../functions/api/certification/finalize-assessment.js';
@@ -47,10 +50,10 @@ test('Head Spa entry pins every existing identifier', () => {
     finalAssessment: 12,
   });
   assert.deepEqual(c.assessment, {
-    current: 'headspa-fe-assessment-v1',
-    versions: ['headspa-fe-assessment-v1'],
+    current: 'headspa-fe-assessment-v2',
+    versions: ['headspa-fe-assessment-v1', 'headspa-fe-assessment-v2'],
     criticalDomainConfigVersion: 'headspa-critical-domains-v1',
-    bankVersion: 'headspa-fe-bank-v1-2026-08-26',
+    bankVersion: 'headspa-fe-bank-v2-2026-12-08',
   });
   assert.deepEqual(c.resources, { coursePage: '/headspa-mastery.html', progressStorageKey: 'levo_app', credentialPrefix: 'AIMT-HS' });
 });
@@ -59,7 +62,7 @@ test('registry agrees with every module that already hardcodes a Head Spa identi
   const c = getCourse(HS);
   assert.equal(COURSE_SLUG, c.slug, 'auth.mjs COURSE_SLUG');
   assert.equal(CREDENTIAL_PREFIX, c.resources.credentialPrefix, 'certificate-issuance.mjs');
-  assert.equal(installedBankVersion, c.assessment.bankVersion, 'content-bank.mjs bankVersion');
+  assert.equal(getProductionBanks().bankVersion, c.assessment.bankVersion, 'selected content-bank.mjs bankVersion');
   assert.equal(CRITICAL_DOMAIN_CONFIG_VERSION, c.assessment.criticalDomainConfigVersion);
   assert.equal(getAssessmentConfig(c.assessment.current).courseSlug, c.slug);
   assert.match(read('functions/api/verify-credential.js'), new RegExp(`'${c.slug}': '${c.title}'`), 'verify-credential.js display name');
@@ -83,7 +86,7 @@ test('every identifier stored in production still resolves', () => {
 test('historical V1 assessment config is the same object with the same approved rules', () => {
   const r = resolveAssessmentConfig(HS, ASSESSMENT_VERSION_V1);
   assert.equal(r.config, getAssessmentConfig(ASSESSMENT_VERSION_V1), 'registry returns the versioned config itself, not a copy');
-  assert.equal(resolveCurrentAssessmentConfig(HS).config, r.config);
+  assert.equal(resolveCurrentAssessmentConfig(HS).config, getAssessmentConfig(ASSESSMENT_VERSION_V2));
   assert.equal(r.config.standardVersion, STANDARD_VERSION_V1);
   assert.deepEqual({ ...r.config.weights }, { knowledge: 0.5, appliedCases: 0.3, interview: 0.2 });
   assert.deepEqual({ ...r.config.minimums }, { knowledge: 0.75, appliedCases: 0.75, interview: 0.8, overall: 0.8 });
@@ -91,6 +94,32 @@ test('historical V1 assessment config is the same object with the same approved 
     remediationRequiredBeforeAttempt: 3, educatorAuthorizationRequiredBeforeAttempt: 4,
     maxAutomaticAttempts: 4, criticalDomainRemediationAppliesFromAttempt: 1,
   });
+});
+
+test('changing only the current selector rolls back new attempts while preserving existing V2 resolution', async () => {
+  const temporary = fs.mkdtempSync(path.join(tmpdir(), 'aimt-version-rollback-'));
+  try {
+    fs.mkdirSync(path.join(temporary, 'certification'));
+    fs.mkdirSync(path.join(temporary, 'courses'));
+    const original = read('functions/_lib/certification/assessment-config.mjs');
+    const rollback = original.replace('export const CURRENT_ASSESSMENT_VERSION = ASSESSMENT_VERSION_V2;',
+      'export const CURRENT_ASSESSMENT_VERSION = ASSESSMENT_VERSION_V1;');
+    assert.notEqual(rollback, original, 'the one explicit current selector changed');
+    fs.writeFileSync(path.join(temporary, 'certification/assessment-config.mjs'), rollback);
+    fs.writeFileSync(path.join(temporary, 'certification/critical-domains.mjs'), read('functions/_lib/certification/critical-domains.mjs'));
+    // This is the actual, unchanged registry source. A hardcoded V2 bank
+    // would throw during import after changing only the current selector.
+    fs.writeFileSync(path.join(temporary, 'courses/registry.mjs'), read('functions/_lib/courses/registry.mjs'));
+    const reg = await import(pathToFileURL(path.join(temporary, 'courses/registry.mjs')).href);
+    assert.equal(reg.resolveCurrentAssessmentConfig(HS).config.assessmentVersion, ASSESSMENT_VERSION_V1);
+    assert.equal(reg.getCourse(HS).assessment.bankVersion, getAssessmentConfig(ASSESSMENT_VERSION_V1).bankVersion);
+    assert.equal(reg.resolveAssessmentConfig(HS, ASSESSMENT_VERSION_V2).config.assessmentVersion, ASSESSMENT_VERSION_V2);
+    assert.equal(getProductionBanks(reg.resolveCurrentAssessmentConfig(HS).config.assessmentVersion).bankVersion, reg.getCourse(HS).assessment.bankVersion);
+    assert.equal(getProductionBanks(reg.resolveAssessmentConfig(HS, ASSESSMENT_VERSION_V2).config.assessmentVersion).bankVersion, getAssessmentConfig(ASSESSMENT_VERSION_V2).bankVersion);
+    assert.deepEqual(reg.resolveAssessmentConfig(HS, 'unknown-version'), { ok: false, reason: 'assessment_version_not_for_course' });
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
 });
 
 test('Phase 1 installs no second course', () => {
@@ -128,7 +157,7 @@ test('assessment versions must be explicit and real -- no silent default to V1',
   for (const v of [undefined, null, '', 0]) {
     assert.deepEqual(resolveAssessmentConfig(HS, v), { ok: false, reason: 'missing_assessment_version' }, String(v));
   }
-  for (const v of ['headspa-fe-assessment-v2', 'HEADSPA-FE-ASSESSMENT-V1', 'aimt-certification-standard-v1', '__proto__']) {
+  for (const v of ['headspa-fe-assessment-v999', 'HEADSPA-FE-ASSESSMENT-V1', 'aimt-certification-standard-v1', '__proto__']) {
     assert.deepEqual(resolveAssessmentConfig(HS, v), { ok: false, reason: 'assessment_version_not_for_course' }, v);
   }
 });
@@ -167,7 +196,9 @@ test('hasCompletedInstructionalModules: Head Spa still requires exactly Modules 
 async function finalizeWith(attemptOverrides) {
   const writes = [];
   const attempt = {
-    id: 'att-1', user_id: 'u1', course_slug: HS, assessment_version: ASSESSMENT_VERSION_V1, attempt_number: 1, status: 'part3_locked',
+    id: 'att-1', user_id: 'u1', course_slug: HS, assessment_version: ASSESSMENT_VERSION_V1,
+    standard_version: STANDARD_VERSION_V1, bank_version: getAssessmentConfig(ASSESSMENT_VERSION_V1).bankVersion,
+    attempt_number: 1, status: 'part3_locked',
     part1_selected_ids: [], part1_responses: {}, part2_case_state: {}, part3_selected_ids: [], part3_conversation_state: {},
     ...attemptOverrides,
   };
@@ -196,7 +227,7 @@ async function finalizeWith(attemptOverrides) {
 
 test('finalize refuses to score an attempt whose stored course/version does not resolve, and writes nothing', async () => {
   const cases = [
-    [{ assessment_version: 'headspa-fe-assessment-v2' }, 'assessment_version_not_for_course'],
+    [{ assessment_version: 'headspa-fe-assessment-v999' }, 'assessment_version_not_for_course'],
     [{ assessment_version: null }, 'missing_assessment_version'],
     [{ course_slug: 'hair-loss-foundations' }, 'unknown_course'],
   ];
@@ -239,7 +270,7 @@ const fixtureDef = (overrides = {}) => ({
 
 test('a second course resolves independently and leaves Head Spa resolution identical', () => {
   const reg = createCourseRegistry([headSpaDef(), fixtureDef()], { lookupAssessmentConfig: lookupWithFixture });
-  assert.equal(reg.resolveCurrentAssessmentConfig(HS).config, getAssessmentConfig(ASSESSMENT_VERSION_V1));
+  assert.equal(reg.resolveCurrentAssessmentConfig(HS).config, getAssessmentConfig(ASSESSMENT_VERSION_V2));
   assert.deepEqual(reg.requiredModulesForFinalAssessment(HS), courseRegistry.requiredModulesForFinalAssessment(HS));
   assert.equal(reg.resolveCurrentAssessmentConfig('example-course').config, FIXTURE_CONFIG);
   assert.deepEqual(reg.requiredModulesForFinalAssessment('example-course'), [0, 1, 2]);
