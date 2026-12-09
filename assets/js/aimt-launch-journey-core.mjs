@@ -2,7 +2,7 @@
 // Used by standalone tools AND the five-lesson Accelerator. Does not grant practice scope.
 import { blueprintPayload } from './aimt-first-service-blueprint-core.mjs';
 import { calculateServiceCost } from './aimt-service-cost-core.mjs';
-import { SCOPE_EVIDENCE,evidenceFor,scopeResearchPath } from './aimt-scope-evidence.mjs';
+import { SCOPE_EVIDENCE,evidenceFor,scopeResearchPath } from './aimt-scope-evidence.mjs?v=20261209-closeout-v1';
 
 export const STORAGE_KEY='aimt-free-head-spa-launch-plan-v1';
 export const VERSION=1;
@@ -156,6 +156,42 @@ export function writePlan(storage,patch){
  catch{return old;}
  return updated;
 }
+// Keep the current tab usable when the browser denies storage or runs out of
+// space. Resolve the storage getter inside the guard: accessing localStorage
+// itself can throw before readPlan/writePlan receive an argument.
+export function createPlanStore(getStorage){
+ let memory=emptyPlan(),pending=false;
+ function read(){
+  if(!pending){
+   try{memory=normalizePlan(JSON.parse(getStorage().getItem(STORAGE_KEY)||'null'));}
+   catch{} // Retain the last usable plan if storage becomes unavailable.
+  }
+  return normalizePlan(memory);
+ }
+ function write(patch){
+  const next=read();
+  if(!patch||typeof patch!=='object'||Array.isArray(patch))return {plan:next,saved:false};
+  for(const key of PLAN_FIELDS)if(Object.prototype.hasOwnProperty.call(patch,key))next[key]=patch[key];
+  memory=normalizePlan(next);pending=true;
+  let saved=false;
+  try{
+   const storage=getStorage(),serialized=JSON.stringify(memory);
+   storage.setItem(STORAGE_KEY,serialized);
+   saved=storage.getItem(STORAGE_KEY)===serialized;
+  }catch{}
+  pending=!saved;
+  return {plan:normalizePlan(memory),saved};
+ }
+ function clear(){
+  // Do not report a saved draft cleared if removal failed. In-memory-only
+  // work may still be cleared and restarted without reloading the browser.
+  let saved=false;
+  try{const storage=getStorage();storage.removeItem(STORAGE_KEY);saved=storage.getItem(STORAGE_KEY)===null;}catch{}
+  memory=emptyPlan();pending=!saved;
+  return {plan:emptyPlan(),saved};
+ }
+ return Object.freeze({read,write,clear});
+}
 export function appointmentMinutes(plan){
  const p=normalizePlan(plan),keys=['consultMinutes','serviceMinutes','prepMinutes','resetMinutes','adminMinutes'];
  if(keys.some(k=>p[k]==='')||Number(p.serviceMinutes)<1)return null;
@@ -235,11 +271,11 @@ export function renderPlanText(plan){
  const p=normalizePlan(plan),time=appointmentMinutes(p),eq=equipmentResult(p),price=pricingResult(p);
  return [
   'AIMT — HEAD SPA LAUNCH PLAN','Working plan only; not certification or legal clearance.','',
-  '01 / SCOPE','Experience: '+(CAREER_STAGES.find(x=>x.key===p.careerStage)?.label||'Not selected'),'State: '+(p.state||'Unselected'),
+  '01 / SCOPE',...(p.careerStage?['Experience: '+CAREER_STAGES.find(x=>x.key===p.careerStage).label]:[]),'State: '+(p.state||'Unselected'),
   'License status (self-reported, not verified by AIMT): '+(LICENSE_STATUSES.find(x=>x.key===p.licenseStatus)?.label||'Not checked'),
   'Work setting: '+(OPERATING_CONTEXTS.find(x=>x.key===p.operatingContext)?.label||'Not selected'),'Credential: '+(p.license||'Unselected'),
   'Activities to verify: '+(ACTIVITIES.filter(a=>p.activities.includes(a.key)).map(a=>a.label).join('; ')||'Unspecified'),
-  'Board question: '+(p.licenseQuestions||'Unwritten'),'Permission: NOT DETERMINED','',
+  ...(p.licenseQuestions?['Board question: '+p.licenseQuestions]:[]),'Permission: NOT DETERMINED','',
   '02 / SERVICE','Clients: '+(p.audience||'Unspecified'),'Format: '+(p.serviceFormat||'Unselected'),
   'Client promise: '+(p.clientPromise||'Unwritten'),
   'Full appointment: '+(time?time.total+' minutes (including '+time.extra+' outside hands-on service)':'Not calculated'),

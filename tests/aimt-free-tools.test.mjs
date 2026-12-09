@@ -13,7 +13,7 @@ const read=p=>readFileSync(path.join(ROOT,p),'utf8');
 const hub=read('free-tools.html'), cost=read('head-spa-service-cost.html'), blueprint=read('first-service-blueprint.html'),css=read('assets/css/aimt-free-tools.css');
 const routes=JSON.parse(read('_routes.json'));
 
-test('free tools prominently features the guided Accelerator and six working resources',()=>{
+test('free education features the guided Accelerator and six working resources',()=>{
   assert.match(hub,/Free tools for beauty professionals/);
   assert.match(hub,/who want to offer more/);
   assert.match(hub,/Free Head Spa Launch Accelerator/);
@@ -30,9 +30,8 @@ test('free tools prominently features the guided Accelerator and six working res
     '/head-spa-equipment-planner','/scalp-observation-lab',
     '/head-spa-readiness','/head-spa-service-cost','/first-service-blueprint'
   ])assert.match(hub,new RegExp('href="'+url+'"'));
-  assert.match(hub,/Equipment Clinic/);
-  assert.match(hub,/In planning/);
-  assert.match(hub,/account-wide single signup has not yet been implemented/i);
+  assert.match(hub,/Launch Plan/);
+  assert.doesNotMatch(hub,/under construction|not yet available/i);
 });
 test('new public routes are allowlisted; Blueprint is noindex and absent from sitemap/homepage',()=>{
   for(const base of ['free-tools','head-spa-service-cost','first-service-blueprint'])for(const s of ['','.html','/'])assert.ok(routes.exclude.includes('/'+base+s));
@@ -132,3 +131,4 @@ test('The presentation has a compact responsive page system and explicit letter 
   assert.match(blueprint,/break-after:page/);
   assert.match(css,/\.ft-form-grid/);
 });
+

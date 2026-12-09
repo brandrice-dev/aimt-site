@@ -1,8 +1,9 @@
 // AIMT Scope Finder — selected primary-source guidance, not legal advice.
 // IMPORTANT: "Head spa" is not treated as one licensed service. Each finding
 // applies only to the activity and credential named, not to the entire visit.
-// Every source was inspected against a state agency or current legislative site
-// on 2026-11-12. Independent regulatory review is required before public launch.
+// Initial research: 2026-11-12. Selected sources were rechecked 2026-12-09;
+// see the source ledger for the exact coverage and NY citation corrections.
+// Independent regulatory review is required before public launch.
 // States without verified evidence are NOT mapped or presumed permissive.
 export const SCOPE_REVIEW_DATE='2026-11-12';
 export const SCOPE_RESEARCH_DISCLAIMER="Educational research only. AIMT summarizes selected official sources but does not provide legal advice, verify your individual license, determine whether a complete head spa is permitted, or guarantee that the information is complete or current. Requirements vary by activity, credential, premises and location and can change. Confirm applicable rules with the official licensing authorities and, when needed, a qualified licensing attorney before providing services.";
@@ -208,24 +209,24 @@ export const SCOPE_EVIDENCE=Object.freeze({
   },
   'New York':{
     authority:'New York Department of State — Appearance Enhancement',
-    licenseLookup:{title:'New York DOS — Licensing Status and Open NY Portal',url:'https://appext20.dos.ny.gov/lcns_public/main_screen'}, 
+    licenseLookup:{title:'New York DOS — Appearance Enhancement Licensee Search',url:'https://dos.ny.gov/appearance-enhancement-licensee-search'}, 
     coverage:'Current NY DOS official scope pages and procedure licensure chart. Only narrow cosmetology/esthetic distinctions are mapped; specific bodywork and devices need deeper review.',
     sources:[
-      link('ny-chart','NY DOS — Appearance Enhancement Service Determinations (Mar 31, 2026)','https://dos.ny.gov/system/files/documents/2026/04/ae-licensees-procedural-service-determinations_3.31.2026.pdf','Current reviewed chart; check specific license columns','2026-03-31'),
+      link('ny-law','NY DOS — Appearance Enhancement Law (September 2026)','https://dos.ny.gov/appearance-enhancement-law-0','General Business Law §400 definitions and §401 license requirements','2026-09'),
       link('ny-cosmo','NY DOS — Cosmetology Scope','https://dos.ny.gov/cosmetology','Hair, head and scalp regulated services'),
       link('ny-esthetics','NY DOS — Esthetics Scope','https://dos.ny.gov/esthetics','Cosmetic services covered by esthetics'),
       link('ny-faq','NY DOS — Cosmetology FAQs','https://dos.ny.gov/frequently-asked-questions-cosmetology'),
       link('ny-business','NY DOS — Appearance Enhancement Business FAQ','https://dos.ny.gov/node/64621','Business and area renter licensing'),
-      link('ny-lic-chart','NY DOS — Procedure Licensure Chart','https://dos.ny.gov/med-spa-procedure-licensure-chart','Detailed services and massage categories')
+      link('ny-lic-chart','NY DOS — Procedure Licensure Chart','https://dos.ny.gov/med-spa-procedure-licensure-chart','Detailed services and massage categories; current agency web chart','2026-11-12')
     ],
     findings:[
-      finding("wash","Cosmetologist","credential_scope","NY DOS describes cosmetology as including ordinary services to human hair and scalp.",["ny-cosmo","ny-faq"],"Specific shampoo-related procedures, location and business license must comply with current law."),
-      finding("styling","Cosmetologist","credential_scope","NY DOS includes hair styling among cosmetology hair services.",["ny-cosmo","ny-faq"],""),
-      finding("scalp","Cosmetologist","credential_scope","NY DOS includes cosmetic head/scalp work in cosmetology scope.",["ny-cosmo"],"Not medical diagnosis or unreviewed devices."),
-      finding("styling","Esthetician","outside_credential","NY DOS esthetics focuses on skin of face, neck, shoulders, arms and legs; hair styling requires a suitable hair-service license.",["ny-esthetics","ny-cosmo"],"Unrelated facial services do not grant general hairstyling scope."),
+      finding("wash","Cosmetologist","credential_scope","NY DOS describes cosmetology as including ordinary services to human hair and scalp.",["ny-law","ny-cosmo"],"Specific shampoo-related procedures, location and business license must comply with current law."),
+      finding("styling","Cosmetologist","credential_scope","NY DOS includes hair styling among cosmetology hair services.",["ny-law","ny-cosmo"],""),
+      finding("scalp","Cosmetologist","credential_scope","NY DOS includes cosmetic head/scalp work in cosmetology scope.",["ny-law","ny-cosmo","ny-lic-chart"],"Not medical diagnosis or unreviewed devices."),
+      finding("styling","Esthetician","outside_credential","NY law defines esthetics around the face, neck, shoulders, arms and legs; hair styling requires a suitable hair-service license.",["ny-law","ny-cosmo"],"Unrelated facial services do not grant general hairstyling scope."),
       finding("bodywork","Massage therapist","unresolved","NY’s procedure chart distinguishes light cosmetic massage from therapeutic techniques; neck/shoulder massage is too broad to classify without method and purpose.",["ny-lic-chart"],"Get specific written guidance for actual pressure and technique."),
-      finding("styling","No professional license","licensed_role_required","NY DOS states regulated cosmetology services require the relevant professional license.",["ny-cosmo","ny-business"],"Separate unlicensed exemptions, if any, require exact activity review."),
-      finding("styling","Student / not yet licensed","licensed_role_required","NY DOS states regulated cosmetology services require the relevant professional license.",["ny-cosmo","ny-business"],"Separate unlicensed exemptions, if any, require exact activity review.")
+      finding("styling","No professional license","licensed_role_required","NY DOS states regulated cosmetology services require the relevant professional license.",["ny-law","ny-business"],"Separate unlicensed exemptions, if any, require exact activity review."),
+      finding("styling","Student / not yet licensed","licensed_role_required","NY DOS states regulated cosmetology services require the relevant professional license.",["ny-law","ny-business"],"Separate unlicensed exemptions, if any, require exact activity review.")
     ],
     facility:'NY requires an Appearance Enhancement Business license separate from the individual license. An independent area renter needs their own Area Renter business license. The appearance enhancement premises may need a Barber Shop license for barbering. See NY DOS Business FAQ; local safety and insurance rules also apply.',
     nextContact:'Use the DOS license chart and relevant written law; if a row or service is not clear, seek current written authority before providing it.'

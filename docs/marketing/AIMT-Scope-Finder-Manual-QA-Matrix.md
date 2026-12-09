@@ -171,3 +171,34 @@ The app already had success/error token overrides in the shared CSS, but the obs
 **Automated delivery evidence:** Commit \`7019180ab93348347c8c9027d7c37309e13e77e4\` — Growth Funnel regression suite SUCCESS, Publication Candidate tests SUCCESS, Cloudflare Pages branch preview SUCCESS. Immutable preview: https://8d0894f6.aimt-site.pages.dev/head-spa-scope-finder. This supports IMPLEMENTED/TESTED/DEPLOYED, not actual graphical-interaction verification.
 
 **Manual acceptance before publication (still UNTESTED, not silently waived):** (1) change PA Cosmetologist to TX Esthetician after generating results and confirm stale findings vanish; (2) generate an Alaska result and copy the email, checking the exact text and USAGov starting point; (3) open the emailed text preview and compare it to clipboard contents; (4) deny clipboard permission and check the selectable fallback is adjacent to the email; (5) inspect CA Esthetician shampoo restriction with the detailed sources expanded; (6) desktop/mid-mobile/320px keyboard, focus, scroll, glossary and disclosure behavior; (7) independent legal/regulatory signoff. Production remains untouched pending explicit owner approval.
+
+## December 9 — Bounded Accelerator closeout verification
+
+**Browser target:** PR #166 branch preview at `73fe8df2612254aa0822c44d7c8618d085982735`, https://feature-head-spa-free-accele.aimt-site.pages.dev/head-spa-accelerator-classroom. These observations describe the deployed November 19 build, not the new local release-preparation fixes. Testing used a separate cloud-browser tab, fictional QA answers and the ordinary desktop viewport; no messages or real leads were sent.
+
+### Verified in the live preview
+
+- Completed all five lessons and reached a populated Launch Plan with progress at 5 / 5. Reload returned to that plan with the entered answers intact.
+- Pennsylvania cosmetologist with all seven activities: five covered activities and two equipment/method checks appeared. Switching to Texas esthetician hid the previous findings and email immediately. Regenerating produced supported scalp activities, the shampoo exception, a separate styling restriction and unresolved areas.
+- Alaska cosmetologist with all seven activities: a neutral research gap, official USAGov route and specific inquiry questions appeared; no blanket permission or prohibition was generated.
+- The licensing glossary and email preview opened normally. Copy email displayed its success status. **Exact clipboard contents are not verified:** the cloud clipboard reader returned an empty string despite that UI success; this is not recorded as a passed payload comparison.
+- Service example: 60 hands-on + 15 consultation + 10 prep + 15 reset + 5 notes produced 105 minutes. Inputs of $8 products, $4 supplies, $12 overhead and $35/hour produced $85.25 modeled cost and $34.75 difference at a $120 sample price.
+- Equipment selections generated the expected attachment/space checklist. The scalp exercise gave distinct correction and supported-observation feedback. The final scenario handled both no answer and a supported first decision.
+- Lesson navigation moved focus to the new lesson heading. From the summary heading, Tab reached Download my plan. The plan download produced a browser download and local-generation status.
+- Desktop screenshots showed the AIMT classroom shell, dark navigation, light tool panels, scoped status colors and the existing owner-approved product artwork. No application-origin console errors were captured; browser-extension metadata errors were excluded.
+
+### Fixes prepared after the walkthrough
+
+- Guard access to browser storage itself and retain unsaved work in the current tab after denied/quota-limited writes, with truthful save messages.
+- Keep classroom and standalone tools on the same plan store; require the current scope inputs before marking that lesson complete.
+- Remove obsolete blank Experience/Board question rows from exports after those inputs were removed; retain legacy nonempty values. Correct duplicated sentence punctuation in observation feedback.
+- Avoid repeated copy-fallback textareas. Refresh the plan before printing and hide lessons/navigation/promotional sections from the printed plan.
+- Update NY law/chart citations as documented in the source ledger, without adding activity permissions.
+- Integrate the shared free-course entry for `head-spa-launch-accelerator`: synchronous token stripping immediately after charset, shared entry CSS last, hidden contact/content sections until initialization and the shared access module after the classroom runtime. The entry reuses the common capture implementation; preview domains offer a course-preview button and do not collect contacts.
+- Update the browser-smoke fixture to enter through that preview button before inspecting lesson layouts. Course UI tests no longer demand static route exclusions; guarded routing and legacy-pilot redirects are verified by the common routing suite.
+
+**Local verification:** `node --test tests/aimt-free-journey.test.mjs tests/aimt-launch-plan-store.test.mjs` passes 102 tests, including nine storage-failure/recovery regressions and shared-entry integration assertions. The existing suite checks module syntax, source consistency, activity scenarios and design safeguards. The five historical pilot-source checks also pass when run with current main's guarded `_routes.json`; that route file was used only as a temporary local dependency and is not part of this change. This is not a browser run of the modified files.
+
+### Remaining evidence, kept separate
+
+After the final branch integration, verify the changed files in its deployed preview, the shared signup flow, the narrow/mobile layout and print output. Current cloud-browser controls did not provide a supported per-tab viewport override; the connected Browser plugin was unavailable from this reviewing context. The existing `/tests/aimt-accelerator-browser-smoke.html?width=375` preview route returned 404, so it was not exposed or bypassed for testing. No shared viewport was changed. Native print was not invoked because that dialog blocks this cloud-browser session. Clipboard-denial behavior and exact clipboard-payload comparison remain unverified in this browser pass. Competent jurisdiction-specific acceptance of the scope interpretations and owner release approval remain the existing publication gates; the source receipt does not replace them.

@@ -353,12 +353,12 @@
 
 
 @media print{
- .lj-top,.lj-hero,.lj-rail,.lj-course-nav,.lj-actions,.lj-summary-actions,.lj-bottom,.lj-tool{display:none!important}
+ .lj-top,.lj-hero,.lj-classroom-intro,.lj-rail,.lj-course-nav,.lj-actions,.lj-summary-actions,.lj-bottom,.lj-tool,.lj-next-move,#planStatus,[data-plan-copy-fallback]{display:none!important}
  html,.lj-body{background:#fff!important;color:#222!important}
  .lj-container{max-width:none;width:100%}
  .lj-lessons{width:100%}
  .lj-result-block{background:#fff;white-space:pre-wrap;color:#222;padding:0;border:0}
- .lj-lesson[hidden]{display:none!important}
+ .lj-lesson:not(#lesson-summary){display:none!important}
  #lesson-summary{display:block!important}
  #lesson-summary h2{color:#222}
 }

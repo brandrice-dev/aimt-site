@@ -48,12 +48,19 @@ export async function onRequestPost(context) {
   if (attempt.status !== 'part1_locked') return json({ saved: false, reason: 'part_not_active' });
   const { caseId, caseResponses } = body;
   if (!caseId || !(attempt.part2_selected_ids || []).includes(caseId)) return json({ error: 'Unknown case.' }, 400);
-  const caseState = { ...(attempt.part2_case_state || {}) };
-  if (caseState[caseId] && caseState[caseId].submitted) return json({ saved: false, reason: 'case_locked' });
-  caseState[caseId] = { submitted: false, responses: { ...(caseState[caseId] && caseState[caseId].responses), ...(caseResponses || {}) } };
-  const update = await supabaseRest(env, `certification_attempts?id=eq.${attemptId}`, {
-    method: 'PATCH',
-    body: JSON.stringify({ part2_case_state: caseState }),
-  });
-  return json({ saved: update.ok });
+  if (caseResponses !== undefined && (caseResponses === null || typeof caseResponses !== 'object' || Array.isArray(caseResponses))) {
+    return json({ error: 'Invalid case responses.' }, 400);
+  }
+  // Re-check current state under the same row lock as case submission.
+  // An autosave must never erase a score, an evaluation lock, or a sibling
+  // case that completed after this request's initial read.
+  try {
+    const update = await supabaseRest(env, 'rpc/certification_save_case_draft', {
+      method: 'POST',
+      body: JSON.stringify({ p_attempt_id: attemptId, p_user_id: user.id, p_case_id: caseId, p_responses: caseResponses || {} }),
+    });
+    return json(update.ok && update.body ? update.body : { saved: false, reason: 'save_unavailable' });
+  } catch (_) {
+    return json({ saved: false, reason: 'save_unavailable' });
+  }
 }

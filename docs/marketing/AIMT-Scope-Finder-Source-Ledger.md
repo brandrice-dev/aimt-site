@@ -1,6 +1,6 @@
 # AIMT Head Spa License & Scope Finder — Primary-Source Ledger
 **Research status:** SELECTED PRIMARY SOURCES REVIEWED FOR SIX STATES; **NO legal determination approved**.
-**Checked:** 2026-11-11 (official agency sources only).
+**Initial research:** 2026-11-11. **Latest bounded source recheck:** 2026-12-09; see the dated receipt below. Earlier entries are historical, not an assertion that every linked page has been rechecked.
 **Owner/QA gate:** Qualified state-specific legal/regulatory review and current URL checks required before releasing any automatic allowed/prohibited activity mappings or legal interpretations.
 
 ## Tool version 1
@@ -160,3 +160,27 @@ This disclaimer must not be used as a substitute for accurate source citation, s
 
 ### Publication gate
 Current activity statements in this development prototype are **research interpretations that still need independent legal/regulatory review**. They are not advertised as final legal answers. No launch, merge to main, student messaging or consent/backend changes were authorized. The feature branch contains the current research code and tests; #165 and draft PR #166 own the release record.
+
+## 2026-12-09 — Release-preparation source receipt
+
+**Scope:** Recheck the existing six-state examples against selected current primary sources. This is a documented research review, not licensed legal advice, regulatory signoff, a 51-state audit or approval to release the tool. Existing activity classifications remain unchanged. The earlier blanket research date in the runtime is not advanced to imply a complete new audit.
+
+| Existing example checked | Primary evidence inspected | Result and boundary |
+| --- | --- | --- |
+| California esthetician scalp care versus hair shampoo/blow-dry | [Board Head Spas bulletin, Nov 1, 2024](https://barbercosmo.ca.gov/forms_pubs/headspas.pdf); [Board 2025 newsletter issue 9, head-spa and hairstylist sections](https://barbercosmo.ca.gov/forms_pubs/publications/newsletter_2025_issue_9.pdf) | The bulletin and newsletter support the distinction in the existing findings. They do not approve a whole service, location or unrestricted bodywork. |
+| Texas shampoo/conditioning exception and credential-specific scalp versus styling work | [TDLR Who Regulates What](https://www.tdlr.texas.gov/barbering-and-cosmetology/who-regulates-what.htm); official [Esthetician](https://www.tdlr.texas.gov/barbering-and-cosmetology/scope-of-practice/estheticians.htm), [Operator](https://www.tdlr.texas.gov/barbering-and-cosmetology/scope-of-practice/operators.htm) and [Class A Barber](https://www.tdlr.texas.gov/barbering-and-cosmetology/scope-of-practice/barbers.htm) guides | Narrow activity distinctions are supported. The exception remains limited to the stated activity; facility and exact-credential checks stay separate. |
+| Tennessee shampoo-only exception, styling credentials and aesthetician scalp massage | [Commerce and Insurance Shampoo and Head Spa FAQ](https://support.commerce.tn.gov/hc/en-us/articles/29894088035987-Shampoo-and-Head-Spa); [official individual-license directory](https://www.tn.gov/commerce/regboards/cosmo/license/individual.html); [official TN-hosted Master Barber page](https://www.arts.tn.gov/commerce/regboards/cosmo/license/individual/master-barber.html) | Existing FAQ examples and Master Barber description are corroborated. The canonical Master Barber URL could not be fetched by the research tool; that is an access limitation, not proof the public URL is broken. No generic Barber-to-Master-Barber inference was added. |
+| Florida shampoo/conditioning exception, paid styling and facial-specialist cosmetic scalp work | [DBPR FAQ](https://www2.myfloridalicense.com/cosmetology/faqs/); [DBPR license guide](https://ula.myfloridalicense.com/what-requires-a-license/); [Facial Specialist registration description](https://www.myfloridalicense.com/CheckListDetail.asp?SID=&XACT_DEFN_ID=5351&clientCode=0508&xactCode=1030) | Existing narrow distinctions are supported. The facial-specialist description includes cosmetic preparations applied to face/scalp. It does not confer unrestricted therapeutic massage or hair-styling authority. |
+| Pennsylvania cosmetic scalp/hair services and supervised unlicensed shampoo | [Cosmetology Act §1](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?act=86&chpt=0&iFrame=true&sctn=1&sessInd=0&smthLwInd=0&subsctn=0&txtType=HTM&yr=1933); [Barbers' License Law §2.1 and §13(a)](https://www.pa.gov/content/dam/copapwp-pagov/en/dos/department-and-offices/bpoa/barber/barber-law.pdf) | Scope descriptions and the supervision condition are supported. No independent-shampoo or whole-head-spa exemption was inferred. This pass did not re-audit every PA premises or equipment provision. |
+| New York hair-service/esthetics distinction and procedure-specific massage categories | [DOS Appearance Enhancement law, September 2026, §400–401](https://dos.ny.gov/appearance-enhancement-law-0); [DOS procedure chart, marked revised Nov 12, 2026](https://dos.ny.gov/med-spa-procedure-licensure-chart); [Cosmetology page](https://dos.ny.gov/cosmetology); [current licensee-search entry point](https://dos.ny.gov/appearance-enhancement-licensee-search) | The statutory definitions support existing hair-service findings. The current chart separates light cosmetic application massage from deep-tissue/therapeutic categories and lists scalp treatments under cosmetology. No new affirmative massage, device or whole-service permission was added. |
+
+### Citation corrections implemented
+
+- Replace the old March 2026 NY PDF in the active registry with the official law entry point and the existing agency web chart. The PDF could not be retrieved in this pass; the agency web chart is accessible and carries a later revision date.
+- Cite §400–401 for the NY esthetics/hair-service distinction. The current marketing-oriented esthetics page no longer exposes the full statutory description used by the existing finding.
+- Use NY DOS's current Appearance Enhancement license-search entry page. It still directs readers to the official status/Open NY resources; AIMT does not verify any individual's credential.
+- Preserve all existing activity statuses, source limitations and unresearched-state behavior. No national coverage, independent reviewer approval or production launch is claimed.
+
+### Remaining release evidence
+
+The source research portion above is complete within its stated boundary. The existing publication gate still calls for a competent jurisdiction-specific reviewer to accept the automatic activity interpretations before public release. This receipt cannot supply that professional signoff. Owner UI/release approval and the separately tracked shared free-course signup integration are also not implied by source verification.

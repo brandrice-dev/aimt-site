@@ -1,10 +1,10 @@
 // Shared interactive learning widgets. Mount the same tool once in its own page or a lesson.
 // No API calls, diagnostic model, user photos, or lead database.
 import {
- STATES,LICENSES,STATE_CREDENTIALS,CREDENTIAL_NOTES,LICENSE_STATUSES,CAREER_STAGES,CAREER_STAGE_GUIDANCE,OPERATING_CONTEXTS,ACTIVITIES,SCOPE_SOURCES,SYSTEM_OPTIONS,SPACE_OPTIONS,readPlan,writePlan,
+ STATES,LICENSES,STATE_CREDENTIALS,CREDENTIAL_NOTES,LICENSE_STATUSES,CAREER_STAGES,CAREER_STAGE_GUIDANCE,OPERATING_CONTEXTS,ACTIVITIES,SCOPE_SOURCES,SYSTEM_OPTIONS,SPACE_OPTIONS,createPlanStore,
  scopeResult,equipmentResult,observationFeedback,appointmentMinutes,pricingResult
-} from './aimt-launch-journey-core.mjs?v=20261118-skill-v3';
-import { scopeSummary, scopePlainEnglish, SCOPE_RESEARCH_DISCLAIMER, SCOPE_GOVERNMENT_DIRECTORY } from './aimt-scope-evidence.mjs';
+} from './aimt-launch-journey-core.mjs?v=20261209-closeout-v1';
+import { scopeSummary, scopePlainEnglish, SCOPE_RESEARCH_DISCLAIMER, SCOPE_GOVERNMENT_DIRECTORY } from './aimt-scope-evidence.mjs?v=20261209-closeout-v1';
 
 const $=(root,selector)=>root.querySelector(selector);
 function options(items,selected=''){
@@ -24,15 +24,19 @@ function select(id,items,placeholder){
 function info(root,selector,msg){
  const elem=$(root,selector);if(elem)elem.textContent=msg;
 }
-function current(){return readPlan(window.localStorage);}
+const planStore=createPlanStore(()=>window.localStorage);
+export function currentPlan(){return planStore.read();}
+export function savePlan(patch){
+ const result=planStore.write(patch);
+ window.dispatchEvent(new Event('aimt-launch-plan-change'));
+ return result;
+}
+export function clearSavedPlan(){return planStore.clear();}
+const current=currentPlan;
 function persist(patch,root){
- const next=writePlan(window.localStorage,patch);
- let stored=false;
- try{stored=window.localStorage.getItem('aimt-free-head-spa-launch-plan-v1')===JSON.stringify(next);}
- catch{}
- if(root)info(root,'.lj-save-message',stored?'Saved on this device. Your notes are not uploaded or linked to an account.':'This device could not save your answers. Copy the visible result before leaving.');
- if(stored)window.dispatchEvent(new Event('aimt-launch-plan-change'));
- return next;
+ const result=savePlan(patch);
+ if(root)info(root,'.lj-save-message',result.saved?'Saved on this device. Your notes are not uploaded or linked to an account.':'Your answers are available in this tab, but this browser could not save them. Download or copy your plan before closing or reloading.');
+ return result.plan;
 }
 function radio(name,values){
  return values.map(o=>'<label class="lj-option"><input type="radio" name="'+name+'" value="'+safe(o[0])+'"> <span>'+o[1]+'</span></label>').join('');
@@ -465,7 +469,7 @@ export function mountObservation(root){
   '<h3>Learn to notice what matters.</h3>',
   '<p>There is a difference between seeing a close-up scalp image and knowing what to notice. Look at the visible details, practice describing them clearly, and consider what you would want to ask before choosing a service direction. This is a starting skill, not a medical interpretation.</p>',
   '<figure class="lj-illustration lj-illustration-photo">',
-    '<img src="/assets/images/course/module-04/microscopy/microscopy-surface-residue.webp" width="560" height="340" loading="lazy" decoding="async" alt="Illustrative magnified scalp teaching example from AIMT Module 4 showing hair shafts and surface detail, not a clinical diagnosis.">',
+    '<img src="/assets/images/marketing/free-courses/scalp-surface-observation.webp" width="560" height="340" loading="lazy" decoding="async" alt="Illustrative magnified scalp teaching example from AIMT Module 4 showing hair shafts and surface detail, not a clinical diagnosis.">',
     '<figcaption class="lj-illustration-note"><strong>Illustrative course image — not clinical evidence.</strong><p>This actual AIMT Module 4 teaching asset shows what magnification can reveal. Look for visible details near the hair shafts, but do not label a condition or cause from one picture.</p></figcaption>',
   '</figure>',
   '<fieldset><legend>In this magnified example, what statement can you support?</legend>',
@@ -508,7 +512,7 @@ export function mountObservation(root){
   if(!choice||!note){info(root,'.lj-save-message','Choose an answer and write an observation-only sentence first.');return;}
   persist({observationAnswer:choice,observationNote:note},root);
   const fb=observationFeedback(choice);
-  showResult(root,'Your working sentence: '+note+'. '+fb.copy+' You are practicing a useful first skill: noticing visible detail, describing it clearly and asking better questions.');
+  showResult(root,'Your working sentence: “'+note+'” '+fb.copy+' You are practicing a useful first skill: noticing visible detail, describing it clearly and asking better questions.');
  });
 }
 

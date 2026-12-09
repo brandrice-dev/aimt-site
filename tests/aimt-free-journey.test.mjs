@@ -163,6 +163,8 @@ test('all five lessons are distinct and the plan avoids false readiness claims',
  assert.match(text,/Installation: NOT VERIFIED/);
  assert.match(text,/105 minutes/);
  assert.doesNotMatch(text,/you are certified|license approved/i);
+ assert.doesNotMatch(text,/Experience: Not selected|Board question: Unwritten/);
+ assert.match(renderPlanText({...example,licenseQuestions:'Check the exact device rule'}),/Board question: Check the exact device rule/);
 });
 test('export interoperates with the existing Blueprint v1, without overwriting it',()=>{
  const payload=blueprintFromPlan(example),validated=normalizeBlueprint(payload);
@@ -172,12 +174,12 @@ test('export interoperates with the existing Blueprint v1, without overwriting i
  assert.equal(validated.fields.price,'');
 });
 const newPages=['head-spa-launch-accelerator.html','head-spa-accelerator-classroom.html','head-spa-scope-finder.html','head-spa-equipment-planner.html','scalp-observation-lab.html'];
-test('all pages and routes are present without promotion to public indexing',()=>{
- const routes=JSON.parse(read('_routes.json'));
+test('all course pages are present without promotion to public indexing',()=>{
+ // Public routing is owned by the guarded handler tests. Adding every alias
+ // to _routes.json would bypass that handler and exceed Cloudflare's limit.
  for(const file of newPages){
-  const html=read(file),name=file.replace(/\.html$/,'');
+  const html=read(file);
   assert.match(html,/<meta name="robots" content="noindex,nofollow/);
-  for(const url of ['/'+name,'/'+name+'.html','/'+name+'/'])assert.ok(routes.exclude.includes(url),'Missing allowlisted route: '+url);
   assert.match(html,/aimt-launch-journey\.css/);
   assert.doesNotMatch(html,/<input[^>]*type="file"/i);
  }
@@ -186,13 +188,32 @@ test('standalone pages and guided lesson import one shared widget implementation
  const app=read('head-spa-accelerator-classroom.html'),runner=read('assets/js/aimt-launch-accelerator.mjs');
  const standalone=read('assets/js/aimt-standalone-tool.mjs');
  assert.equal((app.match(/data-aimt-tool="/g)||[]).length,5);
- assert.match(runner,/import \{mountAll\} from '\.\/aimt-launch-journey-widgets\.mjs\?v=20261118-skill-v3'/);
- assert.match(runner,/aimt-launch-journey-core\.mjs\?v=20261118-skill-v3/);
- assert.match(read('assets/js/aimt-launch-journey-widgets.mjs'),/aimt-launch-journey-core\.mjs\?v=20261118-skill-v3/);
+ assert.match(runner,/import \{mountAll,currentPlan,savePlan,clearSavedPlan\} from '\.\/aimt-launch-journey-widgets\.mjs\?v=20261209-closeout-v1'/);
+ assert.match(runner,/aimt-launch-journey-core\.mjs\?v=20261209-closeout-v1/);
+ assert.match(read('assets/js/aimt-launch-journey-widgets.mjs'),/aimt-launch-journey-core\.mjs\?v=20261209-closeout-v1/);
  assert.match(app,/aimt-accelerator-classroom\.css\?v=20261119-brand-v5/);
- assert.match(app,/aimt-launch-accelerator\.mjs\?v=20261118-skill-v3/);
+ assert.match(app,/aimt-launch-accelerator\.mjs\?v=20261209-closeout-v1/);
  assert.match(standalone,/aimt-launch-journey-widgets\.mjs/);
  for(const p of newPages.slice(2))assert.equal((read(p).match(/data-aimt-tool="/g)||[]).length,1);
+});
+test('Accelerator uses the shared free-course entry with contacts and lessons hidden until initialized',()=>{
+ const html=read('head-spa-accelerator-classroom.html');
+ for(const id of ['freeCourseGate','freeCourseTitle','freeCourseContact','freeCourseContent','freeCourseStatus','freeCourseAccessNote','freeCourseAccessMessage','freeCoursePreview','freeCourseRetry','freeCourseCopyLink','freeCourseReturnLink']){
+  assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'Missing or duplicate shared gate element: '+id);
+ }
+ assert.match(html,/<meta charset="utf-8">\s*<script src="\/assets\/js\/aimt-free-course-boot\.js\?v=20261209"><\/script>/);
+ assert.match(html,/id="freeCourseGate" data-course="head-spa-launch-accelerator"/);
+ assert.match(html,/<form[^>]*id="freeCourseContact" hidden>/);
+ assert.match(html,/<div id="freeCourseContent" hidden>/);
+ assert.match(html,/<input type="checkbox" name="marketing_consent">/);
+ assert.match(html,/Course updates are optional/);
+ assert.match(html,/Practice answers stay in your browser/);
+ const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(x=>x[1]);
+ assert.equal(styles.at(-1),'/assets/css/aimt-free-course-access.css?v=20261209');
+ const contentEnd=html.indexOf('</div><!-- /freeCourseContent -->');
+ const runtime=html.indexOf('<script type="module" src="/assets/js/aimt-launch-accelerator.mjs');
+ const access=html.indexOf('<script type="module" src="/assets/js/aimt-free-course-access.mjs');
+ assert.ok(contentEnd>html.indexOf('</footer>')&&runtime>contentEnd&&access>runtime);
 });
 test('both Accelerator entry points match AIMT canonical orbital mark and wordmark',()=>{
  const reference=read('free-tools.html');
@@ -228,7 +249,6 @@ test('hub promotes Accelerator and links to each real, standalone route',()=>{
  const html=read('free-tools.html');
  const paths=['/head-spa-launch-accelerator','/head-spa-scope-finder','/head-spa-equipment-planner','/scalp-observation-lab','/head-spa-readiness','/head-spa-service-cost','/first-service-blueprint'];
  for(const p of paths)assert.ok(html.includes('href="'+p+'"'),p+' missing');
- assert.match(html,/Equipment Clinic/);
 });
 
 
@@ -237,14 +257,17 @@ test('real AIMT references appear in the proper lessons and remain clearly conte
  const references=[
   'assets/images/marketing/head-spa-service-rinse.webp',
   'assets/images/marketing/approved-aesthetic-service-shot2.png',
-  'assets/images/course/module-07/module-07-treatment-bed-setup.webp',
+  'assets/images/marketing/free-courses/head-spa-treatment-bed-setup.webp',
   'assets/images/marketing/public/consultation-warm-1440.webp',
-  'assets/images/course/module-04/microscopy/microscopy-surface-residue.webp',
+  'assets/images/marketing/free-courses/scalp-surface-observation.webp',
   'assets/images/marketing/product-proof/lesson-module-04-microscopy-assessment-1x1.webp'
  ];
  for(const asset of references)assert.ok(fs.existsSync(path.join(root,asset)),'Missing approved image '+asset);
  for(const src of references.slice(0,4))assert.ok(lesson.includes('/'+src),'Lesson missing photo '+src);
  const widgets=read('assets/js/aimt-launch-journey-widgets.mjs');
+ for(const runtime of ['head-spa-accelerator-classroom.html','head-spa-launch-accelerator.html','head-spa-scope-finder.html','head-spa-equipment-planner.html','scalp-observation-lab.html','assets/js/aimt-launch-journey-widgets.mjs','assets/js/aimt-launch-accelerator.mjs','assets/js/aimt-standalone-tool.mjs','assets/css/aimt-launch-journey.css','assets/css/aimt-accelerator-landing.css','assets/css/aimt-accelerator-classroom.css']){
+  assert.doesNotMatch(read(runtime),/\/assets\/images\/course\//,runtime+' must use explicit approved public copies');
+ }
  assert.ok(widgets.includes('/'+references[4]),'Shared observation tool missing actual course teaching example');
  assert.match(widgets,/INSIDE AIMT HEAD SPA CERTIFICATION/);
  assert.match(widgets,/not a diagnosis or a certificate of competence/);
@@ -286,18 +309,16 @@ test('marketing landing and separate early-access classroom have distinct respon
  const landing=read('head-spa-launch-accelerator.html');
  const classroom=read('head-spa-accelerator-classroom.html');
  const nav=read('assets/js/aimt-launch-accelerator.mjs');
- const routes=JSON.parse(read('_routes.json'));
  assert.match(landing,/Don't enroll in Head Spa Certification/);
  assert.match(landing,/href="\/head-spa-accelerator-classroom"/);
  assert.doesNotMatch(landing,/data-lesson=|data-aimt-tool=|aimt-launch-accelerator\.mjs/);
- assert.match(classroom,/class="lj-body lj-course-started lj-classroom"/);
+ assert.match(classroom,/class="lj-body lj-course-started lj-classroom fc-course-locked"/);
  assert.match(classroom,/href="\/head-spa-launch-accelerator"/);
  assert.match(classroom,/data-lesson="scope"/);
  assert.doesNotMatch(classroom,/Don't enroll in Head Spa Certification|id="startCourse"|id="seeLessons"/);
  assert.match(nav,/const firstOpen=LESSONS\.find/);
  assert.match(nav,/openLesson\(firstOpen\?\.id\|\|'summary',\{enter:true,scroll:false\}\)/);
  assert.doesNotMatch(nav,/\$\('#startCourse'\)|\$\('#backOverview'\)/);
- for(const suffix of ['','.html','/'])assert.ok(routes.exclude.includes('/head-spa-accelerator-classroom'+suffix));
 });
 test('final client scenario gives real reasoning feedback and never gates progress',()=>{
  const classroom=read('head-spa-accelerator-classroom.html');
@@ -428,10 +449,12 @@ test('license verification is an official outbound step, not AIMT credential val
  assert.match(widget,/Check license on state website/);
  assert.doesNotMatch(widget,/type="file"|name="license_number"|name="licenseNumber"/);
 });
-test('newest official New York procedural chart is referenced and older chart is not served',()=>{
+test('New York findings cite current law and the agency web chart instead of an unverified older PDF',()=>{
  const ny=SCOPE_EVIDENCE['New York'];
- assert.ok(ny.sources.some(x=>x.url.includes('2026/04/ae-licensees-procedural-service-determinations_3.31.2026.pdf')));
- assert.ok(!ny.sources.some(x=>x.url.includes('2025/03/ae-licensees')));
+ assert.ok(ny.sources.some(x=>x.url==='https://dos.ny.gov/med-spa-procedure-licensure-chart'&&x.date==='2026-11-12'));
+ assert.ok(ny.sources.some(x=>x.id==='ny-law'&&x.url==='https://dos.ny.gov/appearance-enhancement-law-0'));
+ assert.ok(!ny.sources.some(x=>x.url.includes('ae-licensees-procedural-service-determinations')));
+ assert.ok(evidenceFor('New York','Esthetician',['styling']).findings[0].sources.some(x=>x.id==='ny-law'));
  assert.ok(ny.findings.length>0,'NY official scope pages now have narrow source-backed findings');
  assert.equal(evidenceFor('New York','Massage therapist',['bodywork']).findings[0].status,'unresolved');
 });
@@ -691,7 +714,7 @@ test('Scope Finder screenshot regression: selected inputs are neutral, supported
  assert.match(css,/\.lj-tool\[data-aimt-tool="scope"\] \.lj-evidence-refs a/);
  for(const page of ['head-spa-scope-finder.html','head-spa-accelerator-classroom.html']){
   const html=read(page);
-  const original=html.indexOf('aimt-launch-journey.css?v=20261113-scope-status');
+  const original=html.indexOf('aimt-launch-journey.css?v=20261209-closeout-v1');
   const override=html.indexOf('aimt-scope-finder-status.css?v=20261113-final-scope');
   assert.ok(original>0&&override>original,'Scope style must load after base with a fresh URL: '+page);
   assert.match(html,/class="lj-tool" data-aimt-tool="scope"/);

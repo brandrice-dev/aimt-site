@@ -1,4 +1,5 @@
-// Standalone Node tests for the unlisted AIMT free-tool pilots. No npm deps.
+// Historical pilot-source compatibility checks. Legacy public URLs redirect
+// through the guarded handler to the current tools; they are not new products.
 // Run: node --test tests/free-lead-magnets-pilots.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -64,11 +65,11 @@ function harness(html) {
   return { nodes, decisions, activities, storage, click };
 }
 
-test('unlisted routes remain explicitly allowlisted on the isolated branch', () => {
+test('legacy pilot routes remain behind the guarded redirect handler', () => {
   const routes = JSON.parse(read('_routes.json'));
   for (const file of pilots) {
     const name = file.slice(0, -5);
-    for (const p of ['/' + name, '/' + file, '/' + name + '/']) assert.ok(routes.exclude.includes(p), 'Missing route ' + p);
+    for (const p of ['/' + name, '/' + file, '/' + name + '/']) assert.ok(!routes.exclude.includes(p), 'Pilot must pass through the guarded redirect handler: ' + p);
   }
 });
 

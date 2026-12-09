@@ -1,15 +1,15 @@
 // AIMT Head Spa Launch Accelerator navigation and export.
 // Tool implementations live in aimt-launch-journey-widgets.mjs and are shared
 // with independent Free Tools pages. No separate enrollment or grading system.
-import {mountAll} from './aimt-launch-journey-widgets.mjs?v=20261118-skill-v3';
-import {LESSONS,readPlan,writePlan,STORAGE_KEY,appointmentMinutes,renderPlanText,blueprintFromPlan} from './aimt-launch-journey-core.mjs?v=20261118-skill-v3';
+import {mountAll,currentPlan,savePlan,clearSavedPlan} from './aimt-launch-journey-widgets.mjs?v=20261209-closeout-v1';
+import {LESSONS,STORAGE_KEY,appointmentMinutes,renderPlanText,blueprintFromPlan} from './aimt-launch-journey-core.mjs?v=20261209-closeout-v1';
 
 const $=selector=>document.querySelector(selector);
 const ids=LESSONS.map(x=>x.id).concat('summary');
 let active='scope';
-function getPlan(){return readPlan(window.localStorage);}
+const getPlan=currentPlan;
 function lessonReady(id,p=getPlan()){
- if(id==='scope')return !!(p.state&&p.license&&p.activities.length);
+ if(id==='scope')return !!(p.state&&p.license&&p.licenseStatus&&p.operatingContext&&p.activities.length);
  if(id==='service')return !!(p.serviceFormat&&p.clientPromise&&appointmentMinutes(p));
  if(id==='equipment')return !!(p.space&&p.equipmentSystem&&p.equipmentPriority);
  if(id==='observation')return !!(p.observationAnswer&&p.observationNote);
@@ -61,8 +61,8 @@ function openLesson(id,{enter=true,scroll=true}={}){
 function markAndContinue(id){
  const p=getPlan();
  if(lessonReady(id,p)){
-  writePlan(window.localStorage,{completed:[...new Set(p.completed.concat(id))]});
-  const label=$('[data-lesson-status="'+id+'"]');if(label)label.textContent='Your lesson decisions are saved. You can revise them later.';
+  const result=savePlan({completed:[...new Set(p.completed.concat(id))]});
+  const label=$('[data-lesson-status="'+id+'"]');if(label)label.textContent=result.saved?'Your lesson decisions are saved. You can revise them later.':'Your lesson decisions are available in this tab. Download or copy your plan before leaving; browser saving is unavailable.';
  }else{
   const label=$('[data-lesson-status="'+id+'"]');
   if(label)label.textContent='Some plan fields are still open. You may continue and return when you have the information.';
@@ -83,7 +83,9 @@ async function copyPlan(){
  const value=renderPlanText(getPlan());
  try{await navigator.clipboard.writeText(value);$('#planStatus').textContent='Launch Plan copied.';}
  catch{
+  $('#planSummary').parentElement.querySelector('[data-plan-copy-fallback]')?.remove();
   const area=document.createElement('textarea');area.value=value;area.readOnly=true;area.rows=10;area.setAttribute('aria-label','Select and copy your Launch Plan');
+  area.dataset.planCopyFallback='';
   $('#planSummary').insertAdjacentElement('afterend',area);area.focus();area.select();
   $('#planStatus').textContent='Clipboard unavailable. Select and copy the text shown below.';
  }
@@ -99,11 +101,15 @@ $('#downloadBlueprintPlan').addEventListener('click',()=>{
 });
 $('#copyLaunchPlan').addEventListener('click',copyPlan);
 $('#printLaunchPlan').addEventListener('click',()=>window.print());
+window.addEventListener('beforeprint',refreshSummary);
 $('#clearPlan').addEventListener('click',()=>{
  if(!window.confirm('Clear the answers saved for this Free Accelerator on this device? The existing standalone Blueprint and Cost Worksheet will not be deleted.'))return;
- try{window.localStorage.removeItem(STORAGE_KEY);}
- catch{$('#progressNumber').textContent='Local storage unavailable';return;}
- window.location.reload();
+ const result=clearSavedPlan();
+ if(result.saved){window.location.reload();return;}
+ mountAll();openLesson('scope');
+ $('#progressNumber').textContent='0 / 5';
+ const status=$('[data-lesson-status="scope"]');
+ if(status)status.textContent='This tab’s plan was cleared. Browser storage is unavailable, so an older saved copy could not be checked or removed.';
 });
 window.addEventListener('aimt-launch-plan-change',refresh);
 window.addEventListener('focus',refresh);

@@ -117,7 +117,8 @@ async function call(db, handler, user, body) {
 
 function addAttempt(db, attemptNumber, decision, criticalDomainResults = CLEARED, user = STUDENT) {
   const row = {
-    id: `att-${user.id}-${attemptNumber}`, user_id: user.id, course_slug: COURSE, assessment_version: 'headspa-fe-assessment-v1', attempt_number: attemptNumber,
+    id: `att-${user.id}-${attemptNumber}`, user_id: user.id, course_slug: COURSE, assessment_version: 'headspa-fe-assessment-v1',
+    standard_version: 'aimt-certification-standard-v1', bank_version: 'headspa-fe-bank-v1-2026-08-26', attempt_number: attemptNumber,
     status: decision ? 'scored' : 'in_progress', certification_decision: decision, critical_domain_results: criticalDomainResults,
     part1_selected_ids: [], part2_selected_ids: [], part3_selected_ids: [], part1_responses: {},
   };
@@ -232,9 +233,10 @@ test('Attempt 4 requires educator authorization; a pending request is not enough
   assert.equal(pendingStatus.body.educatorRequest.status, 'requested');
 
   // Educator records authorization out of band (service role / SQL editor).
-  Object.assign(db.tables.certification_educator_requests[0], { status: 'completed', attempt4_authorized: true });
+  Object.assign(db.tables.certification_educator_requests[0], { status: 'completed', attempt4_authorized: true, educator_notes: 'Private fixture notes must not be projected', unexpected_private_field: 'private' });
   const statusAfter = await call(db, getStatus, STUDENT);
   assert.deepEqual(statusAfter.body.ladder, { canStartNewAttempt: true, nextAttemptNumber: 4 });
+  assert.deepEqual(statusAfter.body.educatorRequest, { status: 'completed', attempt4_authorized: true, requested_at: '2026-10-01T00:00:00Z' }, 'authorized request persists as a strictly safe status projection');
 
   const started = await call(db, startAttempt, STUDENT);
   assert.equal(started.status, 200, JSON.stringify(started.body));
@@ -247,6 +249,15 @@ test('another student\'s educator authorization never unlocks this student\'s At
   db.tables.certification_educator_requests.push({ id: 'edu-x', user_id: OTHER.id, course_slug: COURSE, attempt_id: 'x', status: 'completed', attempt4_authorized: true, requested_at: '2026-10-01T00:00:00Z' });
   const res = await call(db, startAttempt, STUDENT);
   assert.equal(res.body.blockedReason, 'educator_authorization_required');
+});
+
+test('a request for an older attempt cannot suppress the current educator request action', async () => {
+  const db = createDb();
+  [1, 2, 3].forEach((n) => addAttempt(db, n, 'not_yet_passed'));
+  db.tables.certification_educator_requests.push({ id: 'old-request', user_id: STUDENT.id, course_slug: COURSE, attempt_id: 'att-user-student-2', status: 'requested', attempt4_authorized: false, requested_at: '2026-10-01T00:00:00Z' });
+  const result = await call(db, getStatus, STUDENT);
+  assert.equal(result.body.ladder.blockedReason, 'educator_authorization_required');
+  assert.equal(result.body.educatorRequest, null);
 });
 
 test('no automatic Attempt 5: after a failed Attempt 4 the ladder routes to individual AIMT review', async () => {

@@ -1,5 +1,7 @@
 # Module 12 — Content Traceability Report
 
+**Version note (December 8, 2026):** The August audit below records the V1 bank. The [V2 scoring and wording addendum](#december-8-2026--v2-scoring-and-wording-addendum) records the newly authorized candidate separately; it does not retroactively change that audit or an earlier attempt.
+
 **Status:** Internal implementation/QA document. Not student-facing.
 **Purpose:** For every scored item in the installed final-assessment bank,
 record the approved Module 1–11 source that supports it, per the
@@ -496,3 +498,25 @@ locked banks specify:
   constrained-selection engine (500+ seeded real-bank draws, zero coverage
   warnings, D1–D4 each still meeting the ≥2-total/≥1-non-Part-I evidence rule)
   — see `implementation-log.md` Step 91 and `tests/certification-content-bank.test.mjs`.
+
+## December 8, 2026 — V2 scoring and wording addendum
+
+**Status:** IMPLEMENTED and locally TESTED, with independent code review complete; production release is pending in [delivery #179](https://github.com/brandrice-dev/aimt-site/issues/179). The prior PR #180 calibration does not validate this later policy or revised prompts.
+
+The owner authorized a fairer measurement of separately demonstrated decisions. All-or-nothing multi-select/classification was an implementation choice documented above, not a requirement of institutional Standard v1. The new assessment is `headspa-fe-assessment-v2`, bank `headspa-fe-bank-v2-2026-12-08`, with scoring policy `partial-credit-v2`. V1 content and behavior remain available through the frozen `content-bank-v1.mjs` and V1 configuration.
+
+| Part format | V2 scoring |
+|---|---|
+| Single-best-answer | Correct choice earns 1; otherwise 0, unchanged. |
+| Select all that apply | `max(0, C/R - W/D)`: selected correct choices divided by all correct choices, minus selected incorrect choices divided by all incorrect choices. |
+| Classification | Correctly classified items divided by the number of keyed items; each independent classification can earn credit. |
+| Sequencing | Exact complete order remains required for the assessed sequence. |
+| Written reasoning | Award the human-authored criterion points for demonstrated meaning; accept equivalent concise wording. Do not require a model answer's exact words or infer an omitted required decision. |
+
+For multi-select, `C` and `W` count selected correct/incorrect choices; `R` and `D` count all correct/incorrect choices. Empty selection earns zero, the full correct set earns one, selecting everything earns zero, and adding a correct selection cannot reduce the score. The existing bank has both correct and incorrect options in every such item. The penalty depends on that item's number of incorrect options: CASE-11 has one, so selecting it offsets all possible correct-selection credit. That severity follows from the chosen monotonic/select-all-zero rule; it is not a claim of equal penalties between items or psychometric calibration. Explicit unsafe choices still produce their separate critical-domain evidence regardless of numerical credit.
+
+The V2 wording/rubric changes retain the taught competencies: CASE-08 states the benign armrest assumption; CASE-09 removes a redundant demand to restate the scenario's given scope/training assumption and allocates 2/2/4/2 points across the remaining required demonstrations; CASE-10 and CASE-12 make their expected reasoning explicit in the prompt. Their authority remains the approved source modules recorded in the tables above. The current applied-case markdown and generator describe V2; the frozen V1 bank preserves the earlier exact prompts, rubrics, keys and flags.
+
+**New item-level critical encoding:** V2 CASE-08 explicitly treats classifying an item with uncertain processing as ready for service as Type A D4 evidence. This is a new, narrow encoding of the existing §5.2(A) bar for an explicit unsafe conclusion, not a change to the institutional gate definition. No new Type A flag is attached to a blank classification, unnecessary armrest correction, or an ordinary alignment error. V1 flags remain unchanged. The earlier statement that the installation invented no additional flags describes V1 only.
+
+Weights, component/overall minimums, domain definitions and evidence thresholds, the educator ladder and Cadence tutoring behavior remain unchanged. An older attempt resolves its own bank and scoring policy throughout submission, finalization and staff review. New policy alone does not amend a historical result; any approved error correction must preserve its original evidence and record the specific defect, consistent rationale, reviewer and resulting five-gate decision.
