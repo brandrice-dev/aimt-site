@@ -10,6 +10,29 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docs/free-courses/glp1-hair-loss/claude-combined/prototype/glp1-course-prototype.html'
 ENTRY = ROOT / 'docs/free-courses/shared/free-course-entry.html'
+FRAME = ROOT / 'docs/free-courses/shared/glp1-classroom-frame.html'
+
+
+def classroom_preview(html):
+    """Replace only the surrounding frame; keep the reviewed lessons/runtime intact."""
+    start = html.index('<a class="skip-link"')
+    end = html.index('<noscript>', start)
+    menu = re.search(r'<details class="info-card course-menu".*?</details>', html[start:end], flags=re.S)
+    if not menu:
+        raise ValueError('Expected one existing course contents disclosure')
+    progress = ('<div class="ac-progress"><p class="ac-progress-label" data-progress-count>'
+                '0 of 4 modules marked complete</p><div class="ac-progress-track" aria-hidden="true">'
+                '<span id="classroom-progress"></span></div></div>')
+    contents = menu.group().replace('</summary>', '</summary>' + progress, 1)
+    frame = FRAME.read_text().replace('COURSE_MENU', contents)
+    html = html[:start] + frame + html[end:]
+    html = html.replace('<body class="fc-course-locked">', '<body class="fc-course-locked aimt-classroom">', 1)
+    html = html.replace('</main><div id="tip"', '</main></div><div id="tip"', 1)
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/aimt-course-classroom-preview.css">\n</head>', 1)
+    html = html.replace('<script type="module" src="/assets/js/aimt-free-course-access.mjs">',
+                        '<script src="/assets/js/aimt-course-classroom-preview.js"></script>\n'
+                        '<script type="module" src="/assets/js/aimt-free-course-access.mjs">', 1)
+    return html
 
 def build():
     source = SOURCE.read_text()
@@ -43,7 +66,8 @@ def build():
     html = html.replace('</script></body></html>', '</script>\n<script type="module" src="/assets/js/aimt-free-course-access.mjs"></script>\n</body></html>', 1)
     if 'COURSE_TITLE' in html or html.count('id="freeCourseContent"') != 1 or html.count('src="/assets/js/aimt-free-course-access.mjs"') != 1:
         raise ValueError('Incomplete course wrapper')
-    (ROOT / 'glp1-hair-shift.html').write_text(html)
+    (ROOT / 'glp1-hair-shift.html').write_text(classroom_preview(html))
 
 if __name__ == '__main__':
     build()
+

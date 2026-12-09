@@ -1,7 +1,7 @@
 name: AIMT Growth Funnel Validation
 on:
   pull_request:
-    branches: [main]
+    branches: [main, docs/glp1-course-authoring]
     paths:
       - 'functions/api/readiness/**'
       - 'functions/api/free-tools/**'
@@ -10,6 +10,8 @@ on:
       - 'functions/*.js'
       - 'assets/js/aimt-free-course-*'
       - 'assets/css/aimt-free-course-access.css'
+      - 'assets/css/aimt-course-classroom-preview.css'
+      - 'assets/js/aimt-course-classroom-preview.js'
       - 'assets/images/marketing/free-courses/**'
       - 'tests/free-course-*.test.mjs'
       - 'tests/free-course-email-reservations.sql'
@@ -180,6 +182,10 @@ jobs:
         if: ${{ hashFiles('glp1-hair-shift.html') != '' }}
         run: env -i PATH="$PATH" node --test tests/glp1-release-candidate.test.mjs
 
+      - name: Verify GLP-1 shared classroom preview
+        if: ${{ hashFiles('tests/glp1-classroom-preview.test.mjs') != '' }}
+        run: env -i PATH="$PATH" node --test tests/glp1-classroom-preview.test.mjs
+
       - name: Verify Preview-only Cadence failure diagnostics and retry rules
         run: |
           node --test tests/cadence-preview-diagnostics.test.mjs
@@ -251,3 +257,4 @@ jobs:
           node-version: 20
       - name: Read-only smoke against Cloudflare branch Preview (no login or secrets)
         run: node scripts/paid-course-preview-smoke.mjs
+
