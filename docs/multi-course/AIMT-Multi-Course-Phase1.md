@@ -1,6 +1,16 @@
 # AIMT Multi-Course Foundation — Phase 1
 
-**December 8, 2026 follow-up:** the proportionate-scoring candidate in [issue #179](https://github.com/brandrice-dev/aimt-site/issues/179) appends `headspa-fe-assessment-v2` and selects it for new attempts, with bank `headspa-fe-bank-v2-2026-12-08`. V1 and its original bank remain supported for recorded/in-progress attempts. All assessment content routes resolve the full stored course/assessment/standard/bank identity. The Phase 1 table and delivery statements below describe that earlier implementation, not the current candidate's release status. No additional course is introduced.
+## Current status — reconciled December 9, 2026
+
+Phase 1 is **merged**, through [PR #115](https://github.com/brandrice-dev/aimt-site/pull/115) on October 21 (merge `706c4bc0ae556a52f7b10161dfd5644c1edb1af2`). The registry is present on `main`; the original “nothing merged or deployed” statement below is a historical candidate snapshot.
+
+Versioned proportionate scoring is **released**, through [PR #182](https://github.com/brandrice-dev/aimt-site/pull/182), with receipts in [delivery #179](https://github.com/brandrice-dev/aimt-site/issues/179). `headspa-fe-assessment-v2` and `headspa-fe-bank-v2-2026-12-08` apply to new attempts; V1 and its original bank remain supported for recorded/in-progress attempts. The [current course status](../course-audit/00-aimt-current-course-status.md) records the release and the separate reviewed-result correction. This is no longer an unreleased scoring candidate.
+
+**Head Spa remains the only registry course.** Phase 1 and the V2 release do not install, sell or certify the Hair Loss & Scalp course. The original Phase 2 list below is historical planning; compare it with current code and any existing Phase 2 work before creating implementation tasks.
+
+## Historical Phase 1 candidate record
+
+The remaining account is preserved from the original review. Its branch, test totals, production counts and delivery statements describe that implementation stage.
 
 Branch `feature/multi-course-foundation-phase1`, cut from `main` at `3dc70bb`
 (after PR #114). Nothing has been merged or deployed, and no migration is

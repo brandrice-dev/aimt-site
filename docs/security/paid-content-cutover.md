@@ -1,5 +1,17 @@
 # AIMT paid-content protection — controlled cutover
 
+## Current status — reconciled December 9, 2026
+
+**RELEASED November 29, 2026.** [PR #170](https://github.com/brandrice-dev/aimt-site/pull/170) merged as `2297dee0b199e385be97791e908ed546d9b07129`; Cloudflare production deployment succeeded. The [production release receipt](https://github.com/brandrice-dev/aimt-site/pull/170#issuecomment-7257237413) records **18/18 anonymous production checks passing**, with protected app/download/image/audio requests denied, public sales/enrollment intact, and Meta tracking off. The $697 Sandbox purchase, signed webhook, matching-account entitlement and test Growth attribution had already been verified before release. The old price/key mismatch is resolved.
+
+The three approved navigation/enrollment UX follow-ups also shipped in [PR #175](https://github.com/brandrice-dev/aimt-site/pull/175), with **7/7 public production checks passing** and [issue #171](https://github.com/brandrice-dev/aimt-site/issues/171) closed. The optional old Sandbox product display name remains deferred.
+
+**Separate unfinished work:** Meta activation and Test Events remain under [issue #173](https://github.com/brandrice-dev/aimt-site/issues/173). The release did not erase historical public Git copies, process a live charge, or independently replay every authenticated production curriculum/resume/mobile path. Those limits do not reopen the completed storage migration or the released PR. See the current [release receipt](./release-closeout-pr170.md).
+
+## Historical cutover record — November 19–28, 2026
+
+Everything below retains its original pre-release wording for audit. Its “unmerged,” “not approved,” price-mismatch and rollout instructions describe that earlier stage; they are not current blockers or instructions to repeat the migration.
+
 **Status: PRIVATE STORAGE VERIFIED; RELEASE PREPARED, NOT APPROVED FOR PRODUCTION (Nov 28, 2026).** PR #170 remains unmerged. Supabase private bucket and anonymous-access smoke checks passed. Stripe Sandbox checkout and its enrollment/attribution chain remain unverified due to a Preview-only account-key mismatch. **Current go/no-go and rollback authority: [release-closeout-pr170.md](./release-closeout-pr170.md).**
 
 ## November 20, 2026 — Sandbox checkout price mismatch (open release blocker)
