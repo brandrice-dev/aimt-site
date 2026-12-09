@@ -75,3 +75,13 @@ Run `tests/free-course-email-reservations.sql` only in an isolated local Postgre
 Two synthetic previews are generated in `docs/email-templates/free-course-glp1-return.html` and `docs/email-templates/free-course-accelerator-return.html`. Their sample token is not a live grant.
 
 Provider references: [Resend send-email API](https://resend.com/docs/api-reference/emails/send-email) and [idempotency keys](https://resend.com/docs/dashboard/emails/idempotency-keys). Provider keys last 24 hours, so the durable ledger remains the authority for unresolved attempts.
+
+## Frontend and route integration receipt — December 9
+
+The shared entry now removes the fragment token synchronously before course routing, validates saved receipts and return responses, and offers an explicit no-contact preview on nonproduction hosts. Failed storage retains the current-tab receipt with accurate copy-link guidance; a failed clear cannot revive an old receipt in the same tab. Return outages retain the receipt for retry, while invalid/expired responses clear it. User-triggered restore retains a useful keyboard focus destination. Marketing consent is a separate optional choice.
+
+Independent frontend review corrected inherited-key allowlisting, stale receipt fallback and hidden focus destinations; 22 client checks pass. The contact/backend, unchanged existing free-tool suite, client and exact-route checks pass together: 77 tests, no external sends.
+
+Six exact public free-education pages are served through the existing catch-all's fixed-page helper. Two retired pilot URLs redirect to the current public pages. This avoids exceeding Cloudflare's 100-rule limit: the candidate has 92 combined rules and adds only the exact free guide PDF to the static exclusions. It preserves current main's paid media protection and never restores the older branch's broad assets exemption. Eight runtime route tests include private-path denials, credential stripping and rejected methods. The existing full public-surface suite keeps all other assertions and must run in the integrated full checkout.
+
+Admin changes label the new course contacts; privacy text states exactly what is collected, delivered and kept only in the learner's browser. Current December 8 educator controls remain intact. The shared entry and route helper require the course content branches before release; this infrastructure PR alone is not a completed public course rollout.
