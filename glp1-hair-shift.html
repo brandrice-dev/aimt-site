@@ -430,24 +430,28 @@ button:disabled { opacity: .45; cursor: default; }
   <p class="fc-eyebrow">Free education · Four connected modules</p>
   <h1 id="freeCourseTitle">The GLP-1 Hair Shift</h1>
   <p class="fc-intro">Understand the hair changes your clients are asking about. Follow one consultation from the first question to a thoughtful, practical plan.</p>
-  <ul class="fc-outcomes"><li>Connect the hair cycle, treatment history and the timing of shedding.</li><li>Use evidence and careful observation to ask more useful questions.</li><li>Leave with language you can use and a printable Client Conversation Guide.</li></ul>
-  <form class="fc-form" id="freeCourseContact" hidden>
-    <h2>Start your free course</h2>
-    <label class="fc-field">First name<input name="first_name" autocomplete="given-name" maxlength="80" required></label>
-    <label class="fc-field">Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-    <label class="fc-consent"><input type="checkbox" name="marketing_consent"><span>Send me occasional AIMT education and course updates. Optional; you can unsubscribe.</span></label>
-    <label class="fc-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-    <button class="fc-button" type="submit">Open my free course</button>
-    <p class="fc-small">We save your name, email and course choice and request a return link by email. Course updates are optional. Practice answers stay in your browser. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
-  </form>
+  <div class="fc-account-entry" id="freeCourseAccountEntry">
+    <p class="fc-account-promise">One free AIMT account. All your free courses.</p>
+    <div class="fc-account-actions">
+      <a class="fc-button" id="freeCourseSignUp" href="/student-access.html?mode=signup&amp;next=glp1-hair-shift">Create your free account</a>
+      <a class="fc-button fc-button-secondary" id="freeCourseSignIn" href="/student-access.html?next=glp1-hair-shift">Sign in</a>
+    </div>
+    <p class="fc-small">Already an AIMT student? Use your existing account. You can find this course and the rest of your free learning in My AIMT. No payment is needed.</p>
+  </div>
   <button class="fc-button" id="freeCoursePreview" type="button" hidden>Preview the course</button>
+  <a class="fc-preview-home" id="freeCoursePreviewHome" href="/my-aimt.html?preview=free" hidden>Preview the shared learning area</a>
   <p class="fc-status" id="freeCourseStatus" role="status" aria-live="polite"></p>
-  <button class="fc-button" id="freeCourseRetry" type="button" hidden>Check my return link again</button>
+  <button class="fc-button fc-button-secondary" id="freeCourseRetry" type="button" hidden>Check access again</button>
   <noscript><p class="fc-status">Please enable JavaScript and reload to open the course and use the activities.</p></noscript>
 </section>
 <div id="freeCourseContent" hidden>
   <aside class="fc-access-note" id="freeCourseAccessNote" hidden aria-label="Course access">
     <p id="freeCourseAccessMessage" role="status"></p>
+    <div class="fc-account-links">
+      <a id="freeCourseMyAimt" href="/my-aimt.html">My AIMT</a>
+      <a id="freeCourseJoin" href="/student-access.html?mode=signup&amp;next=glp1-hair-shift" hidden>Create a free account</a>
+      <button type="button" id="freeCourseSignOut" hidden>Sign out</button>
+    </div>
     <button type="button" id="freeCourseCopyLink" hidden>Copy my return link</button>
     <input type="text" id="freeCourseReturnLink" aria-label="Your personal course return link" readonly hidden>
   </aside>
@@ -475,7 +479,7 @@ button:disabled { opacity: .45; cursor: default; }
       <span class="ac-header-eyebrow">Free education · Classroom</span>
       <span class="ac-header-title">The GLP-1 Hair Shift</span>
     </div>
-    <a class="ac-library-link" href="/free-tools">Free learning <span aria-hidden="true">↗</span></a>
+    <a class="ac-library-link" data-free-learning-home href="/my-aimt.html">My AIMT <span aria-hidden="true">↗</span></a>
     <a class="ac-contents-link" href="#course-menu">Course contents</a>
   </div>
 </header>

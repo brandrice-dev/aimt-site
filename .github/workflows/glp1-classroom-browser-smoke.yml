@@ -1,7 +1,7 @@
 name: AIMT GLP-1 Classroom Responsive Browser Smoke
 on:
   pull_request:
-    branches: [main, docs/glp1-course-authoring]
+    branches: [main, docs/glp1-course-authoring, design/glp1-shared-course-preview]
     paths:
       - 'glp1-hair-shift.html'
       - 'assets/css/aimt-course-classroom-preview.css'

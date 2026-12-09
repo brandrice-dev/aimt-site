@@ -1,7 +1,7 @@
 name: AIMT Accelerator Phone-Width Browser Smoke
 on:
   pull_request:
-    branches: [main]
+    branches: [main, docs/glp1-course-authoring, design/glp1-shared-course-preview]
     paths:
       - 'head-spa-accelerator-classroom.html'
       - 'head-spa-launch-accelerator.html'

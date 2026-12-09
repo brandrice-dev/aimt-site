@@ -39,6 +39,7 @@ def build():
     gate = ENTRY.read_text()
     values = {
         'COURSE_SLUG': 'glp1-hair-shift',
+        'COURSE_PATH': 'glp1-hair-shift',
         'COURSE_LENGTH': 'Four connected modules',
         'COURSE_TITLE': 'The GLP-1 Hair Shift',
         'COURSE_INTRO': 'Understand the hair changes your clients are asking about. Follow one consultation from the first question to a thoughtful, practical plan.',

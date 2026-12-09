@@ -1,13 +1,20 @@
 name: AIMT Growth Funnel Validation
 on:
   pull_request:
-    branches: [main, docs/glp1-course-authoring]
+    branches: [main, docs/glp1-course-authoring, design/glp1-shared-course-preview]
     paths:
       - 'functions/api/readiness/**'
       - 'functions/api/free-tools/**'
       - 'functions/api/free-courses/**'
       - 'functions/_lib/free-courses/**'
       - 'functions/*.js'
+      - 'student-access.html'
+      - 'assets/js/aimt-free-learning-*'
+      - 'assets/css/aimt-free-learning-home.css'
+      - 'tests/free-learning-*.test.mjs'
+      - 'tests/free-account-auth.test.mjs'
+      - 'tests/service-timer-login-next-route.test.mjs'
+      - 'tests/success-page-student-access-handoff.test.mjs'
       - 'assets/js/aimt-free-course-*'
       - 'assets/css/aimt-free-course-access.css'
       - 'assets/css/aimt-course-classroom-preview.css'
@@ -161,6 +168,15 @@ jobs:
             tests/stripe-webhook-paid-enrollment-email.test.mjs \
             tests/transactional-email-redesign.test.mjs \
             tests/readiness-sales-prompt.test.mjs
+
+      - name: Verify shared account access and paid enrollment boundaries
+        run: |
+          env -i PATH="$PATH" node --test \
+            tests/free-learning-*.test.mjs \
+            tests/free-account-auth.test.mjs \
+            tests/service-timer-login-next-route.test.mjs \
+            tests/success-page-student-access-handoff.test.mjs \
+            tests/claim-course-access-auth.test.mjs
 
       - name: Verify Accelerator classroom and storage behavior
         if: ${{ hashFiles('head-spa-accelerator-classroom.html') != '' }}

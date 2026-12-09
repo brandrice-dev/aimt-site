@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/css/aimt-public-nav.css">
 <link rel="stylesheet" href="assets/css/aimt-supporting-pages.css">
 <link rel="stylesheet" href="assets/css/aimt-metric-ring.css">
+<link rel="stylesheet" href="/assets/css/aimt-free-learning-home.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/aimt-course-resources.js?v=headstart1"></script>
 <script src="assets/js/aimt-metric-ring.js"></script>
@@ -399,14 +400,54 @@
   <div class="page-head">
     <span class="aimt-sp-eyebrow">My AIMT</span>
     <h1 id="greetingTitle">Welcome back.</h1>
-    <p class="greeting-sub">Continue your course, access practitioner tools and resources, and keep track of your AIMT certification.</p>
+    <p class="greeting-sub" id="greetingSubtitle">Your free courses and enrolled programs, together in one place.</p>
   </div>
+
+  <aside class="fl-preview" id="freeLearningPreviewNote" hidden aria-label="Preview information">
+    <strong>Free learning preview</strong>
+    <p>Explore the learning home and both courses. This preview does not create an account or load student information. <a href="/student-access.html?mode=signup">Preview the account entry</a>.</p>
+  </aside>
 
   <div id="loading" class="loading">Loading your studies…</div>
 
   <div id="dashboard" style="display:none">
-    <span class="section-label"><span class="section-num">01</span>Continue Learning</span>
+    <span class="section-label" id="paidCoursesLabel"><span class="section-num">01</span>Your Enrolled Programs</span>
     <div class="course-hero-wrap" id="coursesArea"></div>
+
+    <section class="fl-home" id="freeLearningArea" hidden aria-labelledby="freeLearningTitle">
+      <div class="fl-heading">
+        <h2 id="freeLearningTitle">Free learning</h2>
+        <p id="freeLearningAccessCopy">Included with your AIMT account.</p>
+      </div>
+      <div class="fl-grid">
+        <article class="fl-course" aria-labelledby="freeGlpTitle">
+          <span class="fl-course-kicker">The client conversation · Four modules</span>
+          <h3 id="freeGlpTitle">The GLP-1 Hair Shift</h3>
+          <p>Follow Renée’s consultation. Connect the hair cycle, medication history and everyday observations with clearer questions and thoughtful client support.</p>
+          <p class="fl-course-resource">Includes your Client Conversation Guide.</p>
+          <a class="btn" href="/glp1-hair-shift" data-free-course-link>Open course <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="fl-course" aria-labelledby="freeAcceleratorTitle">
+          <span class="fl-course-kicker">The service plan · Five lessons</span>
+          <h3 id="freeAcceleratorTitle">Head Spa Launch Accelerator</h3>
+          <p>Work through scope, service design, equipment and scalp observation. Turn the decisions ahead of you into a practical plan for your head spa service.</p>
+          <p class="fl-course-resource">Includes your Head Spa Launch Plan.</p>
+          <a class="btn" href="/head-spa-accelerator-classroom" data-free-course-link>Open course <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="fl-local-note">Your free-course progress, practice answers and plans stay in the browser where you enter them. Your account opens both courses on another device; it does not transfer this learning work. Free courses do not award certification.</p>
+      <div class="fl-open-tools">
+        <div><h3>Have one question to work through?</h3><p>The Service Cost Worksheet, First-Service Blueprint and Education Library are open without an account.</p></div>
+        <div class="fl-open-links"><a href="/head-spa-service-cost">Service Cost Worksheet</a><a href="/first-service-blueprint">First-Service Blueprint</a><a href="/education">Education Library</a></div>
+      </div>
+    </section>
+
+    <section class="empty-card" id="paidCourseInvitation" hidden aria-labelledby="paidInvitationTitle">
+      <h2 id="paidInvitationTitle">Build on what you’re learning.</h2>
+      <p class="meta">When you’re ready for structured professional training and assessment, explore AIMT’s certification course. Your enrolled programs will appear here under the same account.</p>
+      <a class="btn ghost" href="/courses">Explore AIMT training <span aria-hidden="true">→</span></a>
+      <p class="fl-local-note" id="paidEnrollmentHelp">Already enrolled? Check the account email below against the email you used at checkout.</p>
+    </section>
 
     <span class="section-label" id="certLabel"><span class="section-num">02</span>Certification</span>
     <div id="certArea"></div>
@@ -419,15 +460,15 @@
     <span class="section-label" id="resourcesLabel"><span class="section-num">04</span>Resource Library</span>
     <div id="resourcesCard"></div>
 
-    <span class="section-label"><span class="section-num">05</span>Research Library</span>
-    <div class="empty-card">
+    <span class="section-label" id="researchLabel"><span class="section-num">05</span>Research Library</span>
+    <div class="empty-card" id="researchArea">
       <h3>AIMT Research Library</h3>
       <p class="meta">Search verified scientific findings and explore the studies behind them. Included with active course enrollment and continued with a valid, non-revoked AIMT certification.</p>
       <a class="btn" href="/my-aimt/research">Open Research Library →</a>
     </div>
 
-    <span class="section-label"><span class="section-num">06</span>Account</span>
-    <div class="account-row">
+    <span class="section-label" id="accountLabel"><span class="section-num">06</span>Account</span>
+    <div class="account-row" id="accountArea">
       <div class="meta">Signed in as <span id="accountEmail"></span></div>
       <div class="account-row-actions">
         <a class="btn text-link" href="student-access.html#reset">Change Password</a>
@@ -699,7 +740,24 @@ function createSessionAuthStorage() {
   };
 }
 
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+// Preview surfaces never initialize Supabase: even creating a client can
+// restore a stored session and start token refresh before init() is called.
+function isLiveAimtAccountHost(location) {
+  return location.protocol === 'https:' && !location.port &&
+    ['aimtrichology.com', 'www.aimtrichology.com'].includes(String(location.hostname || '').toLowerCase());
+}
+function isFreeLearningPreview(location) {
+  const host = String(location.hostname || '').toLowerCase();
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(host);
+  const pages = host === 'aimt-site.pages.dev' || host.endsWith('.aimt-site.pages.dev');
+  return (local && ['http:', 'https:'].includes(location.protocol)) ||
+    (location.protocol === 'https:' && !location.port && pages);
+}
+const isLiveAccountHost = isLiveAimtAccountHost(window.location);
+const isPreviewAccountHost = isFreeLearningPreview(window.location);
+const isReadinessPreview = (isLiveAccountHost || isPreviewAccountHost) && new URLSearchParams(window.location.search).get('preview') === 'readiness';
+const isFreeAccountPreview = isPreviewAccountHost && !isReadinessPreview;
+const supabaseClient = !isLiveAccountHost || isReadinessPreview ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
@@ -708,6 +766,34 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_
 });
 
 let currentUser = null;
+let observedSessionUserId = null;
+let dashboardEpoch = 0;
+let dashboardInvalidated = false;
+
+function isCurrentDashboard(epoch, userId) {
+  return !dashboardInvalidated && dashboardEpoch === epoch && !!userId && currentUser?.id === userId;
+}
+
+function clearSignedOutDashboard() {
+  dashboardEpoch++;
+  dashboardInvalidated = true;
+  currentUser = null;
+  observedSessionUserId = null;
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('studentModeRoot').hidden = true;
+  document.getElementById('studentNav').style.display = 'none';
+  document.getElementById('freeLearningArea').hidden = true;
+  document.getElementById('paidCourseInvitation').hidden = true;
+  document.getElementById('founderReviewArea').hidden = true;
+  ['navUserEmail', 'mobileUserEmail', 'accountEmail'].forEach(id => { document.getElementById(id).textContent = ''; });
+  ['coursesArea', 'certArea', 'toolsArea', 'resourcesCard', 'founderReviewArea'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+  document.querySelectorAll('.aimt-admin-entry').forEach(el => { el.style.display = 'none'; });
+  document.getElementById('greetingTitle').textContent = 'Please sign in.';
+  document.getElementById('greetingSubtitle').textContent = '';
+  hideSections(['paidCoursesLabel', 'coursesArea', 'accountLabel', 'accountArea']);
+  hidePaidSections();
+  window.location.href = 'student-access.html';
+}
 
 /* First incomplete required coursework module (0–11 only), replacing the
    old "highest module touched" display: a student briefly opening Module 8
@@ -735,6 +821,47 @@ function hideSections(ids) {
   ids.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
 }
 
+function showFreeLearning(preview = false) {
+  document.getElementById('freeLearningArea').hidden = false;
+  if (preview) {
+    document.getElementById('freeLearningAccessCopy').textContent = 'Both courses, one free AIMT account.';
+    document.querySelectorAll('[data-free-course-link]').forEach(link => { link.textContent = 'Preview course'; });
+  }
+}
+
+function hidePaidSections() {
+  hideSections(['certLabel', 'certArea', 'toolsLabel', 'toolsArea', 'resourcesLabel', 'resourcesCard', 'researchLabel', 'researchArea']);
+}
+
+function showPaidSections() {
+  ['paidCoursesLabel', 'coursesArea', 'certLabel', 'certArea', 'toolsLabel', 'toolsArea', 'resourcesLabel', 'resourcesCard', 'researchLabel', 'researchArea'].forEach(id => {
+    document.getElementById(id).style.display = '';
+  });
+}
+
+function initFreeLearningPreview() {
+  document.getElementById('studentNav').style.display = 'none';
+  document.getElementById('previewNav').style.display = 'flex';
+  document.getElementById('freeLearningPreviewNote').hidden = false;
+  document.getElementById('greetingTitle').textContent = 'Your learning starts here.';
+  document.getElementById('greetingSubtitle').textContent = 'One place for your free AIMT courses, useful tools and next steps.';
+  hideSections(['paidCoursesLabel', 'coursesArea', 'accountLabel', 'accountArea']);
+  hidePaidSections();
+  showFreeLearning(true);
+  document.getElementById('paidCourseInvitation').hidden = false;
+  document.getElementById('paidEnrollmentHelp').hidden = true;
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+}
+
+function showCanonicalAccountEntry() {
+  document.getElementById('studentNav').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('greetingTitle').textContent = 'Open AIMT to sign in.';
+  document.getElementById('greetingSubtitle').textContent = 'Your account is available at aimtrichology.com.';
+  document.getElementById('loading').innerHTML = '<a class="btn" href="https://aimtrichology.com/student-access.html">Go to AIMT Student Access</a>';
+}
+
 /* Convenience-only entry point into /admin.html for authenticated
    owner/admin/support users -- this is NEVER the security boundary. That
    stays entirely server-side in functions/api/admin/index.js's
@@ -748,27 +875,30 @@ function revealAdminEntry() {
   document.querySelectorAll('.aimt-admin-entry').forEach(function (el) { el.style.display = ''; });
 }
 
-async function checkAdminEntryPoint() {
+async function checkAdminEntryPoint(epoch = dashboardEpoch, userId = currentUser?.id) {
   try {
     const { data } = await supabaseClient.auth.getSession();
     const accessToken = data && data.session && data.session.access_token;
-    if (!accessToken) return;
+    if (!accessToken || !isCurrentDashboard(epoch, userId)) return;
     const res = await fetch('/api/admin?view=me', { headers: { Authorization: 'Bearer ' + accessToken } });
     if (!res.ok) return; // not an active admin_users row (or admin API unavailable) -- stay hidden
     const body = await res.json().catch(function () { return null; });
-    if (body && body.actor && body.actor.role) revealAdminEntry();
+    if (isCurrentDashboard(epoch, userId) && body && body.actor && body.actor.role) revealAdminEntry();
   } catch (_) {
     /* network/API error -- leave hidden, this is convenience only */
   }
 }
 
 async function init() {
+  const epoch = dashboardEpoch;
   const { data } = await supabaseClient.auth.getUser();
+  if (dashboardInvalidated || epoch !== dashboardEpoch) return;
   currentUser = data && data.user;
-  if (!currentUser) {
-    window.location.href = 'student-access.html';
+  if (!currentUser || (observedSessionUserId && observedSessionUserId !== currentUser.id)) {
+    clearSignedOutDashboard();
     return;
   }
+  const userId = currentUser.id;
   checkAdminEntryPoint(); // fire-and-forget; never blocks or gates the rest of this page
   const email = (currentUser.email || '').toLowerCase();
   document.getElementById('navUserEmail').textContent = email;
@@ -779,24 +909,33 @@ async function init() {
   const firstName = toDisplayName(rawFirstName);
   document.getElementById('greetingTitle').textContent = firstName ? `Welcome back, ${firstName}.` : 'Welcome back.';
 
+  // Free learning depends on the verified identity above, not on a paid
+  // entitlement response. Keep it available if paid enrollment is delayed.
+  showFreeLearning();
+  hideSections(['paidCoursesLabel', 'coursesArea']);
+  hidePaidSections();
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+
   const { slugs, errored } = await loadEntitlements(email);
+  if (!isCurrentDashboard(epoch, userId)) return;
 
   if (errored) {
+    document.getElementById('paidCoursesLabel').style.display = '';
+    document.getElementById('coursesArea').style.display = '';
     document.getElementById('coursesArea').innerHTML =
-      '<div class="empty-card"><h3>We couldn’t load your AIMT account right now.</h3>' +
-      '<p class="meta">Please refresh and try again.</p></div>';
-    hideSections(['certLabel', 'certArea', 'toolsLabel', 'toolsArea', 'resourcesLabel', 'resourcesCard']);
+      '<div class="empty-card"><h3>Your paid programs could not be loaded.</h3>' +
+      '<p class="meta">Your free courses are ready below. Refresh to try loading your enrolled programs again.</p></div>';
+    hidePaidSections();
     document.getElementById('loading').style.display = 'none';
     document.getElementById('dashboard').style.display = 'block';
     return;
   }
 
   if (!slugs.length) {
-    document.getElementById('coursesArea').innerHTML =
-      '<div class="empty-card"><h3>No AIMT programs are connected to this account yet.</h3>' +
-      '<p class="meta">If you enrolled with a different email, sign out and use that account. Otherwise, you can explore current AIMT programs.</p>' +
-      '<div><a class="btn" href="courses.html">View Programs →</a></div></div>';
-    hideSections(['certLabel', 'certArea', 'toolsLabel', 'toolsArea', 'resourcesLabel', 'resourcesCard']);
+    hideSections(['paidCoursesLabel', 'coursesArea']);
+    hidePaidSections();
+    document.getElementById('paidCourseInvitation').hidden = false;
     document.getElementById('loading').style.display = 'none';
     document.getElementById('dashboard').style.display = 'block';
     return;
@@ -806,26 +945,39 @@ async function init() {
     loadProgress(slugs),
     loadCertificationState(slugs)
   ]);
+  if (!isCurrentDashboard(epoch, userId)) return;
 
+  showPaidSections();
   renderContinueLearning(slugs, progressBySlug, certBySlug);
   renderCertification(slugs, progressBySlug, certBySlug);
   loadResources(slugs);
-  import('/assets/js/aimt-founder-review.js').then(({mountFounderReview})=>mountFounderReview({
-    container:document.getElementById('founderReviewArea'),
-    getToken:async()=>{const {data}=await supabaseClient.auth.getSession();return data?.session?.access_token;}
-  })).catch(()=>{});
+  import('/assets/js/aimt-founder-review.js').then(({mountFounderReview})=>{
+    if (!isCurrentDashboard(epoch, userId)) return;
+    return mountFounderReview({
+      container:document.getElementById('founderReviewArea'),
+      getToken:async()=>{
+        if (!isCurrentDashboard(epoch, userId)) return null;
+        const {data}=await supabaseClient.auth.getSession();
+        return isCurrentDashboard(epoch, userId) ? data?.session?.access_token : null;
+      }
+    });
+  }).catch(()=>{});
 
   document.getElementById('loading').style.display = 'none';
   document.getElementById('dashboard').style.display = 'block';
 }
 
 async function loadEntitlements(email) {
-  const { data: ents, error } = await supabaseClient
-    .from('course_entitlements')
-    .select('course_slug')
-    .or('user_id.eq.' + currentUser.id + ',purchaser_email.eq.' + email);
-  if (error) return { slugs: [], errored: true };
-  return { slugs: [...new Set((ents || []).map(e => e.course_slug))], errored: false };
+  try {
+    const { data: ents, error } = await supabaseClient
+      .from('course_entitlements')
+      .select('course_slug')
+      .or('user_id.eq.' + currentUser.id + ',purchaser_email.eq.' + email);
+    if (error) return { slugs: [], errored: true };
+    return { slugs: [...new Set((ents || []).map(e => e.course_slug))], errored: false };
+  } catch (_) {
+    return { slugs: [], errored: true };
+  }
 }
 
 async function loadProgress(slugs) {
@@ -850,13 +1002,15 @@ async function loadProgress(slugs) {
    GET /api/certification/get-status — this only surfaces a truthful entry
    point back to it. */
 async function loadCertificationState(slugs) {
+  const epoch = dashboardEpoch, userId = currentUser.id;
   const out = {};
   slugs.forEach(slug => { out[slug] = { certified: false, remediation: false }; });
 
   const { data: comps } = await supabaseClient
     .from('completions')
     .select('credential_id, course_slug, student_name, completed_at, revoked')
-    .eq('user_id', currentUser.id);
+    .eq('user_id', userId);
+  if (!isCurrentDashboard(epoch, userId)) return out;
   (comps || []).filter(c => !c.revoked).forEach(c => {
     if (!out[c.course_slug]) out[c.course_slug] = { certified: false, remediation: false };
     out[c.course_slug].certified = true;
@@ -866,7 +1020,7 @@ async function loadCertificationState(slugs) {
   const { data: attempts } = await supabaseClient
     .from('certification_attempts')
     .select('course_slug, certification_decision, attempt_number')
-    .eq('user_id', currentUser.id)
+    .eq('user_id', userId)
     .eq('certification_decision', 'not_yet_passed')
     .order('attempt_number', { ascending: false });
   (attempts || []).forEach(a => {
@@ -1058,7 +1212,7 @@ document.getElementById('resourcesCard').addEventListener('click', async functio
 
 async function signOut() {
   try { await supabaseClient.auth.signOut(); } catch (_) {}
-  window.location.href = 'index.html';
+  clearSignedOutDashboard();
 }
 
 (function setupAccountMenu() {
@@ -1292,16 +1446,30 @@ function initReadinessPreview() {
   renderReadinessPreview(profile);
 }
 
-/* ── Mode fork ── ?preview=readiness renders the unauthenticated
-   preview above and returns before init() (Student Mode) ever runs —
-   init() is the only code path that talks to Supabase, so this keeps
-   the separation absolute rather than relying on conditionals inside
-   a shared function. */
-const isReadinessPreview = new URLSearchParams(window.location.search).get('preview') === 'readiness';
+/* Pages and localhost always show the free-home preview, including links
+   without a preview query. Only canonical HTTPS AIMT hosts initialize auth.
+   Readiness keeps its separate preview; unknown hosts offer a canonical link. */
 if (isReadinessPreview) {
   initReadinessPreview();
+} else if (isFreeAccountPreview) {
+  initFreeLearningPreview();
+} else if (!isLiveAccountHost) {
+  showCanonicalAccountEntry();
 } else {
-  init();
+  // The SDK emits SIGNED_OUT for local logout, cross-tab logout and an
+  // unrecoverable session. Do no async auth work inside its callback.
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    const sessionUserId = session?.user?.id;
+    if (event === 'SIGNED_OUT' || (currentUser && sessionUserId && sessionUserId !== currentUser.id)) {
+      clearSignedOutDashboard();
+    } else if (sessionUserId) {
+      observedSessionUserId = sessionUserId;
+    }
+  });
+  init().catch(() => {
+    if (dashboardInvalidated) return;
+    document.getElementById('loading').textContent = 'Your account could not be loaded. Refresh to try again, or use Student Access to sign in.';
+  });
 }
 </script>
 </body>

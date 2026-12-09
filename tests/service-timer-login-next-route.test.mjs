@@ -208,14 +208,12 @@ test('redirectToCourse() now routes through getSafeNextRoute() instead of a hard
   assert.doesNotMatch(redirectToCourseSrc, /window\.location\.href\s*=\s*'my-aimt\.html'/);
 });
 
-test('redirectToCourse() call sites are unchanged in count by this patch (existing-session continue, disabled staff-autosignup dead path, post-signin success)', () => {
-  // Pre-existing shape, not touched by this change: 3 call sites --
-  // the existingAuthorizedSession early return, the always-`if (false)`
-  // disabled staff-autosignup path ("staff access now via entitlement
-  // rows"), and the real post-signin success path. This test only
-  // guards against this patch accidentally adding/removing a call site.
-  const calls = studentAccessSrc.match(/redirectToCourse\(\);/g) || [];
-  assert.equal(calls.length, 3);
+test('the shared account handoff retains the Timer enrollment guard before its redirect', () => {
+  const handoff = extractFunctionSource(studentAccessSrc, 'async function continueWithAccount(');
+  assert.match(handoff, /getSafeNextRoute\(\) === 'aimt-service-timer\.html'/);
+  assert.match(handoff, /await canAccessCourse\(user\)/);
+  assert.match(handoff, /redirectToCourse\(\);/);
+  assert.ok(handoff.indexOf('await canAccessCourse(user)') < handoff.indexOf('redirectToCourse();'));
 });
 
 test('COURSE_ENTRY_URL (post-checkout entry link) is untouched by this change', () => {
@@ -227,7 +225,7 @@ test('sign-in form submit handler and entitlement check (canAccessCourse) are st
   assert.match(studentAccessSrc, /async function canAccessCourse\(user\) \{/);
 });
 
-test('password recovery flow is untouched (still gated by recoveryMode, unrelated to next-route logic)', () => {
+test('password recovery remains a distinct flow with its own guarded submit handler', () => {
   assert.match(studentAccessSrc, /async function initializeRecoveryMode\(\)/);
   assert.match(studentAccessSrc, /recoverySubmitBtn\.addEventListener\('click'/);
 });
@@ -237,6 +235,9 @@ test('SAFE_NEXT_ROUTES is a minimal, explicit allowlist (not derived from user i
   assert.ok(SAFE_NEXT_ROUTES instanceof Set);
   assert.ok(SAFE_NEXT_ROUTES.has('aimt-service-timer.html'));
   assert.ok(SAFE_NEXT_ROUTES.has('my-aimt.html'));
-  // Nothing else should be silently allowlisted by this change.
-  assert.equal(SAFE_NEXT_ROUTES.size, 2);
+  assert.deepEqual([...SAFE_NEXT_ROUTES].sort(), [
+    'aimt-service-timer.html', 'my-aimt.html',
+    'glp1-hair-shift', 'glp1-hair-shift.html',
+    'head-spa-accelerator-classroom', 'head-spa-accelerator-classroom.html'
+  ].sort());
 });

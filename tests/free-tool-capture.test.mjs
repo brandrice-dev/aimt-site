@@ -61,13 +61,13 @@ test('browser gate unlocks only after a successful save, and permits retry',asyn
   await handler({preventDefault(){}});assert.equal(content.hidden,true);assert.equal(gate.hidden,false);assert.equal(button.disabled,false);
   ok=true;await handler({preventDefault(){}});assert.equal(content.hidden,false);assert.equal(gate.hidden,true);assert.equal(focused,true);
 });
-test('every standalone tool includes all controls in a hidden gate; consent is optional',()=>{
+test('standalone worksheets are public and do not collect contact details to unlock their controls',()=>{
   for(const file of ['head-spa-service-cost.html','first-service-blueprint.html']){
     const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
-    assert.match(html,/name="first_name"[^>]+required/);assert.match(html,/name="email"[^>]+required/);
-    assert.match(html,/id="freeToolContent" hidden/);assert.match(html,/aimt-free-tool-capture.mjs/);
-    assert.doesNotMatch(html.match(/<input id="toolMarketing"[^>]+>/)[0],/checked|required/);
-    const split=html.indexOf('id="freeToolContent" hidden');
+    assert.doesNotMatch(html,/freeToolContact|freeToolGate|aimt-free-tool-capture\.mjs|name="first_name"|name="email"/);
+    assert.match(html,/<div id="freeToolContent">/);
+    assert.match(html,/No account or contact details needed/);
+    const split=html.indexOf('id="freeToolContent"');
     for(const id of file.startsWith('head')?['costWorksheet','costPrint']:['bpExport','bpPrint','bpImport','bpForm'])assert.ok(html.indexOf('id="'+id+'"')>split);
   }
   const gate=readFileSync(new URL('../assets/js/aimt-free-tool-capture.mjs',import.meta.url),'utf8');

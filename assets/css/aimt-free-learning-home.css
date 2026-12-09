@@ -1,0 +1,34 @@
+/* Shared free-learning area within the existing My AIMT dashboard. */
+.fl-home { margin: 2.5rem 0; }
+.fl-home[hidden], .fl-preview[hidden], #paidCourseInvitation[hidden] { display: none; }
+.fl-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .7rem 1.5rem; margin-bottom: 1.15rem; }
+.fl-heading h2 { font: 700 clamp(1.35rem, 2.5vw, 1.75rem)/1.3 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: -.025em; }
+.fl-heading p, .fl-local-note { color: rgba(255,255,255,.7); font-size: .94rem; line-height: 1.65; }
+.fl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.fl-course { display: flex; flex-direction: column; gap: 1rem; min-width: 0; padding: clamp(1.4rem, 3vw, 2rem); background: #f7f3ed; color: #262521; border: 1px solid #e0d7cc; border-radius: var(--aimt-radius-panel, 16px); }
+.fl-course-kicker { color: #63574c; font: 600 .68rem/1.6 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: .12em; text-transform: uppercase; }
+.fl-course h3 { font: 700 clamp(1.35rem, 2.4vw, 1.8rem)/1.25 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: -.03em; }
+.fl-course p { font-size: 1rem; line-height: 1.7; }
+.fl-course .fl-course-resource { color: #63574c; font-size: .9rem; margin-top: auto; }
+.fl-course .btn { align-self: flex-start; background: #262521; color: #fff; font-size: .8rem; letter-spacing: .025em; padding: .9rem 1.35rem; text-transform: none; }
+.fl-course .btn:hover { background: #4b4239; }
+.fl-home a:focus-visible, .fl-preview a:focus-visible, #paidCourseInvitation a:focus-visible { outline: 3px solid #9b7658; outline-offset: 4px; }
+.fl-local-note { margin-top: 1rem; max-width: 75ch; }
+.fl-open-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.15); }
+.fl-open-tools h3 { font: 600 1.05rem/1.4 var(--aimt-font-mont, 'Montserrat', sans-serif); margin-bottom: .4rem; }
+.fl-open-tools p { color: rgba(255,255,255,.72); font-size: .94rem; line-height: 1.65; max-width: 58ch; }
+.fl-open-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.fl-open-links a { display: inline-flex; align-items: center; min-height: 44px; color: #ece2d7; font-size: .94rem; text-underline-offset: .25em; }
+.fl-preview { padding: 1.15rem 1.3rem; margin-bottom: 1.7rem; background: rgba(163,150,141,.1); border: 1px solid rgba(163,150,141,.4); border-radius: var(--aimt-radius-panel, 16px); }
+.fl-preview strong { display: block; font: 600 .8rem/1.5 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .35rem; }
+.fl-preview p { color: rgba(255,255,255,.78); font-size: .95rem; line-height: 1.65; }
+.fl-preview a { color: #f7f3ed; text-underline-offset: .2em; }
+#paidCourseInvitation { margin: 2.25rem 0; }
+#paidCourseInvitation h2 { font: 600 1.2rem/1.4 var(--aimt-font-mont, 'Montserrat', sans-serif); margin-bottom: .6rem; }
+#paidCourseInvitation .btn { font-size: .75rem; text-transform: none; letter-spacing: .025em; }
+@media (max-width: 700px) {
+  .fl-grid { grid-template-columns: 1fr; }
+  .fl-home { margin: 1.75rem 0; }
+  .fl-course .btn { width: 100%; }
+  .fl-open-links { width: 100%; }
+}

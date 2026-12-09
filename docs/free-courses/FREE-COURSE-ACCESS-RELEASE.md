@@ -1,3 +1,35 @@
+# Shared AIMT account: current release direction
+
+Delivery record: [One AIMT account for all free learning, issue 189](https://github.com/brandrice-dev/aimt-site/issues/189).
+
+New students create one account in `student-access.html`. The existing Supabase identity opens both free courses in `my-aimt.html` and continues to represent the same student if they later enroll in a paid course. Both classrooms verify that identity before account access. Paid entitlement, payment, certification, private-media and paid-resource checks are unchanged. No free entitlement table or database migration is required for this account flow.
+
+The Service Cost Worksheet, First-Service Blueprint and public Education Library remain open. Readiness has its existing separate results-email consent; it does not create a second account or submit contacts as a side effect of course access. Account signup does not enroll a person in marketing. Existing marketing choices are not rewritten.
+
+## Release checks for the account flow
+
+- Keep this candidate on its review branch until Brandon approves the exact design and release. A preview deployment is not a production release.
+- Verify the existing Supabase project has **email confirmation enabled** for public email/password signup. Do not enable service-role auto-confirm or weaken email-based paid entitlement checks. New signup deliberately rejects an immediate authenticated signup response that bypasses confirmation.
+- Verify the production Supabase Site URL and redirect allowlist accept the canonical `https://aimtrichology.com/student-access.html` callback and its `auth=signup` / `auth=recovery` plus exact `next` query. Use the existing canonical AIMT domain; never add an open redirect or arbitrary-domain callback.
+- Inspect the actual hosted confirmation template. It must preserve the provider confirmation URL and safe redirect destination; a locally committed template alone is not proof of the configured email.
+- Complete one owner-approved test signup, real inbox confirmation, sign-in, entry to both free courses, return through My AIMT and sign-out. No real signup or reset email is sent by the automated tests or preview UI. This live check remains a release item.
+- Verify a real existing paid student retains enrollment and progress. Free identities must still receive an enrollment denial at paid APIs/resources.
+- Free-course learning work remains browser-local. The account opens courses on other devices; it does not sync answers, reflections or free-course completion. Keep that description truthful.
+
+Preview hosts and localhost offer an explicit no-account review path: `/my-aimt.html?preview=free`. It is unavailable as a bypass on production. Account forms on previews do not initialize Supabase or send signup, sign-in, recovery or confirmation requests. Both classrooms retain the visible `Preview the course` button.
+
+## Compatibility and rollback
+
+Original course-specific `#access` links can still open their original free course until their existing expiry/revocation. They are contact receipts, not verified identity. They never become a shared account, a paid entitlement or account-recovery credential. The initial boot script still removes private fragment tokens before other scripts.
+
+The previous receipt infrastructure below is retained for compatibility and documentation of the earlier release candidate. Its registration/email environment flags and migration are **not prerequisites for the new shared account signup**. Do not turn on a second per-course signup or run legacy SQL merely to launch shared accounts. If no legacy grants were ever issued, there is no data migration to perform.
+
+Rollback the shared-account feature commits to restore the preceding candidate. No production schema change, record transfer or student-account deletion is part of this feature. Turning off a preview is not a substitute for reverting a released build.
+
+---
+
+## Earlier per-course contact/return-link package (legacy reference)
+
 # Free-course registration and return links
 
 This is the release runbook for the shared GLP-1 and Head Spa Launch Accelerator contact gate. Keep acceptance, exact commit/deployment receipts and owner release decisions in the integrating PR linked to #177. This document describes operation; it is not a separate project status record.

@@ -31,7 +31,7 @@
    // Open the actual preview control before checking visible lesson layout.
    const preview=d.querySelector('#freeCoursePreview');
    for(let i=0;i<50&&(!preview||preview.hidden);i++)await new Promise(resolve=>setTimeout(resolve,100));
-   check('preview entry available without contact capture',!!preview&&!preview.hidden&&d.querySelector('#freeCourseContact')?.hidden===true);
+   check('preview entry available without contact capture',!!preview&&!preview.hidden&&!d.querySelector('#freeCourseContact')&&!!d.querySelector('#freeCourseSignUp'));
    if(preview&&!preview.hidden)preview.click();
    check('classroom opened from preview',d.querySelector('#freeCourseContent')?.hidden===false);
    check('responsive viewport',w.innerWidth===width,String(w.innerWidth));

@@ -33,6 +33,9 @@ const ROOT = path.resolve(__dirname, '..');
 const successSrc = readFileSync(path.join(ROOT, 'success.html'), 'utf8');
 const studentAccessSrc = readFileSync(path.join(ROOT, 'student-access.html'), 'utf8');
 const headspaSrc = readFileSync(path.join(ROOT, 'headspa-mastery.html'), 'utf8');
+// The paid course now initializes Auth through its public loader; the
+// protected lesson runtime is no longer embedded in the sales-page HTML.
+const headspaLoaderSrc = readFileSync(path.join(ROOT, 'assets/js/aimt-paid-course-loader.js'), 'utf8');
 
 function extractFunctionSource(src, signature) {
   const start = src.indexOf(signature);
@@ -81,16 +84,18 @@ test('success.html no longer overrides Supabase auth storage (matches student-ac
   );
 });
 
-test('student-access.html and headspa-mastery.html remain on the default (localStorage) storage, unaffected by this patch', () => {
+test('Student Access and the actual Head Spa loader use default persistent storage', () => {
+  assert.match(headspaSrc, /<script src="\/assets\/js\/aimt-paid-course-loader\.js" defer><\/script>/);
   assert.doesNotMatch(extractCreateClientCall(studentAccessSrc), /storage:\s*createSessionAuthStorage\(\)/);
-  assert.doesNotMatch(extractCreateClientCall(headspaSrc), /storage:\s*createSessionAuthStorage\(\)/);
+  assert.doesNotMatch(extractCreateClientCall(headspaLoaderSrc), /storage:\s*createSessionAuthStorage\(\)/);
 });
 
 test('all three pages configure the same auth persistence options (persistSession/autoRefreshToken/detectSessionInUrl), so a session written by one is readable by the others', () => {
-  for (const src of [successSrc, studentAccessSrc, headspaSrc]) {
-    assert.match(src, /persistSession:\s*true/);
-    assert.match(src, /autoRefreshToken:\s*true/);
-    assert.match(src, /detectSessionInUrl:\s*true/);
+  for (const src of [successSrc, studentAccessSrc, headspaLoaderSrc]) {
+    const config = extractCreateClientCall(src);
+    assert.match(config, /persistSession:\s*true/);
+    assert.match(config, /autoRefreshToken:\s*true/);
+    assert.match(config, /detectSessionInUrl:\s*true/);
   }
 });
 

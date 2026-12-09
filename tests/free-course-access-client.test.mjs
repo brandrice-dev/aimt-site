@@ -122,13 +122,16 @@ test('boot strips valid or invalid private fragments before other scripts and ke
   const window = { location: { hash: '#module-3' } }; vm.runInNewContext(code, { window, URLSearchParams }); assert.equal(window.aimtFreeCourseReturnToken, undefined);
 });
 
-function domHarness(origin = 'https://aimtrichology.com', local = storage()) {
-  const elements = new Map();
-  const root = { getElementById: id => elements.get(id), body: { classList: { remove() {} } } };
+function domHarness(origin = 'https://aimtrichology.com', local = storage(), slug = course) {
+  const elements = new Map(), rootEvents = {}, hostEvents = {}, scheduled = [];
+  const classes = new Set(['fc-course-locked']);
+  const root = { getElementById: id => elements.get(id), body: { classList: { remove: x => classes.delete(x), add: x => classes.add(x) } },
+    addEventListener: (name, callback) => { rootEvents[name] = callback; }, visibilityState: 'visible',
+    querySelectorAll: () => [] };
   root.activeElement = root.body;
   const element = id => {
     const listeners = {}; let hidden = true;
-    return { id, parentElement: null, disabled: false, textContent: '', value: '', dataset: {}, listeners,
+    return { id, parentElement: null, disabled: false, textContent: '', value: '', href: '', dataset: {}, listeners,
       get hidden() { return hidden; },
       set hidden(value) { hidden = value; if (value && this.contains(root.activeElement)) root.activeElement = root.body; },
       addEventListener: (name, callback) => { listeners[name] = callback; },
@@ -137,68 +140,154 @@ function domHarness(origin = 'https://aimtrichology.com', local = storage()) {
       select() {}, setAttribute() {},
     };
   };
-  for (const id of ['freeCourseGate', 'freeCourseContact', 'freeCourseContent', 'freeCourseStatus', 'freeCourseAccessNote', 'freeCourseAccessMessage', 'freeCoursePreview', 'freeCourseRetry', 'freeCourseCopyLink', 'freeCourseReturnLink']) elements.set(id, element(id));
-  const gate = elements.get('freeCourseGate'); gate.hidden = false; gate.dataset.course = course;
-  const form = elements.get('freeCourseContact'); const submit = element('submit');
-  form.querySelector = () => submit; form.reportValidity = () => true; form.reset = () => { form.wasReset = true; };
-  form.parentElement = gate;
-  form.elements = Object.fromEntries(['first_name', 'email', 'marketing_consent', 'website'].map(name => {
-    const input = element(name); input.hidden = false; input.parentElement = form; return [name, input];
-  }));
-  form.elements.first_name.value = 'Test'; form.elements.email.value = 'test@example.test'; form.elements.marketing_consent.checked = false;
-  submit.hidden = false; submit.parentElement = form;
-  for (const id of ['freeCourseRetry', 'freeCoursePreview']) elements.get(id).parentElement = gate;
+  for (const id of ['freeCourseGate', 'freeCourseContent', 'freeCourseStatus', 'freeCourseAccessNote', 'freeCourseAccessMessage', 'freeCoursePreview', 'freeCoursePreviewHome', 'freeCourseRetry', 'freeCourseCopyLink', 'freeCourseReturnLink', 'freeCourseSignUp', 'freeCourseSignIn', 'freeCourseMyAimt', 'freeCourseJoin', 'freeCourseSignOut']) elements.set(id, element(id));
+  const gate = elements.get('freeCourseGate'); gate.hidden = false; gate.dataset.course = slug;
+  for (const id of ['freeCourseRetry', 'freeCoursePreview', 'freeCoursePreviewHome', 'freeCourseSignUp', 'freeCourseSignIn']) elements.get(id).parentElement = gate;
+  elements.get('freeCourseSignUp').hidden = false; elements.get('freeCourseSignIn').hidden = false;
   const heading = element('heading'); heading.hidden = false; heading.parentElement = elements.get('freeCourseContent');
   elements.get('freeCourseContent').querySelector = () => heading;
-  const host = { location: new URL(origin), localStorage: local, navigator: { clipboard: { writeText: async () => {} } } };
-  return { root, host, elements, form, submit, gate, heading };
+  const host = { location: new URL(origin), localStorage: local, navigator: { clipboard: { writeText: async () => {} } },
+    addEventListener: (name, callback) => { hostEvents[name] = callback; }, setTimeout: callback => scheduled.push(callback) };
+  return { root, host, elements, gate, heading, classes, rootEvents, hostEvents, scheduled };
 }
-test('preview shows a review button and makes zero contact or grant calls', async () => {
-  const h = domHarness('https://docs-glp1-course-authoring.aimt-site.pages.dev'); let calls = 0;
-  await bindFreeCourseAccess(h.root, h.host, async () => { calls++; throw new Error('must not send'); });
-  assert.equal(h.form.hidden, true); assert.equal(h.elements.get('freeCoursePreview').hidden, false);
+const verifiedUser = { id: 'synthetic-free-user', email: 'learner@example.test', email_confirmed_at: '2026-11-01T00:00:00Z', user_metadata: {} };
+function authFixture(user = null) {
+  const state = { user, cached: user, error: null, listener: null, sessionCalls: 0, userCalls: 0, signOutCalls: 0 };
+  const client = { auth: {
+    getSession: async () => { state.sessionCalls++; return { data: { session: state.cached ? { user: state.cached } : null } }; },
+    getUser: async () => { state.userCalls++; return { data: { user: state.user }, error: state.error }; },
+    onAuthStateChange: listener => { state.listener = listener; },
+    signOut: async () => { state.signOutCalls++; state.user = null; state.cached = null; state.listener?.('SIGNED_OUT'); return {}; },
+  } };
+  return { state, client };
+}
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const bind = (h, auth, send = async () => { throw new Error('No receipt request expected'); }) => bindFreeCourseAccess(h.root, h.host, send, async () => auth.client);
+
+test('preview exposes the course and account review paths with zero auth or receipt calls', async () => {
+  const h = domHarness('https://feature.aimt-site.pages.dev'); let calls = 0;
+  h.host.aimtFreeCourseReturnToken = token;
+  await bindFreeCourseAccess(h.root, h.host, async () => { calls++; }, async () => { calls++; });
+  assert.equal(h.elements.get('freeCoursePreview').hidden, false);
+  assert.equal(h.elements.get('freeCoursePreviewHome').hidden, false);
+  assert.match(h.elements.get('freeCourseSignUp').href, /mode=signup&next=glp1-hair-shift$/);
   h.elements.get('freeCoursePreview').listeners.click();
   assert.equal(h.elements.get('freeCourseContent').hidden, false); assert.equal(calls, 0);
+  assert.equal(h.elements.get('freeCourseMyAimt').href, '/my-aimt.html?preview=free');
+  assert.equal(h.elements.get('freeCourseSignOut').hidden, true);
+  assert.equal(h.host.aimtFreeCourseReturnToken, undefined);
 });
-test('canonical host exposes the form; failed save keeps it and its contents', async () => {
-  const h = domHarness(); await bindFreeCourseAccess(h.root, h.host, async () => reply({}, 500));
-  assert.equal(h.form.hidden, false);
-  await h.form.listeners.submit({ preventDefault() {} });
-  assert.equal(h.gate.hidden, false); assert.equal(h.elements.get('freeCourseContent').hidden, true); assert.equal(h.form.wasReset, undefined);
-  assert.equal(h.form.elements.email.value, 'test@example.test'); assert.equal(h.submit.disabled, false);
+test('signed-out visitors use the same account entry, with no per-course contact submission', async () => {
+  const h = domHarness(), auth = authFixture(); await bind(h, auth);
+  assert.equal(h.gate.hidden, false);
+  assert.equal(h.elements.get('freeCourseContent').hidden, true);
+  assert.equal(h.elements.get('freeCourseSignIn').href, '/student-access.html?next=glp1-hair-shift');
+  assert.equal(h.elements.get('freeCoursePreview').hidden, true);
+  assert.equal(auth.state.userCalls, 0);
+  assert.match(h.elements.get('freeCourseStatus').textContent, /Sign in once/);
 });
-test('confirmed save opens course despite email failure and resets contact form', async () => {
-  const h = domHarness(); await bindFreeCourseAccess(h.root, h.host, async () => reply({ ...success, email_status: 'failed' }));
-  await h.form.listeners.submit({ preventDefault() {} });
-  assert.equal(h.gate.hidden, true); assert.equal(h.elements.get('freeCourseContent').hidden, false); assert.equal(h.form.wasReset, true);
-  assert.match(h.elements.get('freeCourseAccessMessage').textContent, /email was not sent/);
-});
-test('return outage preserves receipt for retry; invalid response clears it', async () => {
-  const local = storage(); createGrantStore(course, () => local).save(grant);
-  const h = domHarness('https://aimtrichology.com', local); let valid = false;
-  await bindFreeCourseAccess(h.root, h.host, async () => valid ? reply({ valid: false }, 401) : reply({}, 503));
-  assert.equal(h.gate.hidden, false); assert.equal(h.elements.get('freeCourseRetry').hidden, false); assert.equal(local.data.size, 1);
-  valid = true; await h.elements.get('freeCourseRetry').listeners.click(); assert.equal(local.data.size, 0);
-});
-test('return-link retries leave keyboard focus on the useful next control', async () => {
-  for (const result of ['success', 'outage', 'expired']) {
-    const h = domHarness(); h.host.aimtFreeCourseReturnToken = token;
-    let retrying = false;
-    await bindFreeCourseAccess(h.root, h.host, async () => {
-      if (!retrying || result === 'outage') return reply({}, 503);
-      return result === 'expired' ? reply({ valid: false }, 401) : reply({ valid: true, course, expires_at: grant.expires_at });
-    });
-    const retry = h.elements.get('freeCourseRetry'); retry.focus(); retrying = true;
-    await retry.listeners.click();
-    assert.equal(h.root.activeElement, result === 'success' ? h.heading : result === 'expired' ? h.form.elements.first_name : retry, result);
+test('the same verified account opens both free courses with no paid enrollment or second registration', async () => {
+  const auth = authFixture(verifiedUser);
+  for (const slug of ['glp1-hair-shift', 'head-spa-launch-accelerator']) {
+    const h = domHarness('https://aimtrichology.com', storage(), slug);
+    await bind(h, auth);
+    assert.equal(h.gate.hidden, true); assert.equal(h.elements.get('freeCourseContent').hidden, false);
+    assert.equal(h.elements.get('freeCourseMyAimt').href, '/my-aimt.html');
+    assert.equal(h.elements.get('freeCourseSignOut').hidden, false);
+    assert.equal(h.elements.get('freeCourseCopyLink').hidden, true);
+    assert.doesNotMatch(h.elements.get('freeCourseAccessMessage').textContent, /example.test|synced|email sent/);
   }
+  assert.equal(auth.state.userCalls, 2);
+  assert.equal(auth.state.signOutCalls, 0);
 });
-test('automatic restore moves focus when it would hide the field the learner is using', async () => {
-  const h = domHarness(); h.host.aimtFreeCourseReturnToken = token;
-  let complete;
-  const pending = bindFreeCourseAccess(h.root, h.host, () => new Promise(resolve => { complete = resolve; }));
-  h.form.elements.first_name.focus();
-  complete(reply({ valid: true, course, expires_at: grant.expires_at }));
-  await pending;
+test('cached identity, anonymous and unconfirmed accounts do not authorize free account access', async () => {
+  for (const user of [null, { ...verifiedUser, is_anonymous: true }, { ...verifiedUser, email_confirmed_at: null }]) {
+    const h = domHarness(), auth = authFixture(user); auth.state.cached = verifiedUser;
+    await bind(h, auth);
+    assert.equal(h.gate.hidden, false); assert.equal(h.elements.get('freeCourseContent').hidden, true);
+  }
+  const h = domHarness(), auth = authFixture(verifiedUser); auth.state.error = { status: 401 };
+  await bind(h, auth); assert.equal(h.gate.hidden, false);
+});
+test('account verification outage has a real retry and keeps practice untouched', async () => {
+  const local = storage(); local.setItem('aimt-glp1-progress', 'private-practice');
+  const h = domHarness('https://aimtrichology.com', local), auth = authFixture(verifiedUser);
+  auth.state.error = { status: 503 }; await bind(h, auth);
+  assert.equal(h.gate.hidden, false); assert.equal(h.elements.get('freeCourseRetry').hidden, false);
+  auth.state.error = null; await h.elements.get('freeCourseRetry').listeners.click();
+  assert.equal(h.gate.hidden, true); assert.equal(h.root.activeElement, h.heading);
+  assert.equal(local.getItem('aimt-glp1-progress'), 'private-practice');
+});
+test('sign-out locks the course and clears old receipts without deleting practice', async () => {
+  const local = storage(); local.setItem('aimt-glp1-progress', 'private-practice');
+  createGrantStore(course, () => local).save(grant);
+  createGrantStore('head-spa-launch-accelerator', () => local).save({ ...grant, course: 'head-spa-launch-accelerator' });
+  const h = domHarness('https://aimtrichology.com', local), auth = authFixture(verifiedUser);
+  await bind(h, auth); await h.elements.get('freeCourseSignOut').listeners.click();
+  assert.equal(h.gate.hidden, false); assert.equal(h.elements.get('freeCourseContent').hidden, true);
+  assert.equal(h.elements.get('freeCourseSignOut').hidden, true);
+  assert.equal(auth.state.signOutCalls, 1); assert.equal(local.data.size, 1);
+  assert.equal(local.getItem('aimt-glp1-progress'), 'private-practice');
+  assert.equal(h.root.activeElement, h.elements.get('freeCourseSignIn'));
+});
+test('a late successful verification cannot reopen a signed-out course', async () => {
+  const h = domHarness(), auth = authFixture(verifiedUser); let complete;
+  auth.client.auth.getUser = () => new Promise(resolve => { complete = resolve; });
+  const pending = bind(h, auth); await flush();
+  auth.state.listener('SIGNED_OUT');
+  complete({ data: { user: verifiedUser } }); await pending;
+  assert.equal(h.gate.hidden, false); assert.equal(h.elements.get('freeCourseContent').hidden, true);
+});
+test('auth refresh runs outside the provider callback and can open a newly signed-in course', async () => {
+  const h = domHarness(), auth = authFixture(); await bind(h, auth);
+  auth.state.user = auth.state.cached = verifiedUser;
+  auth.state.listener('SIGNED_IN');
+  assert.equal(auth.state.userCalls, 0);
+  h.scheduled.shift()(); await flush();
+  assert.equal(h.gate.hidden, true); assert.equal(auth.state.userCalls, 1);
+});
+test('returning to a visible course rechecks expired account access', async () => {
+  const h = domHarness(), auth = authFixture(verifiedUser); await bind(h, auth);
+  auth.state.user = auth.state.cached = null;
+  h.rootEvents.visibilitychange(); await flush();
+  assert.equal(h.gate.hidden, false); assert.equal(h.elements.get('freeCourseContent').hidden, true);
+});
+test('legacy return links remain limited receipts and never become account identity', async () => {
+  const h = domHarness(), auth = authFixture(); h.host.aimtFreeCourseReturnToken = token;
+  let sent;
+  await bind(h, auth, async (url, init) => { sent = { url, body: JSON.parse(init.body) }; return reply({ valid: true, course, expires_at: grant.expires_at }); });
+  assert.deepEqual(sent, { url: '/api/free-courses/access', body: { course, token } });
+  assert.equal(h.gate.hidden, true); assert.equal(h.elements.get('freeCourseSignOut').hidden, true);
+  assert.equal(h.elements.get('freeCourseJoin').hidden, false);
+  assert.equal(h.elements.get('freeCourseCopyLink').hidden, false);
+  assert.equal(auth.state.cached, null);
+});
+test('automatic stale-session cleanup preserves a valid incoming legacy link without trusting a late cached identity', async () => {
+  const h = domHarness(), auth = authFixture(); h.host.aimtFreeCourseReturnToken = token;
+  auth.client.auth.getSession = async () => {
+    auth.state.listener('SIGNED_OUT');
+    return { data: { session: { user: verifiedUser } } };
+  };
+  auth.client.auth.getUser = async () => ({ data: { user: verifiedUser } });
+  let legacyCalls = 0;
+  await bind(h, auth, async () => { legacyCalls++; return reply({ valid: true, course, expires_at: grant.expires_at }); });
+  assert.equal(legacyCalls, 1); assert.equal(h.gate.hidden, true);
+  assert.equal(h.elements.get('freeCourseSignOut').hidden, true, 'receipt never becomes account identity');
+  assert.equal(h.elements.get('freeCourseJoin').hidden, false);
+});
+test('return outage preserves receipt for retry; invalid response clears only that receipt', async () => {
+  const local = storage(); createGrantStore(course, () => local).save(grant);
+  const h = domHarness('https://aimtrichology.com', local), auth = authFixture(); let invalid = false;
+  await bind(h, auth, async () => invalid ? reply({ valid: false }, 401) : reply({}, 503));
+  assert.equal(h.gate.hidden, false); assert.equal(h.elements.get('freeCourseRetry').hidden, false); assert.equal(local.data.size, 1);
+  invalid = true; await h.elements.get('freeCourseRetry').listeners.click(); assert.equal(local.data.size, 0);
+  assert.equal(h.root.activeElement, h.elements.get('freeCourseSignIn'));
+});
+test('automatic restore moves focus when it would hide the control in use', async () => {
+  const h = domHarness(), auth = authFixture(verifiedUser); let complete;
+  auth.client.auth.getUser = () => new Promise(resolve => { complete = resolve; });
+  const pending = bind(h, auth); await flush();
+  h.elements.get('freeCourseSignIn').focus();
+  complete({ data: { user: verifiedUser } }); await pending;
   assert.equal(h.root.activeElement, h.heading);
 });

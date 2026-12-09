@@ -22,10 +22,11 @@ test('complete runtime compiles with the author-only controls removed', () => {
   assert.match(script(candidate, 'course-runtime'), /if \(idBox\) idBox\.addEventListener/);
   assert.doesNotMatch(candidate, /id="course-review"/);
 });
-test('production shell has one accessible contact wrapper and strips tokens first', () => {
-  for (const id of ['freeCourseGate','freeCourseContact','freeCourseContent','freeCourseStatus','freeCoursePreview','freeCourseCopyLink']) assert.equal((candidate.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, id);
+test('production shell has one accessible account wrapper and strips tokens first', () => {
+  for (const id of ['freeCourseGate','freeCourseAccountEntry','freeCourseSignUp','freeCourseSignIn','freeCourseContent','freeCourseStatus','freeCoursePreview','freeCourseCopyLink']) assert.equal((candidate.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, id);
   assert.match(candidate, /data-course="glp1-hair-shift"/);
-  assert.match(candidate, /id="freeCourseContact" hidden/);
+  assert.doesNotMatch(candidate, /id="freeCourseContact"/);
+  assert.match(candidate, /student-access\.html\?mode=signup&amp;next=glp1-hair-shift/);
   assert.match(candidate, /id="freeCourseContent" hidden/);
   assert.ok(candidate.indexOf('aimt-free-course-boot.js') < candidate.indexOf('fonts.googleapis.com'));
   assert.ok(candidate.indexOf('aimt-free-course-access.mjs') > candidate.indexOf('id="course-runtime"'));

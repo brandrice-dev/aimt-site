@@ -1,4 +1,7 @@
-// A free-course contact receipt, not account authentication. Never store contact or practice data here.
+import { createFreeLearningClient, confirmedFreeLearningUser } from './aimt-free-learning-session.mjs';
+
+// Shared verified account access. The receipt helpers below remain only for
+// existing course-specific return links; they never create an account identity.
 const COURSES = Object.freeze({
   'glp1-hair-shift': '/glp1-hair-shift',
   'head-spa-launch-accelerator': '/head-spa-accelerator-classroom',
@@ -87,37 +90,69 @@ export function accessMessage(emailStatus, remembered) {
           : 'Welcome back. Your course is open.';
   return `${email} ${remembered ? 'This browser can also remember your access.' : 'This browser cannot save access between visits. Keep your return link.'} Practice answers stay in the browser where you enter them.`;
 }
-export async function bindFreeCourseAccess(root = document, host = window, send = fetch) {
+export function courseAccountUrl(course, signup = false) {
+  if (!isCourse(course)) return '/student-access.html';
+  return '/student-access.html?' + (signup ? 'mode=signup&' : '') +
+    'next=' + encodeURIComponent(COURSES[course].slice(1));
+}
+
+export async function bindFreeCourseAccess(root = document, host = window, send = fetch,
+    clientFactory = () => createFreeLearningClient(root, host)) {
   const gate = root.getElementById('freeCourseGate');
-  if (!gate) return;
+  if (!gate || !isCourse(gate.dataset.course)) return;
   const course = gate.dataset.course;
-  if (!isCourse(course)) return;
-  const form = root.getElementById('freeCourseContact');
   const content = root.getElementById('freeCourseContent');
   const status = root.getElementById('freeCourseStatus');
   const note = root.getElementById('freeCourseAccessNote');
   const noteText = root.getElementById('freeCourseAccessMessage');
   const preview = root.getElementById('freeCoursePreview');
+  const previewHome = root.getElementById('freeCoursePreviewHome');
   const retry = root.getElementById('freeCourseRetry');
   const copy = root.getElementById('freeCourseCopyLink');
   const manual = root.getElementById('freeCourseReturnLink');
-  const submit = form.querySelector('button[type="submit"]');
+  const signUp = root.getElementById('freeCourseSignUp');
+  const signIn = root.getElementById('freeCourseSignIn');
+  const myAimt = root.getElementById('freeCourseMyAimt');
+  const join = root.getElementById('freeCourseJoin');
+  const signOut = root.getElementById('freeCourseSignOut');
   const store = createGrantStore(course, () => host.localStorage);
-  let currentGrant = null;
+  let currentGrant = null, currentMode = null, client = null, revision = 0, authRevision = 0;
   let pendingToken = host.aimtFreeCourseReturnToken || null;
+  let legacyAllowed = true;
   delete host.aimtFreeCourseReturnToken;
-  function unlock(grant, emailStatus, focus = true) {
+  signUp.href = courseAccountUrl(course, true);
+  signIn.href = courseAccountUrl(course);
+  join.href = signUp.href;
+
+  function unlock(mode, grant = null, focus = true) {
     const moveFocus = focus || gate.contains(root.activeElement);
-    currentGrant = grant;
-    const remembered = grant ? store.save(grant) : false;
+    currentGrant = grant; currentMode = mode;
+    if (grant) store.save(grant);
     gate.hidden = true; content.hidden = false; note.hidden = false;
     root.body?.classList.remove('fc-course-locked');
-    noteText.textContent = grant ? accessMessage(emailStatus, remembered) : 'Course preview. Registration and return emails are off in this preview.';
-    copy.hidden = !grant;
+    noteText.textContent = mode === 'account'
+      ? 'Included with your free AIMT account. Practice and progress stay in this browser.'
+      : mode === 'legacy'
+        ? 'Your original course return link is open. A free AIMT account gives you access to all free courses.'
+        : 'Preview only. No account is created. Practice and progress stay in this browser.';
+    copy.hidden = mode !== 'legacy'; manual.hidden = true;
+    join.hidden = mode !== 'legacy'; signOut.hidden = mode !== 'account';
+    myAimt.href = mode === 'preview' ? '/my-aimt.html?preview=free' : '/my-aimt.html';
+    root.querySelectorAll?.('[data-free-learning-home]').forEach(link => { link.href = myAimt.href; });
     if (moveFocus) {
       const heading = content.querySelector('h1, h2');
       if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
     }
+  }
+  function lock(message, focus = false) {
+    const moveFocus = focus || content.contains(root.activeElement);
+    currentMode = null; currentGrant = null;
+    content.hidden = true; note.hidden = true; gate.hidden = false;
+    root.body?.classList.add('fc-course-locked');
+    copy.hidden = true; manual.hidden = true; manual.value = '';
+    signOut.hidden = true; join.hidden = true;
+    noteText.textContent = ''; status.textContent = message;
+    if (moveFocus) signIn.focus();
   }
   copy.addEventListener('click', async () => {
     const url = courseReturnUrl(course, currentGrant?.access_token);
@@ -126,47 +161,93 @@ export async function bindFreeCourseAccess(root = document, host = window, send 
     catch (_) { manual.value = url; manual.hidden = false; manual.focus(); manual.select(); copy.textContent = 'Select and copy your return link below'; }
   });
   if (!isLiveCourseHost(host.location)) {
-    form.hidden = true; preview.hidden = false;
-    status.textContent = 'Review the course here. Contact details are not collected on a preview.';
-    preview.addEventListener('click', () => unlock(null, null));
+    preview.hidden = false; previewHome.hidden = false;
+    status.textContent = 'Design preview. Explore the course or review the shared account flow. Signups and emails are off here.';
+    preview.addEventListener('click', () => unlock('preview'));
     return;
   }
-  form.hidden = false;
-  async function restore(focus = false) {
-    const stored = store.read();
-    const token = pendingToken || stored?.access_token;
-    if (!token) return;
-    submit.disabled = true; retry.hidden = true;
-    status.textContent = 'Checking your return link…';
-    try {
-      const grant = await verifyFreeCourse(course, token, send);
-      if (!grant) {
-        store.clear(); pendingToken = null;
-        status.textContent = 'This return link has expired or is no longer available. Enter your details to start again.';
-        if (focus) form.elements.first_name.focus();
-      } else { pendingToken = null; unlock(grant, null, focus); }
-    } catch (_) {
-      status.textContent = 'Your return link could not be checked. Please try again.';
-      retry.hidden = false;
-      if (focus) retry.focus();
-    } finally { submit.disabled = false; }
+  preview.hidden = true; previewHome.hidden = true;
+
+  function signedOut() {
+    revision++; legacyAllowed = false; pendingToken = null;
+    // Sign-out must not silently fall back to an old contact receipt. Learning
+    // answers/progress are separate keys and are never removed here.
+    for (const slug of Object.keys(COURSES)) createGrantStore(slug, () => host.localStorage).clear();
+    store.clear(); retry.hidden = true;
+    lock('You are signed out. Sign in to return to your free learning.', true);
   }
-  retry.addEventListener('click', () => restore(true));
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (submit.disabled || !form.reportValidity()) return;
-    submit.disabled = true; retry.hidden = true;
-    status.textContent = 'Opening your course and preparing your return link…';
+  async function accountClient() {
+    if (client) return client;
+    client = await clientFactory();
+    client.auth.onAuthStateChange?.(event => {
+      if (event === 'SIGNED_OUT') {
+        authRevision++;
+        // A stale stored session can be cleaned up during the first check.
+        // That is not an explicit logout from an open account and must not
+        // discard a valid original course link. Ignore any late user result.
+        if (currentMode === 'account' || !legacyAllowed) signedOut();
+        return;
+      }
+      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+        // Run outside Supabase's auth callback lock before calling getUser.
+        host.setTimeout(() => { void restore(false); }, 0);
+      }
+    });
+    return client;
+  }
+  async function restore(focus = false) {
+    const requestRevision = ++revision;
+    const accountRevision = authRevision;
+    retry.hidden = true; retry.disabled = true;
+    status.textContent = 'Checking your AIMT account…';
+    let accountError = false;
     try {
-      const grant = await registerFreeCourse({ tool: course, first_name: form.elements.first_name.value.trim(),
-        email: form.elements.email.value.trim(), marketing_consent: form.elements.marketing_consent.checked,
-        website: form.elements.website.value }, send);
-      form.reset(); unlock(grant, grant.email_status);
-    } catch (error) {
-      status.textContent = error.message === 'Course registration is not open yet. Please try again later.'
-        ? error.message : 'Your course could not be opened. Please try again. Your details are still in the form.';
-    } finally { submit.disabled = false; }
+      const user = await confirmedFreeLearningUser(await accountClient());
+      if (requestRevision !== revision) return;
+      if (user && accountRevision === authRevision) {
+        pendingToken = null; store.clear();
+        unlock('account', null, focus); return;
+      }
+    } catch (_) { accountError = true; }
+    if (requestRevision !== revision) return;
+    const token = legacyAllowed && (pendingToken || store.read()?.access_token);
+    if (token) {
+      status.textContent = 'Checking your original course return link…';
+      try {
+        const grant = await verifyFreeCourse(course, token, send);
+        if (requestRevision !== revision) return;
+        pendingToken = null;
+        if (grant) { unlock('legacy', grant, focus); return; }
+        store.clear();
+        lock('This return link has expired. Sign in or create one free account to open all AIMT free courses.', focus);
+        return;
+      } catch (_) {
+        if (requestRevision !== revision) return;
+        lock('Your access could not be checked. Try again or sign in with your AIMT account.', focus);
+        retry.hidden = false; return;
+      } finally { retry.disabled = false; }
+    }
+    lock(accountError ? 'Your account could not be checked. Please try again.' :
+      'Sign in once to access this course and the rest of your free AIMT learning.', focus);
+    retry.hidden = !accountError; retry.disabled = false;
+  }
+  retry.addEventListener('click', async () => {
+    await restore(true);
+    if (!retry.hidden) retry.focus();
   });
+  signOut.addEventListener('click', async () => {
+    signOut.disabled = true;
+    try {
+      const result = await client.auth.signOut();
+      if (result?.error) throw result.error;
+      signedOut();
+    } catch (_) { noteText.textContent = 'Sign-out did not complete. Please try again.'; }
+    finally { signOut.disabled = false; }
+  });
+  root.addEventListener?.('visibilitychange', () => {
+    if (root.visibilityState === 'visible' && currentMode === 'account') void restore(false);
+  });
+  host.addEventListener?.('pageshow', event => { if (event.persisted) void restore(false); });
   await restore();
 }
-if (typeof document !== 'undefined') bindFreeCourseAccess();
+if (typeof document !== 'undefined') void bindFreeCourseAccess();

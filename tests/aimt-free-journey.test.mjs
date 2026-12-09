@@ -196,18 +196,18 @@ test('standalone pages and guided lesson import one shared widget implementation
  assert.match(standalone,/aimt-launch-journey-widgets\.mjs/);
  for(const p of newPages.slice(2))assert.equal((read(p).match(/data-aimt-tool="/g)||[]).length,1);
 });
-test('Accelerator uses the shared free-course entry with contacts and lessons hidden until initialized',()=>{
+test('Accelerator uses shared account entry with lessons hidden until access is checked',()=>{
  const html=read('head-spa-accelerator-classroom.html');
- for(const id of ['freeCourseGate','freeCourseTitle','freeCourseContact','freeCourseContent','freeCourseStatus','freeCourseAccessNote','freeCourseAccessMessage','freeCoursePreview','freeCourseRetry','freeCourseCopyLink','freeCourseReturnLink']){
+ for(const id of ['freeCourseGate','freeCourseTitle','freeCourseAccountEntry','freeCourseSignUp','freeCourseSignIn','freeCourseContent','freeCourseStatus','freeCourseAccessNote','freeCourseAccessMessage','freeCoursePreview','freeCourseRetry','freeCourseCopyLink','freeCourseReturnLink']){
   assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'Missing or duplicate shared gate element: '+id);
  }
  assert.match(html,/<meta charset="utf-8">\s*<script src="\/assets\/js\/aimt-free-course-boot\.js\?v=20261209"><\/script>/);
  assert.match(html,/id="freeCourseGate" data-course="head-spa-launch-accelerator"/);
- assert.match(html,/<form[^>]*id="freeCourseContact" hidden>/);
+ assert.doesNotMatch(html,/id="freeCourseContact"/);
  assert.match(html,/<div id="freeCourseContent" hidden>/);
- assert.match(html,/<input type="checkbox" name="marketing_consent">/);
- assert.match(html,/Course updates are optional/);
- assert.match(html,/Practice answers stay in your browser/);
+ assert.match(html,/student-access\.html\?mode=signup&amp;next=head-spa-accelerator-classroom/);
+ assert.match(html,/One free AIMT account/);
+ assert.match(html,/Your answers save in this browser/);
  const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(x=>x[1]);
  assert.equal(styles.at(-1),'/assets/css/aimt-free-course-access.css?v=20261209');
  const contentEnd=html.indexOf('</div><!-- /freeCourseContent -->');
@@ -247,7 +247,7 @@ test('new tools do not create new lead capture, network calls, or automated imag
 });
 test('hub promotes Accelerator and links to each real, standalone route',()=>{
  const html=read('free-tools.html');
- const paths=['/head-spa-launch-accelerator','/head-spa-scope-finder','/head-spa-equipment-planner','/scalp-observation-lab','/head-spa-readiness','/head-spa-service-cost','/first-service-blueprint'];
+ const paths=['/head-spa-accelerator-classroom','/head-spa-scope-finder','/head-spa-equipment-planner','/scalp-observation-lab','/head-spa-readiness','/head-spa-service-cost','/first-service-blueprint'];
  for(const p of paths)assert.ok(html.includes('href="'+p+'"'),p+' missing');
 });
 

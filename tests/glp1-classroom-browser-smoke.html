@@ -45,7 +45,7 @@
     try {
       const preview = d.getElementById('freeCoursePreview');
       for (let i = 0; i < 40 && preview.hidden; i++) await pause(50);
-      check('actual no-contact preview entry', !preview.hidden && d.getElementById('freeCourseContact').hidden);
+      check('actual no-contact preview entry', !preview.hidden && !d.getElementById('freeCourseContact') && !!d.getElementById('freeCourseSignUp'));
       preview.click();
       check('actual preview unlock', !d.getElementById('freeCourseContent').hidden);
       check('requested iframe viewport', w.innerWidth === width && w.innerHeight === height, w.innerWidth + 'x' + w.innerHeight);
