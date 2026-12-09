@@ -82,6 +82,9 @@
 .ft-tiny{font-size:.72rem;color:rgba(255,255,255,.45);line-height:1.6}
 @media(max-width:850px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-support-inner{align-items:flex-start}}
 @media(max-width:680px){.ft-shell{width:calc(100% - 2.5rem)}.ft-hero{padding:3.2rem 0 2.35rem}.ft-section{padding:2.2rem 0}.ft-section-head{display:block}.ft-section-head p{margin-top:.5rem}.ft-grid{grid-template-columns:1fr}.ft-tool-card{min-height:225px;padding:1.5rem}.ft-card-meta{margin-bottom:1.1rem}.ft-support{padding:1rem 0 3rem}.ft-support-inner{display:block;padding:1.7rem}.ft-pill-link{margin-top:1.15rem}.ft-content-wrap{padding:2rem 0 3rem}.ft-form-card{padding:1.4rem;margin:1.1rem 0}.ft-form-grid{grid-template-columns:1fr}.ft-form-header h2{font-size:1rem}.ft-results{padding:1.45rem}.ft-results-grid{grid-template-columns:1fr 1fr}.ft-results-grid div:last-child{grid-column:1/-1}.ft-actions .ft-btn{flex:1 1 155px}.ft-footer-inner{display:block}.ft-footer-links{margin-top:.8rem}}
+/* Long next-step labels must wrap within the cost worksheet's padded card
+   on narrow screens; the shared pill's nowrap otherwise sets a wider minimum. */
+@media(max-width:680px){.ft-cost-page .ft-support .ft-pill-link{max-width:100%;white-space:normal;text-align:center;line-height:1.5}}
 @media print{
   @page{size:letter;margin:12mm}
   html,.ft-body{background:#fff!important;color:#262626!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}

@@ -24,9 +24,13 @@
   function inspect(name, w, d, selector) {
     const controls = [...d.querySelectorAll(selector)].filter(el => visible(w, el));
     const outside = controls.filter(el => { const b = el.getBoundingClientRect(); return b.left < -2 || b.right > width + 2; });
+    const overflow = [...d.body.querySelectorAll('*')].filter(el => visible(w, el)).map(el => {
+      const box = el.getBoundingClientRect();
+      return { node: el.id || el.tagName.toLowerCase() + '.' + String(el.className || '').trim().replace(/\s+/g, '.'), left: Math.round(box.left), right: Math.round(box.right), width: Math.round(box.width) };
+    }).filter(box => box.left < -2 || box.right > d.documentElement.clientWidth + 2).sort((a, b) => b.right - a.right).slice(0, 8);
     check(name + ' uses requested viewport', w.innerWidth === width && w.innerHeight === height);
     check(name + ' fits viewport', d.documentElement.scrollWidth <= width + 2 && outside.length === 0,
-      'scroll=' + d.documentElement.scrollWidth + '; outside=' + outside.map(el => el.id || el.textContent.trim()).join('|'));
+      'scroll=' + d.documentElement.scrollWidth + '; contentWidth=' + d.documentElement.clientWidth + '; outside=' + outside.map(el => el.id || el.textContent.trim()).join('|') + '; overflow=' + JSON.stringify(overflow));
     check(name + ' usable primary controls', controls.length > 0 && controls.every(el => el.getBoundingClientRect().height >= 43.5));
     const authRequests = w.performance.getEntriesByType('resource').filter(entry => /\.supabase\.co\/(?:auth|rest|functions)\/|\/api\/free-tools\/submit|\/api\/readiness\/submit/.test(entry.name));
     check(name + ' makes no account or contact API requests', authRequests.length === 0, authRequests.map(x => x.name).join('|'));
@@ -75,7 +79,12 @@
     for (const [key, value] of Object.entries(values)) form.elements[key].value = value;
     form.querySelector('button[type="submit"]').click();
     check('actual calculation succeeds without submitting contact details', d.getElementById('resultTime').textContent === '105 min' && d.getElementById('resultCost').textContent.includes('66.75') && d.getElementById('resultDifference').textContent.includes('83.25'));
-    inspect('Public cost worksheet', w, d, '#costWorksheet button,#costPrint');
+    const support = d.querySelector('.ft-support-inner'), supportBox = support.getBoundingClientRect(), supportStyle = w.getComputedStyle(support);
+    check('cost next-step links stay inside the padded support card', [...support.querySelectorAll('.ft-pill-link')].every(link => {
+      const box = link.getBoundingClientRect();
+      return box.left >= supportBox.left + parseFloat(supportStyle.paddingLeft) - 2 && box.right <= supportBox.right - parseFloat(supportStyle.paddingRight) + 2;
+    }));
+    inspect('Public cost worksheet', w, d, '#costWorksheet button,#costPrint,.ft-support .ft-pill-link');
 
     ({ w, d } = await open('/first-service-blueprint.html'));
     check('Blueprint opens without a contact gate', visible(w, d.getElementById('bpForm')) && !d.getElementById('freeToolContact'));
