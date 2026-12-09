@@ -58,7 +58,7 @@
     } catch (_) {}
   }
   function eventOnce(prefix, sessionId, callback) {
-    if (!permitted() || !initialized || !sessionId || !/^cs_(?:live|test)_[A-Za-z0-9_]+$/.test(sessionId)) return false;
+    if (!permitted() || !initialized || !sessionId || !/^cs_live_[A-Za-z0-9_]+$/.test(sessionId)) return false;
     var key = 'aimt_meta_' + prefix + '_' + sessionId;
     try {
       if (sessionStorage.getItem(key) === 'sent') return false;
@@ -158,11 +158,13 @@
     return { consent: true, fbc: readCookie('_fbc'), fbp: readCookie('_fbp') };
   }
   function checkoutCreated(sessionId) {
-    if (typeof sessionId !== 'string') return;
+    // Stripe test sessions must never become real advertising conversions.
+    if (typeof sessionId !== 'string' || !/^cs_live_[A-Za-z0-9_]+$/.test(sessionId)) return;
     pendingCheckout = sessionId;
     if (initialized) flushPending();
   }
   function paidPurchase(sessionId, details) {
+    if (typeof sessionId !== 'string' || !/^cs_live_[A-Za-z0-9_]+$/.test(sessionId)) return;
     if (!details || !Number.isInteger(Number(details.amount_total)) || Number(details.amount_total) <= 0) return;
     if (!/^[a-z]{3}$/i.test(String(details.currency || ''))) return;
     pendingPurchase = {
@@ -206,3 +208,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
+
