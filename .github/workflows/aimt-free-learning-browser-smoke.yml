@@ -9,6 +9,7 @@ on:
       - 'head-spa-service-cost.html'
       - 'first-service-blueprint.html'
       - 'assets/css/aimt-free-learning-home.css'
+      - 'assets/css/aimt-learning-*.css'
       - 'assets/js/aimt-free-learning-*'
       - 'tests/free-learning-browser-smoke.*'
       - '.github/workflows/aimt-free-learning-browser-smoke.yml'

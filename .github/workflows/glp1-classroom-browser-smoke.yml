@@ -5,6 +5,8 @@ on:
     paths:
       - 'glp1-hair-shift.html'
       - 'assets/css/aimt-course-classroom-preview.css'
+      - 'assets/css/aimt-learning-surfaces.css'
+      - 'assets/css/aimt-free-course-access.css'
       - 'assets/js/aimt-course-classroom-preview.js'
       - 'docs/free-courses/shared/glp1-classroom-frame.html'
       - 'tests/glp1-classroom-browser-smoke.*'

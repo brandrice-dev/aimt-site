@@ -273,7 +273,8 @@ test('existing readiness preview still renders its local profile entry without a
 });
 
 test('free course cards use actual classroom routes and describe browser-local learning honestly', () => {
-  const freeArea = html.slice(html.indexOf('<section class="fl-home"'), html.indexOf('<section class="empty-card" id="paidCourseInvitation"'));
+  const freeArea = html.match(/<section\b[^>]*\bid="freeLearningArea"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(freeArea, 'the free learning section is present regardless of presentation classes');
   assert.equal((freeArea.match(/data-free-course-link/g) || []).length, 2);
   assert.match(freeArea, /href="\/glp1-hair-shift"/);
   assert.match(freeArea, /href="\/head-spa-accelerator-classroom"/);

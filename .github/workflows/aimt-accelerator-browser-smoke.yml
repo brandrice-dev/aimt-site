@@ -6,6 +6,8 @@ on:
       - 'head-spa-accelerator-classroom.html'
       - 'head-spa-launch-accelerator.html'
       - 'assets/css/aimt-accelerator-classroom.css'
+      - 'assets/css/aimt-learning-surfaces.css'
+      - 'assets/css/aimt-free-course-access.css'
       - 'assets/css/aimt-accelerator-landing.css'
       - 'assets/js/aimt-launch-accelerator.mjs'
       - 'assets/js/aimt-launch-journey-widgets.mjs'

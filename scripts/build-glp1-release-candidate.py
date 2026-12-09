@@ -51,7 +51,8 @@ def build():
     html = source.replace('<title>The GLP-1 Hair Shift · Course Preview | AIMT</title>', '<title>The GLP-1 Hair Shift · Free Course | AIMT</title>', 1)
     html = html.replace('<meta name="robots" content="noindex, nofollow">', '<meta name="description" content="A free AIMT course connecting GLP-1 treatment, shedding and the client consultation. Four modules, practical activities and a printable conversation guide.">\n<link rel="canonical" href="https://aimtrichology.com/glp1-hair-shift">', 1)
     html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script src="/assets/js/aimt-free-course-boot.js"></script>', 1)
-    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/aimt-free-course-access.css">\n</head>', 1)
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/aimt-learning-surfaces.css">\n'
+                        '<link rel="stylesheet" href="/assets/css/aimt-free-course-access.css">\n</head>', 1)
     html = html.replace('<body>', '<body class="fc-course-locked">\n' + gate, 1)
     html = html.replace('<span class="ln-dash">Course preview</span>', '<span class="ln-dash">Free course</span>', 1)
     html, count = re.subn(r'<details class="review-tools" id="course-review">.*?</details>', '', html, count=1, flags=re.S)

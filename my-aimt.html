@@ -9,11 +9,12 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/aimt-design-system.css">
 <link rel="stylesheet" href="assets/css/aimt-public-nav.css">
 <link rel="stylesheet" href="assets/css/aimt-supporting-pages.css">
 <link rel="stylesheet" href="assets/css/aimt-metric-ring.css">
+<link rel="stylesheet" href="/assets/css/aimt-learning-surfaces.css">
 <link rel="stylesheet" href="/assets/css/aimt-free-learning-home.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/aimt-course-resources.js?v=headstart1"></script>
@@ -397,15 +398,15 @@
 </div>
 
 <div class="wrap aimt-sp-container" id="studentModeRoot">
-  <div class="page-head">
+  <div class="page-head fl-welcome aimt-learning-surface">
     <span class="aimt-sp-eyebrow">My AIMT</span>
     <h1 id="greetingTitle">Welcome back.</h1>
     <p class="greeting-sub" id="greetingSubtitle">Your free courses and enrolled programs, together in one place.</p>
   </div>
 
   <aside class="fl-preview" id="freeLearningPreviewNote" hidden aria-label="Preview information">
-    <strong>Free learning preview</strong>
-    <p>Explore the learning home and both courses. This preview does not create an account or load student information. <a href="/student-access.html?mode=signup">Preview the account entry</a>.</p>
+    <strong>Design preview</strong>
+    <p>This preview does not create an account or load student information. Open either course below, or <a href="/student-access.html?mode=signup">preview the account entry</a>.</p>
   </aside>
 
   <div id="loading" class="loading">Loading your studies…</div>
@@ -414,24 +415,26 @@
     <span class="section-label" id="paidCoursesLabel"><span class="section-num">01</span>Your Enrolled Programs</span>
     <div class="course-hero-wrap" id="coursesArea"></div>
 
-    <section class="fl-home" id="freeLearningArea" hidden aria-labelledby="freeLearningTitle">
+    <section class="fl-home aimt-learning-surface" id="freeLearningArea" hidden aria-labelledby="freeLearningTitle">
       <div class="fl-heading">
-        <h2 id="freeLearningTitle">Free learning</h2>
+        <h2 class="section-title" id="freeLearningTitle">Your free courses</h2>
         <p id="freeLearningAccessCopy">Included with your AIMT account.</p>
       </div>
       <div class="fl-grid">
-        <article class="fl-course" aria-labelledby="freeGlpTitle">
-          <span class="fl-course-kicker">The client conversation · Four modules</span>
+        <article class="fl-course aimt-learning-panel" aria-labelledby="freeGlpTitle">
+          <span class="fl-course-kicker">Hair &amp; scalp science <span>Four modules</span></span>
           <h3 id="freeGlpTitle">The GLP-1 Hair Shift</h3>
+          <p class="fl-course-intro">When your client asks, “Could it be my medication?”</p>
           <p>Follow Renée’s consultation. Connect the hair cycle, medication history and everyday observations with clearer questions and thoughtful client support.</p>
-          <p class="fl-course-resource">Includes your Client Conversation Guide.</p>
+          <p class="fl-course-resource"><span>Your takeaway</span>Client Conversation Guide</p>
           <a class="btn" href="/glp1-hair-shift" data-free-course-link>Open course <span aria-hidden="true">→</span></a>
         </article>
-        <article class="fl-course" aria-labelledby="freeAcceleratorTitle">
-          <span class="fl-course-kicker">The service plan · Five lessons</span>
+        <article class="fl-course aimt-learning-panel" aria-labelledby="freeAcceleratorTitle">
+          <span class="fl-course-kicker">Head spa practice <span>Five lessons</span></span>
           <h3 id="freeAcceleratorTitle">Head Spa Launch Accelerator</h3>
+          <p class="fl-course-intro">Turn “Where do I start?” into a plan you can use.</p>
           <p>Work through scope, service design, equipment and scalp observation. Turn the decisions ahead of you into a practical plan for your head spa service.</p>
-          <p class="fl-course-resource">Includes your Head Spa Launch Plan.</p>
+          <p class="fl-course-resource"><span>Your takeaway</span>Head Spa Launch Plan</p>
           <a class="btn" href="/head-spa-accelerator-classroom" data-free-course-link>Open course <span aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -442,7 +445,7 @@
       </div>
     </section>
 
-    <section class="empty-card" id="paidCourseInvitation" hidden aria-labelledby="paidInvitationTitle">
+    <section class="empty-card aimt-learning-panel" id="paidCourseInvitation" hidden aria-labelledby="paidInvitationTitle">
       <h2 id="paidInvitationTitle">Build on what you’re learning.</h2>
       <p class="meta">When you’re ready for structured professional training and assessment, explore AIMT’s certification course. Your enrolled programs will appear here under the same account.</p>
       <a class="btn ghost" href="/courses">Explore AIMT training <span aria-hidden="true">→</span></a>

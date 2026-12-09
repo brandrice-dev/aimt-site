@@ -1,11 +1,17 @@
 /* Shared AIMT free-course entry. Scoped away from the lesson components. */
-body.fc-course-locked { background: #faf8f5 !important; }
+body.fc-course-locked {
+  background-color: var(--aimt-color-bg-primary, #1a1814) !important;
+  background-image: var(--aimt-learning-surface) !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
 [hidden] { display: none !important; }
-.fc-gate { max-width: 680px; margin: 0 auto; padding: 44px 24px 80px; color: #262626; font-family: 'Outfit', Arial, sans-serif; }
-.fc-home { color: #262626; font-family: 'Montserrat', Arial, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .15em; text-decoration: none; }
-.fc-eyebrow { margin: 36px 0 14px; color: #5a4b3f; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-.fc-gate h1 { margin: 0 0 18px; font-family: 'Montserrat', Arial, sans-serif; font-size: clamp(28px, 6vw, 40px); font-weight: 700; letter-spacing: -.035em; line-height: 1.12; text-transform: uppercase; }
-.fc-intro { margin: 0 0 22px; font-size: 18px; line-height: 1.65; }
+.fc-gate { box-sizing: border-box; width: calc(100% - 48px); max-width: 760px; margin: 44px auto; padding: 32px 40px 36px; border: .5px solid var(--aimt-learning-border, rgba(255,255,255,.1)); border-radius: var(--aimt-radius-panel, 16px); background: var(--aimt-learning-panel, rgba(18,15,12,.26)); color: var(--aimt-learning-ink, #faf8f5); font-family: 'Outfit', Arial, sans-serif; }
+.fc-home { display: inline-flex; align-items: center; min-height: 44px; color: var(--aimt-learning-ink, #faf8f5); font-family: 'Montserrat', Arial, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .15em; text-decoration: none; }
+.fc-eyebrow { margin: 22px 0 14px; color: var(--aimt-learning-label, #ddd2ca); font-size: 11px; line-height: 1.6; letter-spacing: .12em; text-transform: uppercase; }
+.fc-gate h1 { margin: 0 0 18px; color: var(--aimt-learning-ink, #faf8f5); font-family: 'Montserrat', Arial, sans-serif; font-size: clamp(28px, 6vw, 40px); font-weight: 700; letter-spacing: -.035em; line-height: 1.12; text-transform: uppercase; }
+.fc-intro { margin: 0 0 22px; color: var(--aimt-learning-muted, #e1d8d0); font-size: 18px; line-height: 1.65; }
 .fc-outcomes { margin: 0 0 28px; padding: 20px 22px 20px 40px; border: 1px solid #ded9d1; border-radius: 14px; background: #fff; font-size: 15px; line-height: 1.7; }
 .fc-outcomes li + li { margin-top: 7px; }
 .fc-form { padding: 24px; border: 1px solid #ded9d1; border-radius: 16px; background: #fff; }
@@ -14,32 +20,40 @@ body.fc-course-locked { background: #faf8f5 !important; }
 .fc-gate .fc-field input { display: block; width: 100%; min-height: 46px; margin-top: 7px; padding: 10px 12px; border: 1px solid #a3968d; border-radius: 8px; background: #faf8f5; color: #262626; font: inherit; font-weight: 400; }
 .fc-consent { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0; font-size: 14px; line-height: 1.6; font-weight: 400; }
 .fc-consent input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 3px; accent-color: #262626; }
-.fc-small { margin: 14px 0 0; color: #5a4b3f; font-size: 13px; line-height: 1.65; }
+.fc-small { margin: 14px 0 0; color: var(--aimt-learning-muted, #e1d8d0); font-size: 13px; line-height: 1.65; }
 .fc-small a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.fc-gate .fc-button { display: inline-block; min-height: 46px; padding: 12px 20px; border: 1px solid #262626; border-radius: 8px; background: #262626; color: #fff; font: 500 15px/1.4 'Outfit', Arial, sans-serif; cursor: pointer; }
+.fc-gate .fc-button { display: inline-block; max-width: 100%; min-height: 48px; padding: 12px 20px; border: 1px solid #faf8f5; border-radius: var(--aimt-radius-pill, 100px); background: #faf8f5; color: #262626; font: 500 15px/1.4 'Outfit', Arial, sans-serif; text-align: center; cursor: pointer; }
+.fc-gate .fc-button:hover { background: #e8e1d9; border-color: #e8e1d9; }
 .fc-form .fc-button { width: 100%; }
 .fc-button:disabled { opacity: .6; cursor: wait; }
 /* Outrank the Accelerator's inherited control typography and focus rules. */
-.fc-gate .fc-button:focus-visible, .fc-gate .fc-home:focus-visible, body .fc-gate input:focus-visible, body .fc-access-note button:focus-visible, body .fc-access-note input:focus-visible { outline: 3px solid #5a4b3f; outline-offset: 4px; }
-.fc-status { margin: 18px 0 0; color: #5a4b3f; font-size: 14px; line-height: 1.65; }
+.fc-gate :is(a, button, input):focus-visible { outline: 3px solid var(--aimt-learning-ink, #faf8f5); outline-offset: 4px; }
+body .fc-access-note button:focus-visible, body .fc-access-note input:focus-visible { outline: 3px solid #5a4b3f; outline-offset: 4px; }
+.fc-status { margin: 16px 0 18px; color: var(--aimt-learning-muted, #e1d8d0); font-size: 14px; line-height: 1.65; }
 .fc-status:empty { display: none; }
 .fc-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .fc-access-note { padding: 12px max(20px, calc((100% - 1160px) / 2)); background: #f0ede8; border-bottom: 1px solid #dfdacf; color: #5a4b3f; font: 400 13px/1.6 'Outfit', Arial, sans-serif; }
 .fc-access-note p { margin: 0; }
 .fc-access-note button { margin: 8px 0 0; padding: 0; border: 0; background: none; color: #262626; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .fc-access-note input { display: block; width: 100%; margin: 10px 0 0; padding: 10px; border: 1px solid #a3968d; border-radius: 6px; color: #262626; background: #fff; font: inherit; }
-@media (max-width: 440px) { .fc-gate { padding: 28px 18px 60px; } .fc-form { padding: 20px; } }
+@media (max-width: 440px) { .fc-gate { width: calc(100% - 24px); margin: 20px auto; padding: 22px 20px 28px; } .fc-form { padding: 20px; } }
 @media print { .fc-gate, .fc-access-note { display: none !important; } }
 
 /* One account entry, shared by both classrooms. No second contact form. */
-.fc-account-entry { margin: 28px 0 20px; }
+.fc-account-entry { margin: 24px 0 0; padding-top: 24px; border-top: .5px solid var(--aimt-learning-border, rgba(255,255,255,.1)); }
 .fc-account-promise { margin: 0 0 16px; font-size: 18px; font-weight: 500; }
 .fc-account-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .fc-gate a.fc-button { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
-.fc-gate .fc-button-secondary { background: transparent; color: #262626; }
-.fc-preview-home { display: inline-flex; align-items: center; min-height: 44px; margin: 12px 0 0; color: #5a4b3f; font-size: 15px; text-underline-offset: 3px; }
+.fc-gate .fc-button-secondary { background: transparent; color: var(--aimt-learning-ink, #faf8f5); border-color: rgba(250,248,245,.4); }
+.fc-gate .fc-button-secondary:hover { background: rgba(250,248,245,.08); border-color: rgba(250,248,245,.6); }
+.fc-preview-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.fc-preview-home { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; color: var(--aimt-learning-muted, #e1d8d0); font-size: 15px; line-height: 1.6; text-underline-offset: 3px; }
+/* Review hosts show the real course preview first; account previews are optional. */
+.fc-gate:has(#freeCoursePreview:not([hidden])) .fc-account-promise { color: var(--aimt-learning-muted, #e1d8d0); font-size: 16px; }
+.fc-gate:has(#freeCoursePreview:not([hidden])) .fc-account-actions .fc-button { background: transparent; color: var(--aimt-learning-ink, #faf8f5); border-color: rgba(250,248,245,.4); }
+.fc-gate:has(#freeCoursePreview:not([hidden])) .fc-account-actions .fc-button:hover { background: rgba(250,248,245,.08); border-color: rgba(250,248,245,.6); }
 .fc-access-note { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; }
 .fc-account-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
 .fc-access-note a, .fc-access-note .fc-account-links button { display: inline-flex; align-items: center; min-height: 44px; margin: 0; color: #262626; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.fc-gate a:focus-visible, .fc-access-note a:focus-visible { outline: 3px solid #5a4b3f; outline-offset: 4px; }
+.fc-access-note a:focus-visible { outline: 3px solid #5a4b3f; outline-offset: 4px; }
 @media (max-width: 440px) { .fc-account-actions > a { flex: 1 1 100%; } .fc-account-links { width: 100%; } }

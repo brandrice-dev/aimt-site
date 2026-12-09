@@ -11,6 +11,7 @@ on:
       - 'student-access.html'
       - 'assets/js/aimt-free-learning-*'
       - 'assets/css/aimt-free-learning-home.css'
+      - 'assets/css/aimt-learning-*.css'
       - 'tests/free-learning-*.test.mjs'
       - 'tests/free-account-auth.test.mjs'
       - 'tests/service-timer-login-next-route.test.mjs'
