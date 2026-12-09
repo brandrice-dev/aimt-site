@@ -383,7 +383,7 @@ test('new graduates and experienced practitioners receive specific guidance with
  assert.doesNotMatch(widget,/select\('sc-stage',CAREER_STAGES/);
  assert.doesNotMatch(widget,/data-stage-guidance/);
  const hub=read('free-tools.html');
- assert.match(hub,/Fresh out of school or years behind the chair/);
+ assert.match(hub,/New to beauty or already serving clients\?/);
 });
 test('correct decisions use canonical AIMT success green, while unsafe answers are distinct',()=>{
  const css=read('assets/css/aimt-launch-journey.css');
