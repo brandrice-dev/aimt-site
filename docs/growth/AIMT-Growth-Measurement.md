@@ -90,7 +90,7 @@ them).
 | 2 | `headspa_sales_view` | stored, browser | Same as `site_visit`, on `/head-spa-certification` with the sales landing visible (not an enrolled student inside the course app). | browsing session | growth_events |
 | 3 | `readiness_audit_start` | stored, browser | Visitor clicked **Start the Free Score** (first scored question shown). | browsing session | growth_events |
 | 4 | `readiness_audit_complete` | stored, browser | All 15 answered and the score revealed. | browsing session | growth_events |
-| 5 | `lead_created` | stored, browser | Readiness name+email gate submitted. Records **only** `marketing_consent` (true/false). | visitor, ever | growth_events |
+| 5 | `lead_created` | stored, browser | Readiness name+email gate **confirmed saved to the private lead endpoint**. Analytics still records **only** `marketing_consent` (true/false), never email or score. | visitor, ever | growth_events |
 | 6 | `checkout_start` | stored, **server** | `create-checkout-session` received a real Stripe Checkout Session id. | Checkout Session id | growth_events |
 | 7 | `paid_enrollment` | stored, **server** | Signature-verified `checkout.session.completed`, paid, price matched, entitlement written; or Admin's Stripe reconciliation read the session from Stripe as `paid`. | Checkout Session id | Stripe → growth_events; enrollment itself = course_entitlements |
 | 8 | `course_activated` | derived | `hasCourseActivity(state)`: intro complete, any module started/complete, or any checkpoint attempted. Time = earliest module `startedAt`/`completedAt`. | student | course_progress |
@@ -128,23 +128,21 @@ snapshots:
 - **first_touch**: the visitor's first-ever landing (UTMs, click ids,
   referring domain, landing path, time). Never overwritten.
 - **last_touch**: the **most recent meaningful** touch, meaning one with a
-  UTM tag, `gclid`/`gbraid`/`wbraid`, or an external referring domain.
+  UTM tag, `gclid`/`gbraid`/`wbraid`/`fbclid`, or an external referring domain.
   Direct visits, internal navigation, Stripe's return redirect and AIMT's own
   domains never overwrite it.
 
 Captured fields: `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`,
 `utm_term`, landing **path**, referring **domain**, `gclid`, `gbraid`,
-`wbraid`. Values are lowercased and restricted to `[a-z0-9_.-+~:]`. Any value
-containing `@` or that looks like a phone number is dropped.
+`wbraid`, and `fbclid`. Campaign fields are lowercased and restricted to `[a-z0-9_.-+~:]`; click IDs retain their validated case. Any campaign value containing `@` or resembling a phone number is dropped.
 
 **Persistence through the funnel:** landing (any page) → sales page →
 Readiness → `/enroll` → `create-checkout-session` stores the snapshot against
 the **Stripe Checkout Session id** → webhook records `paid_enrollment` for
-that same id → the report joins them. Stripe's request is unchanged. No
-attribution is sent to Stripe.
+that same id → the report joins them. First-party UTM and click-source snapshots are still not sent to Stripe. Separately, after optional advertising consent, Meta `_fbc`/`_fbp` identifiers and the browser user-agent are stored in Stripe Checkout Session metadata solely to enable deduplicated Meta purchase measurement.
 
 **Channel resolution** (`channelFor`): explicit UTMs win; else a Google click
-id = `google / cpc`; else the referring domain → `organic` (search engines),
+id = `google / cpc`; else `fbclid` = `facebook / cpc`; else the referring domain → `organic` (search engines),
 `social` (Instagram, TikTok, YouTube, Facebook, Pinterest, LinkedIn, X,
 Threads, Reddit, Snapchat) or `referral`; else `(direct) / (none)`.
 
@@ -279,18 +277,13 @@ numbers, IP addresses, user agents, full URLs or query strings.
   `state->student->introComplete`, and `cadence_messages` only as
   `user_id, mode, created_at`. It never reads `content`. The report payload
   contains no emails.
-- Browser: honors Global Privacy Control and Do Not Track (nothing stored or
-  sent). No cookies, no third-party scripts, no fingerprinting, no session
-  replay. No Meta/TikTok pixel, no Google Ads tag, no new GA. A static test
-  fails the build if any of these appear.
+- AIMT Growth first-party browser client: honors Global Privacy Control and Do Not Track (nothing stored or sent). No cookies or third-party requests from this client; no fingerprinting or session replay.
+- Optional Meta Pixel is separate from the Growth ledger, strictly consent-gated, and may create `_fbp`/`_fbc` cookies. The server sends only consented, Stripe-verified Purchase events through Meta Conversions API. Both use the Stripe session ID for `event_id`/`eventID`. No student answers, progress, Cadence messages or names are shared. No TikTok, Google Ads, GA, tag manager or session-replay providers are authorized. The static privacy test allows only the dedicated Meta client.
 - Staff/test exclusion: Admin sign-in marks that browser internal.
   `?aimt_internal=1` marks any browser (`?aimt_internal=0` clears). Admin
   accounts are internal server-side. Owner purchases, Stripe test mode, $0 checkouts and
   staff/complimentary/scholarship/manual grants are never paid.
-- Payment security unchanged: the Stripe request, price validation,
-  signature verification, entitlement write and webhook response are
-  untouched. Growth writes run after them, in the background, and can't
-  throw.
+- Payment authority unchanged: Stripe price validation, signature verification, entitlement writes and paid-revenue recording remain authoritative. Optional Meta identifiers are stored as validated Checkout metadata and CAPI runs after entitlement, without modifying the payment decision or causing a webhook retry on advertising delivery failure.
 - Privacy policy (`privacy.html` §1, §2, §4) updated to describe this before
   it's enabled, as that policy promised.
 - Cloudflare Web Analytics (cookie-free RUM beacon injected at the edge by
@@ -344,3 +337,16 @@ Local end-to-end QA (no production traffic):
 `node scripts/growth-local-qa-server.mjs 8791`. It runs the real handlers
 against in-memory Supabase/Stripe stand-ins and rewrites the production
 Supabase URL in served pages to the local mock.
+
+## November 4, 2026 funnel repair (PR #119; deploy only after migration/QA)
+
+The earlier audit table records historical launch state. This repair adds a **separate** private contact database without putting PII into anonymous growth events.
+
+- Migration: `supabase/migrations/20261104_create_readiness_leads.sql`. A GitHub commit does not execute this migration. Run it in the correct Supabase project **before** deploying the new form endpoint.
+- Public POST `/api/readiness/submit`: validates email, name, and five assessment pillar scores; computes stage and highest/lowest categories server-side; upserts a private profile; optionally sends the requested transactional score summary through existing Resend. It never sends personal data to `growth_events`.
+- The form emits `lead_created` only after successful server storage. `readiness_audit_complete` still means score revealed, NOT lead captured. Prior anonymous completions have no recoverable email by design.
+- `Admin → Growth → Readiness leads` shows saved contacts, stage, score, priority, and marketing consent to owner/admin only. Promotional follow-up must be limited to explicit opt-ins. Transactional result delivery is allowed when the recipient requested that result.
+- `Admin → Growth → Checkout diagnostics` reads at most 20 recent Stripe Checkout Sessions via the existing server-side Stripe secret. It displays Stripe session and payment status and whether AIMT granted access. It does not create sessions, change payments, or touch entitlements. An open/unpaid session is not evidence checkout is defective; several sessions may come from one person.
+- Private Readiness profiles can be requested for deletion via the support address listed in Privacy Policy. Consent must not be changed by the My AIMT 'Email My Profile Again' transactional action.
+
+Do not equate the new contact table count with the historical `growth_events.lead_created` count until endpoint and database have both been deployed and verified.

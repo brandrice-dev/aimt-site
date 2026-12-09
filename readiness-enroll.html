@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Next step after the AIMT Head Spa Readiness Assessment: Head Spa Certification enrollment.">
+<title>Head Spa Certification — Your Next Step | AIMT</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/aimt-design-system.css">
+<link rel="stylesheet" href="/assets/css/aimt-public-nav.css?v=2">
+<style>
+/* AIMT Readiness decision page.
+   Uses the institute's canonical type, colors, navigation and spacing.
+   Branding authorities: assets/css/aimt-design-system.css,
+   assets/css/aimt-public-nav.css and assets/brand/aimt-orbital-mark.svg.
+   Page-only styles control composition, not new brand tokens. */
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--aimt-color-bg-primary);
+  color: var(--aimt-color-text-primary);
+  font-family: var(--aimt-font-sans);
+  font-weight: var(--aimt-weight-light);
+  -webkit-font-smoothing: antialiased;
+}
+a:focus-visible { outline: 2px solid var(--aimt-color-accent); outline-offset: 3px; }
+.enroll-nav-context {
+  font-family: var(--aimt-font-sans);
+  font-size: var(--aimt-type-caption);
+  font-weight: var(--aimt-weight-medium);
+  color: rgba(255,255,255,0.6);
+  white-space: nowrap;
+}
+.wrap {
+  width: min(var(--aimt-container-max), calc(100% - 4rem));
+  margin: 0 auto;
+}
+main { padding: var(--aimt-space-6xl) 0 var(--aimt-space-4xl); }
+.eyebrow {
+  margin: 0 0 var(--aimt-space-lg);
+  color: var(--aimt-color-accent);
+  font-family: var(--aimt-font-mono);
+  font-size: var(--aimt-type-mono-sm);
+  font-weight: var(--aimt-weight-regular);
+  letter-spacing: var(--aimt-track-label-sm);
+  text-transform: uppercase;
+}
+h1 {
+  font-family: var(--aimt-font-mont);
+  font-weight: var(--aimt-weight-bold);
+  font-size: var(--aimt-type-h1);
+  line-height: var(--aimt-leading-heading);
+  letter-spacing: var(--aimt-track-title);
+  max-width: 950px;
+  text-transform: uppercase;
+  margin: 0;
+}
+h1 em {
+  display: block;
+  color: rgba(255,255,255,0.55);
+  font-style: normal;
+}
+.lead {
+  max-width: 780px;
+  margin: var(--aimt-space-xl) 0 0;
+  font-size: var(--aimt-type-body-lg);
+  line-height: var(--aimt-leading-copy);
+  color: rgba(255,255,255,0.65);
+  font-weight: var(--aimt-weight-light);
+}
+.lead strong { font-weight: var(--aimt-weight-semibold); color: var(--aimt-color-text-strong); }
+.promise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--aimt-space-sm) var(--aimt-space-2xl);
+  margin: var(--aimt-space-2xl) 0 0;
+  padding: var(--aimt-space-lg) 0;
+  border-top: var(--aimt-border-hairline) solid var(--aimt-border-strong);
+  border-bottom: var(--aimt-border-hairline) solid var(--aimt-border-strong);
+}
+.promise span {
+  font-family: var(--aimt-font-sans);
+  font-size: var(--aimt-type-body-md);
+  font-weight: var(--aimt-weight-regular);
+  color: rgba(255,255,255,0.75);
+}
+.promise span::before {
+  content: '✓';
+  color: var(--aimt-color-accent);
+  margin-right: var(--aimt-space-sm);
+  font-weight: var(--aimt-weight-bold);
+}
+.action {
+  margin: var(--aimt-space-2xl) 0 0;
+  padding: var(--aimt-space-2xl);
+  background: var(--aimt-color-light-bg);
+  color: var(--aimt-color-light-text);
+  border-radius: var(--aimt-radius-card);
+  display: flex;
+  align-items: center;
+  gap: var(--aimt-space-3xl);
+  justify-content: space-between;
+}
+.action-copy small {
+  display: block;
+  margin: 0 0 var(--aimt-space-xs);
+  font-family: var(--aimt-font-mono);
+  font-size: var(--aimt-type-mono-xs);
+  font-weight: var(--aimt-weight-regular);
+  letter-spacing: var(--aimt-track-label-sm);
+  text-transform: uppercase;
+  color: var(--aimt-color-light-muted);
+}
+.action-copy b {
+  font-family: var(--aimt-font-mont);
+  font-size: clamp(1.2rem,2.3vw,1.65rem);
+  font-weight: var(--aimt-weight-bold);
+  letter-spacing: var(--aimt-track-subtitle);
+}
+.action-copy p {
+  margin: var(--aimt-space-xs) 0 0;
+  font-size: var(--aimt-type-body-sm);
+  color: var(--aimt-color-light-muted);
+}
+.offer-name { font-family:var(--aimt-font-mont); font-size:clamp(1rem,2vw,1.25rem); line-height:1.3; letter-spacing:var(--aimt-track-subtitle); margin:0 0 var(--aimt-space-lg); }
+.offer-includes { list-style:none; padding:0; margin:0; display:grid; gap:var(--aimt-space-md); }
+.offer-includes li { font-size:var(--aimt-type-body-sm); line-height:var(--aimt-leading-copy); }
+.offer-includes strong { display:block; font-weight:var(--aimt-weight-medium); }
+.offer-includes span { display:block; color:var(--aimt-color-light-muted); font-size:var(--aimt-type-caption); }
+.offer-includes [hidden],.offer-availability[hidden] { display:none; }
+.offer-purchase { flex:0 0 275px; min-width:0; }
+.offer-price { display:block; font-family:var(--aimt-font-mont); font-weight:var(--aimt-weight-semibold); font-size:clamp(1.2rem,2.3vw,1.65rem); margin-bottom:var(--aimt-space-md); }
+.offer-purchase .cta { width:100%; min-width:0; white-space:normal; }
+.offer-availability { color:var(--aimt-color-light-muted); font-size:var(--aimt-type-caption); line-height:var(--aimt-leading-copy); margin:var(--aimt-space-md) 0 0; }
+.offer-details { display:inline-block; margin-top:var(--aimt-space-md); color:var(--aimt-color-light-muted); font-size:var(--aimt-type-caption); text-underline-offset:3px; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--aimt-space-md);
+  border-radius: var(--aimt-btn-pill-radius);
+  background: var(--aimt-color-light-text);
+  color: var(--aimt-color-light-bg);
+  padding: 1rem 1.5rem;
+  min-height: 48px;
+  min-width: 250px;
+  font-family: var(--aimt-font-mont);
+  font-weight: var(--aimt-weight-bold);
+  font-size: var(--aimt-btn-font-size);
+  letter-spacing: var(--aimt-track-cta);
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.cta:hover { background: var(--aimt-color-bg-primary); }
+.cta .arrow { font-size: 1.2rem; font-weight: var(--aimt-weight-regular); line-height: 1; }
+.end {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--aimt-space-xl);
+  padding: 0 0 var(--aimt-space-3xl);
+  color: var(--aimt-color-text-body);
+  font-family: var(--aimt-font-sans);
+  font-size: var(--aimt-type-caption);
+  line-height: var(--aimt-leading-copy);
+}
+.end p { margin: 0; max-width: 690px; }
+.end a { color: rgba(255,255,255,0.62); text-underline-offset: 3px; }
+.links { display: flex; gap: var(--aimt-space-lg); flex-wrap: wrap; flex-shrink: 0; }
+@media (max-width: 750px) {
+  .wrap { width: calc(100% - 2.5rem); }
+  .enroll-nav-context { font-size: var(--aimt-type-micro); }
+  main { padding: var(--aimt-space-3xl) 0 var(--aimt-space-2xl); }
+  .eyebrow { margin-bottom: var(--aimt-space-md); }
+  h1 { font-size: clamp(2.2rem, 8.5vw, 3.15rem); line-height: 1.08; }
+  .lead { margin-top: var(--aimt-space-lg); }
+  .promise { gap: var(--aimt-space-sm); margin-top: var(--aimt-space-xl); padding: var(--aimt-space-md) 0; }
+  .promise span { width: 100%; }
+  .action { margin-top: var(--aimt-space-xl); padding: var(--aimt-space-xl); display: block; }
+  .cta { width: 100%; min-width: 0; margin-top: var(--aimt-space-lg); }
+  .offer-purchase { margin-top:var(--aimt-space-xl); padding-top:var(--aimt-space-lg); border-top:var(--aimt-border-hairline) solid var(--aimt-border-strong); }
+  .offer-purchase .cta { margin-top:0; }
+  .end { display: block; font-size: var(--aimt-type-micro); }
+  .links { margin-top: var(--aimt-space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+</style>
+<link rel="stylesheet" href="/assets/css/aimt-public-polish.css?v=1">
+</head>
+<body>
+<!-- Exact owner-approved AIMT institute mark, copied from the existing site symbol. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="aimtOrbitalMark" viewBox="0 0 44 44">
+    <circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.75" opacity="0.6"/>
+    <circle cx="22" cy="22" r="13.5" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+    <circle cx="22" cy="22" r="7" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+    <circle cx="22" cy="22" r="2" fill="currentColor"/>
+    <circle cx="22" cy="2" r="1.5" fill="currentColor" opacity="0.75"/>
+    <circle cx="36.1" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/>
+    <circle cx="42" cy="22" r="1.5" fill="currentColor" opacity="0.75"/>
+    <circle cx="36.1" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/>
+    <circle cx="22" cy="42" r="1.5" fill="currentColor" opacity="0.75"/>
+    <circle cx="7.9" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/>
+    <circle cx="2" cy="22" r="1.5" fill="currentColor" opacity="0.75"/>
+    <circle cx="7.9" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/>
+  </symbol>
+</svg>
+<nav class="aimt-public-nav aimt-public-nav--sticky" aria-label="AIMT">
+  <a href="/" class="aimt-public-nav-mark" aria-label="AIMT home">
+    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#aimtOrbitalMark"></use></svg>
+  </a>
+  <a href="/" class="aimt-public-nav-wordmark">
+    <span class="aimt-public-nav-name">AIMT</span>
+  </a>
+  <div class="aimt-public-nav-right">
+    <span class="enroll-nav-context">Head Spa Certification</span>
+  </div>
+</nav>
+<div class="wrap">
+<main>
+  <p class="eyebrow">For the professional ready to offer more</p>
+  <h1>GIVE CLIENTS MORE REASONS <em>TO CHOOSE YOU.</em></h1>
+  <p class="lead"><strong>Stand out from other salons. Offer more value. Build a stronger business.</strong> Learn to offer scalp consultations, build head spa services around each client, and give clear answers they can trust.</p>
+  <div class="promise" aria-label="What this training helps you do"><span>Offer more to each client</span><span>Stand out from the competition</span><span>Know what you're doing—and why</span></div>
+  <section class="action" aria-label="Enroll in Head Spa Certification" id="nextStepOffer">
+    <div class="action-copy">
+      <small data-next-step-label>Your course + included bonus</small>
+      <h2 class="offer-name" data-next-step-name>Head Spa Certification</h2>
+      <ul class="offer-includes">
+        <li><strong>Head Spa Certification Course</strong><span>Training, assessment + lifetime course access.</span></li>
+        <li><strong>Included bonus: Smart Service Sidekick</strong><span>Step-by-step help while you work.</span></li>
+        <li data-next-step-founder hidden><strong>Limited bonus: private 45-minute founder video call</strong><span>Meet 1-on-1 on Google Meet to review your service plan after certification and completion of your Blueprint.</span></li>
+      </ul>
+    </div>
+    <div class="offer-purchase"><b class="offer-price">$697 one time.</b><a class="cta" href="/enroll" id="startTraining"><span data-next-step-action>Start My Training</span><span class="arrow" aria-hidden="true">→</span></a><p class="aimt-payment-options" style="font-size:.88rem;line-height:1.6;margin:1rem 0"><strong>Your next step. Payments that fit.</strong><br>Pay over time with Klarna at checkout.<br><span style="font-size:.75rem;opacity:.8">Subject to eligibility and approval.</span></p><p class="offer-availability" data-next-step-availability hidden role="status"></p><a class="offer-details" href="/head-spa-certification#lpCurriculum">See the full curriculum →</a></div>
+  </section>
+</main>
+<footer class="end"><p>Certification is earned by completing the required training and passing the final assessment. This course does not expand your professional license.</p><div class="links"><a href="/refunds">Refunds</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></footer>
+</div>
+<script src="/assets/js/aimt-growth.js" defer></script>
+<script src="/assets/js/aimt-next-step-offer.js?v=2" defer></script>
+</body>
+</html>

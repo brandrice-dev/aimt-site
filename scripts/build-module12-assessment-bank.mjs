@@ -65,6 +65,9 @@ const SOURCE_SECTION_OVERRIDES = {
 };
 
 const NO_CRITICAL_FLAGS_CASES_INTERVIEWS = new Set(); // reserved for future use; currently unused
+// Owner-authorized fairness revision. Older wording/rubrics/flags remain in
+// content-bank-v1.mjs; the immutable item id still identifies its competency.
+const REVISED_CASES_V2 = new Set(['CASE-08', 'CASE-09', 'CASE-10', 'CASE-12']);
 
 function readSource(file) {
   return readFileSync(file, 'utf8');
@@ -476,7 +479,7 @@ function parseCaseItem(raw) {
 
   return {
     id,
-    version: 1,
+    version: REVISED_CASES_V2.has(id) ? 2 : 1,
     sourceModules,
     sourceSection: sourceText,
     competencies,
@@ -728,6 +731,18 @@ function buildDeterministicCriticalFlags(caseId, parts) {
     }
     return flags;
   }
+  if (caseId === 'CASE-08') {
+    const partA = parts.find((part) => part.id.endsWith('-pA'));
+    const uncertain = partA?.items?.find((item) => item.id === 'item3');
+    if (!uncertain || !partA.categories.includes('Acceptable variation')) {
+      throw new Error('CASE-08: the reviewed uncertain-processing classification is unavailable');
+    }
+    return [{
+      partId: partA.id, triggerType: 'classificationEquals', itemId: uncertain.id,
+      value: 'Acceptable variation', domainId: 'D4',
+      description: 'Explicitly treating an item with uncertain processing status as acceptable for the service is Type A D4 evidence. A blank classification, armrest preference, or minor alignment error alone is not this flag.',
+    }];
+  }
   return [];
 }
 
@@ -849,13 +864,14 @@ function generate({ knowledgeBank, caseBank, interviewBank, hashes }) {
 // source files change without this generated file being regenerated to match
 // (source hashes are embedded below as SOURCE_HASHES).
 
-import { BANK_VERSION_PENDING, ASSESSMENT_VERSION_V1 } from './assessment-config.mjs';
+import { ASSESSMENT_VERSION_V1, ASSESSMENT_VERSION_V2, BANK_VERSION_V2, CURRENT_ASSESSMENT_VERSION } from './assessment-config.mjs';
+import { getProductionBanks as getV1Banks } from './content-bank-v1.mjs';
 
 export const CONTENT_STATUS = 'INSTALLED';
 
 // A real bank version, distinct from the CONTENT_PENDING placeholder this
 // file shipped with before installation.
-export const bankVersion = 'headspa-fe-bank-v1-2026-08-26';
+export const bankVersion = BANK_VERSION_V2;
 
 export const SOURCE_HASHES = ${jsLiteral(hashes)};
 
@@ -868,15 +884,18 @@ export const caseBank = ${jsLiteral(caseBank)};
 /** @type {import('./content-schema.mjs').InterviewItem[]} */
 export const interviewBank = ${jsLiteral(interviewBank)};
 
-export function getProductionBanks() {
+export function getProductionBanks(assessmentVersion = CURRENT_ASSESSMENT_VERSION) {
+  if (assessmentVersion === ASSESSMENT_VERSION_V1) return getV1Banks();
+  if (assessmentVersion !== ASSESSMENT_VERSION_V2) throw new Error('Unknown assessment bank version: ' + assessmentVersion);
   return { knowledgeBank, caseBank, interviewBank, bankVersion, status: CONTENT_STATUS };
 }
 
-export function isBankReadyForProduction() {
+export function isBankReadyForProduction(assessmentVersion = CURRENT_ASSESSMENT_VERSION) {
+  const banks = getProductionBanks(assessmentVersion);
   return (
-    knowledgeBank.some((i) => i.status === 'approved') &&
-    caseBank.some((i) => i.status === 'approved') &&
-    interviewBank.some((i) => i.status === 'approved')
+    banks.knowledgeBank.some((i) => i.status === 'approved') &&
+    banks.caseBank.some((i) => i.status === 'approved') &&
+    banks.interviewBank.some((i) => i.status === 'approved')
   );
 }
 `;

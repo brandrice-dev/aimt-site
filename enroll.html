@@ -281,6 +281,7 @@ a { color: inherit; }
   .enroll-footer-inner { padding: 1.4rem 1rem 2rem; flex-direction: column; }
 }
 </style>
+<link rel="stylesheet" href="/assets/css/aimt-public-polish.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -321,9 +322,17 @@ a { color: inherit; }
         <p class="enroll-product-sub">Self-paced · Lifetime access</p>
       </div>
       <div class="enroll-price">
-        <p class="enroll-price-value"><span class="sr-only">Tuition: </span>$597</p>
+        <p class="enroll-price-value"><span class="sr-only">Tuition: </span>$697</p>
         <p class="enroll-price-note">One-time tuition</p>
       </div>
+    </div>
+
+<p class="aimt-payment-options" style="font-size:.88rem;line-height:1.6;margin:1rem 0"><strong>Your next step. Payments that fit.</strong><br>Pay over time with Klarna at checkout.<br><span style="font-size:.75rem;opacity:.8">Subject to eligibility and approval.</span></p>
+    <div class="enroll-package" id="enrollPackage" aria-live="polite">
+      <p class="enroll-package-applied" id="enrollPackageApplied" hidden><span aria-hidden="true">✓</span> Bonus package applied</p>
+      <h2 id="enrollPackageName">Your course + included bonus</h2>
+      <p>Head Spa Certification + Smart Service Sidekick</p>
+      <p id="enrollFounderPackage" hidden>Plus a private 45-minute, 1-on-1 Google Meet video call with AIMT’s founder after certification and completion of your Blueprint.</p>
     </div>
   </section>
 
@@ -370,9 +379,9 @@ a { color: inherit; }
     <section class="enroll-section" aria-labelledby="includedTitle">
       <h2 class="enroll-h2" id="includedTitle">Included with enrollment</h2>
       <ul class="enroll-includes">
-        <li>Complete 13-module certification curriculum</li>
-        <li>Personal AI Tutor</li>
-        <li>AIMT Service Timer</li>
+        <li>Welcome Module + 12 numbered modules</li>
+        <li>Your personal learning guide</li>
+        <li>Smart Service Sidekick — included bonus</li>
         <li>Applied competency checkpoints</li>
         <li>Verifiable AIMT credential upon certification</li>
         <li>Listen Mode</li>
@@ -412,7 +421,9 @@ a { color: inherit; }
   </div>
 </footer>
 
+<script src="assets/js/aimt-enrollment-package.js?v=2"></script>
 <script src="assets/js/aimt-growth.js"></script>
+<script src="/assets/js/aimt-meta.js"></script>
 <script>
 (function () {
   'use strict';
@@ -470,6 +481,8 @@ a { color: inherit; }
   function announce(text) { els.status.textContent = text; }
 
   function showLoading() {
+    if(window.AIMTEnrollmentPackage)window.AIMTEnrollmentPackage.render(false);
+    var oldBonusNote=document.getElementById('founderCheckoutNote');if(oldBonusNote)oldBonusNote.hidden=true;
     els.error.hidden = true;
     els.loading.hidden = false;
     els.mount.classList.remove('is-mounted');
@@ -512,6 +525,13 @@ a { color: inherit; }
     return stripeJsPromise;
   }
 
+  var checkoutRequestKey;
+  try{checkoutRequestKey=sessionStorage.getItem('aimt-checkout-request-key');}catch(_){}
+  if(!/^[a-f0-9-]{36}$/i.test(checkoutRequestKey||'')){
+    checkoutRequestKey=crypto.randomUUID();
+    try{sessionStorage.setItem('aimt-checkout-request-key',checkoutRequestKey);}catch(_){}
+  }
+
   function requestSession() {
     var controller = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS) : null;
@@ -519,7 +539,7 @@ a { color: inherit; }
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       /* growth: first-party attribution only (functions/_lib/growth) — no effect on price or payment. */
-      body: JSON.stringify({ course: 'headspa-mastery', ui: 'embedded', growth: window.AIMTGrowth ? window.AIMTGrowth.checkoutPayload() : null }),
+      body: JSON.stringify({ course: 'headspa-mastery', ui: 'embedded', checkoutRequestKey: checkoutRequestKey, growth: window.AIMTGrowth ? window.AIMTGrowth.checkoutPayload() : null, meta: window.AIMTMeta ? window.AIMTMeta.checkoutPayload() : null }),
       signal: controller ? controller.signal : undefined
     }).then(function (response) {
       return response.json().catch(function () { return {}; }).then(function (data) {
@@ -561,6 +581,14 @@ a { color: inherit; }
     requestSession()
       .then(function (data) {
         if (stale()) return null;
+        if (data && data.checkoutSessionId && window.AIMTMeta) window.AIMTMeta.checkoutCreated(data.checkoutSessionId);
+        if(data && typeof data.founderReview==='boolean'){
+          var bonusNote=document.getElementById('founderCheckoutNote');
+          if(!bonusNote){bonusNote=document.createElement('p');bonusNote.id='founderCheckoutNote';bonusNote.setAttribute('role','status');els.mount.parentNode.insertBefore(bonusNote,els.mount);}
+          bonusNote.hidden=false;
+          bonusNote.textContent=data.founderReview?'Included: one private 45-minute, 1-on-1 Google Meet video call with AIMT’s founder after certification.':'A founder video call is not included with this enrollment; the limited allocation is currently reserved.';
+          if(window.AIMTEnrollmentPackage)window.AIMTEnrollmentPackage.render(data.founderReview);
+        }
         if (data && data.fallback === 'hosted' && data.url) {
           /* STRIPE_PUBLISHABLE_KEY not configured server-side — keep
              enrollment working through the hosted page (the old flow). */

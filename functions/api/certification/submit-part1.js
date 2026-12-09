@@ -8,7 +8,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 import { json, hasSupabaseEnv, resolveUser, supabaseRest } from '../../_lib/certification/auth.mjs';
-import { getProductionBanks } from '../../_lib/certification/content-bank.mjs';
+import { resolveAttemptContent } from '../../_lib/certification/attempt-content.mjs';
 import { scoreKnowledgeResponses } from '../../_lib/certification/scoring.mjs';
 
 export async function onRequestPost(context) {
@@ -37,7 +37,9 @@ export async function onRequestPost(context) {
     return json({ locked: true, alreadySubmitted: true, knowledgeScore: attempt.knowledge_score });
   }
 
-  const banks = getProductionBanks();
+  const resolved = resolveAttemptContent(attempt);
+  if (!resolved.ok) return json({ error: 'The recorded assessment content is unavailable. Please contact AIMT.' }, 503);
+  const banks = resolved.banks;
   const selectedItems = (attempt.part1_selected_ids || []).map((id) => banks.knowledgeBank.find((k) => k.id === id)).filter(Boolean);
   if (selectedItems.length !== (attempt.part1_selected_ids || []).length) {
     return json({ error: 'Assessment content unavailable.' }, 503);

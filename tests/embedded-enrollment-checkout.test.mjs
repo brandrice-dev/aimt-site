@@ -88,7 +88,7 @@ const embeddedOk = (params) => jsonResponse({
 
 // ── Session creation ─────────────────────────────────────────────────────
 
-test('embedded request creates an embedded_page session for the configured $597 price with return_url → success.html', async (t) => {
+test('embedded request creates an embedded_page session for the configured $697 price with return_url → success.html', async (t) => {
   const state = installFetchMock(t, embeddedOk);
   const { response, data } = await postCreate(makeEnv(), { course: 'headspa-mastery', ui: 'embedded' });
 
@@ -105,8 +105,19 @@ test('embedded request creates an embedded_page session for the configured $597 
   assert.equal(headers['Stripe-Version'], '2026-03-25.dahlia', 'API version pinned so embedded_page is valid regardless of account default');
   assert.equal(headers.Authorization, `Bearer ${SECRET_KEY}`);
 
-  assert.deepEqual(data, { clientSecret: 'cs_test_embedded_1_secret_abc', publishableKey: PUBLISHABLE_KEY });
+  assert.deepEqual(data, { clientSecret: 'cs_test_embedded_1_secret_abc', publishableKey: PUBLISHABLE_KEY, checkoutSessionId: 'cs_test_embedded_1' });
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
+});
+
+test('temporary Stripe sandbox restricted keys support embedded checkout without exposing the key', async (t) => {
+  const state = installFetchMock(t, embeddedOk);
+  const temporaryKey = 'rkcs_test_SANDBOXONLY123';
+  const { response, data, text } = await postCreate(makeEnv({ STRIPE_SECRET_KEY: temporaryKey }), { ui: 'embedded' });
+  assert.equal(response.status, 200);
+  assert.equal(state.stripeCalls[0].params.get('ui_mode'), 'embedded_page');
+  assert.equal(state.stripeCalls[0].headers.Authorization, `Bearer ${temporaryKey}`);
+  assert.equal(data.publishableKey, PUBLISHABLE_KEY);
+  assert.ok(!text.includes(temporaryKey));
 });
 
 test('embedded response never exposes server-side secrets', async (t) => {
@@ -162,7 +173,7 @@ for (const [label, overrides, reason] of [
     });
     const { response, data } = await postCreate(makeEnv(overrides), { ui: 'embedded' });
     assert.equal(response.status, 200);
-    assert.deepEqual(data, { url: 'https://checkout.stripe.com/c/pay/cs_test_hosted', fallback: 'hosted' });
+    assert.deepEqual(data, { url: 'https://checkout.stripe.com/c/pay/cs_test_hosted', fallback: 'hosted', checkoutSessionId: 'cs_test_hosted' });
     assert.ok(state.logs.some((row) => row.event_type === 'api_create_checkout_session_embedded_fallback' && row.message === reason));
   });
 }
@@ -175,7 +186,7 @@ test('legacy (non-embedded) request still creates the exact same hosted session 
   assert.equal(params.get('success_url'), `${ORIGIN}/success.html?session_id={CHECKOUT_SESSION_ID}`);
   assert.equal(params.get('cancel_url'), `${ORIGIN}/courses.html?checkout=canceled`);
   assert.equal(headers['Stripe-Version'], undefined, 'hosted path keeps the account default API version');
-  assert.deepEqual(data, { url: 'https://checkout.stripe.com/c/pay/cs_test_hosted' });
+  assert.deepEqual(data, { url: 'https://checkout.stripe.com/c/pay/cs_test_hosted', checkoutSessionId: 'cs_test_hosted' });
 });
 
 // ── Webhook + entitlement with an embedded-shaped session ────────────────
@@ -259,12 +270,12 @@ test('enroll.html mounts Stripe Embedded Checkout from js.stripe.com using only 
   assert.doesNotMatch(enrollSrc, /whsec_|service_role|SERVICE_ROLE/);
 });
 
-test('enroll.html states the exact product and $597 price and links refund/terms/privacy', () => {
+test('enroll.html states the exact product and $697 price and links refund/terms/privacy', () => {
   assert.match(enrollSrc, /Complete your enrollment/);
   assert.match(enrollSrc, /American Institute of Modern Trichology/);
   assert.match(enrollSrc, /Head Spa Certification Course/);
-  assert.match(enrollSrc, /\$597/);
-  assert.doesNotMatch(enrollSrc, /\$(?!597\b)\d/, 'no other price appears');
+  assert.match(enrollSrc, /\$697/);
+  assert.doesNotMatch(enrollSrc, /\$(?!697\b)\d/, 'no other price appears');
   assert.match(enrollSrc, /Secure payment processed by Stripe/);
   assert.match(enrollSrc, /AIMT does not receive or store your card details/);
   for (const href of ['/refunds', '/terms', '/privacy']) assert.ok(enrollSrc.includes(`href="${href}"`));
@@ -304,4 +315,19 @@ test('success.html still claims via the session_id Stripe appends to return_url,
   assert.match(successSrc, /checkoutParams\.get\('session_id'\)/);
   assert.match(successSrc, /fetch\('\/api\/claim-course-access'/);
   assert.match(successSrc, /const COURSE_SIGNIN_URL = 'student-access\.html'/);
+});
+
+test('postlaunch experience keeps My AIMT at the right and reuses Student Access photo on checkout success', () => {
+  const polished = read('assets/css/aimt-public-polish.css');
+  const studentAccess = read('student-access.html');
+  const success = read('success.html');
+  assert.match(polished, /#courseHome \.ch-topbar > \.brand-dash-link\{margin-left:auto/);
+  assert.match(polished, /student-access-suds\.webp/);
+  assert.match(studentAccess, /aimt-public-polish\.css/);
+  assert.match(success, /\.card-intro-col\s*\{[^}]*student-access-suds\.webp/s);
+  assert.match(success, /function isDifferentPurchaseAccount\(error\)/);
+  assert.match(success, /This checkout session does not belong to your account\./);
+  assert.match(success, /if \(isDifferentPurchaseAccount\(claim\.error\)\)/);
+  assert.match(success, /Open My AIMT to sign out/);
+  assert.match(success, /showNextStep\('Access still syncing\?'/, 'transient failures keep the existing recovery path');
 });

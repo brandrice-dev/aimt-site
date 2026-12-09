@@ -807,3 +807,18 @@ are already done on the environment under test.
   irreversible-in-effect once real accounts start relying on them.
 - Anything about Cadence, Listen Mode, or course content — entirely
   unrelated systems.
+
+## December 8, 2026 — reviewed-result correction release addendum
+
+**DEPLOYED; production database/security checks complete.** The owner approved [PR #183](https://github.com/brandrice-dev/aimt-site/pull/183) and its database update in [delivery #179](https://github.com/brandrice-dev/aimt-site/issues/179), which records the newest follow-up observations. Merge `19b2ea0f3d637c695a4cd1f51b9c723f16d9c047` retains reviewed tree `5c468e396a6cdfd0de91fcc6218b3fa3e079cc53`. [Cloudflare check 147862567732](https://github.com/brandrice-dev/aimt-site/runs/147862567732) succeeded at 22:18:52 UTC (5:18:52 p.m. Eastern), deployment `672e2e71-77e3-42bc-ab0a-0396a8547acf`.
+
+The repository SQL below was applied before Functions release; the production migration ledger records `20261208221703` / `certification_result_correction`. Live checks verified RLS, service-only access and exact approved RPC definitions. Checked assessment/educator-note/request hashes were unchanged, with no correction ledger rows or attempt provenance markers created. Secure sign-in then allowed a read-only owner inspection: the new correction decision/panel and phone-versus-live-video guidance appeared; the check-in stayed incomplete and decision in progress, with both preview and Attempt 4 authorization disabled. All four saved note fields, original attempt scores and **Not issued** certificate status were intact. No save, genuine completed check-in, correction preview/approval, retake authorization, certificate issuance or student email was performed. New provider spend was $0; the genuine completed-review-to-issuance path remains unexercised.
+
+For later environments or follow-up releases:
+
+1. Complete the scoped implementation, offline validation and independent review. Review the exact candidate and migration before requesting the applicable production release approval. This feature requires no paid grading call; the earlier single-run provider authorization is consumed.
+2. Apply `supabase/migrations/20261208205035_certification_result_correction.sql` **before releasing its Functions**. Verify the private correction ledger and RPC grants in the actual target environment: anonymous and ordinary authenticated callers cannot read/write private snapshots or execute the privileged transaction; the endpoint separately requires an active owner/admin. Support access must not expose correction evidence through the broader audit endpoint.
+3. Confirm the reviewed production application revision and non-mutating owner UI behavior. A branch preview shares production Supabase unless independently configured otherwise; it is not disposable learner test data. Do not mark a real check-in complete or approve a real result to exercise the controls.
+4. For a genuine review, follow the [educator procedure](AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md#december-8-2026--approving-a-reviewed-scoring-correction): completed saved check-in, fixed-policy passing preview, specific reason, explicit approval and separate normal certificate issuance. Verify the recorded result and safe audit provenance without exporting private snapshots into release receipts.
+
+If rollback is needed, disable or hide the correction action and use a compatible application revision. Preserve the private ledger and canonical results already legitimately approved; do not delete the migration records, restore an obsolete failing summary over an earned pass, or broaden grants. Record deployment, observed behavior and any unexercised path separately in the delivery record.

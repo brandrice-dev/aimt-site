@@ -1,0 +1,114 @@
+name: AIMT PR180 Written Case Calibration
+
+# One owner-approved $0.50 run AND $0.50 total campaign, never a recurring gate.
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aimt-written-case-calibration-pr180-20261208
+  cancel-in-progress: false
+
+jobs:
+  calibrate:
+    if: >-
+      github.repository == 'brandrice-dev/aimt-site' &&
+      github.event.action == 'labeled' &&
+      github.event.pull_request.number == 180 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.label.name == 'aimt-pr180-written-case-calibration-20261208' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # Only for the permanent, atomic once-only budget claim tag.
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 20
+      - name: Validate the budget and synthetic fixture harness without a provider
+        run: node --test tests/written-case-live-validation.test.mjs
+      - name: Verify reviewed code and reserve the entire one-time campaign
+        id: claim
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+          PROVIDER_BINDING_AVAILABLE: ${{ secrets.ANTHROPIC_EDUCATION_WRITER_API_KEY != '' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          import { execFileSync } from 'node:child_process';
+          const repo = 'brandrice-dev/aimt-site';
+          const authorization = 'aimt-written-case-calibration-pr180-20261208';
+          const label = 'aimt-pr180-written-case-calibration-20261208';
+          const anchor = 'd3665c2682472c2339dfc2b275e7ac40ab030314';
+          const functionsTree = 'f135f0fe0fefefd1575c0f97de64ee1ac47dbf2f';
+          const runnerHash = '70fdd0b54c51d6fbf94607fe2d502b1ebf6b1f0398cd1d49616e705e22bdc486';
+          const stop = () => { throw new Error('Once-only calibration authorization could not be verified; no provider call permitted.'); };
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+          const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          if (process.env.GITHUB_REPOSITORY !== repo || process.env.GITHUB_RUN_ATTEMPT !== '1' ||
+              process.env.PROVIDER_BINDING_AVAILABLE !== 'true' ||
+              event.action !== 'labeled' || event.number !== 180 || event.label?.name !== label ||
+              event.pull_request?.head?.repo?.full_name !== repo || event.pull_request?.base?.ref !== 'main' ||
+              git('rev-parse', 'HEAD') !== process.env.EXPECTED_CANDIDATE_SHA ||
+              git('rev-parse', 'HEAD:functions') !== functionsTree ||
+              createHash('sha256').update(readFileSync('scripts/validate-written-case-live.mjs')).digest('hex') !== runnerHash) stop();
+          const api = async (path, options = {}) => {
+            const response = await fetch(`https://api.github.com/repos/${repo}/${path}`, {
+              ...options, redirect: 'error', signal: AbortSignal.timeout(20000),
+              headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
+                Authorization: `Bearer ${process.env.GH_TOKEN}`, 'Content-Type': 'application/json' },
+            });
+            let body;
+            try { body = await response.json(); } catch (_) { stop(); }
+            return { status: response.status, body };
+          };
+          const current = await api('pulls/180');
+          if (current.status !== 200 || current.body.state !== 'open' ||
+              current.body.head?.sha !== process.env.EXPECTED_CANDIDATE_SHA || current.body.head?.repo?.full_name !== repo ||
+              current.body.base?.ref !== 'main' || !current.body.labels?.some(item => item.name === label)) stop();
+          const reviewed = await api(`git/commits/${anchor}`);
+          if (reviewed.status !== 200 || reviewed.body.sha !== anchor) stop();
+          const ref = `refs/tags/${authorization}`;
+          // GitHub ref creation is atomic: an existing claim returns 422.
+          // Never update/delete this tag. Any failure or uncertain response
+          // blocks spend; even a cancelled run consumes this authorization.
+          const claimed = await api('git/refs', { method: 'POST', body: JSON.stringify({ ref, sha: anchor }) });
+          if (claimed.status !== 201 || claimed.body.ref !== ref || claimed.body.object?.sha !== anchor) stop();
+          writeFileSync('written-case-calibration-receipt.json', JSON.stringify({
+            authorizationId: authorization, runId: process.env.GITHUB_RUN_ID, candidateSha: process.env.EXPECTED_CANDIDATE_SHA,
+            claimRef: ref, entireCampaignAllowanceReservedUsd: 0.50, passed: false, state: 'claimed_not_executed',
+            content: 'Synthetic-only campaign. No provider request has been made by this claim step.',
+          }, null, 2) + '\n', { mode: 0o600 });
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `## One-time written-case calibration reservation\nAuthorization: ${authorization}\n\n` +
+            `Run: ${process.env.GITHUB_RUN_ID}; candidate: ${process.env.EXPECTED_CANDIDATE_SHA}\n\n` +
+            `Entire run and campaign allowance reserved: $0.50. At most six provider HTTP attempts, including retries.\n` +
+            `Permanent claim: ${ref}. No reset, repeat run, or release of uncertain usage is authorized.\n`);
+          appendFileSync(process.env.GITHUB_OUTPUT, 'claimed=true\n');
+          NODE
+      - name: Run the three synthetic cases through the exact reviewed grader
+        if: steps.claim.outputs.claimed == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_EDUCATION_WRITER_API_KEY }}
+          AIMT_CALIBRATION_CLAIM_RUN_ID: ${{ github.run_id }}
+          AIMT_CALIBRATION_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/validate-written-case-live.mjs --live
+      - name: Retain the synthetic-only usage and outcome receipt
+        if: always() && steps.claim.outputs.claimed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: written-case-calibration-${{ github.run_id }}
+          path: written-case-calibration-receipt.json
+          if-no-files-found: warn
+          retention-days: 30

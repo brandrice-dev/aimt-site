@@ -181,8 +181,8 @@ const resourceEntitlementTestsDone = (function resourceEntitlementTests() {
       /Head Spa Enhancement Strategy Guide/.test(entitled.resourcesHtml) &&
       /Between-Client Sanitation/.test(entitled.resourcesHtml) &&
       /AIMT AI Practice Toolkit/.test(entitled.resourcesHtml));
-    check('D. ENTITLED SEES RESOURCES', 'An entitled student also sees the AIMT Service Timer tool entry (now in the separate Practitioner Tools area)',
-      /AIMT Service Timer/.test(entitled.toolsHtml));
+    check('D. ENTITLED SEES RESOURCES', 'An entitled student also sees the Smart Service Sidekick tool entry (now in the separate Practitioner Tools area)',
+      /Smart Service Sidekick/.test(entitled.toolsHtml));
     check('E. NON-ENTITLED CANNOT GET RESOURCE UI', 'A student with zero entitled slugs sees the empty state in both areas, not any resource item',
       /No practitioner tools are available for this course yet\./.test(none.combinedHtml) &&
       /No resources are available for this course yet\./.test(none.combinedHtml) &&
@@ -395,7 +395,9 @@ const certificateStateTestsDone = (function certificateStateTests() {
   check('Q. MODULE 12 STANDARDS UNCHANGED', 'bankVersion is unchanged',
     /export const bankVersion = 'headspa-fe-bank-v1-2026-08-26'/.test(contentBankSrc));
   check('Q. MODULE 12 STANDARDS UNCHANGED', 'Certificate issuance still requires Modules 0-11 complete -- via the authoritative module-by-module hasCompletedInstructionalModules() gate (not the numeric progress_score, which also counts checkpoint/intro points)',
-    /await hasCompletedInstructionalModules\(env, user\.id, courseSlug\)/.test(issueCertSrc) && /for \(let moduleId = 0; moduleId <= 11; moduleId\+\+\)/.test(issueCertSrc) && !/REQUIRED_SCORE/.test(issueCertSrc));
+    // The module list now comes from the course registry, which pins Head Spa to exactly 0-11.
+    /await hasCompletedInstructionalModules\(env, user\.id, courseSlug\)/.test(issueCertSrc) && /for \(const moduleId of requiredModules\)/.test(issueCertSrc) &&
+    /requiredForFinalAssessment: \[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\]/.test(readFileSync(path.join(ROOT, 'functions/_lib/courses/registry.mjs'), 'utf8')) && !/REQUIRED_SCORE/.test(issueCertSrc));
 })();
 
 // ─────────────────────────────────────────────────────────────────────────

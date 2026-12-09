@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/css/aimt-design-system.css">
 <link rel="stylesheet" href="assets/css/aimt-brand.css">
 <link rel="stylesheet" href="assets/css/aimt-supporting-pages.css">
-<link rel="stylesheet" href="assets/css/aimt-public-nav.css">
+<link rel="stylesheet" href="assets/css/aimt-public-nav.css?v=2">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -85,7 +85,7 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
 
 /* ── Programs intro ── */
 .programs-intro { background: var(--aimt-color-bg-primary); padding: 5rem 2rem 0; }
-.programs-intro-inner { max-width: 1100px; margin: 0 auto; }
+.programs-intro-inner { max-width: 1036px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
 .programs-intro h2 { font-family: var(--aimt-font-mont); font-size: clamp(1.75rem, 3.2vw, 2.35rem); font-weight: 600; letter-spacing: -0.02em; color: white; margin: 0.85rem 0 0.9rem; max-width: 22ch; }
 .programs-intro p { font-family: var(--aimt-font-sans); font-size: 0.9rem; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.75; max-width: 56ch; }
 
@@ -116,13 +116,14 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
 .flagship-risk a { color: inherit; }
 
 /* ── Coming Next ── */
-.upcoming-wrap { background: var(--aimt-color-bg-primary); padding: 4.5rem 2rem 5rem; }
-.upcoming-card { max-width: 1100px; margin: 0 auto; position: relative; overflow: hidden; border-radius: var(--aimt-radius-panel); border: 0.5px solid rgba(255,255,255,0.08); background: linear-gradient(135deg, rgba(163,150,141,0.07), rgba(255,255,255,0.015)); padding: 2.75rem clamp(1.5rem, 4vw, 3rem); }
+.upcoming-wrap { background: linear-gradient(rgba(18,15,12,0.28), rgba(18,15,12,0.28)), url('assets/images/marketing/public/graphite-burgundy-texture.webp') center / cover no-repeat; padding: 4.5rem 2rem 5rem; }
+.upcoming-grid { max-width: 1036px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.upcoming-card { min-width: 0; margin: 0; position: relative; overflow: hidden; border-radius: var(--aimt-radius-panel); border: 0.5px solid rgba(255,255,255,0.08); background: rgba(18,15,12,0.26); padding: 2.75rem clamp(1.5rem, 4vw, 3rem); }
 .upcoming-mark { position: absolute; top: -54px; right: -54px; width: 230px; height: 230px; opacity: 0.055; pointer-events: none; color: #a3968d; }
-.upcoming-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(163,150,141,0.65); margin-bottom: 1rem; display: block; }
+.upcoming-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(163,150,141,0.9); margin-bottom: 1rem; display: block; }
 .upcoming-card h3 { font-family: var(--aimt-font-mont); font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 700; letter-spacing: -0.015em; text-transform: uppercase; color: rgba(255,255,255,0.94); margin-bottom: 0.9rem; max-width: 20ch; position: relative; }
-.upcoming-card p { font-family: var(--aimt-font-sans); font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.78; max-width: 54ch; margin-bottom: 1.1rem; position: relative; }
-.upcoming-meta { font-family: var(--aimt-font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); position: relative; }
+.upcoming-card p { font-family: var(--aimt-font-sans); font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.72); line-height: 1.78; max-width: 54ch; margin-bottom: 1.1rem; position: relative; }
+.upcoming-meta { font-family: var(--aimt-font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); position: relative; }
 
 /* ── The AIMT Learning System ── */
 .learning-wrap { background: var(--aimt-color-bg-primary); border-top: 0.5px solid rgba(255,255,255,0.07); padding: 5rem 2rem; }
@@ -156,10 +157,11 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
 .gallery-trigger img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
 .gallery-trigger:hover img, .gallery-trigger:focus-visible img { transform: scale(1.035); }
 .gallery-trigger:focus-visible { outline: 2px solid #a3968d; outline-offset: 2px; }
-/* Service Timer tile only: the real interface screenshot is a wide
+/* Smart Service Sidekick tile only: the real interface screenshot is a wide
    dashboard (ring, remaining/elapsed, cue, Client Communication, top+bottom
    nav) that a cropped `cover` fit was cutting most of off. `contain` on the
    product's own dark surface keeps the whole screenshot legible instead. */
+.gallery-trigger-course img { object-fit: contain; background: #f8f7f4; }
 .gallery-trigger-timer img { object-fit: contain; background: #0f0d0b; }
 .gallery-card-title { font-family: var(--aimt-font-mont); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #262626; margin: 0.9rem 0 0.4rem; }
 .gallery-card-body { font-family: var(--aimt-font-sans); font-size: 0.76rem; font-weight: 300; color: #7a6e66; line-height: 1.62; }
@@ -180,17 +182,6 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
 .gallery-lightbox-close { position: fixed; top: 1.25rem; right: 1.25rem; z-index: 501; width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid rgba(255,255,255,0.2); background: rgba(20,17,13,0.7); backdrop-filter: blur(8px); color: white; font-size: 1.1rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .gallery-lightbox-close:hover, .gallery-lightbox-close:focus-visible { background: rgba(255,255,255,0.16); }
 
-/* ── Compressed AIMT Model ── */
-.model-wrap { background: rgba(255,255,255,0.03); border-top: 0.5px solid rgba(255,255,255,0.07); border-bottom: 0.5px solid rgba(255,255,255,0.07); padding: 4rem 2rem; }
-.model-inner { max-width: 1100px; margin: 0 auto; }
-.model-lead { font-family: var(--aimt-font-serif); font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.68); margin-bottom: 2rem; max-width: 44ch; }
-.model-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-.model-item { padding: 0 2rem 0 0; border-right: 0.5px solid rgba(255,255,255,0.07); }
-.model-item:last-child { border-right: none; padding-right: 0; padding-left: 2rem; }
-.model-item:nth-child(2) { padding-left: 2rem; }
-.model-item-title { font-family: var(--aimt-font-mont); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 0.5rem; }
-.model-item-body { font-family: var(--aimt-font-sans); font-size: 0.78rem; font-weight: 300; color: rgba(255,255,255,0.46); line-height: 1.62; }
-
 /* ── Final CTA ── */
 .close-band { background: var(--aimt-color-bg-primary); padding: 5rem 2rem; text-align: center; }
 .close-inner { max-width: 640px; margin: 0 auto; }
@@ -206,15 +197,12 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
   .flagship-media img { object-position: 50% 22%; }
   .pillars-grid { grid-template-columns: repeat(2, 1fr); }
   .ai-block { grid-template-columns: 1fr; gap: 1.25rem; }
-  .model-grid { grid-template-columns: 1fr; }
-  .model-item { border-right: none; border-bottom: 0.5px solid rgba(255,255,255,0.07); padding: 1.5rem 0 !important; }
-  .model-item:first-child { padding-top: 0 !important; }
-  .model-item:last-child { border-bottom: none; }
 }
 @media (max-width: 720px) {
   .gallery-grid { grid-template-columns: 1fr; gap: 2rem; }
 }
 @media (max-width: 700px) {
+  .programs-intro-inner, .upcoming-grid { grid-template-columns: 1fr; gap: 1rem; }
   .programs-intro, .learning-wrap, .close-band { padding: 2.75rem 1.25rem; }
   .programs-intro { padding-bottom: 0; }
   .flagship-wrap { margin-top: 1.5rem; }
@@ -229,8 +217,6 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
   .ai-block { margin-top: 2rem; padding-top: 2rem; }
   .inside-wrap { padding-top: 2.75rem; padding-bottom: 2.75rem; }
   .inside-head { margin-bottom: 1.75rem; }
-  .model-wrap { padding: 2.5rem 1.25rem; }
-  .model-lead { margin-bottom: 1.5rem; }
   .flagship-meta-row { gap: 1.1rem; }
   .gallery-lightbox { padding: 3.75rem 1.25rem 2.25rem; }
   .gallery-lightbox-inner img { max-height: 36vh; }
@@ -240,6 +226,7 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gallery-trigger img { transition: none; } }
 </style>
+<link rel="stylesheet" href="/assets/css/aimt-public-polish.css?v=1">
 </head>
 <body>
 
@@ -285,7 +272,7 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
       <a href="student-access.html" class="aimt-public-nav-link">Student Access</a>
     </div>
     <span class="aimt-public-nav-sep"></span>
-    <a href="head-spa-certification" class="aimt-public-nav-cta">Explore Head Spa Certification →</a>
+    <a href="head-spa-certification" class="aimt-public-nav-cta">Explore certification →</a>
     <button type="button" class="aimt-public-nav-hamburger" id="navHamburger" aria-expanded="false" aria-controls="navMobileMenu" aria-label="Menu">
       <span class="aimt-public-nav-hamburger-line"></span><span class="aimt-public-nav-hamburger-line"></span><span class="aimt-public-nav-hamburger-line"></span>
     </button>
@@ -318,9 +305,8 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
 <!-- ══ AIMT PROGRAMS ══ -->
 <div class="programs-intro" id="programs">
   <div class="programs-intro-inner">
-    <span class="aimt-sp-eyebrow">AIMT Programs</span>
-    <h2>What you can study — and what's coming next.</h2>
-    <p>One certification available today, built inside a catalog designed to grow. Every AIMT program will follow the same standard: real curriculum, modern learning, and a credential that means something.</p>
+    <h2>Choose your area of expertise.</h2>
+    <p>Start with Head Spa Certification. Explore the training available now and see what we’re developing next.</p>
   </div>
 </div>
 
@@ -336,7 +322,7 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
         <h2>Head Spa Certification Course</h2>
         <p class="flagship-subhead">A complete practitioner education system for beauty professionals building or refining professional head spa services.</p>
       </div>
-      <p class="flagship-body">Move beyond memorizing a ritual. Build the scalp-science foundation, assessment discipline, service execution, communication, safety judgment, pricing logic, and sanitation systems that support stronger decisions with a real client in the chair. Certification isn't automatic — it's earned through a Final Certification Assessment that evaluates whether you can actually apply what you learned.</p>
+      <p class="flagship-body">Learn scalp assessment, the complete head spa service, client communication, pricing, and sanitation. Complete the required training and pass the Final Certification Assessment to earn your credential.</p>
       <div class="flagship-meta-row">
         <div class="flagship-meta-item"><span>Format</span><strong>Online · Self-Paced</strong></div>
         <div class="flagship-meta-item"><span>Credential</span><strong>AIMT Certification, Earned</strong></div>
@@ -344,16 +330,16 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
       </div>
       <div class="flagship-proof">
         <span>Welcome Module + 12 numbered modules</span>
-        <span>Cadence-guided learning</span>
+        <span>Your personal learning guide</span>
         <span>Listen Mode</span>
-        <span>AIMT Service Timer</span>
+        <span>Included bonus: Smart Service Sidekick — step-by-step help while you work</span>
         <span>Practitioner resource library</span>
         <span>Final Certification Assessment</span>
         <span>Verifiable AIMT credential</span>
       </div>
       <div class="flagship-card-foot">
         <div class="flagship-price-row">
-          <span class="flagship-price">$597</span>
+          <span class="flagship-price">$697</span>
           <span class="flagship-price-label">One-time tuition</span>
         </div>
         <div class="flagship-ctas">
@@ -367,23 +353,30 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
 </div>
 
 <!-- Coming Next -->
-<div class="upcoming-wrap">
-  <div class="upcoming-card">
-    <svg class="upcoming-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#aimtOrbitalMark"/></svg>
-    <span class="upcoming-eyebrow">Coming Next · Advanced Training</span>
-    <h3>Advanced Head Spa Training</h3>
-    <p>A future hands-on, advanced training experience for practitioners who want to go further after certification. Format, timing, and requirements are still being finalized — the Head Spa Certification Course remains the place to start.</p>
-    <span class="upcoming-meta">Details to be announced</span>
+<section class="upcoming-wrap" aria-label="Courses in development">
+  <div class="upcoming-grid">
+    <article class="upcoming-card">
+      <span class="upcoming-eyebrow">In development</span>
+      <h3>Hair Loss &amp; Scalp Certification</h3>
+      <p>Deeper education in hair loss and scalp health: assessing concerns, caring for what belongs in your chair, and referring with confidence when it's medical.</p>
+      <span class="upcoming-meta">Not yet open for enrollment</span>
+    </article>
+    <article class="upcoming-card">
+      <span class="upcoming-eyebrow">In development</span>
+      <h3>Advanced Hands-On Head Spa Training</h3>
+      <p>Practical, hands-on training for practitioners ready to develop their head spa skills further.</p>
+      <span class="upcoming-meta">Not yet open for enrollment</span>
+    </article>
   </div>
-</div>
+</section>
 
 <!-- ══ THE AIMT LEARNING SYSTEM ══ -->
 <div class="learning-wrap" id="learning-system">
   <div class="learning-inner">
     <div class="learning-head">
       <span class="aimt-sp-eyebrow">The AIMT Learning System</span>
-      <h2>From information to usable judgment.</h2>
-      <p>Traditional online education often stops at content delivery. AIMT is designed around what happens next: understanding a concept, reasoning through it, demonstrating it, and being able to use it when a real client is in front of you.</p>
+      <h2>Learn it. Use it with clients.</h2>
+      <p>Study the service, work through real decisions, and practice explaining what you know before applying it with clients.</p>
     </div>
     <div class="pillars-grid">
       <div class="pillar">
@@ -396,33 +389,23 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
         <span class="pillar-num">02 — Reason</span>
         <div class="pillar-word">Reason</div>
         <div class="pillar-action">Work through it.</div>
-        <p class="pillar-body">Ask Cadence, question your own thinking, reframe it, and work through uncertainty before you're tested on it.</p>
+        <p class="pillar-body">Ask your personal learning guide, work through uncertainty, and check your understanding before you're tested on it.</p>
       </div>
       <div class="pillar">
         <span class="pillar-num">03 — Demonstrate</span>
         <div class="pillar-word">Demonstrate</div>
         <div class="pillar-action">Show you understand it.</div>
-        <p class="pillar-body">Applied checkpoints and a competency-focused Final Certification Assessment, not just a completed video log.</p>
+        <p class="pillar-body">Explain what you know in course checkpoints and the Final Certification Assessment.</p>
       </div>
       <div class="pillar">
         <span class="pillar-num">04 — Apply</span>
         <div class="pillar-word">Apply</div>
         <div class="pillar-action">Use it in practice.</div>
-        <p class="pillar-body">The Service Timer and AIMT's practitioner resources carry the training into real treatment-room execution.</p>
+        <p class="pillar-body">The Smart Service Sidekick and AIMT's practitioner resources carry the training into real treatment-room execution.</p>
       </div>
     </div>
     <p class="learning-ambition">AIMT continually looks for a clearer, more efficient path from concept to usable skill.</p>
 
-    <div class="ai-block">
-      <div>
-        <span class="ai-block-eyebrow">Modern Practice</span>
-        <h3>Built for the profession that exists now.</h3>
-      </div>
-      <div>
-        <p>Clients increasingly arrive with AI-generated opinions about their scalp, their hair, or the service they think they need. AIMT teaches practitioners how to use AI thoughtfully as a professional tool, how to hold onto their own clinical judgment, and how to handle a conversation when a client's research and a practitioner's assessment don't agree.</p>
-        <p>Not by avoiding AI, and not by treating it as a threat. AIMT prepares practitioners for the environment they are actually working in — one where professional judgment still has to lead.</p>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -436,8 +419,8 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
     </div>
     <div class="gallery-grid">
       <div class="gallery-card">
-        <button type="button" class="gallery-trigger" data-full="assets/images/marketing/course-module-4-editorial.webp" data-alt="A real AIMT course module, Microscopy &amp; Scalp Assessment, open on a laptop" data-title="The Course">
-          <img src="assets/images/marketing/course-module-4-editorial.webp" alt="A real AIMT course module, Microscopy &amp; Scalp Assessment, open on a laptop" width="1448" height="1086" loading="lazy">
+        <button type="button" class="gallery-trigger gallery-trigger-course" data-full="assets/images/marketing/product-proof/lesson-module-04-microscopy-assessment-1x1.webp" data-alt="An AIMT Microscopy &amp; Scalp Assessment lesson showing an illustrative magnified scalp example" data-title="The Course">
+          <img src="assets/images/marketing/product-proof/lesson-module-04-microscopy-assessment-1x1.webp" alt="An AIMT Microscopy &amp; Scalp Assessment lesson showing an illustrative magnified scalp example" width="1080" height="1080" loading="lazy">
         </button>
         <div class="gallery-card-title">The Course</div>
         <p class="gallery-card-body">Structured instruction is only the beginning.</p>
@@ -448,26 +431,26 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
         </template>
       </div>
       <div class="gallery-card">
-        <button type="button" class="gallery-trigger" data-full="assets/images/marketing/cadence-conversation.webp" data-alt="The Ask Cadence panel open over a dimmed course module, phone-like and centered" data-title="Cadence">
+        <button type="button" class="gallery-trigger" data-full="assets/images/marketing/cadence-conversation.webp" data-alt="The Ask Cadence panel open over a dimmed course module, phone-like and centered" data-title="Your personal learning guide">
           <img src="assets/images/marketing/cadence-conversation.webp" alt="The Ask Cadence panel open over a dimmed course module, phone-like and centered" width="1600" height="1240" loading="lazy">
         </button>
-        <div class="gallery-card-title">Cadence</div>
-        <p class="gallery-card-body">A learning companion built into the curriculum.</p>
+        <div class="gallery-card-title">Your personal learning guide</div>
+        <p class="gallery-card-body">Personal guidance, built into every module.</p>
         <template class="gallery-detail-template">
-          <p><strong>A learning companion built into the curriculum.</strong> Cadence lives inside the AIMT learning environment rather than sending the student away to search for answers somewhere else.</p>
+          <p><strong>Your personal learning guide, built into the course.</strong> Ask questions and get explanations tied to the module you are studying. Your guide inside AIMT is called Cadence.</p>
           <p>Students can ask questions about the module they are studying, work through uncertainty, reconsider an idea, and receive guidance tied to the AIMT curriculum.</p>
           <p>Cadence also supports required checkpoints. When an answer is incomplete, the student can receive focused guidance, revise the response, and demonstrate understanding rather than simply being shown a correct answer.</p>
           <p>Cadence maintains structured learner continuity across the course, including relevant strengths, focus areas, and prior checkpoint context, so the learning experience does not always begin from zero.</p>
         </template>
       </div>
       <div class="gallery-card">
-        <button type="button" class="gallery-trigger gallery-trigger-timer" data-full="assets/images/marketing/approved-service-timer-live.webp" data-alt="The actual AIMT Service Timer interface, mid-service, showing the live step countdown and instructions" data-title="Service Timer">
-          <img src="assets/images/marketing/approved-service-timer-live.webp" alt="The actual AIMT Service Timer interface, mid-service, showing the live step countdown and instructions" width="1600" height="862" loading="lazy">
+        <button type="button" class="gallery-trigger gallery-trigger-timer" data-full="assets/images/marketing/approved-service-timer-live.webp" data-alt="The actual Smart Service Sidekick interface, mid-service, showing the live step countdown and instructions" data-title="Smart Service Sidekick">
+          <img src="assets/images/marketing/approved-service-timer-live.webp" alt="The actual Smart Service Sidekick interface, mid-service, showing the live step countdown and instructions" width="1600" height="862" loading="lazy">
         </button>
-        <div class="gallery-card-title">Service Timer</div>
+        <div class="gallery-card-title">Smart Service Sidekick</div>
         <p class="gallery-card-body">The protocol leaves the course and enters the treatment room.</p>
         <template class="gallery-detail-template">
-          <p><strong>The protocol leaves the course and enters the treatment room.</strong> The AIMT Service Timer is a treatment-room pacing companion built around AIMT's two reference service formats:</p>
+          <p><strong>The protocol leaves the course and enters the treatment room.</strong> The Smart Service Sidekick is a treatment-room pacing companion built around AIMT's two reference service formats:</p>
           <ul class="gallery-detail-list">
             <li>Core Format — 60 minutes</li>
             <li>Extended Format — 90 minutes</li>
@@ -479,7 +462,9 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
             <li>Step progress</li>
             <li>Phase and step identification</li>
             <li>Upcoming pacing landmarks</li>
-            <li>Practitioner cues</li>
+            <li>Practical instructions and the purpose of each step</li>
+            <li>Short answers to client questions and comfort/transition cues</li>
+            <li>Hands-free scrolling and pause/resume controls</li>
             <li>Structured progression through the service</li>
           </ul>
           <p>The Timer is designed around the service, not arbitrary clock compression. AIMT does not treat shorter or longer appointment lengths as simply stretched or compressed versions of the same protocol.</p>
@@ -502,28 +487,6 @@ section, .aimt-public-nav-mobile-menu, .gallery-lightbox { scroll-margin-top: ca
           </ul>
           <p>AIMT credentials receive a unique credential ID that can be independently checked through AIMT's verification system.</p>
         </template>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ COMPRESSED AIMT MODEL ══ -->
-<div class="model-wrap" id="model">
-  <div class="model-inner">
-    <span class="aimt-sp-eyebrow">The AIMT Model</span>
-    <p class="model-lead">A modern service deserves modern training.</p>
-    <div class="model-grid">
-      <div class="model-item">
-        <div class="model-item-title">Built from Practice</div>
-        <p class="model-item-body">Programs are designed around real professional decisions, not just the steps of a ritual.</p>
-      </div>
-      <div class="model-item">
-        <div class="model-item-title">Built for Modern Learning</div>
-        <p class="model-item-body">Structured interaction, practitioner tools, and Cadence-supported learning where they genuinely improve understanding.</p>
-      </div>
-      <div class="model-item">
-        <div class="model-item-title">Built Around Competency</div>
-        <p class="model-item-body">Where certification is offered, the credential is tied to demonstrated learning — not attendance.</p>
       </div>
     </div>
   </div>

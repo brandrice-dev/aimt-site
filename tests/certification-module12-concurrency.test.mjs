@@ -14,14 +14,17 @@
 //     own remediation rows for the same not-yet-passed attempt (Launch
 //     Gate 1 P2-5).
 //
-// Fix: both lock claims and the finalize status transition are now
+// Original fix: both lock claims and the finalize status transition were
 // compare-and-swap PATCHes (functions/_lib/cadence/turn-lock.mjs's new
 // jsonLockFieldFilterKey()/casPatchSucceeded()) -- a PostgREST conditional
 // filter that only applies the write if the field still equals what was
 // just read, giving a genuine cross-instance atomic guarantee (a real
 // Postgres UPDATE...WHERE, not an in-memory isolate lock) using only
 // already-existing jsonb columns and the top-level `status` column -- no
-// schema migration, no new infrastructure.
+// schema migration, no new infrastructure. Part II now uses the service-only
+// row-locked case RPCs so sibling cases and private evidence commit together;
+// the interview/final-assessment CAS checks remain unchanged. Actual SQL
+// semantics are tested in certification-case-evidence-sql.test.mjs.
 //
 // This suite proves true concurrency (not simulated ordering) by racing
 // requests with Promise.all against a mock Supabase REST layer: JS's
@@ -35,6 +38,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { _resetRateLimitBucketsForTests } from '../functions/_lib/cadence/rate-limit.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -139,6 +143,40 @@ function buildMockFetch({ users, tables, anthropicHandler, capture = {} }) {
     if (u.includes('/rest/v1/')) {
       const [, rest] = u.split('/rest/v1/');
       const [table, qs] = rest.split('?');
+      if (table.startsWith('rpc/certification_') && /case_(evaluation|draft)$/.test(table)) {
+        const p = JSON.parse(options.body);
+        const row = tables.certification_attempts.rows.find((r) => r.id === p.p_attempt_id && r.user_id === p.p_user_id);
+        const respond = (body) => ({ ok: true, status: 200, json: async () => structuredClone(body) });
+        if (!row) return respond({ ok: false, code: 'not_found' });
+        const entry = row.part2_case_state[p.p_case_id] || {};
+        if (table.endsWith('save_case_draft')) {
+          if (row.status !== 'part1_locked' || entry.submitted || entry.evalInFlightAt) return respond({ saved: false });
+          row.part2_case_state[p.p_case_id] = { ...entry, submitted: false, responses: { ...entry.responses, ...p.p_responses } };
+          return respond({ saved: true });
+        }
+        if (table.endsWith('release_case_evaluation')) {
+          if (!entry.submitted && entry.evalInFlightAt === p.p_lock_token) entry.evalInFlightAt = null;
+          return respond({ ok: true });
+        }
+        if (entry.submitted) return respond({ ok: true, alreadySubmitted: true, caseScore: entry.score, part2Complete: row.status !== 'part1_locked' });
+        if (row.status !== 'part1_locked') return respond({ ok: false, code: 'inactive' });
+        if (table.endsWith('claim_case_evaluation')) {
+          if ((entry.evalInFlightAt || null) !== p.p_previous_lock) return respond({ ok: false, code: 'lock_conflict' });
+          row.part2_case_state[p.p_case_id] = { ...entry, submitted: false, responses: { ...entry.responses, ...p.p_responses }, evalInFlightAt: p.p_lock_token };
+          return respond({ ok: true, alreadySubmitted: false, responses: row.part2_case_state[p.p_case_id].responses });
+        }
+        if (entry.evalInFlightAt !== p.p_lock_token) return respond({ ok: false, code: 'lock_conflict' });
+        tables.certification_case_evaluations ||= { rows: [] };
+        tables.certification_case_evaluations.rows.push({ attempt_id: row.id, case_id: p.p_case_id, ...p.p_evaluation });
+        row.part2_case_state[p.p_case_id] = { ...entry, submitted: true, score: p.p_case_score,
+          evidencePoints: p.p_evidence_points, lastGradedWith: p.p_last_graded_with, evalInFlightAt: null };
+        const complete = row.part2_selected_ids.every((id) => row.part2_case_state[id]?.submitted);
+        if (complete) {
+          row.status = 'part2_locked';
+          row.applied_cases_score = row.part2_selected_ids.reduce((sum, id) => sum + row.part2_case_state[id].score, 0) / row.part2_selected_ids.length;
+        }
+        return respond({ ok: true, alreadySubmitted: false, caseScore: p.p_case_score, part2Complete: complete });
+      }
       const params = new URLSearchParams(qs || '');
       const store = tables[table];
       if (!store) throw new Error('Unexpected table in test mock: ' + table);
@@ -148,7 +186,8 @@ function buildMockFetch({ users, tables, anthropicHandler, capture = {} }) {
         let matched = store.rows.filter((r) => rowMatchesParams(r, params));
         const limit = params.get('limit');
         if (limit) matched = matched.slice(0, Number(limit));
-        return { ok: true, status: 200, json: async () => matched };
+        const snapshot = structuredClone(matched);
+        return { ok: true, status: 200, json: async () => snapshot };
       }
 
       if (method === 'PATCH') {
@@ -193,6 +232,10 @@ function baseAttempt(overrides = {}) {
     id: 'attempt-1',
     user_id: USER.id,
     course_slug: 'headspa-mastery',
+    // NOT NULL on every real row; finalize scores under this stored version.
+    assessment_version: 'headspa-fe-assessment-v1',
+    standard_version: 'aimt-certification-standard-v1',
+    bank_version: 'headspa-fe-bank-v1-2026-08-26',
     attempt_number: 1,
     status: 'part1_locked',
     part1_selected_ids: [],
@@ -219,8 +262,12 @@ function baseAttempt(overrides = {}) {
 // that shape since cadence-grader.mjs's Anthropic calls now go through the
 // same extractAnthropicTextSafe() shared extractor checkpoint grading
 // uses, which only ever reads `type: 'text'` blocks.
-function anthropicOkCase() {
-  return { ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: JSON.stringify({ correctnessScore: 1, explicitUnsafe: false, patternTag: null }) }] }) };
+function anthropicOkCase(body) {
+  const { studentResponse } = JSON.parse(body.messages[0].content);
+  const criterionResults = Object.fromEntries(body.output_config.format.schema.properties.criterionResults.required.map((id) => [id,
+    { points: studentResponse ? 2 : 0, reason: studentResponse ? 'Synthetic rubric evidence.' : 'Required element omitted.', evidenceQuote: studentResponse || null },
+  ]));
+  return { ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: JSON.stringify({ criterionResults, explicitUnsafe: false, unsafeEvidenceQuote: null, patternTag: null }) }] }) };
 }
 function anthropicFailCase() {
   return { ok: false, status: 500, text: async () => 'provider down' };
@@ -314,6 +361,64 @@ async function partIIChecks() {
     const retryBody = await retry.json();
     check('R. RETRY AFTER POST-COMMIT RESPONSE LOSS', 'A retry after a committed-but-unseen result is safe and idempotent', retryBody.alreadySubmitted === true);
     check('R. RETRY AFTER POST-COMMIT RESPONSE LOSS', 'No second Cadence call is made', capture.anthropicCalls === 1);
+  }
+
+  // Version labels must describe the actual bank used, never a current-bank
+  // evaluation silently relabeled as an unsupported historical version.
+  for (const overrides of [
+    { course_slug: 'unsupported-course' }, { assessment_version: 'unknown-version' },
+    { standard_version: 'unknown-standard' }, { bank_version: 'unknown-bank' },
+  ]) {
+    _resetRateLimitBucketsForTests();
+    const { env, mock, tables, capture } = buildEnvAndMock({ attempt: baseAttempt(overrides) });
+    const res = await withMockFetch(mock, () => submitCase({ request: makeRequest({ attemptId: 'attempt-1', caseId: 'CASE-02', responses: {} }, TOKEN), env }));
+    check('VERSION FAIL CLOSED', JSON.stringify(overrides) + ' is rejected before any provider or RPC write', res.status === 503 && !capture.anthropicCalls && !capture.calls.some((c) => c.url.includes('/rpc/')));
+    check('VERSION FAIL CLOSED', 'The unsupported attempt has no grading decision or evidence', tables.certification_attempts.rows[0].part2_case_state['CASE-02'].submitted === false && !tables.certification_case_evaluations);
+  }
+
+  // Invalid structured output must remain a recoverable evaluator failure.
+  {
+    _resetRateLimitBucketsForTests();
+    const attempt = baseAttempt({ part2_selected_ids: ['CASE-01'], part2_case_state: { 'CASE-01': { submitted: false, responses: {} } } });
+    const malformed = () => ({ ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: JSON.stringify({ correctnessScore: 1, explicitUnsafe: false, patternTag: null }) }] }) });
+    const { env, mock, tables } = buildEnvAndMock({ attempt, anthropicHandler: malformed });
+    const res = await withMockFetch(mock, () => submitCase({ request: makeRequest({ attemptId: 'attempt-1', caseId: 'CASE-01', responses: { 'CASE-01-pB': 'Synthetic response retained for retry.' } }, TOKEN), env }));
+    const entry = tables.certification_attempts.rows[0].part2_case_state['CASE-01'];
+    check('MALFORMED CASE EVIDENCE', 'A plausible but invalid model score is rejected without consuming the case', res.status === 502 && !entry.submitted && entry.score === undefined && !tables.certification_case_evaluations);
+    check('MALFORMED CASE EVIDENCE', 'The submitted answer is retained and only its evaluation lock is released', entry.responses['CASE-01-pB'] === 'Synthetic response retained for retry.' && entry.evalInFlightAt === null);
+  }
+
+  // One case's provider is paused while another case submits and autosaves
+  // arrive. This catches whole-map snapshots that lose sibling results.
+  {
+    _resetRateLimitBucketsForTests();
+    let providerBegan;
+    let allowProvider;
+    const began = new Promise((resolve) => { providerBegan = resolve; });
+    const proceed = new Promise((resolve) => { allowProvider = resolve; });
+    const attempt = baseAttempt({ part2_selected_ids: ['CASE-01', 'CASE-08'], part2_case_state: {
+      'CASE-01': { submitted: false, responses: {} }, 'CASE-08': { submitted: false, responses: {} },
+    } });
+    const { env, mock, tables } = buildEnvAndMock({ attempt, anthropicHandler: async (body) => { providerBegan(); await proceed; return anthropicOkCase(body); } });
+    const { onRequestPost: save } = await import('../functions/api/certification/save-progress.js');
+    await withMockFetch(mock, async () => {
+      const first = submitCase({ request: makeRequest({ attemptId: 'attempt-1', caseId: 'CASE-01', responses: { 'CASE-01-pB': 'Synthetic completed case response.' } }, TOKEN), env });
+      await began;
+      const blockedDraft = await save({ request: makeRequest({ attemptId: 'attempt-1', part: 2, caseId: 'CASE-01', caseResponses: { 'CASE-01-pB': 'Stale autosave.' } }, TOKEN), env });
+      check('SIBLING CASE/AUTOSAVE', 'An in-flight case refuses a late autosave', (await blockedDraft.json()).saved === false);
+      const siblingDraft = await save({ request: makeRequest({ attemptId: 'attempt-1', part: 2, caseId: 'CASE-08', caseResponses: { 'CASE-08-pB': 1 } }, TOKEN), env });
+      check('SIBLING CASE/AUTOSAVE', 'An unlocked sibling draft still saves', (await siblingDraft.json()).saved === true);
+      const second = await submitCase({ request: makeRequest({ attemptId: 'attempt-1', caseId: 'CASE-08', responses: {} }, TOKEN), env });
+      check('SIBLING CASE/AUTOSAVE', 'A sibling may complete while the first provider is in flight', second.status === 200 && (await second.json()).locked);
+      allowProvider();
+      const firstResult = await first;
+      const body = await firstResult.json();
+      check('SIBLING CASE/AUTOSAVE', 'The final case completes the component without exposing private evaluator detail', firstResult.status === 200 && body.part2Complete && !JSON.stringify(body).includes('criterionResults'));
+    });
+    const current = tables.certification_attempts.rows[0];
+    check('SIBLING CASE/AUTOSAVE', 'Both scores and private audit rows survive', current.status === 'part2_locked' && current.part2_selected_ids.every((id) => current.part2_case_state[id].submitted) && tables.certification_case_evaluations.rows.length === 2);
+    check('SIBLING CASE/AUTOSAVE', 'The graded response matches the response saved at claim, not the late draft', current.part2_case_state['CASE-01'].responses['CASE-01-pB'] === 'Synthetic completed case response.');
+    check('SIBLING CASE/AUTOSAVE', 'Learner-readable attempt state contains no private criterion reason or evidence', !JSON.stringify(current).includes('criterionResults') && !JSON.stringify(current).includes('Synthetic rubric evidence.'));
   }
 }
 
@@ -469,6 +574,9 @@ async function startAttemptChecks() {
     course_entitlements: { rows: [{ checkout_session_id: 'cs_1', course_slug: 'headspa-mastery', user_id: USER.id, purchaser_email: USER.email }] },
     course_progress: { rows: [{ user_id: USER.id, course_slug: 'headspa-mastery', state: { progress } }] },
     certification_attempts: { rows: [], uniqueKey: ['user_id', 'course_slug', 'attempt_number'] },
+    // Read by the ladder gate (fetchLadderGateRows) before any new attempt.
+    certification_remediation_assignments: { rows: [] },
+    certification_educator_requests: { rows: [] },
   };
   const capture = {};
   const mock = buildMockFetch({ users: { [TOKEN]: USER }, tables, anthropicHandler: anthropicOkCase, capture });
@@ -589,7 +697,7 @@ function staticChecks() {
 
   const submitCaseSrc = readFileSync(path.join(ROOT, 'functions/api/certification/submit-case.js'), 'utf8');
   check('STATIC', 'submit-case.js imports the shared lock primitives (reuses turn-lock.mjs, no bespoke lock)', /from ['"]\.\.\/\.\.\/_lib\/cadence\/turn-lock\.mjs['"]/.test(submitCaseSrc));
-  check('STATIC', 'submit-case.js claims its lock with Prefer: return=representation (required to detect a lost CAS race)', /Prefer:\s*'return=representation'/.test(submitCaseSrc));
+  check('STATIC', 'submit-case.js uses the transactional case claim RPC and checks the CAS result', /rpc\/certification_claim_case_evaluation/.test(submitCaseSrc) && /!claim\.body\.ok/.test(submitCaseSrc));
   check('STATIC', 'submit-case.js still preserves the pre-existing content/curriculum imports untouched (no scoring logic duplicated)', /from ['"]\.\.\/\.\.\/_lib\/certification\/scoring\.mjs['"]/.test(submitCaseSrc));
 
   const submitTurnSrc = readFileSync(path.join(ROOT, 'functions/api/certification/submit-interview-turn.js'), 'utf8');

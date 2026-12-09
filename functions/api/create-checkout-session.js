@@ -1,3 +1,4 @@
+import {holdReview,applyHold,bindHold,releaseRejectedHold,releaseExpiredReview} from '../_lib/founder-review/purchase.mjs';
 import { recordGrowthEventInBackground } from '../_lib/growth/record.mjs';
 
 const SUPABASE_URL_FALLBACK = 'https://epcnkncyxqgscrejinwr.supabase.co';
@@ -31,7 +32,7 @@ const EMBEDDED_BRANDING = {
 };
 
 function stripeKeyMode(key) {
-  const match = /^(?:sk|rk|pk)_(live|test)_/.exec(String(key || ''));
+  const match = /^(?:sk|rk|rkcs|pk)_(live|test)_/.exec(String(key || ''));
   return match ? match[1] : null;
 }
 
@@ -45,12 +46,13 @@ function embeddedPublishableKey(env) {
   return { key: publishableKey, reason: null };
 }
 
-async function createStripeSession(stripeSecretKey, params, stripeVersion) {
+async function createStripeSession(stripeSecretKey, params, stripeVersion, idempotencyKey) {
   const headers = {
     Authorization: `Bearer ${stripeSecretKey}`,
     'Content-Type': 'application/x-www-form-urlencoded',
   };
   if (stripeVersion) headers['Stripe-Version'] = stripeVersion;
+  if(idempotencyKey)headers['Idempotency-Key']=idempotencyKey;
   const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',
     headers,
@@ -60,7 +62,7 @@ async function createStripeSession(stripeSecretKey, params, stripeVersion) {
   return { response, session };
 }
 
-async function createEmbeddedSession(stripeSecretKey, stripePriceId, origin) {
+async function createEmbeddedSession(stripeSecretKey, stripePriceId, origin, hold, activeOffer=false, metaParams={}) {
   const params = {
     mode: 'payment',
     ui_mode: 'embedded_page',
@@ -68,14 +70,16 @@ async function createEmbeddedSession(stripeSecretKey, stripePriceId, origin) {
     'line_items[0][quantity]': '1',
     return_url: `${origin}/success.html?session_id={CHECKOUT_SESSION_ID}`,
   };
+  applyHold(params,hold,activeOffer);
+  Object.assign(params, metaParams);
   let result = await createStripeSession(
-    stripeSecretKey, { ...params, ...EMBEDDED_BRANDING }, EMBEDDED_STRIPE_API_VERSION
+    stripeSecretKey, { ...params, ...EMBEDDED_BRANDING }, EMBEDDED_STRIPE_API_VERSION, hold?`founder-review/${hold.id}/embedded-branded`:undefined
   );
   /* Branding is presentation only — if Stripe rejects it, retry once
      without it rather than blocking enrollment. */
   const rejectedParam = String(result.session?.error?.param || '');
   if (!result.response.ok && rejectedParam.startsWith('branding_settings')) {
-    result = await createStripeSession(stripeSecretKey, params, EMBEDDED_STRIPE_API_VERSION);
+    result = await createStripeSession(stripeSecretKey, params, EMBEDDED_STRIPE_API_VERSION,hold?`founder-review/${hold.id}/embedded-plain`:undefined);
   }
   return result;
 }
@@ -124,6 +128,22 @@ async function logAimtEvent(type, payload) {
       fallback_error: error && error.message ? error.message : 'insert_failed'
     });
   }
+}
+
+/* Optional Meta match identifiers are separate from AIMT's own Growth ledger.
+   Only short validated cookie IDs and browser agent, never course content,
+   payment details, or identifiable fields supplied in a query string. */
+function checkoutMetaParams(body, request) {
+  const m = body && typeof body.meta === 'object' && body.meta || {};
+  if (m.consent !== true) return {};
+  const fbc = String(m.fbc || '').trim();
+  const fbp = String(m.fbp || '').trim();
+  const ua = String(request.headers.get('user-agent') || '').replace(/[\r\n]/g, ' ').slice(0, 500);
+  const result = { 'metadata[aimt_meta_consent]': '1' };
+  if (/^fb\.1\.\d{10,13}\.[A-Za-z0-9_.-]{1,255}$/.test(fbc)) result['metadata[aimt_meta_fbc]'] = fbc;
+  if (/^fb\.1\.\d{10,13}\.[A-Za-z0-9_.-]{1,255}$/.test(fbp)) result['metadata[aimt_meta_fbp]'] = fbp;
+  if (ua) result['metadata[aimt_meta_user_agent]'] = ua;
+  return result;
 }
 
 /* AIMT Growth: record `checkout_start` once a Stripe Checkout Session
@@ -181,13 +201,37 @@ export async function onRequestPost(context) {
 
   const requestBody = await request.clone().json().catch(() => ({}));
   const wantsEmbedded = !!requestBody && requestBody.ui === 'embedded';
+  const metaParams = checkoutMetaParams(requestBody, request);
+  let founderHold=null;
+  try{founderHold=await holdReview(env,requestBody?.checkoutRequestKey);}catch{return Response.json({error:'Checkout is temporarily unavailable. Please retry.'},{status:503});}
+
+
+  // The request key is a per-tab random capability. Only its SHA-256 hash is stored.
+  // Retry the same held session instead of consuming all five bonuses on reload.
+  if(founderHold?.checkout_session_id){
+    try{
+      const response=await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(founderHold.checkout_session_id)}`,{headers:{Authorization:`Bearer ${stripeSecretKey}`}});
+      const session=await response.json();if(!response.ok||session.metadata?.founder_review_hold!==founderHold.id)throw Error();
+      if(session.status==='expired'){
+        await releaseExpiredReview(env,session);founderHold=await holdReview(env,requestBody?.checkoutRequestKey);
+      }else if(session.status==='complete'){
+        return Response.json({url:`${origin}/success.html?session_id=${encodeURIComponent(session.id)}`,fallback:'hosted',checkoutSessionId:session.id},{headers:{'Cache-Control':'no-store'}});
+      }else if(session.status==='open'){
+        const key=embeddedPublishableKey(env).key;
+        if(wantsEmbedded&&session.client_secret&&key)return Response.json({clientSecret:session.client_secret,publishableKey:key,founderReview:true,checkoutSessionId:session.id},{headers:{'Cache-Control':'no-store'}});
+        if(session.url)return Response.json({url:session.url,fallback:'hosted',checkoutSessionId:session.id},{headers:{'Cache-Control':'no-store'}});
+        throw Error();
+      }else throw Error();
+    }catch{return Response.json({error:'Checkout is temporarily unavailable. Please retry.'},{status:503});}
+  }
 
   if (wantsEmbedded) {
     const { key: publishableKey, reason } = embeddedPublishableKey(env);
     if (publishableKey) {
       try {
-        const { response, session } = await createEmbeddedSession(stripeSecretKey, stripePriceId, origin);
+        const { response, session } = await createEmbeddedSession(stripeSecretKey, stripePriceId, origin, founderHold, env.FOUNDER_REVIEW_SALES_ENABLED==='true', metaParams);
         if (!response.ok || !session.client_secret) {
+          await releaseRejectedHold(env,founderHold,response);
           await logAimtEvent('api_create_checkout_session_failure', {
             supabaseUrl,
             serviceRoleKey,
@@ -198,10 +242,11 @@ export async function onRequestPost(context) {
             headers: { 'Content-Type': 'application/json' },
           });
         }
+        await bindHold(env,founderHold,session);
         await recordCheckoutStart(context, requestBody, session.id, 'embedded', stripeSecretKey);
         /* Only what Stripe.js needs to mount — never the secret key or
            any other server-side value. */
-        return new Response(JSON.stringify({ clientSecret: session.client_secret, publishableKey }), {
+        return new Response(JSON.stringify({ clientSecret: session.client_secret, publishableKey, checkoutSessionId: session.id, ...(env.FOUNDER_REVIEW_SALES_ENABLED==='true'?{founderReview:!!founderHold}:{}) }), {
           headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
         });
       } catch (error) {
@@ -232,12 +277,15 @@ export async function onRequestPost(context) {
     cancel_url: `${origin}/courses.html?checkout=canceled`,
   });
 
+  const holdParams={};applyHold(holdParams,founderHold,env.FOUNDER_REVIEW_SALES_ENABLED==='true');for(const [key,value] of Object.entries(holdParams))body.set(key,value);
+  for (const [key, value] of Object.entries(metaParams)) body.set(key, value);
   try {
     const stripeResponse = await fetch('https://api.stripe.com/v1/checkout/sessions', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${stripeSecretKey}`,
         'Content-Type': 'application/x-www-form-urlencoded',
+        ...(founderHold?{'Idempotency-Key':`founder-review/${founderHold.id}/hosted`}:{}),
       },
       body,
     });
@@ -245,6 +293,7 @@ export async function onRequestPost(context) {
     const session = await stripeResponse.json();
 
     if (!stripeResponse.ok || !session.url) {
+      await releaseRejectedHold(env,founderHold,stripeResponse);
       await logAimtEvent('api_create_checkout_session_failure', {
         supabaseUrl,
         serviceRoleKey,
@@ -259,8 +308,9 @@ export async function onRequestPost(context) {
       );
     }
 
+    await bindHold(env,founderHold,session);
     await recordCheckoutStart(context, requestBody, session.id, 'hosted', stripeSecretKey);
-    return new Response(JSON.stringify(wantsEmbedded ? { url: session.url, fallback: 'hosted' } : { url: session.url }), {
+    return new Response(JSON.stringify(wantsEmbedded ? { url: session.url, fallback: 'hosted', checkoutSessionId: session.id } : { url: session.url, checkoutSessionId: session.id }), {
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (error) {

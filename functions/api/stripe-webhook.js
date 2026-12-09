@@ -1,3 +1,4 @@
+import { isHeadspaCoursePrice } from '../_lib/enrollment/course-prices.mjs';
 /* ═══════════════════════════════════════════════════════════════
    Stripe Webhook — server-side entitlement writes
    ---------------------------------------------------------------
@@ -19,8 +20,10 @@
      Copy the signing secret → STRIPE_WEBHOOK_SECRET
    ═══════════════════════════════════════════════════════════════ */
 
+import {fulfillReview,releaseExpiredReview,releaseFailedReview} from '../_lib/founder-review/purchase.mjs';
 import { sendPaidEnrollmentEmail } from '../_lib/enrollment/paid-enrollment-email.mjs';
 import { recordGrowthEventInBackground } from '../_lib/growth/record.mjs';
+import { sendMetaPurchase } from '../_lib/meta/conversions.mjs';
 
 const ENTITLEMENTS_TABLE = 'course_entitlements';
 const AIMT_LOGS_TABLE = 'aimt_logs';
@@ -28,7 +31,7 @@ const SIGNATURE_TOLERANCE_SECONDS = 300; // 5 minutes
 
 /* Map Stripe price IDs → course slugs. Add rows as courses launch. */
 function courseSlugForPrice(priceId, env) {
-  if (priceId && env.STRIPE_PRICE_ID && priceId === env.STRIPE_PRICE_ID) {
+  if (isHeadspaCoursePrice(priceId, env)) {
     return 'headspa-mastery';
   }
   return null;
@@ -206,7 +209,15 @@ export async function onRequestPost(context) {
     return new Response('Bad payload', { status: 400 });
   }
 
-  if (event.type !== 'checkout.session.completed') {
+  if(event.type==='checkout.session.async_payment_failed'){
+    try{await releaseFailedReview(env,event.data?.object||{});return Response.json({received:true});}
+    catch{return new Response('Reservation release failed',{status:500});}
+  }
+  if(event.type==='checkout.session.expired'){
+    try{await releaseExpiredReview(env,event.data?.object||{});return Response.json({received:true});}
+    catch{return new Response('Reservation release failed',{status:500});}
+  }
+  if (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.async_payment_succeeded') {
     return new Response(JSON.stringify({ received: true, ignored: event.type }), {
       headers: { 'Content-Type': 'application/json' }
     });
@@ -215,7 +226,7 @@ export async function onRequestPost(context) {
   const session = event.data && event.data.object;
   if (!session || !session.id) return new Response('No session', { status: 400 });
 
-  const paid = session.payment_status === 'paid' || session.status === 'complete';
+  const paid = session.payment_status === 'paid' || (session.payment_status === 'no_payment_required' && session.status === 'complete');
   if (!paid) {
     await logEvent(env, 'webhook_session_unpaid', {
       message: `session_${session.id}_status_${session.payment_status}`
@@ -260,6 +271,19 @@ export async function onRequestPost(context) {
       purchaserEmail
     });
 
+    /* Meta Purchase is downstream of the signed, paid Stripe event AND
+       successful entitlement write. It is optional and never delays access
+       or changes Stripe's retry semantics when the ad provider is offline. */
+    const metaTask = sendMetaPurchase(env, session).catch((error) =>
+      logEvent(env, 'webhook_meta_purchase_failure', {
+        message: error && error.message ? error.message : 'meta_request_failed'
+      })
+    );
+    if (typeof context.waitUntil === 'function') context.waitUntil(metaTask);
+    else await metaTask;
+
+    const founderReview=await fulfillReview(env,session);
+
     await logEvent(env, 'webhook_entitlement_written', {
       email: purchaserEmail,
       message: `session_${session.id}_course_${courseSlug}`
@@ -299,6 +323,7 @@ export async function onRequestPost(context) {
         checkoutSessionId: session.id,
         email: purchaserEmail,
         firstName,
+        founderReview,
         courseEntryUrl: resolveCourseEntryUrl(session)
       });
     } catch (error) {

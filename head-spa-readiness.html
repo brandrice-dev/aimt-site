@@ -15,7 +15,6 @@
 <link rel="stylesheet" href="assets/css/aimt-public-nav.css">
 <link rel="stylesheet" href="assets/css/aimt-metric-ring.css">
 <script src="assets/js/aimt-metric-ring.js"></script>
-<script src="assets/js/aimt-readiness-config.js"></script>
 <script src="assets/js/aimt-growth.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -163,8 +162,8 @@ a { color: inherit; }
   <div class="ra-inner ra-hero">
     <span class="aimt-sp-eyebrow">Free · 3-Minute Professional Audit</span>
     <h1>AIMT Head Spa Readiness Score</h1>
-    <p class="ra-hero-lead">See how ready you are for a stronger head spa practice. Whether you're exploring the service, preparing to launch, already taking clients, or refining an established practice, answer 15 practical questions and get your AIMT Head Spa Readiness Score across the five areas that most often separate a memorized protocol from a professional service system.</p>
-    <div class="ra-hero-proof">5 pillars · Personalized result · No pass/fail</div>
+    <p class="ra-hero-lead">See where your head spa practice is strong—and what to work on next. Answer 15 questions, then enter your email to receive your full profile. For professionals exploring, launching, or refining a head spa service.</p>
+    <div class="ra-hero-proof">5 areas · Personalized result · No pass/fail</div>
 
     <div class="ra-progress" style="margin-bottom:0.75rem;">Where are you with head spa?</div>
     <div class="ra-stage-select">
@@ -188,7 +187,7 @@ a { color: inherit; }
       <div style="padding:1rem 0;border-bottom:0.5px solid rgba(38,38,38,0.1);font-family:var(--aimt-font-sans);color:#262626;">4. Client Communication &amp; Experience</div>
       <div style="padding:1rem 0;font-family:var(--aimt-font-sans);color:#262626;">5. Operations &amp; Business Systems</div>
     </div>
-    <p style="font-family:var(--aimt-font-sans);font-size:0.9rem;color:#7a6e66;line-height:1.75;margin-bottom:2rem;">The score does not determine licensure or certify competency. It is a professional self-assessment designed to help you identify where your current head spa system feels strongest — and where more structure could save you time, uncertainty, or avoidable trial and error.</p>
+    <p style="font-family:var(--aimt-font-sans);font-size:0.9rem;color:#7a6e66;line-height:1.75;margin-bottom:2rem;">This self-assessment helps you choose what to work on next. It does not certify your skills or determine what your license allows.</p>
     <button type="button" class="ra-next-btn" id="raStartBtn" style="background:#262626;color:#fff;">Start the Free Score →</button>
   </div>
 </section>
@@ -251,12 +250,8 @@ a { color: inherit; }
    ---------------------------------------------------------------
    Front-end complete, client-side scored. On gate submission this
    saves a versioned local profile (see READINESS_PROFILE_KEY below)
-   and hands the prospect into my-aimt.html?preview=readiness — see
-   submitReadinessProfile() near the bottom of this script for the
-   one email-delivery seam (reads window.AIMT_READINESS_CONFIG from
-   assets/js/aimt-readiness-config.js). Delivery is inert until that
-   config is set at launch; local profile + preview handoff work fully
-   either way. See the owner report for what remains to wire up.
+   and hands the prospect into my-aimt.html?preview=readiness after
+   /api/readiness/submit confirms the private record is saved.
    ═══════════════════════════════════════════════════════════════ */
 const PILLARS = [
   { key: 'scope', name: 'Professional Foundation & Scope' },
@@ -519,43 +514,58 @@ function saveLocalReadinessProfile(payload) {
   }
 }
 
-/* Centralized delivery seam — the ONE place that would call a real
-   endpoint. window.AIMT_READINESS_CONFIG (assets/js/aimt-readiness-config.js)
-   is null until launch; this stays a no-op until then, fires the
-   request with keepalive so it survives the immediate navigation below,
-   and never blocks or fakes a confirmation either way. */
+/* Save to AIMT's private server before advancing. The former fire-and-
+   forget navigation could lose an email and still count it as a lead. */
 async function submitReadinessProfile(payload) {
-  const endpoint = window.AIMT_READINESS_CONFIG && window.AIMT_READINESS_CONFIG.READINESS_DELIVERY_ENDPOINT;
-  if (!endpoint) return { delivered: false, configured: false };
-  try {
-    await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      keepalive: true
-    });
-    return { delivered: true, configured: true };
-  } catch (_) {
-    return { delivered: false, configured: true };
-  }
+  const endpoint = '/api/readiness/submit'; // Same-origin production Pages Function; no cached config dependency
+  
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.saved) throw new Error(data.error || 'We could not save your profile. Please try again.');
+  return data;
 }
 
-document.getElementById('raGateForm').addEventListener('submit', (e) => {
+document.getElementById('raGateForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = document.getElementById('raSubmitBtn');
   btn.disabled = true;
-  btn.textContent = 'Opening your profile…';
-
+  btn.textContent = 'Saving your profile…';
+  let notice = document.getElementById('raSubmitStatus');
+  if (!notice) {
+    notice = document.createElement('p');
+    notice.id = 'raSubmitStatus';
+    notice.setAttribute('role', 'status');
+    notice.style.cssText = 'font-size:0.82rem;line-height:1.5;margin-top:0.8rem;color:#e0c9b5;';
+    btn.insertAdjacentElement('afterend', notice);
+  }
+  notice.textContent = '';
   const firstName = document.getElementById('raFirstName').value.trim();
   const email = document.getElementById('raEmail').value.trim();
   const marketingConsent = document.getElementById('raConsent').checked;
   const payload = buildReadinessPayload({ firstName, email, marketingConsent });
-
-  saveLocalReadinessProfile(payload);
-  submitReadinessProfile(payload); // fire-and-forget; never blocks the handoff below
-  /* Growth: counts the lead only — never the name, email, score, or answers. */
-  if (window.AIMTGrowth) window.AIMTGrowth.track('lead_created', { marketing_consent: !!marketingConsent });
-  window.location.href = 'my-aimt.html?preview=readiness';
+  try {
+    const result = await submitReadinessProfile(payload);
+    saveLocalReadinessProfile(payload);
+    // Only count a lead after the private record was actually saved.
+    if (window.AIMTGrowth) window.AIMTGrowth.track('lead_created', { marketing_consent: !!marketingConsent });
+    if (result.emailSent || result.recentlySent) {
+      window.location.href = 'my-aimt.html?preview=readiness';
+      return;
+    }
+    notice.textContent = 'Your profile was saved, but its email copy could not be sent right now. You can still view your results here.';
+    btn.disabled = false;
+    btn.type = 'button';
+    btn.textContent = 'View My Full Profile →';
+    btn.addEventListener('click', () => { window.location.href = 'my-aimt.html?preview=readiness'; }, { once: true });
+  } catch (err) {
+    notice.textContent = err.message || 'Unable to save your profile. Check your connection and try again.';
+    btn.disabled = false;
+    btn.textContent = 'Try again →';
+  }
 });
 </script>
 </body>

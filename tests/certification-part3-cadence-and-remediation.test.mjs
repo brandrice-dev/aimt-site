@@ -148,7 +148,10 @@ function fnBody(src, name) {
 // ============================================================
 (function productionRemediationStatic() {
   const getStatusSrc = readFileSync(path.join(ROOT, 'functions/api/certification/get-status.js'), 'utf8');
-  check('PRODUCTION remediation', 'get-status.js selects the remediation row id (required for the client\'s completion action)', /select:\s*'id,competency_area/.test(getStatusSrc));
+  // The remediation read moved into the shared ladder-gate helper so
+  // get-status and start-attempt gate on the same rows.
+  const authSrc = readFileSync(path.join(ROOT, 'functions/_lib/certification/auth.mjs'), 'utf8');
+  check('PRODUCTION remediation', 'get-status.js selects the remediation row id (required for the client\'s completion action)', /fetchLadderGateRows\(env, user\.id\)/.test(getStatusSrc) && /select:\s*'id,competency_area/.test(authSrc));
   check('PRODUCTION remediation', 'get-status.js no longer filters remediation to only the latest finalized attempt (the real ladder gate spans every attempt)', !/attempt_id:\s*`eq\.\$\{latestFinalized\.id\}`/.test(getStatusSrc));
 
   const completeSrc = readFileSync(path.join(ROOT, 'functions/api/certification/complete-remediation.js'), 'utf8');
@@ -190,7 +193,9 @@ function badCaseResponses(caseDef) {
   for (const part of caseDef.parts) {
     if (part.type === 'structured-short-response') responses[part.id] = 'weak';
     else if (part.type === 'multi-select') responses[part.id] = [];
-    else if (part.type === 'classification') { responses[part.id] = {}; for (const item of part.items) responses[part.id][item.id] = part.categories[0]; }
+    // This fixture exercises ordinary score-based remediation. A blank
+    // classification earns zero without asserting an explicitly unsafe choice.
+    else if (part.type === 'classification') responses[part.id] = {};
     else if (part.type === 'sequencing') responses[part.id] = part.choices.map((_, i) => i);
     else responses[part.id] = 99;
   }
