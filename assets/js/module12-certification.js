@@ -729,7 +729,7 @@
   }
 
   // ---- Review Mode fixtures (mocked, no network, no persistence) ----
-  var REVIEW_STATES = ['examReady', 'part1', 'part2', 'part3', 'processing', 'pass', 'attempt1', 'attempt2', 'attempt3', 'attempt4'];
+  var REVIEW_STATES = ['examReady', 'part1', 'part2', 'part3', 'processing', 'pass', 'attempt1', 'attempt2', 'attempt3', 'educatorPending', 'attempt4Ready', 'attempt4'];
 
   function fixtureStatusFor(stateKey) {
     var domainsAllCleared = [
@@ -768,7 +768,9 @@
         { id: 'fixture-rem-1', competency_area: 'Fixture competency — Service Adaptation', critical_domain: null, module_ref: '5', section_ref: null, completed: true, required_before_next_attempt: true },
         { id: 'fixture-rem-2', competency_area: 'Fixture competency — Sanitation & Process Integrity', critical_domain: null, module_ref: '10', section_ref: null, completed: false, required_before_next_attempt: true }
       ] };
-      case 'attempt3': return { eligible: true, state: 'D', ladder: { canStartNewAttempt: false, nextAttemptNumber: 4, blockedReason: 'educator_authorization_required' }, performanceReview: Object.assign(perfReview('not_yet_passed', domainsOneUncleared), { attemptNumber: 3 }), remediation: [], educatorRequest: null };
+      case 'attempt3': return { eligible: true, state: 'D', ladder: { canStartNewAttempt: false, nextAttemptNumber: 4, blockedReason: 'educator_authorization_required' }, performanceReview: Object.assign(perfReview('not_yet_passed', domainsAllCleared), { attemptNumber: 3 }), remediation: [], educatorRequest: null };
+      case 'educatorPending': return { eligible: true, state: 'D', ladder: { canStartNewAttempt: false, nextAttemptNumber: 4, blockedReason: 'educator_authorization_required' }, performanceReview: Object.assign(perfReview('not_yet_passed', domainsAllCleared), { attemptNumber: 3 }), remediation: [], educatorRequest: { status: 'requested', attempt4_authorized: false } };
+      case 'attempt4Ready': return { eligible: true, state: 'D', ladder: { canStartNewAttempt: true, nextAttemptNumber: 4 }, performanceReview: Object.assign(perfReview('not_yet_passed', domainsAllCleared), { attemptNumber: 3 }), remediation: [], educatorRequest: { status: 'completed', attempt4_authorized: true } };
       case 'attempt4': return { eligible: true, state: 'D', ladder: { canStartNewAttempt: false, nextAttemptNumber: 5, blockedReason: 'individual_aimt_review' }, performanceReview: Object.assign(perfReview('not_yet_passed', domainsOneUncleared), { attemptNumber: 4 }), remediation: [], educatorRequest: { status: 'completed', attempt4_authorized: true } };
       default: return { eligible: true, state: 'A', ladder: { canStartNewAttempt: true, nextAttemptNumber: 1 } };
     }
@@ -1423,6 +1425,7 @@
     html += bodyHtml;
     html += '<div class="m12x-result-standard">Certification standard: ' + Math.round(t.minimums.overall * 100) + '% overall, every component minimum, and all critical competency areas.</div>';
     html += '<div class="m12x-result-meta">Attempt ' + esc(String(review.attemptNumber)) + (review.decisionAt ? ' · ' + esc(new Date(review.decisionAt).toLocaleDateString()) : '') + '</div>';
+    if (review.decision === 'pass' && review.resultReview) html += '<p class="m12x-result-meta">Passed after assessment review. These scores reflect the approved scoring correction.</p>';
     html += '</div></div></div>';
 
     html += '<div class="m12x-domain-grid">';
@@ -1453,6 +1456,42 @@
     container.innerHTML = frame(html);
   }
 
+  // The server ladder controls the next action. An unsuccessful Attempt 3
+  // remains state D even after educator authorization, so the last attempt
+  // number alone cannot tell us whether to offer a request or Attempt 4.
+  function nextAttemptPresentation(status) {
+    var ladder = status.ladder || {};
+    var n = ladder.nextAttemptNumber;
+    if (ladder.canStartNewAttempt === true && Number.isInteger(n) && n >= 2 && n <= 4) {
+      if (n === 2) return COPY.attempts[1];
+      return {
+        title: n === 4 ? 'Your educator has authorized Attempt 4.' : 'Your next attempt is ready.',
+        body: 'Review your preparation plan before you begin. Your next attempt is a fresh, complete assessment with the same certification requirements. Completing a review session does not itself earn certification.',
+        actions: ['Start Attempt ' + n, 'Review My Recommended Sections']
+      };
+    }
+    if (ladder.blockedReason === 'critical_domain_remediation_required') {
+      return { title: COPY.requiredCompetencyReview.title, body: COPY.requiredCompetencyReview.body, actions: ['Begin My Remediation Plan'] };
+    }
+    if (ladder.blockedReason === 'remediation_required') return COPY.attempts[2];
+    if (ladder.blockedReason === 'individual_aimt_review') return COPY.attempts[4];
+    if (ladder.blockedReason === 'educator_authorization_required') {
+      if (status.educatorRequest) {
+        var completed = status.educatorRequest.status === 'completed';
+        return {
+          title: completed ? 'Your educator review is awaiting authorization.' : 'Your educator session request is on file.',
+          body: completed
+            ? 'Continue the preparation agreed with your educator. Attempt 4 will become available here when your educator records that you are ready and authorizes reassessment.'
+            : 'AIMT has received your request. Your next step is the live educator session and any preparation agreed during that review. Attempt 4 will become available here after educator authorization.',
+          actions: ['Review My Recommended Sections']
+        };
+      }
+      return COPY.attempts[3];
+    }
+    // Missing or unrecognized gate data must never advertise a retake.
+    return { title: 'Review your next step.', body: 'Refresh your Performance Review to check the current assessment status. Contact AIMT if your next step is still unavailable.', actions: ['Review My Recommended Sections'] };
+  }
+
   function renderStateD(container, status) {
     var html = performanceReviewBlock(status.performanceReview, COPY.notYetPassed.eyebrow, COPY.notYetPassed.title, paras(COPY.notYetPassed.body), 'm12x-notyet-banner');
 
@@ -1461,8 +1500,7 @@
       html += '<div class="key-point kp-warn"><span class="kp-icon" aria-hidden="true">⚠</span><div class="kp-body"><div class="kp-eyebrow">' + esc(COPY.requiredCompetencyReview.title) + '</div>' + paras(COPY.requiredCompetencyReview.body) + '</div></div>';
     }
 
-    var attemptNumber = (status.performanceReview && status.performanceReview.attemptNumber) || 1;
-    var attemptCopy = COPY.attempts[Math.min(attemptNumber, 4)];
+    var attemptCopy = nextAttemptPresentation(status);
     if (attemptCopy) {
       html += '<h2 class="sec-title" style="margin-top:1.2rem;">' + esc(attemptCopy.title) + '</h2>';
       html += paras(attemptCopy.body);
@@ -1478,7 +1516,10 @@
     container.innerHTML = frame(html);
 
     Array.prototype.forEach.call(container.querySelectorAll('[data-m12-action]'), function (btn) {
-      btn.addEventListener('click', function () { onAttemptAction(container, status, btn.getAttribute('data-m12-action')); });
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        Promise.resolve(onAttemptAction(container, status, btn.getAttribute('data-m12-action'))).finally(function () { btn.disabled = false; });
+      });
     });
     var reviewBtn = document.getElementById('m12RequestReview');
     if (reviewBtn) reviewBtn.addEventListener('click', function () { onRequestAssessmentReview(container, status); });
@@ -1560,7 +1601,8 @@
     var total = rows.length;
     var doneCount = rows.filter(function (r) { return !!r.completed; }).length;
     var allDone = total > 0 && doneCount === total;
-    var nextAttemptNumber = (status.ladder && status.ladder.nextAttemptNumber) || (((status.performanceReview && status.performanceReview.attemptNumber) || 0) + 1);
+    var nextAttemptNumber = status.ladder && status.ladder.nextAttemptNumber;
+    var canStart = !!(status.ladder && status.ladder.canStartNewAttempt === true && Number.isInteger(nextAttemptNumber) && nextAttemptNumber >= 2 && nextAttemptNumber <= 4);
 
     var html = '';
     html += '<div class="mh-eyebrow" style="color:#8a8078;">' + esc(c.eyebrow) + '</div>';
@@ -1598,9 +1640,12 @@
       });
     }
 
-    if (allDone) {
+    if (canStart) {
       html += '<div class="key-point"><span class="kp-icon" aria-hidden="true">✦</span><div class="kp-body"><div class="kp-eyebrow">' + esc(c.readyTitle) + '</div><p class="body-text">' + esc(c.readyBody) + '</p></div></div>';
       html += '<button class="m12x-btn" id="m12StartAfterRemediation">' + esc(c.startAttempt(nextAttemptNumber)) + '</button>';
+    } else if (allDone) {
+      var nextStep = nextAttemptPresentation(status);
+      html += '<div class="key-point"><div class="kp-body"><div class="kp-eyebrow">' + esc(nextStep.title) + '</div>' + paras(nextStep.body) + '</div></div>';
     }
     html += '<button class="m12x-btn secondary" id="m12BackToRemediation" style="margin-top:0.6rem;">' + esc(c.back) + '</button>';
     container.innerHTML = frame(html);
@@ -1630,6 +1675,9 @@
       // like every other Review Mode interaction (never a network call).
       var row = (status.remediation || []).find(function (r) { return String(r.id) === String(remediationId); });
       if (row) row.completed = true;
+      if (status.ladder && status.ladder.blockedReason === 'remediation_required' && (status.remediation || []).every(function (r) { return !r.required_before_next_attempt || r.completed; })) {
+        status.ladder = { canStartNewAttempt: true, nextAttemptNumber: status.ladder.nextAttemptNumber };
+      }
       renderRemediationPlan(container, status);
       return;
     }
@@ -1642,12 +1690,14 @@
 
   async function onAttemptAction(container, status, label) {
     if (/^Start Attempt/.test(label) || label === 'Start Final Exam') {
+      if (!status.ladder || status.ladder.canStartNewAttempt !== true) return;
       return onStartExam(container);
     }
     if (label === 'Request Educator Remediation Session') {
       if (isReview()) { alert('Review Mode — no real request was created.'); return; }
       var attemptId = status.performanceReview && status.performanceReview.attemptId;
-      await apiPost('/request-educator-remediation', { attemptId: attemptId });
+      var requestResult = await apiPost('/request-educator-remediation', { attemptId: attemptId });
+      if (!requestResult.ok) { alert('Could not submit your educator session request. Please try again.'); return; }
       Module12Cert.render(container);
       return;
     }

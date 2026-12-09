@@ -20,7 +20,8 @@
         is NOT used: it also counts checkpoint and intro points, so it can
         reach 1200 with a module still incomplete.
      5. Authoritative certification_attempts row with decision = 'pass'
-        (written only by finalize-assessment.js; client scores never read).
+        (final scoring or the audited reviewed-result correction RPC;
+        client scores never read).
      6. Official name resolved server-side (never the email address).
    Then insert. unique(user_id, course_slug) in the database makes
    concurrent callers converge on one row: the loser of the insert race

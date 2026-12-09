@@ -11,8 +11,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 import { json, hasSupabaseEnv, resolveUser, supabaseRest, COURSE_SLUG } from '../../_lib/certification/auth.mjs';
-import { resolveAssessmentConfig } from '../../_lib/courses/registry.mjs';
-import { getProductionBanks } from '../../_lib/certification/content-bank.mjs';
+import { resolveAttemptContent } from '../../_lib/certification/attempt-content.mjs';
 import {
   scoreKnowledgeResponses,
   evaluateCriticalDomains,
@@ -76,10 +75,10 @@ export async function onRequestPost(context) {
   // Score under the version this attempt was started with, for its own
   // course -- never "whatever is current" (standard Section 15). Nothing is
   // written if that can't be resolved.
-  const resolved = resolveAssessmentConfig(attempt.course_slug, attempt.assessment_version);
+  const resolved = resolveAttemptContent(attempt);
   if (!resolved.ok) return json({ error: 'This attempt cannot be scored under a recognized assessment version.', reason: resolved.reason }, 409);
   const config = resolved.config;
-  const banks = getProductionBanks();
+  const banks = resolved.banks;
 
   // Recompute Part I evidence points from the authoritative stored responses
   // (never trusting a client-submitted score).

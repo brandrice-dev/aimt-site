@@ -12,6 +12,9 @@ import { HEAD_SPA_CRITICAL_DOMAINS, CRITICAL_DOMAIN_CONFIG_VERSION, CRITICAL_DOM
 
 export const STANDARD_VERSION_V1 = 'aimt-certification-standard-v1';
 export const ASSESSMENT_VERSION_V1 = 'headspa-fe-assessment-v1';
+export const ASSESSMENT_VERSION_V2 = 'headspa-fe-assessment-v2';
+export const BANK_VERSION_V2 = 'headspa-fe-bank-v2-2026-12-08';
+export const CURRENT_ASSESSMENT_VERSION = ASSESSMENT_VERSION_V2;
 
 // The bank version is separate from the assessment/standard version because
 // the question/case/interview bank can grow (e.g. 80 -> 120 knowledge items)
@@ -122,8 +125,22 @@ const HEAD_SPA_ASSESSMENT_CONFIG_V1 = Object.freeze({
   }),
 });
 
+// V2 changes how independent case judgments earn credit, not the institutional
+// thresholds, section weights, critical-domain rules, or attempt ladder.
+// V1 remains untouched for historical and already-started attempts.
+const HEAD_SPA_ASSESSMENT_CONFIG_V2 = Object.freeze({
+  ...HEAD_SPA_ASSESSMENT_CONFIG_V1,
+  assessmentVersion: ASSESSMENT_VERSION_V2,
+  bankVersion: BANK_VERSION_V2,
+  partII: Object.freeze({
+    ...HEAD_SPA_ASSESSMENT_CONFIG_V1.partII,
+    scoringPolicy: 'partial-credit-v2',
+  }),
+});
+
 const CONFIG_VERSIONS = Object.freeze({
   [ASSESSMENT_VERSION_V1]: HEAD_SPA_ASSESSMENT_CONFIG_V1,
+  [ASSESSMENT_VERSION_V2]: HEAD_SPA_ASSESSMENT_CONFIG_V2,
 });
 
 export function getAssessmentConfig(assessmentVersion) {
@@ -136,5 +153,5 @@ export function getAssessmentConfig(assessmentVersion) {
 }
 
 export function getCurrentAssessmentConfig() {
-  return getAssessmentConfig(ASSESSMENT_VERSION_V1);
+  return getAssessmentConfig(CURRENT_ASSESSMENT_VERSION);
 }

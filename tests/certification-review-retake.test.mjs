@@ -180,7 +180,9 @@ function badCaseResponses(caseDef) {
   for (const part of caseDef.parts) {
     if (part.type === 'structured-short-response') responses[part.id] = 'weak';
     else if (part.type === 'multi-select') responses[part.id] = [];
-    else if (part.type === 'classification') { responses[part.id] = {}; for (const item of part.items) responses[part.id][item.id] = part.categories[0]; }
+    // This fixture exercises ordinary score-based remediation. A blank
+    // classification earns zero without asserting an explicitly unsafe choice.
+    else if (part.type === 'classification') responses[part.id] = {};
     else if (part.type === 'sequencing') responses[part.id] = part.choices.map((_, i) => i);
     else responses[part.id] = 99; // out-of-range -- always wrong
   }

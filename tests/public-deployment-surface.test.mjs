@@ -20,6 +20,7 @@ import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import test from 'node:test';
+import { PUBLIC_FREE_COURSE_PAGES } from '../functions/_lib/free-courses/public-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
@@ -43,6 +44,10 @@ const PUBLIC_DIRS = ['about', 'education', 'oauth'];
 // The .html form stays allowlisted only so its _redirects 301 → / applies.
 const INTERNAL_ROOT_PAGES = ['cadence-intro-preview'];
 const PUBLIC_ROOT_FILES = ['favicon.svg', 'robots.txt', 'sitemap.xml'];
+const RETIRED_FREE_PILOTS = ['head-spa-accelerator-pilot', 'head-spa-scope-finder-pilot'];
+const FUNCTION_ROOT_PAGES = new Set([...PUBLIC_FREE_COURSE_PAGES, ...RETIRED_FREE_PILOTS]);
+const FREE_SITEMAP_PATHS = new Set(PUBLIC_FREE_COURSE_PAGES.map(page => `/${page}`));
+const RETIRED_FREE_PATHS = new Set(RETIRED_FREE_PILOTS.flatMap(page => [`/${page}`, `/${page}.html`, `/${page}/`]));
 const INTERNAL_PREFIXES = ['docs/', 'tests/', 'scripts/', 'supabase/', '.github/', 'cadence-worker/', 'AIMT-Listen-Mode-Final/', 'functions/', 'research-import/'];
 
 const INTERNAL_SAMPLES = [
@@ -89,12 +94,18 @@ test('catch-all returns a real 404 (and 405 for non-GET), and every API function
 
 // ── Must stay public ──────────────────────────────────────────────────────
 
-test('every public root page is served statically (clean, .html, and trailing-slash forms)', () => {
+test('every public root page uses its intended static or exact Functions surface', () => {
   const pages = tracked.filter((f) => !f.includes('/') && f.endsWith('.html')).map((f) => f.slice(0, -5));
   for (const page of pages) {
     if (page === 'index') { assert.ok(isExcluded('/') && isExcluded('/index.html')); continue; }
     if (page === '404') continue; // served by the catch-all itself
     if (INTERNAL_ROOT_PAGES.includes(page)) continue; // covered by the internal-page test below
+    if (FUNCTION_ROOT_PAGES.has(page)) {
+      for (const p of [`/${page}`, `/${page}.html`, `/${page}/`]) {
+        assert.ok(!isExcluded(p) && reachesFunctions(p), `${p} must use the exact free-page handler`);
+      }
+      continue;
+    }
     for (const p of [`/${page}`, `/${page}.html`]) assert.ok(isExcluded(p), `${p} must be in _routes.json exclude`);
     if (!PUBLIC_DIRS.includes(page)) assert.ok(isExcluded(`/${page}/`), `/${page}/ must be in _routes.json exclude`);
   }
@@ -103,17 +114,25 @@ test('every public root page is served statically (clean, .html, and trailing-sl
   for (const p of PUBLIC_SAMPLES) assert.ok(isExcluded(p), p);
 });
 
-test('every sitemap URL and every _redirects source is served statically', () => {
+test('every sitemap URL and every _redirects source has its intended handler', () => {
   const locs = [...read('sitemap.xml').matchAll(/<loc>https:\/\/aimtrichology\.com([^<]*)<\/loc>/g)].map((m) => m[1] || '/');
   assert.ok(locs.length > 5);
   for (const p of locs) {
     if (p === '/research') {
       assert.ok(reachesFunctions(p), 'public research is rendered dynamically');
       assert.ok(existsSync(path.join(ROOT, 'functions/research/[[path]].js')));
+    } else if (FREE_SITEMAP_PATHS.has(p)) {
+      assert.ok(!isExcluded(p) && reachesFunctions(p), `sitemap ${p} uses the exact free-page handler`);
+      assert.ok(existsSync(path.join(ROOT, 'functions/_lib/free-courses/public-pages.mjs')));
     } else assert.ok(isExcluded(p), `sitemap ${p}`);
   }
   const sources = read('_redirects').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/)[0]);
-  for (const p of sources) assert.ok(isExcluded(p), `_redirects source ${p} (redirects only apply to static requests)`);
+  for (const p of sources) {
+    if (RETIRED_FREE_PATHS.has(p)) {
+      // Functions owns these two fixed legacy redirects; _redirects alone would not run.
+      assert.ok(!isExcluded(p) && reachesFunctions(p), `${p} uses the fixed pilot redirect handler`);
+    } else assert.ok(isExcluded(p), `_redirects source ${p} (redirects only apply to static requests)`);
+  }
 });
 
 test('public directories contain only website resources', () => {
@@ -198,3 +217,4 @@ test('live: public resources and API routes still respond', { skip: !BASE && 'se
   const admin = await fetch(BASE + '/api/admin');
   assert.equal(admin.status, 401, 'admin API reached its function (auth required)');
 });
+

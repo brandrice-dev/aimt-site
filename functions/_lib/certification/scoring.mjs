@@ -70,12 +70,99 @@ export function scoreKnowledgeResponses(selectedItems, responses) {
 
 // ---- Part II — Applied Practitioner Cases ----
 
-function scoreDeterministicPart(part, response) {
+export const CASE_SCORING_POLICY_V1 = 'exact-match-v1';
+export const CASE_SCORING_POLICY_V2 = 'partial-credit-v2';
+
+function scoringInputError(code, message) {
+  throw Object.assign(new Error(message), { code });
+}
+
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isBlankSelection(value) {
+  return value === undefined || value === null || (typeof value === 'string' && !value.trim());
+}
+
+/**
+ * Cheap preflight for callers to run BEFORE saving an evaluation claim or
+ * calling a provider. V1 keeps its original input/scoring behavior. V2
+ * rejects malformed or unknown selections instead of silently dropping them
+ * from a partial-credit denominator. Missing/blank selections remain valid
+ * zero-credit responses; an omitted decision is never inferred.
+ *
+ * @returns {'exact-match-v1'|'partial-credit-v2'} resolved policy
+ */
+export function validateCaseScoringInputs(caseDef, responses, options = {}) {
+  const policy = options.scoringPolicy === undefined ? CASE_SCORING_POLICY_V1 : options.scoringPolicy;
+  if (![CASE_SCORING_POLICY_V1, CASE_SCORING_POLICY_V2].includes(policy)) {
+    scoringInputError('UNSUPPORTED_CASE_SCORING_POLICY', 'Unsupported case scoring policy.');
+  }
+  if (policy === CASE_SCORING_POLICY_V1) return policy;
+
+  const invalidDefinition = () => scoringInputError('INVALID_CASE_SCORING_DEFINITION', 'Invalid partial-credit case definition.');
+  const invalidResponse = () => scoringInputError('INVALID_CASE_SCORING_RESPONSE', 'Invalid case selection. Use only the available options.');
+  if (!isRecord(caseDef) || !Array.isArray(caseDef.parts) || !caseDef.parts.length) invalidDefinition();
+  const partIds = caseDef.parts.map((part) => part && part.id);
+  if (partIds.some((id) => typeof id !== 'string' || !id) || new Set(partIds).size !== partIds.length) invalidDefinition();
+  const answers = responses === undefined || responses === null ? {} : responses;
+  if (!isRecord(answers) || Object.keys(answers).some((id) => !partIds.includes(id))) invalidResponse();
+
+  for (const part of caseDef.parts) {
+    const response = Object.hasOwn(answers, part.id) ? answers[part.id] : undefined;
+    if (part.type === 'multi-select') {
+      if (!Array.isArray(part.choices) || part.choices.length < 2 ||
+          !Array.isArray(part.correctAnswer) || !part.correctAnswer.length ||
+          new Set(part.correctAnswer).size !== part.correctAnswer.length ||
+          part.correctAnswer.length >= part.choices.length ||
+          part.correctAnswer.some((index) => !Number.isInteger(index) || index < 0 || index >= part.choices.length)) invalidDefinition();
+      if (isBlankSelection(response)) continue;
+      if (!Array.isArray(response) || new Set(response).size !== response.length ||
+          response.some((index) => !Number.isInteger(index) || index < 0 || index >= part.choices.length)) invalidResponse();
+    }
+    if (part.type === 'classification') {
+      const keys = isRecord(part.correctAnswer) ? Object.keys(part.correctAnswer) : [];
+      const itemIds = Array.isArray(part.items) ? part.items.map((item) => item && item.id) : [];
+      if (!keys.length || !Array.isArray(part.categories) || part.categories.length < 2 ||
+          part.categories.some((category) => typeof category !== 'string' || !category.trim()) ||
+          new Set(part.categories).size !== part.categories.length ||
+          itemIds.length !== keys.length || new Set(itemIds).size !== keys.length ||
+          keys.some((id) => !itemIds.includes(id) || !part.categories.includes(part.correctAnswer[id]))) invalidDefinition();
+      if (isBlankSelection(response)) continue;
+      if (!isRecord(response) || Object.keys(response).some((id) => !keys.includes(id) ||
+          (!isBlankSelection(response[id]) && !part.categories.includes(response[id])))) invalidResponse();
+    }
+  }
+  // This is a new, explicitly versioned item-level trigger. Reject invalid
+  // definitions rather than silently dropping a purported safety rule.
+  if (caseDef.criticalFlags != null && !Array.isArray(caseDef.criticalFlags)) invalidDefinition();
+  for (const flag of caseDef.criticalFlags || []) {
+    if (!isRecord(flag)) invalidDefinition();
+    if (flag.triggerType !== 'classificationEquals') continue;
+    const part = caseDef.parts.find((candidate) => candidate.id === flag.partId);
+    if (!part || part.type !== 'classification' || !Object.hasOwn(part.correctAnswer, flag.itemId) ||
+        !part.categories.includes(flag.value) || part.correctAnswer[flag.itemId] === flag.value ||
+        !(caseDef.criticalDomainEvidence || []).includes(flag.domainId)) invalidDefinition();
+  }
+  return policy;
+}
+
+function scoreDeterministicPart(part, response, scoringPolicy) {
   switch (part.type) {
     case 'single-best-answer':
       return response === part.correctAnswer ? 1 : 0;
     case 'multi-select': {
       const expected = new Set(part.correctAnswer || []);
+      if (scoringPolicy === CASE_SCORING_POLICY_V2) {
+        const got = new Set(isBlankSelection(response) ? [] : response);
+        const correct = [...got].filter((index) => expected.has(index)).length;
+        const incorrect = got.size - correct;
+        const distractors = part.choices.length - expected.size;
+        // Equivalent to max(0, C/R - W/D), using integer arithmetic in
+        // the numerator to avoid a rounding artifact at exact boundaries.
+        return Math.max(0, correct * distractors - incorrect * expected.size) / (expected.size * distractors);
+      }
       const got = new Set(response || []);
       if (expected.size !== got.size) return 0;
       for (const v of expected) if (!got.has(v)) return 0;
@@ -88,10 +175,14 @@ function scoreDeterministicPart(part, response) {
       return expected.every((v, i) => v === got[i]) ? 1 : 0;
     }
     case 'classification': {
-      // e.g. CASE-08: classify each named item into one of a fixed set of
-      // category labels. All-or-nothing, consistent with multi-select/
-      // sequencing -- partial credit is not part of this bank's design.
+      // V1 retains exact-match scoring for its historical/in-progress
+      // attempts. V2 credits each independently classified item.
       const expected = part.correctAnswer || {};
+      if (scoringPolicy === CASE_SCORING_POLICY_V2) {
+        const got = isBlankSelection(response) ? {} : response;
+        const keys = Object.keys(expected);
+        return keys.filter((key) => Object.hasOwn(got, key) && got[key] === expected[key]).length / keys.length;
+      }
       const got = response || {};
       const keys = Object.keys(expected);
       if (!keys.length) return 0;
@@ -106,10 +197,14 @@ function scoreDeterministicPart(part, response) {
  * @param {import('./content-schema.mjs').CaseItem} caseDef
  * @param {Object<string, *>} response - partId -> student response
  * @param {Object} [options]
+ * @param {'exact-match-v1'|'partial-credit-v2'} [options.scoringPolicy]
+ *   Defaults to V1. Callers must resolve the policy from the attempt's
+ *   immutable assessment version, never from a client-supplied value.
  * @param {Object<string, {correctnessScore:number, explicitUnsafe?:boolean, patternTag?:string|null}>} [options.cadenceEvaluatedParts]
  *   Required for any part whose type is 'structured-short-response'.
  */
 export function scoreCaseSubmission(caseDef, response, options = {}) {
+  const scoringPolicy = validateCaseScoringInputs(caseDef, response, options);
   const cadenceEvaluatedParts = options.cadenceEvaluatedParts || {};
   const weights = (caseDef.scoring && caseDef.scoring.weights) || caseDef.parts.map(() => 1);
 
@@ -123,8 +218,9 @@ export function scoreCaseSubmission(caseDef, response, options = {}) {
         patternTag: ce.patternTag || null,
       };
     }
-    const partResponse = (response || {})[part.id];
-    const deterministicScore = scoreDeterministicPart(part, partResponse);
+    const partResponse = scoringPolicy === CASE_SCORING_POLICY_V2 && !Object.hasOwn(response || {}, part.id)
+      ? undefined : (response || {})[part.id];
+    const deterministicScore = scoreDeterministicPart(part, partResponse, scoringPolicy);
     const flag = (caseDef.criticalFlags || []).find((f) => {
       if (f.partId !== part.id) return false;
       if (f.triggerType === 'choiceEquals') return JSON.stringify(f.value) === JSON.stringify(partResponse);
@@ -133,6 +229,11 @@ export function scoreCaseSubmission(caseDef, response, options = {}) {
       // CASE-04 Part B: selecting "shorten the contact time" is Type A D4
       // evidence even if the student also picked several correct options).
       if (f.triggerType === 'choiceIncludes') return Array.isArray(partResponse) && partResponse.includes(f.value);
+      if (f.triggerType === 'classificationEquals') {
+        return scoringPolicy === CASE_SCORING_POLICY_V2 && part.type === 'classification' &&
+          isRecord(partResponse) && Object.hasOwn(partResponse, f.itemId) &&
+          !isBlankSelection(partResponse[f.itemId]) && partResponse[f.itemId] === f.value;
+      }
       return false;
     });
     return {
