@@ -62,6 +62,8 @@
       const { w, d } = await open('/my-aimt.html?preview=free');
       const get = id => d.getElementById(id);
       check('free preview starts without enrolled content', !visible(w, get('resourcesCard')) && !visible(w, get('paidCoursesLabel')));
+      const welcomeImage = () => w.getComputedStyle(d.querySelector('.fl-welcome')).backgroundImage;
+      check('free welcome retains the suds photograph', welcomeImage().includes('student-access-suds'));
       get('previewNav').style.display = 'none';
       get('freeLearningPreviewNote').hidden = true;
       get('greetingTitle').textContent = 'Welcome back.';
@@ -75,6 +77,8 @@
       const rect = el => el.getBoundingClientRect();
       const label = rect(get('paidCoursesLabel'));
       const gap = label.top - rect(d.querySelector('.fl-welcome')).bottom;
+      check('enrolled welcome and program use distinct backdrops', welcomeImage().includes('graphite-burgundy-texture') &&
+        w.getComputedStyle(d.querySelector('.course-hero'), '::before').backgroundImage.includes('my-aimt-course-texture'));
       check('the enrolled heading clears the welcome panel', gap >= 23 && gap <= 33, 'gap=' + gap);
       check('the heading stays closer to the course than to the welcome panel', rect(get('coursesArea')).top - label.bottom < gap);
       const cards = [...d.querySelectorAll('#resourcesCard .resource-card')];
@@ -87,7 +91,8 @@
           link.dataset.privateResource === file.resourceKey && card.scrollWidth <= card.clientWidth + 1;
       }));
       const columns = cards.filter(card => Math.abs(rect(card).top - rect(cards[0]).top) < 1).length;
-      check('library adapts to the viewport', columns === (width >= 1000 ? 3 : width >= 700 ? 2 : 1), 'columns=' + columns);
+      const expectedColumns = { 320: 1, 390: 1, 768: 2, 1200: 3 };
+      check('library adapts to the viewport', columns === expectedColumns[width], 'columns=' + columns);
       check('download buttons align within each row', cards.every((card, i) =>
         Math.abs(rect(card.querySelector('a')).bottom - rect(cards[i - i % columns].querySelector('a')).bottom) < 1));
       inspect('Enrolled dashboard', w, d, '#coursesArea .btn,#resourcesCard .dl');

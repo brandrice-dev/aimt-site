@@ -15,8 +15,8 @@ const cases = [
   [320, 844], [390, 844], [768, 1024], [1200, 900],
   [390, 1500, 'account'], [1200, 1000, 'account'],
   [390, 844, 'invitation'], [1200, 900, 'invitation'],
-  [390, 870, 'enrolled'], [1200, 620, 'enrolled'],
-  [320, 844, 'resources'], [390, 2100, 'resources'], [768, 1024, 'resources'], [1200, 910, 'resources']
+  [390, 810, 'enrolled'], [1200, 665, 'enrolled'],
+  [320, 844, 'resources'], [390, 1750, 'resources'], [768, 1024, 'resources'], [1200, 770, 'resources']
 ];
 try {
   let ready = false;

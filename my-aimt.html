@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/assets/css/aimt-learning-surfaces.css">
 <link rel="stylesheet" href="/assets/css/aimt-free-learning-home.css?v=balance1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/aimt-course-resources.js?v=headstart1"></script>
+<script src="assets/js/aimt-course-resources.js?v=cards1"></script>
 <script src="assets/js/aimt-metric-ring.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,6 +31,11 @@
 
   .page-head { padding: 2.25rem 0 1.75rem; }
   .page-head .aimt-sp-eyebrow { margin-bottom: 0.85rem; }
+  /* Keep the suds photograph on just one of two adjacent panels. */
+  #studentModeRoot:has(#coursesArea .course-hero) .fl-welcome {
+    background-image: var(--aimt-learning-surface);
+    background-position: center;
+  }
 
   h1 {
     font-family: var(--aimt-font-mont, 'Montserrat', sans-serif);
@@ -1192,7 +1197,7 @@ async function loadResources(entitledSlugs) {
         return '<article class="resource-card aimt-learning-panel" aria-labelledby="' + id + '">' +
           '<div class="resource-meta"><span title="' + (r.moduleLabel || '').replace(/"/g, '&quot;') + '">Module ' + String(r.module).padStart(2, '0') + '</span>' +
           '<span class="resource-format"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">' + icon + '</svg>' + format + '</span></div>' +
-          '<h3 id="' + id + '">' + r.title + '</h3><p>' + r.description + '</p>' +
+          '<h3 id="' + id + '">' + r.title + '</h3><p>' + (r.cardSummary || r.description) + '</p>' +
           '<a class="dl btn ghost" id="' + id + '-link" aria-labelledby="' + id + '-link ' + id + '" href="' + r.href + '" data-private-resource="' + (r.resourceKey || '') + '" data-download-name="' + (r.downloadName || '') + '" download>Download</a></article>';
       }).join('')
     : '<div class="empty-row">No resources are available for this course yet.</div>';
