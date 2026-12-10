@@ -57,7 +57,8 @@ The §12.1–12.2 receptor and appetite statements also match: semaglutide acts 
 - [x] Resolved the zinc hair-symptom source question against the already-cited S8 without rewriting the manuscript.
 - [ ] Reconcile the checked public sources and claim mappings with the current HLS `CLAIMS.csv` / `SOURCES.csv` and the approved use scope.
 - [ ] Confirm the remaining packet ingestion and source mappings named in the reviewer notes, using the existing register rather than starting a duplicate research campaign.
-- [ ] Obtain the actual scientific/clinical and owner release decisions required for this course.
+- [x] Complete the bounded direct-source check below and repair the two incomplete bibliography bindings without changing learner wording.
+- [ ] Recover any existing institutional/scientific approval history and reconcile internal register metadata. Do not infer `AIMT_APPROVED` from this source check; owner release authorization is recorded separately in the delivery record.
 
 **Ingestion status at the original public-source pass:** the December 2 reviewer notes describe pending public-source reconciliation and packet ingestion. The current HLS register was not accessible then. The retrieval continuation below now confirms CAMO ingestion in the canonical database and records the limits of the remaining searches. Neither result establishes the state of the separate current HLS register.
 
@@ -109,7 +110,9 @@ The exact HLS CSVs were not retrieved from either pinned repository tree, the av
 
 These observations do **not** establish that an approval or newer register does not exist elsewhere.
 
-### Smallest remaining handoff
+### Historical register-reconciliation handoff
+
+The direct-source review below resolves the source-support questions for the named statements without the missing CSV exports. The CSV request is now an internal provenance/reconciliation item, not evidence that those statements remain scientifically unverified. The following list preserves the earlier handoff and is not a new demand for the owner to upload files before these sources can be assessed.
 
 1. **Register owner:** provide the current HLS `CLAIMS.csv` and `SOURCES.csv`, or the existing authoritative review/export location. Reconcile the exact IDs above and the already-checked S4/S5, S8–S12, S16, S33/S34 sources against it. Reuse the public-source receipt; do not restart the old ten-question research sprint.
 2. **Scientific reviewer, on the unchanged final candidate:** decide the exact §2.2 phrase “contributes to altered follicle cycling” within the expressly plausible four-step pathway, with `GLP1WL-c11` and S7/general TE support; confirm permitted use of Oh `c04/c06/c08`; accept or request a targeted change to the added nutrient-literacy material in §§3.3–3.4; record the packet/source bindings for §§4.1, 4.3 and 4.5. For S25, bind the wet-strength and conditioner statements to their supporting studies in WETMECH; for S26, bind the temperature statement to HEATFIBER's cited experiments rather than treating each short source bundle as support for every sentence.
@@ -118,4 +121,30 @@ These observations do **not** establish that an approval or newer register does 
 The settled timing correction, independently checked current label figures, opened AAD pages and zinc source fit are not new open research questions. Optional photos or unimplemented image ideas do not automatically block this release. Where a scientific visual is actually in the final candidate, its meaning must remain consistent with the accepted claim and population; the old image wish list is not itself a release checklist.
 
 **Work performed:** read-only retrieval and this receipt update. No clinical/AIMT approval state, research row, learner wording or source bibliography was changed; no reviewer was contacted and no paid research campaign was initiated.
+
+## Direct-source reconciliation and bibliography completion
+
+**Candidate checked:** `e1a6f2ba5e328f1622fb1c687bf9e1fc2e7dcec3`, followed by the two bibliography additions described here. The authoring manuscript and reviewer notes were still the same blobs identified above. This bounded check addresses the specific open source bindings; it is not a new whole-course audit or an institutional approval.
+
+### Exact statement-to-study bindings
+
+| Existing course statement | Direct source and location | Result |
+|---|---|---|
+| Module 1: independent cycling; a small increase in resting follicles can produce noticeable shedding; relevant triggers can cause early transition. S20; internal Oh `c04/c06/c08`. | [Oh et al., original article](https://pmc.ncbi.nlm.nih.gov/articles/PMC4785090/), Introduction: mosaic cycling and clinical importance of standardized staging. | The text directly supports these general biology statements. The unavailable CSV rows affect internal identity/allowed-list history, not access to the supporting source. |
+| §2.2: the expressly plausible appetite/intake/weight-change pathway to altered cycling and later shedding. S7, S6, S20; packet GLP1WL `c11`. | [Joint advisory, PMID 40450457](https://pubmed.ncbi.nlm.nih.gov/40450457/), Results/Abstract; [Gupta review, PMID 41998799](https://pubmed.ncbi.nlm.nih.gov/41998799/), Results/Conclusions; Oh above. | Source support is sufficient for the existing qualified synthesis. The course retains uncertainty about causality and does not identify this fictional client's cause. The advisory's [2026 correction](https://ajcn.nutrition.org/article/S0002-9165%2826%2900112-7/fulltext) changes a dietary-counseling study comparison that this course does not teach. |
+| §§3.3–3.4: nutrient functions/food examples; established zinc deficiency can include shedding and brittle hair; touch does not establish a deficiency. S8–S12, S16, S18. | Existing NIH/NLM checks above; [Guo/Katta](https://pmc.ncbi.nlm.nih.gov/articles/PMC5315033/), Zinc and conclusion; [Almohanna et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6380979/), review of nutrient evidence. | Supported at the existing cautious educational level. No dosage, supplement regimen, diagnostic inference or GLP-1-specific recovery promise was added. |
+| §4.3: water plasticization/lower breaking load and conditioner reducing laboratory combing breakage. S25; WETMECH `c01/c05`. | **Added to S25:** Robbins C, Kamath Y. *Hair breakage during combing. III. The effects of bleaching and conditioning on short and long segment breakage by wet and dry combing of tresses.* J Cosmet Sci. 2007;58(4):477–484. [PMID 17728947](https://pubmed.ncbi.nlm.nih.gov/17728947/), Abstract. | The original publication reports lower breaking load associated with water plasticization and reduced short/long segment breakage with a commercial conditioner. This fills a bibliography omission for an existing laboratory statement; it does not establish treatment of follicular shedding. |
+| §4.3: thermal damage depends on temperature. S26; HEATFIBER `c10`. | **Added to S26:** Harper D, Qi JC, Kaplan P. *Thermal styling: efficacy, convenience, damage tradeoffs.* J Cosmet Sci. 2011;62(2):139–147. [PMID 21635843](https://pubmed.ncbi.nlm.nih.gov/21635843/), Abstract. | The temperature-gradient curling-iron experiment supports the temperature-dependent damage statement. The already-listed [Christian](https://pubmed.ncbi.nlm.nih.gov/21443842/) and [Zhou](https://pubmed.ncbi.nlm.nih.gov/21635854/) records support the neighboring wet-heat and selected-protectant laboratory findings. No universal safe temperature or product guarantee is implied. |
+
+Brief evidence excerpts: Robbins/Kamath reports that a conditioner “decreased both types of breakage” and describes “lower hair breaking load due to plasticization by water.” Harper reports: “The onset of damage, however, is strongly temperature dependent.” These excerpts identify the direct support; the limitations remain those of laboratory hair-fiber studies.
+
+**Finding:** the missing HLS CSV exports are not required to verify these named learner statements. Existing traceable publications support the qualified wording. No actual reviewer rejection or established factual contradiction was recovered in this bounded check; unavailable approval history is not a rejection. Register reconciliation, packet identity and any formal institutional status remain separate, unresolved records. No `AIMT_APPROVED` or database eligibility state was set. Owner release authorization belongs to the existing issue/PR delivery record and does not substitute for this evidence check.
+
+### Release-time label recheck and unchanged guide
+
+Both current manufacturer PDF URLs were opened again during this release preparation. [Wegovy](https://www.novo-pi.com/wegovy.pdf) still displays revision **06/2026** and the adult 2.4 mg injection Hair Loss paragraph still states **3.3% versus 1%**, Studies 2–4. [Zepbound](https://pi.lilly.com/us/zepbound-uspi.pdf) still displays revision **11/2026** and Table 1 still gives **5%, 4%, 5% versus 1%** for 5/10/15 mg. No relevant revision or rate change was observed; the previously verified populations and treatment periods remain the course's scope.
+
+Only S25/S26 bibliography entries changed in the manuscript and prototype. The public classroom was regenerated with the existing `python3 scripts/build-glp1-release-candidate.py`; all other source and generated classroom bytes were checked against the candidate after removing the two exact additions. Source numbering, lesson wording, all 38 questions, runtime, layout and embedded guide content are unchanged. The standalone guide HTML has no S25/S26 bibliography entries and its builder reads that unchanged HTML, so the PDF was not regenerated. The existing PDF blob remains `47f9a3e4cab3ec88e32df7b5ba753936d3c62b64`.
+
+**Focused validation:** `node --test tests/glp1-release-candidate.test.mjs tests/glp1-classroom-preview.test.mjs` — **12 passed, 0 failed**. The unchanged builder also reproduced the exact pre-edit public classroom blob before the additions were made. No new research campaign, reviewer outreach, research-data mutation or approval-state change occurred.
 
