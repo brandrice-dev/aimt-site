@@ -87,12 +87,38 @@ body {
   text-transform: uppercase;
   margin-bottom: 0.9rem;
 }
+.headline em {
+  display: block;
+  font-family: var(--aimt-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.46em;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 0.2rem;
+}
+.lead {
+  max-width: 40rem;
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--muted);
+}
 .setup {
   margin-top: 2rem;
   padding-top: 2rem;
   border-top: 0.5px solid rgba(255,255,255,0.08);
 }
 .card-form-col > .setup:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+.setup-label {
+  font-family: var(--aimt-font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(163,150,141,0.6);
+  margin-bottom: 0.75rem;
+}
 .setup-title {
   font-family: var(--aimt-font-mont);
   font-size: clamp(1.3rem, 3vw, 1.9rem);
@@ -237,6 +263,7 @@ body {
     border-radius: 16px;
     padding: 1.5rem 1.2rem 1.7rem;
   }
+  .lead,
   .setup-copy { font-size: 0.9rem; line-height: 1.7; }
   .actions { flex-direction: column; }
   .btn { width: 100%; min-height: 48px; }
@@ -246,6 +273,7 @@ body {
   .wrap { padding: 0.8rem 0.75rem max(1.1rem, env(safe-area-inset-bottom, 1.1rem)); }
   .card { padding: 1.25rem 1rem 1.45rem; }
   .headline { font-size: clamp(1.62rem, 8.8vw, 2.05rem); line-height: 1.02; }
+  .lead,
   .setup-copy { font-size: 0.88rem; line-height: 1.65; }
   .field-input { font-size: 0.92rem; padding: 0.86rem 0.92rem; }
   .field-input.has-toggle { padding-right: 3.9rem; }
@@ -256,8 +284,8 @@ body {
 [hidden] { display: none !important; }
 .field-input { font-size: 1rem; min-height: 48px; }
 .field-label { font-size: 0.7rem; color: #c8beb6; }
-.eyebrow { color: #b9aaa0; }
-.setup-copy, .helper, .password-hint { color: #c4bfba; }
+.eyebrow, .setup-label { color: #b9aaa0; }
+.lead, .setup-copy, .helper, .password-hint { color: #c4bfba; }
 .password-toggle { min-height: 44px; min-width: 44px; color: #ded9d5; }
 .btn { min-height: 48px; font-size: 0.72rem; }
 .btn-secondary { color: #ded9d5; }
@@ -268,6 +296,9 @@ body {
 }
 .account-terms { margin-top: 1rem; font-size: 0.82rem; line-height: 1.65; color: #c4bfba; }
 .account-terms a { color: inherit; text-underline-offset: 0.2em; }
+.account-preview { margin-bottom: 1.2rem; padding: 1rem; border: 1px solid #6e655d; border-radius: var(--aimt-radius-md); }
+.account-preview p { font-size: 0.9rem; line-height: 1.6; color: #ded9d5; }
+.account-preview .actions { margin-top: 0.75rem; }
 :is(a, button, input):focus-visible { outline: 2px solid #e4d3c0; outline-offset: 4px; }
 @media (max-width: 860px) {
   .card { padding: 0; }
@@ -281,7 +312,7 @@ body {
 </style>
 <link rel="stylesheet" href="/assets/css/aimt-public-polish.css?v=1">
 <link rel="stylesheet" href="/assets/css/aimt-learning-surfaces.css">
-<link rel="stylesheet" href="/assets/css/aimt-learning-access.css?v=graphite3">
+<link rel="stylesheet" href="/assets/css/aimt-learning-access.css?v=quiet1">
 </head>
 <body class="aimt-learning-access">
 <!-- ══ CANONICAL AIMT BRAND MARK ══
@@ -345,12 +376,12 @@ body {
 
       <div class="card-form-col">
       <div class="setup">
-        <h2 class="setup-title" id="accountModeTitle">Sign in to My AIMT</h2>
+        <h2 class="setup-title" id="accountModeTitle">Sign in to continue.</h2>
         <p class="setup-copy" id="accountModeCopy"></p>
 
         <div class="account-preview" id="accountPreview" hidden>
-          <span>Design preview</span>
-          <a href="/my-aimt.html?preview=free">Preview My AIMT →</a>
+          <p><strong>Design preview.</strong> These forms do not create accounts, sign anyone in or send email here.</p>
+          <div class="actions"><a class="btn btn-secondary" href="/my-aimt.html?preview=free">Preview My AIMT</a></div>
         </div>
 
         <form id="signInForm" novalidate>
@@ -380,7 +411,7 @@ body {
             <a href="my-aimt.html" class="btn btn-secondary" id="accountNextStep" hidden>Open My AIMT</a>
           </div>
 
-          <p class="account-terms" id="signupTerms" hidden>By creating an account, you agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a>. No payment is required. This does not subscribe you to marketing emails.</p>
+          <p class="account-terms" id="signupTerms" hidden>Creating an account gives you access to free AIMT courses. No payment is required. You agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a>. This does not subscribe you to marketing emails.</p>
           <div class="helper">
             <button type="button" class="account-switch" id="accountModeSwitch">Create a free account</button>
             <button type="button" class="forgot" id="forgotLink">Reset password</button>
@@ -389,7 +420,9 @@ body {
         </form>
 
         <div class="setup" id="recoveryPanel" style="display:none; margin-top:1.25rem;">
-          <h2 class="setup-title">Set a new password</h2>
+          <div class="setup-label">Password Recovery</div>
+          <div class="setup-title">Set a new password.</div>
+          <p class="setup-copy">Choose a new password for your AIMT account. After it updates, you can continue your training normally.</p>
           <div class="form-grid">
             <div class="field">
               <label class="field-label" for="recoveryPassword">New password</label>
@@ -652,12 +685,12 @@ body {
       firstNameInput.required = signup;
       signInPasswordInput.autocomplete = signup ? 'new-password' : 'current-password';
       document.getElementById('accessHeadline').textContent = signup ? 'Start learning.' : 'Welcome back.';
-      document.getElementById('accountModeTitle').textContent = signup ? 'Create a free account' : 'Sign in to My AIMT';
+      document.getElementById('accountModeTitle').textContent = signup ? 'Create your free account.' : 'Sign in to continue.';
       document.getElementById('accountModeCopy').textContent = signup
         ? 'Confirm your email to open both free courses.'
         : '';
       document.getElementById('signupTerms').hidden = !signup;
-      modeSwitch.textContent = signup ? 'Sign in instead' : 'Create a free account';
+      modeSwitch.textContent = signup ? 'Already have an account? Sign in' : 'Create a free account';
       updateSignInPasswordHint();
       setLoading(accountBusy);
     }
@@ -668,8 +701,8 @@ body {
       modeSwitch.hidden = true;
       document.getElementById('signupTerms').hidden = true;
       differentAccount.hidden = false;
-      document.getElementById('accountModeTitle').textContent = 'My AIMT';
-      document.getElementById('accountModeCopy').textContent = '';
+      document.getElementById('accountModeTitle').textContent = 'Your AIMT account is ready.';
+      document.getElementById('accountModeCopy').textContent = 'Continue with this account to access your free courses and enrolled programs.';
       setLoading(accountBusy);
     }
 
@@ -689,7 +722,7 @@ body {
 
     function showPreviewNotice() {
       document.getElementById('accountPreview').hidden = false;
-      showNotice('Design preview. No account is created and no email is sent.');
+      showNotice('This is a design preview. No account is created and no email is sent. Use Preview My AIMT to review the shared learning area.');
     }
 
     function accountProviderReady() {
@@ -1260,7 +1293,7 @@ body {
     const accountAccessReady = initializeAccountAccess();
   </script>
 
-  <footer style="text-align: center; font-family: var(--aimt-font-mono); font-size: 0.65rem; letter-spacing: 0.05em; color: var(--muted);">
+  <footer style="text-align: center; padding: 2rem 1rem; font-family: var(--aimt-font-mono); font-size: 0.65rem; letter-spacing: 0.05em; color: var(--muted);">
     <a href="terms.html" style="color: inherit; text-decoration: none; margin: 0 0.6rem;">Terms</a>
     <a href="privacy.html" style="color: inherit; text-decoration: none; margin: 0 0.6rem;">Privacy</a>
     <a href="refunds.html" style="color: inherit; text-decoration: none; margin: 0 0.6rem;">Refunds</a>
