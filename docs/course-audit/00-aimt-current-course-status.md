@@ -18,7 +18,7 @@ Delivery record: [issue #179](https://github.com/brandrice-dev/aimt-site/issues/
 
 - **Document review:** all 374 tracked Markdown/text documents retrieved and screened (191 Markdown, 183 text); governing documents read and relevant specification/history sections reviewed. This is not a claim that every historical paragraph was manually reread.
 - **IMPLEMENTED:** owner/admin educator workspace with exact submitted responses, version-matched criteria, private notes, immutable private reference import and separate audited Attempt 4 authorization; criterion-based written-case evaluation with validated quotations, server-computed totals and private evidence; per-case transactional saves/locks; student actions derived from the real ladder.
-- **Preserved:** component thresholds and weights, critical-domain gates, bank wording/version, deterministic all-or-nothing scoring, historical results, fresh full reassessment and no automatic Attempt 5. No learner-specific material or full new staff examples is checked into this public repository.
+- **Preserved at the PR #180 release (before the V2 release above):** component thresholds and weights, critical-domain gates, bank wording/version, deterministic all-or-nothing scoring, historical results, fresh full reassessment and no automatic Attempt 5. No learner-specific material or full new staff examples is checked into this public repository.
 - **TESTED:** 90/90 focused Node/PostgreSQL-engine/Chromium tests; existing results/review/Part III-remediation suites 38/38, 52/52 and 64/64. Concurrency suite 77/78: its sole failure is the unchanged historical assertion that `headspa-mastery.html` defines `MODULE_CHECKPOINTS`; pinned main also lacks that symbol. Independent review resolved private-DOM lifecycle, stale-request projection and evidence-integrity findings. No outstanding P1/P2 finding in this scoped review.
 - **DEPLOYED:** both additive migrations were applied and verified before the owner-authorized [PR #180](https://github.com/brandrice-dev/aimt-site/pull/180) release. Merge `7554826af657f16d5c1cc90d1d759c9b1989dc8d` has the exact reviewed candidate tree `347a4b4b54541c292064909ae4f737630e06c239`. Cloudflare deployment `836c7e2e-08ed-4c02-adff-d797ef692fb8` succeeded at 17:01:40 UTC (12:01:40 p.m. Eastern) on December 8.
 - **Observed in production:** the owner workspace displayed exact responses, matching rubrics, private examples and the legacy-detail warning. Useful in-progress notes saved and reloaded with all four text fields matching; session completion remained false and Attempt 4 authorization stayed disabled. Nineteen private examples were installed through the protected import RPC with explicit AI-review/delegated-owner provenance, unchanged answer text and metadata-only audit.
@@ -28,8 +28,12 @@ Delivery record: [issue #179](https://github.com/brandrice-dev/aimt-site/issues/
 Use the [educator workflow](../admin/AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md) for operational steps. Exact release receipts, limitations and the authorized next step are maintained in the delivery PR linked from issue #179. Historical status entries below remain historical snapshots.
 
 
+## Historical course-audit archive — September 2026 and earlier
+
+**Archive boundary clarified December 9, 2026.** The current December release receipts are above; [delivery #179](https://github.com/brandrice-dev/aimt-site/issues/179) and its linked workflow remain the source for the open educator case. The branch names, “current source of truth,” old commits, launch gates and “NO MERGE / NO DEPLOY” statements below describe their recorded audit stages. They do not override later merged releases or authorize reopening completed work.
+
 **Repository:** `aimt-site`
-**Active branch:** `course-audit-build`
+**Historical audit branch:** `course-audit-build`
 **Production branch:** `main`
 **Historical status line:** September 13, 2026 (**Step 129 — course source freeze for Listen Mode production.** Combined pass: Module 8 masterclass chapters restructured teach-first (video is now each chapter's demonstration/capstone, not its opener; "Watch for" moved to sit immediately before the video); the canonical Service Timer and its in-page preview had Step 01 reconciled from a stale "Aromatherapy" identity to "Opening Rituals + Microscopy"; `module-08-listen-script.md`'s Chapter 9 narration was reconciled to the real, already-live close (flagged stale in Step 128, now fixed); a real Cadence Ask-shell/site-header collision bug was found and fixed (`assets/js/cadence-shell.js` — the shell's top clearance previously ignored the lesson page's own sticky header); the Module 8 "Adapt" callout's stray arrow icon was corrected to the canonical AIMT orbital mark. Chapter 1/9 titles, Vimeo IDs, curriculum content, checkpoints, and Module 12 scoring/certificate logic are all unchanged. 49 new assertions (`tests/module-08-course-source-freeze.test.mjs`), including real functional coverage (not just regex) of the Cadence shell's offset arithmetic via a mocked-DOM `vm` sandbox. Full detail: `implementation-log.md` Step 129; Module 8 detail also in `modules/module-08.md`'s new amendment and `modules/README.md`. Confirmed via `git stash` round-trip that this session introduced zero new test failures (6 pre-existing, unrelated failures reproduce identically with this session's changes removed). **NO MERGE. NO DEPLOY. NO PUSH.**)
 
@@ -87,7 +91,7 @@ Use the [educator workflow](../admin/AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md) for 
 
 ---
 
-## Repository position
+## Historical repository position
 
 - Repository: `aimt-site`
 - Active branch: `course-audit-build`
@@ -98,7 +102,7 @@ Use the [educator workflow](../admin/AIMT-EDUCATOR-REMEDIATION-WORKFLOW.md) for 
 
 ---
 
-## Current source of truth
+## Historical audit source of truth
 
 The audit build remains isolated from production.
 

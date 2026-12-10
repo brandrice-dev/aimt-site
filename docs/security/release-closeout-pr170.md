@@ -1,5 +1,19 @@
 # AIMT PR #170 — Release closeout and owner handoff
 
+## Current release receipt — reconciled December 9, 2026
+
+**OWNER-APPROVED, MERGED, DEPLOYED; ANONYMOUS PRODUCTION SECURITY VERIFIED on November 29.** [PR #170](https://github.com/brandrice-dev/aimt-site/pull/170) merged as `2297dee0b199e385be97791e908ed546d9b07129`. Cloudflare check `141374780494` succeeded. The [final production receipt](https://github.com/brandrice-dev/aimt-site/pull/170#issuecomment-7257237413) records **18/18 read-only production smoke requests passing** (Actions job `141375530605`, temporary verification PR #172 closed unmerged).
+
+The receipt confirms public sales/enrollment at $697, protected course app and all six downloads returning 401 anonymously, protected image/audio returning 401, internal docs and removed diagnostics returning 404, and Meta configuration returning `pixelId:null`. Before release, the $697 Sandbox purchase, signed webhook, matching-account entitlement and test Growth attribution were verified. No live payment was charged during verification.
+
+The requested course-header alignment, enrollment photograph and clearer account-email mismatch notice subsequently shipped through [PR #175](https://github.com/brandrice-dev/aimt-site/pull/175), merge `7a7faf747a0ad752b3e6add8acb1199b57ff5ae4`. [Issue #171](https://github.com/brandrice-dev/aimt-site/issues/171) records successful production deployment and **7/7 public production checks**. Its optional Sandbox product-name cleanup was deferred.
+
+**Limits and separate follow-up:** authenticated production playback/resume and the entire curriculum/mobile journey were not independently replayed after this security deployment; historical public Git copies were not erased. Meta activation remains a separate [issue #173](https://github.com/brandrice-dev/aimt-site/issues/173) task. The old pre-merge approval and price-mismatch gates below are closed, not instructions to repeat checkout or storage migration. Any future security regression should be assessed against the current release and handled without making private files public.
+
+## Historical pre-release checkpoint — November 29, 2026
+
+The original checkpoint below is retained unchanged as evidence of the pre-approval state. Its “DRAFT,” “no merge/deployment authorized” and rollout instructions were superseded by the release receipts above.
+
 **Branch:** `review/aimt-security-meta-2026-11-19` → `main`  
 **Status:** **DRAFT, NO PRODUCTION DEPLOYMENT AUTHORIZED**  
 **Purpose:** Secure Head Spa Certification course delivery while retaining the existing student and checkout experience. This is a **release checkpoint**, not a request to expand features.
