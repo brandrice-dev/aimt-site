@@ -11,6 +11,7 @@
    Add a future course by adding a new top-level key here — nothing
    else in the dashboard needs to change.
 
+   cardSummary: optional short copy for enrolled students' file cards.
    type: 'download' — a file the student saves (PDF/image); rendered
                         with the `download` attribute.
          'tool'      — a standalone page/companion tool; opened as a
@@ -30,6 +31,7 @@ window.AIMT_COURSE_RESOURCES = {
       module: 2,
       moduleLabel: 'Module 2 — Welcoming Your Client',
       title: 'Head Spa Intake + Service Plan',
+      cardSummary: 'Turn your client’s intake answers into a plan for their head spa visit.',
       description: 'A two-part form for gathering what affects service planning, then converting it into a clear practitioner plan before hands-on treatment begins.',
       type: 'download',
       href: '/api/course-material?resource=module-02-intake',
@@ -48,6 +50,7 @@ window.AIMT_COURSE_RESOURCES = {
       module: 8,
       moduleLabel: 'Module 8 — The Head Spa Service',
       title: 'Core Service Map',
+      cardSummary: '60-minute service sequence, ready to print and keep at your station.',
       description: 'Printable 60-minute service flow reference.',
       type: 'download',
       href: '/api/course-material?resource=module-08-core-map',
@@ -58,6 +61,7 @@ window.AIMT_COURSE_RESOURCES = {
       module: 8,
       moduleLabel: 'Module 8 — The Head Spa Service',
       title: 'Extended Service Map',
+      cardSummary: '90-minute service sequence, ready to print and keep at your station.',
       description: 'Printable 90-minute service flow reference.',
       type: 'download',
       href: '/api/course-material?resource=module-08-extended-map',
@@ -68,6 +72,7 @@ window.AIMT_COURSE_RESOURCES = {
       module: 9,
       moduleLabel: 'Module 9 — Checkout, Client Closing & Pricing Strategy',
       title: 'Head Spa Enhancement Strategy Guide',
+      cardSummary: 'Choose enhancements that fit your menu and explain their value to clients.',
       description: 'Enhancement ideas, why they may earn a place on your menu, and how to position them without a sales pitch.',
       type: 'download',
       href: '/api/course-material?resource=module-09-enhancement-guide',
@@ -78,6 +83,7 @@ window.AIMT_COURSE_RESOURCES = {
       module: 10,
       moduleLabel: 'Module 10 — Sanitation & Reset Systems',
       title: 'Between-Client Sanitation & Reset Checklist',
+      cardSummary: 'Follow the reset steps and record the products and equipment you use.',
       description: 'The Contain → Clean → Disinfect/Process → Reset → Verify workflow, plus a fillable page for your own product, equipment, and jurisdiction details.',
       type: 'download',
       href: '/api/course-material?resource=module-10-reset',
@@ -88,6 +94,7 @@ window.AIMT_COURSE_RESOURCES = {
       module: 11,
       moduleLabel: 'Module 11 — AI / Modern Practice Tools',
       title: 'AIMT AI Practice Toolkit',
+      cardSummary: 'Adapt the sample prompts, verify AI responses and discuss them with clients.',
       description: 'The B.R.I.E.F. prompt framework, an AI-use and verification matrix, a client-brings-AI response framework, and ready-to-customize practice prompts.',
       type: 'download',
       href: '/api/course-material?resource=module-11-toolkit',

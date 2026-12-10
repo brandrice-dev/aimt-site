@@ -14,7 +14,9 @@ const failures = [];
 const cases = [
   [320, 844], [390, 844], [768, 1024], [1200, 900],
   [390, 1500, 'account'], [1200, 1000, 'account'],
-  [390, 844, 'invitation'], [1200, 900, 'invitation']
+  [390, 844, 'invitation'], [1200, 900, 'invitation'],
+  [390, 810, 'enrolled'], [1200, 665, 'enrolled'],
+  [320, 844, 'resources'], [390, 1750, 'resources'], [768, 1024, 'resources'], [1200, 770, 'resources']
 ];
 try {
   let ready = false;
@@ -46,5 +48,5 @@ try {
     } finally { rmSync(profile, { recursive: true, force: true }); }
   }
   assert.deepEqual(failures, [], 'One or more free-learning browser cases failed');
-  console.log('Four viewport cases and four visual captures passed: shared free home, invitation spacing, account entry, public calculation and local Blueprint restoration.');
+  console.log('Shared free home, invitation spacing, account entry, public calculation, local Blueprint restoration and enrolled dashboard layouts passed.');
 } finally { server.kill('SIGTERM'); }
