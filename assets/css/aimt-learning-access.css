@@ -1,5 +1,5 @@
-/* Account entry uses the same texture and translucent panels as the course
-   catalog. Presentation only: hidden states and account handlers stay intact. */
+/* Account entry brings back the existing suds photograph beside a quiet form.
+   Presentation only: hidden states and account handlers stay intact. */
 .aimt-learning-access {
   --muted: var(--aimt-learning-muted);
   background: var(--aimt-color-bg-primary, #1a1814);
@@ -7,7 +7,7 @@
 
 .aimt-learning-access .wrap {
   padding: clamp(1.25rem, 4vw, 4rem);
-  background-position: center 44%;
+  background-image: none;
 }
 
 .aimt-learning-access .card {
@@ -21,7 +21,7 @@
 .aimt-learning-access .card-identity {
   min-width: 0;
   padding: clamp(2rem, 4.5vw, 3.5rem);
-  background: transparent;
+  background: linear-gradient(180deg, rgba(18,15,12,.62), rgba(18,15,12,.86)), url('/assets/images/marketing/public/student-access-suds.webp') 62% center / cover no-repeat;
   align-items: flex-start;
 }
 

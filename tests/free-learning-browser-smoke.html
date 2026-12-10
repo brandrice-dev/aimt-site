@@ -11,8 +11,13 @@
   const iframe = document.getElementById('surface');
   iframe.style.width = width + 'px'; iframe.style.height = height + 'px';
   const checks = [], failures = [];
+  const capture = params.get('capture');
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   function check(name, ok, detail = '') { checks.push({ name, ok: !!ok, detail }); if (!ok) failures.push(name + ': ' + detail); }
+  function finish() {
+    document.getElementById('report').textContent = JSON.stringify({ width, height, capture, checks, failures }, null, 2);
+    document.documentElement.dataset.smoke = failures.length ? 'FAIL' : 'PASS';
+  }
   async function open(path) {
     await new Promise(resolve => { iframe.addEventListener('load', resolve, { once: true }); iframe.src = path; });
     const w = iframe.contentWindow, d = w.document;
@@ -35,7 +40,31 @@
     const authRequests = w.performance.getEntriesByType('resource').filter(entry => /\.supabase\.co\/(?:auth|rest|functions)\/|\/api\/free-tools\/submit|\/api\/readiness\/submit/.test(entry.name));
     check(name + ' makes no account or contact API requests', authRequests.length === 0, authRequests.map(x => x.name).join('|'));
   }
+  function inspectInvitation(w, d) {
+    // Include the generic enrollment help line hidden in preview mode.
+    // This is the real public card markup, without an account or entitlement.
+    d.getElementById('paidEnrollmentHelp').hidden = false;
+    const invitation = d.getElementById('paidCourseInvitation');
+    const box = invitation.getBoundingClientRect(), style = w.getComputedStyle(invitation);
+    const inset = Math.min(parseFloat(style.paddingLeft), parseFloat(style.paddingRight));
+    check('free-only invitation has space inside its border', visible(w, invitation) && inset >= 16, 'inset=' + inset);
+    check('free-only invitation content stays within its padding', [...invitation.children].filter(el => visible(w, el)).every(el => {
+      const child = el.getBoundingClientRect();
+      return child.left >= box.left + inset - 1 && child.right <= box.right - inset + 1;
+    }));
+    return invitation;
+  }
   try {
+    // Capture the two revised surfaces separately, without replaying the
+    // interaction suite or sending any account/contact requests.
+    if (capture === 'account' || capture === 'invitation') {
+      const { w, d } = await open(capture === 'account' ? '/student-access.html?mode=signup' : '/my-aimt.html?preview=free');
+      if (capture === 'invitation') inspectInvitation(w, d).scrollIntoView({ block: 'center' });
+      inspect(capture + ' visual capture', w, d, capture === 'account' ? '#submitBtn,#accountModeSwitch' : '#paidCourseInvitation .btn');
+      await pause(100);
+      finish();
+      return;
+    }
     let { w, d } = await open('/student-access.html?mode=signup&next=glp1-hair-shift');
     check('signup preview is explicitly identified', visible(w, d.getElementById('accountPreview')));
     check('signup fields have visible labels and the right password autocomplete', visible(w, d.getElementById('firstNameField')) && d.querySelector('label[for="firstName"]') && d.getElementById('password').autocomplete === 'new-password');
@@ -72,6 +101,8 @@
       ? cards[1].getBoundingClientRect().top > cards[0].getBoundingClientRect().bottom
       : Math.abs(cards[0].getBoundingClientRect().top - cards[1].getBoundingClientRect().top) < 2);
 
+    inspectInvitation(w, d);
+
     ({ w, d } = await open('/head-spa-service-cost.html'));
     check('cost worksheet opens without a contact gate', visible(w, d.getElementById('costWorksheet')) && !d.getElementById('freeToolContact'));
     const values = { consultMinutes: '15', serviceMinutes: '60', prepMinutes: '10', resetMinutes: '15', adminMinutes: '5', products: '12.50', supplies: '2.50', overhead: '9.75', laborHourly: '24', menuPrice: '150' };
@@ -103,7 +134,6 @@
     w.scrollTo(0, 0);
     await pause(100);
   } catch (error) { failures.push(String(error.stack || error)); }
-  document.getElementById('report').textContent = JSON.stringify({ width, height, checks, failures }, null, 2);
-  document.documentElement.dataset.smoke = failures.length ? 'FAIL' : 'PASS';
+  finish();
 })();
 </script></body></html>
