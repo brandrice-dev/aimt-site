@@ -114,6 +114,7 @@
 }
 
 .aimt-learning-access .password-toggle {
+  min-width: 44px; min-height: 44px;
   color: var(--access-wine);
   font-size: .7rem;
   line-height: 1.5;

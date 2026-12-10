@@ -1,6 +1,7 @@
 /* My AIMT. Keep the site navigation and the separate readiness preview dark. */
 body.aimt-sp-depth-primary:has(#studentModeRoot:not([hidden])) { background: #f1eee8; }
 #studentModeRoot {
+  background: #f1eee8;
   --ink: var(--aimt-color-light-text, #262626);
   --muted: #60574f;
   --wine: #59262c;
@@ -39,7 +40,16 @@ body.aimt-sp-depth-primary:has(#studentModeRoot:not([hidden])) { background: #f1
                     url('/assets/images/marketing/public/student-access-suds.webp');
   background-position: center, 62% 45%;
 }
-#studentModeRoot .fl-welcome .aimt-sp-eyebrow { color: #e8ded5; font-size: .72rem; margin-bottom: .7rem; }
+#studentModeRoot .fl-welcome .aimt-sp-eyebrow { color: #e8ded5; font-size: .72rem; margin: 0; }
+.fl-title-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+.fl-jump { display: none; }
+#studentModeRoot:has(#coursesArea .course-hero) .fl-jump {
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 44px; margin-block: -.8rem;
+  color: var(--wine); font-size: .92rem; font-weight: 500; text-decoration: none;
+}
+.fl-jump:hover { text-decoration: underline; text-underline-offset: .2em; }
+.fl-home { scroll-margin-top: calc(var(--aimt-nav-height, 56px) + 1.25rem); }
 .fl-welcome h1 {
   margin: 0;
   font: 700 clamp(1.75rem, 4.25vw, 3.15rem)/1.06 var(--aimt-font-mont);
@@ -144,7 +154,8 @@ body.aimt-sp-depth-primary:has(#studentModeRoot:not([hidden])) { background: #f1
 .resource-card .dl[data-downloading="1"] { cursor: progress; }
 #studentModeRoot #researchArea {
   display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
-  background: #251f1d var(--aimt-learning-surface); background-size: cover; background-position: center;
+  background-color: #251f1d; background-image: var(--aimt-learning-surface);
+  background-size: cover; background-position: center;
 }
 #studentModeRoot #researchArea .meta { color: #faf6f0; margin: 0; max-width: 60ch; }
 #researchArea .btn { flex-shrink: 0; }
@@ -185,10 +196,20 @@ body.aimt-sp-depth-primary:has(#studentModeRoot:not([hidden])) { background: #f1
   padding: 0; color: var(--wine); background: transparent; text-decoration: underline; text-underline-offset: .25em;
   font-weight: 500; font-size: .95rem; letter-spacing: normal;
 }
-#accountArea .btn.text-link:hover { color: var(--ink); }
+#accountArea .btn.text-link:hover { color: var(--ink); background: transparent; }
+#studentModeRoot:not([hidden]) ~ .aimt-footer { padding: 1.25rem; }
+.aimt-footer .aimt-footer-bottom.is-standalone {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.2rem; padding: 0;
+}
+.aimt-footer .aimt-footer-bottom a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: #e1d8d0; font-size: .86rem;
+}
+.aimt-footer .aimt-footer-bottom a:hover { color: white; text-decoration: underline; }
 @media (max-width: 700px) {
   #studentModeRoot { padding-bottom: 2.25rem; }
   #studentModeRoot .fl-welcome { margin-top: 1.4rem; }
+  #studentModeRoot .section-label { margin-bottom: .82rem; }
   .fl-preview { display: block; }
   .fl-preview strong { display: block; margin-bottom: .35rem; }
   #toolsArea, .fl-grid { grid-template-columns: 1fr; }

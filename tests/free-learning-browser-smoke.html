@@ -83,12 +83,13 @@
       for (const id of ['accountEmail', 'navUserEmail', 'mobileUserEmail']) get(id).textContent = 'student@example.test';
       get('freeLearningPreviewNote').hidden = true;
       get('greetingTitle').textContent = 'Welcome back.';
-      get('greetingSubtitle').hidden = true;
+      get('greetingSubtitle').textContent = '';
       get('freeLearningAccessCopy').textContent = 'Included with your AIMT account.';
       d.querySelectorAll('[data-free-course-link]').forEach(a => { a.textContent = 'Open course →'; });
       if (capture === 'free') {
         inspectInvitation(w, d);
         await d.fonts.ready;
+        check('no redundant free course shortcut on a free account', !visible(w, d.querySelector('.fl-jump')));
         inspectOpenLinks(w, d, false);
         inspect('Free dashboard', w, d, '[data-free-course-link],.fl-open-links a,#paidCourseInvitation .btn');
         await pause(100);
@@ -110,6 +111,12 @@
         backdrop !== 'none' && backdrop !== welcomeImage());
       check('the enrolled heading clears the welcome panel', gap >= 23 && gap <= 33, 'gap=' + gap);
       check('the heading stays closer to the course than to the welcome panel', rect(get('coursesArea')).top - label.bottom < gap);
+      const shortcut = d.querySelector('.fl-jump');
+      check('free courses stay one tap away for enrolled students', visible(w, shortcut) &&
+        d.querySelector(shortcut.hash) === get('freeLearningArea') && visible(w, get('freeLearningArea')));
+      const research = w.getComputedStyle(get('researchArea'));
+      check('research copy has a dark backing even without the texture',
+        research.backgroundColor === 'rgb(37, 31, 29)' && research.backgroundImage !== 'none');
       const tools = [...get('toolsArea').querySelectorAll('.tool-feature')];
       const toolPaths = ['/aimt-service-timer.html', '/first-service-blueprint.html'];
       check('timer and Blueprint are featured before the free courses', tools.length === 2 &&
