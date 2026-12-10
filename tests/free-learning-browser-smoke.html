@@ -55,6 +55,60 @@
     return invitation;
   }
   try {
+    // Local layout fixture only. Use public registry metadata, no session,
+    // enrollment changes, private file requests or production preview mode.
+    if (capture === 'enrolled' || capture === 'resources') {
+      if (location.hostname !== '127.0.0.1') throw new Error('Local capture only');
+      const { w, d } = await open('/my-aimt.html?preview=free');
+      const get = id => d.getElementById(id);
+      check('free preview starts without enrolled content', !visible(w, get('resourcesCard')) && !visible(w, get('paidCoursesLabel')));
+      get('previewNav').style.display = 'none';
+      get('freeLearningPreviewNote').hidden = true;
+      get('greetingTitle').textContent = 'Welcome back.';
+      get('greetingSubtitle').textContent = 'Your free courses and enrolled programs, together in one place.';
+      const slug = 'headspa-mastery';
+      for (const id of ['paidCoursesLabel', 'coursesArea', 'resourcesLabel', 'resourcesCard']) get(id).style.display = '';
+      w.renderContinueLearning([slug], { [slug]: { done: 7, pct: 58, nextModuleId: 7 } }, {});
+      await w.loadResources([slug]);
+      d.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); }, true);
+      await d.fonts.ready;
+      const rect = el => el.getBoundingClientRect();
+      const label = rect(get('paidCoursesLabel'));
+      const gap = label.top - rect(d.querySelector('.fl-welcome')).bottom;
+      check('the enrolled heading clears the welcome panel', gap >= 23 && gap <= 33, 'gap=' + gap);
+      check('the heading stays closer to the course than to the welcome panel', rect(get('coursesArea')).top - label.bottom < gap);
+      const cards = [...d.querySelectorAll('#resourcesCard .resource-card')];
+      const files = w.AIMT_COURSE_RESOURCES[slug].filter(item => item.type === 'download').sort((a, b) => a.module - b.module);
+      check('one complete card per download in module order', cards.length === files.length && cards.length > 0 && cards.every((card, i) => {
+        const file = files[i], link = card.querySelector('a[download]');
+        return card.querySelector('h3').textContent === file.title &&
+          card.querySelector('.resource-format').textContent === file.downloadName.split('.').pop().toUpperCase() &&
+          link.getAttribute('href') === file.href && link.dataset.downloadName === file.downloadName &&
+          link.dataset.privateResource === file.resourceKey && card.scrollWidth <= card.clientWidth + 1;
+      }));
+      const columns = cards.filter(card => Math.abs(rect(card).top - rect(cards[0]).top) < 1).length;
+      check('library adapts to the viewport', columns === (width >= 1000 ? 3 : width >= 700 ? 2 : 1), 'columns=' + columns);
+      check('download buttons align within each row', cards.every((card, i) =>
+        Math.abs(rect(card.querySelector('a')).bottom - rect(cards[i - i % columns].querySelector('a')).bottom) < 1));
+      inspect('Enrolled dashboard', w, d, '#coursesArea .btn,#resourcesCard .dl');
+      check('no protected file requested', !w.performance.getEntriesByType('resource').some(entry => entry.name.includes('/api/course-material')));
+      // Isolate the requested section for the screenshot after checking actual geometry.
+      if (capture === 'resources') {
+        d.querySelector('.fl-welcome').style.display = 'none';
+        for (const child of get('dashboard').children) {
+          if (child.id !== 'resourcesLabel' && child.id !== 'resourcesCard') child.style.display = 'none';
+        }
+      } else {
+        get('freeLearningArea').hidden = true;
+        get('resourcesLabel').style.display = get('resourcesCard').style.display = 'none';
+      }
+      get('paidCourseInvitation').hidden = true;
+      d.querySelector('footer').style.display = 'none';
+      w.scrollTo(0, 0);
+      await pause(100);
+      finish();
+      return;
+    }
     // Capture the two revised surfaces separately, without replaying the
     // interaction suite or sending any account/contact requests.
     if (capture === 'account' || capture === 'invitation') {
