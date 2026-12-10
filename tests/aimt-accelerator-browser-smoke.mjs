@@ -34,6 +34,8 @@ try {
    '--disable-features=Translate,MediaRouter',
    '--window-size='+Math.max(width,500)+',960',
    '--force-device-scale-factor=1',
+   // Use the app's existing instant navigation path for deterministic capture.
+   '--force-prefers-reduced-motion',
    '--virtual-time-budget=12000',
    '--screenshot='+screenshot,
    '--dump-dom',

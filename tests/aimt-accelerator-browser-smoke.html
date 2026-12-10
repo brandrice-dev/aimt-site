@@ -15,6 +15,7 @@
  iframe.addEventListener('load', async ()=>{
   const w=iframe.contentWindow,d=w.document;
   const failures=[],checks=[],captureImages=[];
+  const reducedMotion=w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function check(name,ok,details=''){
    checks.push({name,ok,details});
    if(!ok)failures.push(name+(details?' '+details:''));
@@ -35,6 +36,7 @@
    }
   }
   try {
+   check('reduced-motion capture mode active',reducedMotion);
    // The shared entry is disabled for contact capture on this local fixture.
    // Open the actual preview control before checking visible lesson layout.
    const preview=d.querySelector('#freeCoursePreview');
@@ -105,10 +107,18 @@
     stableSamples=Math.abs(w.scrollY-previousScroll)<1?stableSamples+1:0;
     previousScroll=w.scrollY;
    }
+   const heading=d.querySelector('#lessonScopeHeading');
+   const headingRect=heading.getBoundingClientRect();
+   const navigation=d.querySelector('.lj-top');
+   const navigationRect=navigation.getBoundingClientRect();
+   const visibleTop=w.getComputedStyle(navigation).position==='sticky'&&navigationRect.top<=0?Math.max(0,navigationRect.bottom):0;
+   check('review heading visibly within viewport',headingRect.width>0&&headingRect.height>0&&headingRect.top>=visibleTop-1&&headingRect.bottom<=w.innerHeight,
+    JSON.stringify({top:headingRect.top,bottom:headingRect.bottom,visibleTop,viewportHeight:w.innerHeight}));
    const visibleImages=[...d.querySelectorAll('[data-lesson="scope"] .lj-lesson-media img')].filter(img=>{
     const rect=img.getBoundingClientRect();
     return rect.width>0&&rect.height>0&&rect.bottom>0&&rect.top<w.innerHeight;
    });
+   check('review view includes a lesson image',visibleImages.length>0,String(visibleImages.length));
    await Promise.all(visibleImages.map(async img=>{
     const decoded=await Promise.race([
      img.decode().then(()=>true,()=>false),
@@ -122,7 +132,7 @@
    inspect('Lesson 1 review');
   } catch(e){failures.push('unhandled '+String(e&&e.stack||e));}
   const passed=failures.length===0;
-  const data={width,passed,checks,failures,captureView:'Lesson 1',captureImages,captureViewport:{width:innerWidth,height:innerHeight}};
+  const data={width,passed,checks,failures,captureView:'Lesson 1',reducedMotion,captureImages,captureViewport:{width:innerWidth,height:innerHeight}};
   document.documentElement.setAttribute('data-smoke',passed?'PASS':'FAIL');
   document.getElementById('report').textContent='AIMT_PHONE_'+(passed?'PASS':'FAIL')+'\n'+JSON.stringify(data,null,2);
  });
