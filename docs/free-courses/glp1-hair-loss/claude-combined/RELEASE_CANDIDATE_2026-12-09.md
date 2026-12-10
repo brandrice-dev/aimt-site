@@ -31,7 +31,7 @@ The course continues one Renée consultation through the hair cycle, GLP-1 evide
 Follow the **current shared-account** section of [the access runbook](../../FREE-COURSE-ACCESS-RELEASE.md), not its retained legacy contact-gate section.
 
 1. Retrieve and reconcile existing authoritative source-register/reviewer decisions against the final course; resolve actual outstanding findings without duplicating completed review.
-2. Inspect the hosted email-confirmation settings, canonical callback allowlist and actual confirmation template.
+2. Follow the hosted Auth inspection recorded in issue #189. The remaining configuration dependency is enabling email confirmation after the reviewed paid-signup handoff is deployed, under the coordinated production release authorization. Callback and template inspection is complete; current observations belong in the delivery record.
 3. Obtain approval for the exact release candidate and a bounded real-recipient/account check. Release through the existing AIMT deployment process; no new schema migration or legacy contact-email flags are needed.
 4. Verify the actual inbox/account journey, access to both courses, existing paid enrollment/progress, public discovery and guide downloads. Record safe results and the exact deployment before calling the release verified.
 
