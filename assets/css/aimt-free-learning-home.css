@@ -1,6 +1,7 @@
-/* Shared free-learning home. Uses the existing AIMT catalog surface. */
+/* Shared free-learning home. Photography marks arrival; the existing AIMT
+   catalog texture stays on course cards rather than every section. */
 .fl-home[hidden], .fl-preview[hidden], #paidCourseInvitation[hidden] { display: none; }
-.page-head.fl-welcome { margin: 2rem 0 0; padding: clamp(1.6rem, 4.4vw, 3.5rem); border: .5px solid var(--aimt-learning-border); border-radius: var(--aimt-radius-panel, 16px); background-position: 45% 45%; }
+.page-head.fl-welcome { margin: 2rem 0 0; padding: clamp(1.6rem, 4.4vw, 3.5rem); border: .5px solid var(--aimt-learning-border); border-radius: var(--aimt-radius-panel, 16px); background-image: linear-gradient(90deg, rgba(18,15,12,.92), rgba(18,15,12,.76) 48%, rgba(18,15,12,.25)), url('/assets/images/marketing/public/student-access-suds.webp'); background-position: center, 62% 45%; }
 .fl-welcome .aimt-sp-eyebrow { color: var(--aimt-learning-label); font-size: .72rem; margin-bottom: 1.2rem; }
 .fl-welcome h1 { max-width: 18ch; margin-bottom: 1.1rem; font: 700 clamp(2rem, 4.7vw, 3.5rem)/1.06 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: -.035em; text-transform: uppercase; color: var(--aimt-learning-ink); overflow-wrap: break-word; }
 .fl-welcome .greeting-sub { max-width: 55ch; color: var(--aimt-learning-muted); font-size: 1.05rem; line-height: 1.65; }
@@ -8,12 +9,12 @@
 .fl-preview strong { flex: 0 0 auto; font: 500 .7rem/1.6 var(--aimt-font-mono, monospace); text-transform: uppercase; letter-spacing: .08em; color: var(--aimt-learning-label); }
 .fl-preview p { color: var(--aimt-learning-muted); font-size: .88rem; line-height: 1.65; }
 .fl-preview a { color: var(--aimt-learning-ink); text-underline-offset: .25em; }
-.fl-home { margin: 2rem 0; padding: clamp(1.25rem, 3.5vw, 2.75rem); border: .5px solid var(--aimt-learning-border); border-radius: var(--aimt-radius-panel, 16px); background-position: center; }
+.fl-home { margin: 2rem 0; padding: 0; border: 0; background-image: none; background-color: transparent; }
 .fl-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .65rem 1.5rem; margin-bottom: 1.6rem; }
 .fl-heading .section-title { margin: 0; font: 700 clamp(1.35rem, 2.6vw, 1.8rem)/1.15 var(--aimt-font-mont, 'Montserrat', sans-serif); text-transform: uppercase; letter-spacing: -.03em; color: var(--aimt-learning-ink); }
 .fl-heading p { color: var(--aimt-learning-muted); font-size: .92rem; line-height: 1.65; }
 .fl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-.fl-course { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; padding: clamp(1.3rem, 3vw, 2.5rem); color: var(--aimt-learning-ink); }
+.fl-course { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; padding: clamp(1.3rem, 3vw, 2.5rem); background-image: var(--aimt-learning-surface); background-position: center; background-size: cover; background-repeat: no-repeat; color: var(--aimt-learning-ink); }
 .fl-course-kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; color: var(--aimt-learning-label); font: 400 .68rem/1.65 var(--aimt-font-mono, monospace); letter-spacing: .09em; text-transform: uppercase; border-bottom: .5px solid var(--aimt-learning-border); padding-bottom: 1rem; }
 .fl-course-kicker > span { color: var(--aimt-learning-muted); }
 .fl-course h3 { margin: .15rem 0 0; max-width: 20ch; font: 700 clamp(1.45rem, 2.6vw, 1.9rem)/1.15 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: -.025em; text-transform: uppercase; color: var(--aimt-learning-ink); overflow-wrap: break-word; }
@@ -31,11 +32,12 @@
 .fl-open-links { display: flex; flex-wrap: wrap; gap: .5rem .75rem; }
 .fl-open-links a { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem .8rem; border: .5px solid rgba(255,255,255,.25); border-radius: 8px; color: #faf8f5; font-size: .9rem; line-height: 1.5; text-decoration: none; }
 .fl-open-links a:hover { background: rgba(255,255,255,.06); }
-#paidCourseInvitation { margin: 2.25rem 0; }
+#paidCourseInvitation { margin: 2.25rem 0; padding: clamp(var(--aimt-align, 1.4rem), 3.5vw, 2.75rem); }
 #paidCourseInvitation h2 { font: 700 1.2rem/1.4 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: -.02em; text-transform: uppercase; margin-bottom: .6rem; }
+#paidCourseInvitation .meta { max-width: 72ch; }
 #paidCourseInvitation .btn { font-size: .75rem; text-transform: none; letter-spacing: .025em; }
 @media (max-width: 700px) {
-  .page-head.fl-welcome { margin-top: 1rem; }
+  .page-head.fl-welcome { margin-top: 1rem; background-image: linear-gradient(180deg, rgba(18,15,12,.76), rgba(18,15,12,.87)), url('/assets/images/marketing/public/student-access-suds.webp'); background-position: center, 62% center; }
   .fl-welcome .greeting-sub { font-size: 1rem; }
   .fl-preview { display: block; padding: 1rem .2rem; }
   .fl-preview strong { display: block; margin-bottom: .35rem; }
