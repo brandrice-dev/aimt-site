@@ -1,20 +1,30 @@
-# GLP-1 shared classroom design candidate
+# Accepted AIMT free-course classroom direction
 
-This is an owner-requested visual preview based on the complete four-module GLP-1 course at `c6205a3f94c2714c2da5c87cdbc72193d2e4eff9`. It is a candidate for a shared AIMT course interface, pending Brandon's design acceptance.
+Brandon accepted the textured GLP-1 preview and explicitly locked this direction. The approved visual reference is `fa88ee35694ca5e3000a28c64ed8d69dfe70bd3e`. [Issue #189](https://github.com/brandrice-dev/aimt-site/issues/189) records the owner decision, subsequent implementation and exact validation receipts. Visual acceptance does not change content-review or production-release authority.
 
 ## Component contract
 
-- Reuse AIMT's mark, type families, warm-dark frame and Accelerator-inspired course hierarchy.
-- Keep a comfortable warm-light reading surface with stronger type and spacing.
-- Use one persistent desktop lesson outline; collapse the same outline into a native contents disclosure on phones and tablets.
-- Retain current, complete and open labels, voluntary completion and truthful browser-local storage messages.
-- Distinguish reading, practice and teaching feedback with consistent spacing, surfaces and semantic colors.
-- Preserve all four lessons, question/feedback data, sources, approved hair-cycle image, guide and existing routing/state semantics.
-- Make controls readable and operable at 320px and above, with visible keyboard focus and targets at least 44px where applicable.
-- Keep scientific figures uncropped, honor reduced motion, and preserve the guide's printable output.
+- Use AIMT's existing graphite/burgundy catalog texture for course introductions, lesson/module openings and selected completion panels. Reuse `assets/css/aimt-learning-surfaces.css` and its existing asset; do not introduce a competing texture or palette.
+- Keep the warm-dark institutional frame and canonical AIMT mark and type families. Bold uppercase headings establish the course and module hierarchy; supporting copy remains readable and restrained.
+- Use warm cream reading and practice surfaces. Texture belongs behind short orienting content, where it does not interfere with sustained reading, forms or feedback.
+- Keep navigation predictable across courses. GLP-1 uses one persistent desktop outline and the same outline in a native contents disclosure on phones/tablets. The Accelerator keeps its existing lesson navigation and plan workflow.
+- Retain current, complete and open labels, voluntary completion and truthful browser-local storage messages. An account does not imply synchronized free-course answers or progress.
+- Distinguish practice and teaching feedback with spacing, surfaces, text labels and semantic colors; never rely on color alone.
+- Preserve each subject's lesson structure, question/feedback data, sources, images, guides and existing routing/state semantics.
+- Make controls readable and operable at 320px and above, with visible keyboard focus and targets at least 44px where applicable. Form text remains at least 16px.
+- Keep scientific figures uncropped. Preserve printable output and reduced-motion behavior. No new decorative animation is part of this direction.
 
-## Scope
+## Implementation boundaries
 
-The public GLP-1 shell opts into a scoped candidate stylesheet and navigation enhancement. The accepted authoring prototype remains the source for lesson content. Existing Accelerator, paid-course, contact access, payment, entitlement and analytics implementations are outside this change.
+The generated `glp1-hair-shift.html` shell is the current learner design reference. The accepted authoring prototype remains the source for lesson content, but its older visual treatment is not the approved classroom reference. Regenerate the public shell with `scripts/build-glp1-release-candidate.py` after authorized content changes.
 
-The isolated branch is `design/glp1-shared-course-preview`, targeting `docs/glp1-course-authoring`. Wider adoption and production release require owner review of the actual preview. The pull request is the delivery record for acceptance evidence and remaining limitations.
+The shared learning home, account entry and both free-course entrance panels already use the accepted surface. The bounded Accelerator consistency pass applies the same direction to its intro/lesson headers and reading surfaces while preserving its runtime and activities.
+
+Paid classrooms, account/payment/entitlement behavior and scientific approval are separate scopes. Future courses may reuse this visual contract within their authorized work; it does not authorize a broad rewrite.
+
+## Review entry
+
+Use the current [GLP-1 learner preview](https://feat-unified-free-learning-a.aimt-site.pages.dev/glp1-hair-shift#module-1) and select **Preview the course**. The older `/glp1-design-preview` route on the authoring branch serves the raw prototype and is retained for provenance; it does not show the current shared classroom design.
+
+The preview is unlisted and public by link. Account forms cannot create accounts or send email there. Current build, checks, limitations and release authority remain in issue #189 and its linked PRs.
+

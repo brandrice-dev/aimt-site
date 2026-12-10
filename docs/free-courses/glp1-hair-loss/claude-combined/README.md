@@ -1,23 +1,26 @@
-# Claude's Combined Version: The GLP-1 Hair Shift
+# The GLP-1 Hair Shift — authoring and release reference
 
-**Status:** working manuscript and functional branch course preview for owner review. Not AIMT_APPROVED or released to production.
-**Prepared:** combined manuscript December 1–3, 2026; four-module classroom built December 7, 2026.
+**Status:** complete four-module review candidate with owner-accepted visual direction. Content-review reconciliation and production release remain separate decisions; no new `AIMT_APPROVED` status is asserted here.
 
-## Current working course
+## Current learner preview
 
-[**Open the four-module course preview**](https://docs-glp1-course-authoring.aimt-site.pages.dev/glp1-design-preview).
+[**Open the current GLP-1 classroom preview**](https://feat-unified-free-learning-a.aimt-site.pages.dev/glp1-hair-shift#module-1), then choose **Preview the course**. This is the generated public shell with the accepted textured header and cream reading surfaces.
 
-The classroom now implements all four modules of the combined manuscript, including the continuous Renée consultation, the later follow-up, nine groups of authored questions and applied activities, eight optional written practices, the course close, and the Client Conversation Guide. It uses the same AIMT learner components established in Module 1. The rejected follicle-field animation remains removed.
+The earlier `docs-glp1-course-authoring…/glp1-design-preview` URL serves the original authoring prototype. Keep it for source/history inspection, but do not use it to judge the current shared course design.
 
-Module navigation, voluntary completion, activity responses and practice drafts resume in the same browser when storage is available. Nothing is sent to AIMT. The course has no assessment gate or credential. The guide can be read in the course, printed / saved as PDF through the browser, or downloaded as standalone HTML.
+The four-module course includes the continuous Renée consultation, later follow-up, nine groups of authored questions and applied activities, eight optional written practices, course close and Client Conversation Guide. The owner-supplied hair-cycle figure is retained and the rejected animation remains removed.
 
-The preview remains public by link, unlisted, noindex and limited to the authoring branch. Existing scientific review questions remain open. Lead capture, return email, production discovery and production release are not part of this classroom build.
+Module navigation, voluntary completion, responses and practice drafts resume in the same browser when storage is available. Free-course learning work is not synchronized between devices. The free course has no assessment gate or credential. The guide is available in the course and as verified PDF and editable HTML downloads.
 
-[**IMAGE_PLAN.md**](IMAGE_PLAN.md) records the five implemented figures and concrete image recommendations. The highest-priority photo is real conditioned, ends-first detangling. Paired part artwork and the numerical trial chart remain deferred; the learning sequence has no broken image placeholders.
+The shared account candidate gives both free courses one Student Access signup and one My AIMT learning home. Preview account forms do not initialize Auth or send email. The account flow needs no new free-entitlement table or legacy contact-grant migration.
 
-[**UI_AND_RELEASE_PLAN.md**](UI_AND_RELEASE_PLAN.md) records the shared components, permanent course location and remaining integration work. Delivery and verification receipts are in [PR #177](https://github.com/brandrice-dev/aimt-site/pull/177).
+- [Accepted shared visual contract](SHARED_STYLE_PREVIEW.md)
+- [Current account release runbook](../../FREE-COURSE-ACCESS-RELEASE.md)
+- [Evidence closeout and unresolved review status](EVIDENCE_CLOSEOUT_2026-12-09.md)
+- [Delivery decision, exact build receipts and remaining steps](https://github.com/brandrice-dev/aimt-site/issues/189)
+- [IMAGE_PLAN.md](IMAGE_PLAN.md): implemented figures and optional future imagery; no broken image placeholders.
 
-[COURSE_DRAFT.md](../COURSE_DRAFT.md) is GPT's synthesis. This folder holds Claude's version, written in parallel. Both follow the owner's four-module structure. The owner is comparing the two, so neither one replaces the other yet.
+`COMBINED_COURSE.md` and the implemented prototype preserve the combined authoring work. [COURSE_DRAFT.md](../COURSE_DRAFT.md) and the earlier drafts remain available for provenance. Do not replace accepted learner content merely to make wording or tone different.
 
 ## What's here
 
@@ -26,8 +29,8 @@ The preview remains public by link, unlisted, noindex and limited to the authori
 | [COMBINED_COURSE.md](COMBINED_COURSE.md) | The full combined course: four modules, practice, the full consultation, the Final check, the Client Conversation Guide and sources S1–S34. Markers such as `[QUIZ 1 …]` and `[IMAGE 2-B …]` show where each element goes |
 | [COMBINED_REVIEWER_NOTES.md](COMBINED_REVIEWER_NOTES.md) | Where each section came from (GPT or Claude), length and trims, evidence status with register and packet claim IDs, and open questions. **Section 0** lists what changed after reading GPT's synthesis, and what was kept against GPT's choices and why |
 | [COURSE_ELEMENTS.md](COURSE_ELEMENTS.md) | Spec for every quiz, interactive and image: full questions, per-option feedback, alt text, photo briefs, accessibility and privacy rules, email fallbacks, time impact and owner decisions |
-| [prototype/glp1-course-prototype.html](prototype/glp1-course-prototype.html) | Current self-contained four-module classroom. The exact-host Function serves this file; `_routes.json` remains unchanged |
-| [prototype/glp1-client-conversation-guide.html](prototype/glp1-client-conversation-guide.html) | Standalone printable guide; the course downloads these same bytes as HTML |
+| [prototype/glp1-course-prototype.html](prototype/glp1-course-prototype.html) | Four-module authoring content source. The release builder adds the current shared classroom design in the root learner shell |
+| [prototype/glp1-client-conversation-guide.html](prototype/glp1-client-conversation-guide.html) | Authoring source for the printable guide; public PDF/HTML copies retain its content and use the canonical course return link |
 | [IMAGE_PLAN.md](IMAGE_PLAN.md) | Implemented figures and prioritized photo/illustration briefs, placements, alt text and asset status |
 | [prototype/glp1-module-1-prototype.html](prototype/glp1-module-1-prototype.html) | Retained Module 1 design reference; no longer the served course preview |
 | [UI_AND_RELEASE_PLAN.md](UI_AND_RELEASE_PLAN.md) | Interaction design reference and course placement/integration plan |
@@ -44,7 +47,7 @@ The preview remains public by link, unlisted, noindex and limited to the authori
 
 The house recipe for making AIMT courses is [`docs/AIMT-Course-Recipe.md`](../../../AIMT-Course-Recipe.md).
 
-## Main differences from COURSE_DRAFT.md
+## Original comparison with COURSE_DRAFT.md (authoring history)
 
 - **More depth:**
   - why growth stops early, with the fire-drill analogy the owner asked for;
@@ -63,5 +66,6 @@ The house recipe for making AIMT courses is [`docs/AIMT-Course-Recipe.md`](../..
   - no diagnosis, medication advice, supplement regimen or meal plan;
   - no texture-to-nutrient rules.
 - Claim IDs are recorded in the reviewer notes. Nothing here is AIMT_APPROVED until the scientific review signs off.
-- The prototype is not the production page. Building the real page (a root `glp1-hair-shift.html`, `_routes.json` entries, the email gate) is a separate, owner-approved task.
+- The prototype is the content source, not the production page. The root `glp1-hair-shift.html`, public route, guide downloads and shared account flow are already implemented in the release candidate. Follow the current runbook rather than rebuilding a separate per-course email gate.
+
 

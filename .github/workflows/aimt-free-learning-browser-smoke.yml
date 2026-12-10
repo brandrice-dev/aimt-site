@@ -5,6 +5,11 @@ on:
     paths:
       - 'student-access.html'
       - 'my-aimt.html'
+      - 'glp1-hair-shift.html'
+      - 'head-spa-accelerator-classroom.html'
+      - 'assets/js/aimt-free-course-access.mjs'
+      - 'assets/js/aimt-free-course-boot.js'
+      - 'assets/css/aimt-free-course-access.css'
       - 'free-tools.html'
       - 'head-spa-service-cost.html'
       - 'first-service-blueprint.html'
@@ -40,3 +45,4 @@ jobs:
           name: aimt-free-learning-preview
           path: artifacts/free-learning-preview/
           retention-days: 7
+

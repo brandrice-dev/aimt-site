@@ -8,15 +8,31 @@ The Service Cost Worksheet, First-Service Blueprint and public Education Library
 
 ## Release checks for the account flow
 
-- Keep this candidate on its review branch until Brandon approves the exact design and release. A preview deployment is not a production release.
+- The visual direction is accepted in issue #189. Keep the candidate on its review branch until Brandon approves the exact production release. A preview deployment is not a production release.
 - Verify the existing Supabase project has **email confirmation enabled** for public email/password signup. Do not enable service-role auto-confirm or weaken email-based paid entitlement checks. New signup deliberately rejects an immediate authenticated signup response that bypasses confirmation.
-- Verify the production Supabase Site URL and redirect allowlist accept the canonical `https://aimtrichology.com/student-access.html` callback and its `auth=signup` / `auth=recovery` plus exact `next` query. Use the existing canonical AIMT domain; never add an open redirect or arbitrary-domain callback.
+- Verify the production Supabase Site URL and redirect allowlist accept the canonical `https://aimtrichology.com/student-access.html` callback and its `auth=signup` / `auth=recovery` plus exact `next` query. Check whether `www.aimtrichology.com` redirects to the canonical host before account entry renders: source callbacks use the current origin, so an independently serving `www` account entry also needs its exact approved callbacks. Use the existing AIMT production domains; never add an open redirect or arbitrary-domain callback.
 - Inspect the actual hosted confirmation template. It must preserve the provider confirmation URL and safe redirect destination; a locally committed template alone is not proof of the configured email.
 - Complete one owner-approved test signup, real inbox confirmation, sign-in, entry to both free courses, return through My AIMT and sign-out. No real signup or reset email is sent by the automated tests or preview UI. This live check remains a release item.
 - Verify a real existing paid student retains enrollment and progress. Free identities must still receive an enrollment denial at paid APIs/resources.
 - Free-course learning work remains browser-local. The account opens courses on other devices; it does not sync answers, reflections or free-course completion. Keep that description truthful.
 
 Preview hosts and localhost offer an explicit no-account review path: `/my-aimt.html?preview=free`. It is unavailable as a bypass on production. Account forms on previews do not initialize Supabase or send signup, sign-in, recovery or confirmation requests. Both classrooms retain the visible `Preview the course` button.
+
+## Current account deployment order
+
+The preview deliberately cannot perform real Auth requests. Complete configuration/content checks before release, then verify the real student journey on the canonical site after the authorized deployment. Do not describe a preview or mocked test as an inbox or production-account result.
+
+1. **Preflight:** retrieve the existing authoritative content/reviewer decisions, resolve any actual release findings, inspect the hosted Auth configuration above, and identify the exact candidate commit and prior production commit/deployment for rollback. Reuse applicable existing test receipts; rerun affected checks after a code change.
+2. **Owner release decision:** present the exact reviewed candidate and any remaining limitations. Obtain the final promotion decision and an explicitly authorized test recipient/account. Do not use a student's address merely because it is accessible.
+3. **Promotion:** release the reviewed integrated candidate using the existing repository/Cloudflare process. The source work was stacked (#177 → #188 → #190); prepare #190 as the complete candidate against current main, inspect its full diff and rerun the required checks on that final head. Deploy the integrated tree once. Do not merge the earlier layers independently into production, where they would temporarily expose the superseded course-entry model. No legacy per-course SQL or contact/email flag is required for the shared account flow.
+4. **Immediate verification:** use the approved test identity to verify actual confirmation delivery, signup callback, sign-in, both free classrooms, My AIMT return and sign-out. Verify an authorized existing paid account still has its purchased program and progress. Confirm a free identity remains denied at protected paid endpoints/resources.
+5. **Public outcome:** confirm the Free Tools hub, catalog, course routes, account entry and guide downloads on `aimtrichology.com`. Check that preview controls do not act as a production bypass. Record actual deployment and non-PII observations in issue #189 before marking the launch verified or starting promotion.
+
+If the real account or paid-access check fails, stop promotion and restore the prior reviewed application build. Do not disable confirmation, relax entitlement checks, delete accounts, reset passwords or turn on the legacy contact gate to force a successful result.
+
+### Minimum owner-assisted verification
+
+Keep the handoff to the missing step. Hosted Auth settings can be inspected without changing them after an authorized dashboard sign-in. A test identity requires the owner's chosen inbox; account creation and credential entry remain user-controlled where required. Do not request account passwords, confirmation links or raw tokens in chat. Record only pass/fail observations and safe build/configuration references.
 
 ## Compatibility and rollback
 
@@ -117,3 +133,4 @@ Independent frontend review corrected inherited-key allowlisting, stale receipt 
 Six exact public free-education pages are served through the existing catch-all's fixed-page helper. Two retired pilot URLs redirect to the current public pages. This avoids exceeding Cloudflare's 100-rule limit: the candidate has 92 combined rules and adds only the exact free guide PDF to the static exclusions. It preserves current main's paid media protection and never restores the older branch's broad assets exemption. Eight runtime route tests include private-path denials, credential stripping and rejected methods. The existing full public-surface suite keeps all other assertions and must run in the integrated full checkout.
 
 Admin changes label the new course contacts; privacy text states exactly what is collected, delivered and kept only in the learner's browser. Current December 8 educator controls remain intact. The shared entry and route helper require the course content branches before release; this infrastructure PR alone is not a completed public course rollout.
+

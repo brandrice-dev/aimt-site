@@ -1,7 +1,7 @@
-# GLP-1 course — bounded public-source closeout
+# GLP-1 course — bounded evidence closeout
 
 **Checked:** December 9, 2026 (America/New_York).  
-**Status:** Public-source verification receipt only. **Not clinical review, HLS register approval or AIMT_APPROVED.**
+**Status:** Source-verification and register-retrieval receipt only. **Not clinical review, HLS register approval or AIMT_APPROVED.**
 
 ## Material checked
 
@@ -59,7 +59,7 @@ The §12.1–12.2 receptor and appetite statements also match: semaglutide acts 
 - [ ] Confirm the remaining packet ingestion and source mappings named in the reviewer notes, using the existing register rather than starting a duplicate research campaign.
 - [ ] Obtain the actual scientific/clinical and owner release decisions required for this course.
 
-**Ingestion status:** the December 2 reviewer notes describe pending public-source reconciliation and packet ingestion. The current HLS register was not accessible in this pass. “Not verified here” must not be changed to “definitely still missing” without that register.
+**Ingestion status at the original public-source pass:** the December 2 reviewer notes describe pending public-source reconciliation and packet ingestion. The current HLS register was not accessible then. The retrieval continuation below now confirms CAMO ingestion in the canonical database and records the limits of the remaining searches. Neither result establishes the state of the separate current HLS register.
 
 **Approval status:** opening an official source establishes what it says. It does not grant a qualified clinical review or AIMT release approval. No approval state was set, no external reviewer was contacted, and no paid provider was used.
 
@@ -69,3 +69,53 @@ The §12.1–12.2 receptor and appetite statements also match: semaglutide acts 
 ## Parent verification addendum
 
 The initial bounded pass did not independently inspect S8. A subsequent December 9 check opened the full original Guo/Katta review and its Zinc section. It resolves the public-source uncertainty about the existing shedding/brittleness sentence, which already cites S8. The review does not make texture a diagnostic test or supply proof about this fictional client. Its abstract and conclusion also support history-led, case-specific laboratory evaluation rather than a universal hair-vitamin panel. This closes a source-reading gap, not the independent scientific approval or missing current HLS register.
+
+
+## Register and packet retrieval continuation — December 9, 2026
+
+This continuation inspected the unchanged course manuscript and reviewer notes at `feat/unified-free-learning-account`, commit `fa88ee35694ca5e3000a28c64ed8d69dfe70bd3e`. Their blobs remain `0ba19036a3ffc80a7df641456ac2b51d6a3a99b7` and `3c4fcd3aa2abcfa1b96041b3199061b2f955a496`. This is a retrieval/crosswalk check, not a new scientific assessment of every cited paper.
+
+### What was recovered
+
+- The original [`00_EVIDENCE_CHECK.md`](https://chatgpt.com/library?file_id=libfile_fde3_f-ad83fe552c008191b4c56930a4321847_c6009a30368c81918b5a85cf59dc04e6&account_id=personal), prepared November 28, identifies the separate package `/workspace/exports/AIMT_Hair_Loss_Specialist_Course_Package_2026-11-28/05_research/library/` and its `CLAIMS.csv` / `SOURCES.csv`. It reports 2,255 claims in the November 22 export, with relevant verified claims still provisional. Its status explicitly records a read-only audit, with nothing approved or submitted for review.
+- The original [`01_TEACHING_PLAN_v1.md`](https://chatgpt.com/library?file_id=libfile_fde3_f-b5ef4946cc408191b5d09270d1d0a2e0_c6009a30368c81918b5a85cf59dc04e6&account_id=personal), dated November 29, independently identifies that HLS working register and preserves the open allowed-use/ingestion questions. It is a draft, not an approval record.
+- All six relevant research packets were recovered from `brandrice-dev/aimt-research-feed` at exact commit `7bea7d7c17bcd71fe1fcbaac0004c928070354fc`. The packet-level claims below are all marked `CLAIM_VERIFIED`; that is the research producer's status, not an institutional approval.
+- The connected AIMT database's scientific tables were inspected read-only: `research_claims`, `research_sources`, `research_ingestion_log`, `research_ingestion_quarantine` and the GLP/free-course subset of `research_curriculum_links`. No learner, lead or payment records were read.
+
+### Packet crosswalk and actual ingestion receipts
+
+All packet paths below are under `inbox/` in the pinned research-feed commit. A batch-plus-claim reference is required; the short `cXX` alone is not a unique library identity.
+
+| Packet / course use | Exact packet claim IDs checked | Current canonical database observation |
+|---|---|---|
+| `AIMT-RF-2026-11-03-GLP1WL` — §2.2 plausible pathway | `c11` | No claim row matched this batch through either `grok_export_batch` or `extras.packet_batch_id`; no ingestion-log or quarantine row matched. |
+| `AIMT-RF-2026-11-01-HLPSYCH` — §4.1 distress and visible severity | `c06`, `c08` | Same zero-row result for claims, ingestion log and quarantine. |
+| `AIMT-RF-2026-10-21-REFERRAL` — signs, persistence and practitioner education | `c02`, `c04`, `c12`, `c16` | Same zero-row result. The packet itself limits the six-month boundary to a chronicity definition, not a waiting rule; the manuscript already preserves this. |
+| `AIMT-RF-2026-10-20-WETMECH` — §4.3 wet mechanics, tangles, conditioning and curl-sensitive care | `c01`, `c02`, `c05`, `c11` | Same zero-row result. Claims retain laboratory/small-sample limits; they do not demonstrate treatment of GLP-1 shedding. |
+| `AIMT-RF-2026-10-19-HEATFIBER` — §4.3 damp heat, temperature and protectants | `c01`, `c10`, `c13` | Same zero-row result. The packet does not establish a universal safe temperature or endorse a product class. |
+| `AIMT-RF-2026-11-07-CAMO` — §4.3 U.S. cosmetic/drug distinction | `CLAIM-CAMO-11`, `CLAIM-CAMO-17` | **Ingestion confirmed:** November 7, 21:50 UTC; successful non-dry run; 24 claims and 23 sources inserted; zero rejected. The checked rows are `rf-claim-camo-11` and `rf-claim-camo-17`. Both remain `CLAIM_VERIFIED`, `use_status=provisional`, `verification_review_status=not_reviewed`, `public_eligible=false`. |
+
+**Specific correction to the older notes:** CAMO is not awaiting its first ingestion into the canonical database. Its reconciliation with the separate HLS CSV register, exact course use and approval still needs a recorded decision. For the retained regrowth/drug sentence, `rf-claim-camo-17` is the direct mapping to `rf-src-fda-cosmetics-us-law`; `camo-11` concerns micropigmentation, which the manuscript removed.
+
+Packet blob receipts, in the table's order: `43b02af14f3de24d57e2f622e29bba33cab2b8e0`, `0d56c12e360ebfcbc5d5f3b5fc923e9624c33709`, `2440c1742d9c3d31b0cccc0709d3bcad790c3570`, `0352fa8201b0974a7d0284995d0840cba80e5dc2`, `9ee987c6cd4fe4a147e0550bdea1d90b1c87ceb3`, `863bf0eeda2f30071c83a33117637cff0b3091d1`.
+
+### Why the live database does not replace the missing HLS register
+
+The database has `oh-guide-hf-cycling-2016--c01`–`c03`, but not the course's `c04`, `c06`, `c08`. It has `20230123-natarelli-hair-growth-cycle--c01`–`c07`, but not the course's `c08`, `c11`, `c12`, `c13`. The checked Oh and Gupta source rows came from `grok-2026-09-20-initial`; they are provisional with no recorded AIMT reviewer or public eligibility. This older imported subset cannot establish the contents or approval state of the November HLS working copy.
+
+There is also an identifier hazard, separate from scientific validity. The current packet adapter derives a library ID from the raw claim ID without adding the batch. Thus the five packets using short `cXX` IDs would target the same `rf-claim-cXX` namespace. Observed `rf-claim-c01`, `c02`, `c11` and `c12` currently belong to `AIMT-RF-2026-10-17-CHEMCLASS`, not to any of the course packets. **Do not map a course packet claim to those existing rows or run a blind reimport.** No historical overwrite or cause of the missing receipts is asserted here; that was not established. No pipeline changes or imports were performed.
+
+The exact HLS CSVs were not retrieved from either pinned repository tree, the available repository inventory, focused Drive/Library searches, or matching Supabase storage-object metadata. The searches did recover the original audit and plan above. No GLP/free-course curriculum-link row or separate scientific-review table was found in the inspected database metadata. PR #177's recorded reviews were empty; its comments contained a deployment receipt, not a scientific decision. The research-feed first-wave scientific handoff concerns Sensitive Scalp and Dandruff Shampoo Actives, not this course.
+
+These observations do **not** establish that an approval or newer register does not exist elsewhere.
+
+### Smallest remaining handoff
+
+1. **Register owner:** provide the current HLS `CLAIMS.csv` and `SOURCES.csv`, or the existing authoritative review/export location. Reconcile the exact IDs above and the already-checked S4/S5, S8–S12, S16, S33/S34 sources against it. Reuse the public-source receipt; do not restart the old ten-question research sprint.
+2. **Scientific reviewer, on the unchanged final candidate:** decide the exact §2.2 phrase “contributes to altered follicle cycling” within the expressly plausible four-step pathway, with `GLP1WL-c11` and S7/general TE support; confirm permitted use of Oh `c04/c06/c08`; accept or request a targeted change to the added nutrient-literacy material in §§3.3–3.4; record the packet/source bindings for §§4.1, 4.3 and 4.5. For S25, bind the wet-strength and conditioner statements to their supporting studies in WETMECH; for S26, bind the temperature statement to HEATFIBER's cited experiments rather than treating each short source bundle as support for every sentence.
+3. **Owner release record:** record acceptance of the final course and its U.S.-specific labeled brand examples together with the scientific decision. Visual-style approval, source reading, `CLAIM_VERIFIED` and technical deployment each remain separate facts.
+
+The settled timing correction, independently checked current label figures, opened AAD pages and zinc source fit are not new open research questions. Optional photos or unimplemented image ideas do not automatically block this release. Where a scientific visual is actually in the final candidate, its meaning must remain consistent with the accepted claim and population; the old image wish list is not itself a release checklist.
+
+**Work performed:** read-only retrieval and this receipt update. No clinical/AIMT approval state, research row, learner wording or source bibliography was changed; no reviewer was contacted and no paid research campaign was initiated.
+

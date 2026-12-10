@@ -2,14 +2,16 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AIMT Accelerator phone-width browser smoke (development only)</title>
-<style>html,body{margin:0;background:#eee;color:#111;font-family:Arial,sans-serif}iframe{border:0;height:820px;display:block;background:#fff}pre{white-space:pre-wrap;word-break:break-word;padding:10px}</style></head>
+<style>html,body{margin:0;background:#1a1814;color:#111;font-family:Arial,sans-serif}iframe{border:0;height:820px;display:block;background:#fff}pre{white-space:pre-wrap;word-break:break-word;padding:10px;background:#eee}body[data-capture] pre{display:none}</style></head>
 <body>
 <iframe title="Classroom under test" id="classroom"></iframe><pre id="report">Waiting for classroom...</pre>
 <script>
 (async function(){
  const width=Number(new URLSearchParams(location.search).get('width'))||390;
+ const capture=new URLSearchParams(location.search).has('capture');
  const iframe=document.getElementById('classroom');
  iframe.style.width=width+'px';
+ if(capture){document.body.dataset.capture='true';iframe.style.height=innerHeight+'px';}
  iframe.addEventListener('load', async ()=>{
   const w=iframe.contentWindow,d=w.document;
   const failures=[],checks=[];
@@ -25,6 +27,12 @@
    const outside=visible.filter(x=>x.rect.right>vw+3||x.rect.left< -3)
     .map(x=>(x.el.tagName.toLowerCase()+'#'+x.el.id+' '+Math.round(x.rect.left)+'-'+Math.round(x.rect.right))).slice(0,7);
    check(name+' overflow',sw<=vw+3&&outside.length===0,'viewport='+vw+' scrollWidth='+sw+' outside='+outside.join(','));
+   const actions=visible.filter(x=>x.el.matches('.lj-course-nav .lj-btn,.lj-summary-actions .lj-btn,#practiceCheck'));
+   check(name+' action targets',actions.every(x=>x.rect.height>=44&&x.rect.width>=44),actions.map(x=>x.el.id||x.el.textContent.trim()).join('/'));
+   if(width<=600){
+    const fields=visible.filter(x=>x.el.matches('.lj-tool input:not([type="checkbox"]):not([type="radio"]),.lj-tool select,.lj-tool textarea'));
+    check(name+' mobile form readability',fields.every(x=>parseFloat(w.getComputedStyle(x.el).fontSize)>=16&&x.rect.height>=44),fields.map(x=>x.el.id).join('/'));
+   }
   }
   try {
    // The shared entry is disabled for contact capture on this local fixture.
@@ -34,6 +42,7 @@
    check('preview entry available without contact capture',!!preview&&!preview.hidden&&!d.querySelector('#freeCourseContact')&&!!d.querySelector('#freeCourseSignUp'));
    if(preview&&!preview.hidden)preview.click();
    check('classroom opened from preview',d.querySelector('#freeCourseContent')?.hidden===false);
+   await Promise.race([d.fonts.ready,new Promise(resolve=>setTimeout(resolve,2500))]);
    check('responsive viewport',w.innerWidth===width,String(w.innerWidth));
    check('course widgets loaded',!!d.querySelector('#sc-state')&&!!d.querySelector('#practiceCheck'));
    const brand=d.querySelector('.lj-brand-group');
@@ -87,9 +96,17 @@
      check('paid course opens canonical live site',link?.href==='https://aimtrichology.com/head-spa-certification',link?.href||'missing');
     }
    }
+   // Capture a stable, useful review view after the full interaction sweep.
+   d.querySelector('[data-open-lesson="scope"]').click();
+   await new Promise(resolve=>setTimeout(resolve,100));
+   const opening=d.querySelector('[data-lesson="scope"] .lj-lesson-head');
+   opening.scrollIntoView({behavior:'instant',block:'start'});
+   await new Promise(resolve=>setTimeout(resolve,100));
+   check('review view returns to Lesson 1',!d.querySelector('[data-lesson="scope"]').hidden);
+   inspect('Lesson 1 review');
   } catch(e){failures.push('unhandled '+String(e&&e.stack||e));}
   const passed=failures.length===0;
-  const data={width,passed,checks,failures};
+  const data={width,passed,checks,failures,captureView:'Lesson 1',captureViewport:{width:innerWidth,height:innerHeight}};
   document.documentElement.setAttribute('data-smoke',passed?'PASS':'FAIL');
   document.getElementById('report').textContent='AIMT_PHONE_'+(passed?'PASS':'FAIL')+'\n'+JSON.stringify(data,null,2);
  });

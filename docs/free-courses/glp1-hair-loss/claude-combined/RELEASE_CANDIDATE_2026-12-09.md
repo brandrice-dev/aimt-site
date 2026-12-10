@@ -1,14 +1,14 @@
 # Combined free-course release candidate — December 9, 2026
 
-This is a review candidate for the two free courses, not a production release or scientific approval. The existing GLP-1 authoring branch is the combined preview; its current PR receipt records the exact commit, deployment and live checks.
+This document preserves the course-build receipts from December 9. The current shared-account release candidate is tracked in [issue #189](https://github.com/brandrice-dev/aimt-site/issues/189) and PR #190 on `feat/unified-free-learning-account`. The owner has accepted the visual direction. Production release and scientific acceptance are separate; current exact commit/deployment receipts remain in that delivery record.
 
 ## What is ready
 
 - The four-module GLP-1 classroom, all nine activity groups and 38 questions retain the accepted lesson markup and activity data. The static owner-supplied hair-cycle image and original authoring materials are unchanged.
-- `glp1-hair-shift.html` is generated from the accepted prototype by `scripts/build-glp1-release-candidate.py`. It adds the shared contact entry, a canonical public route and a real PDF download. Author-only image recommendations remain in the authoring preview, rather than the public classroom.
+- `glp1-hair-shift.html` is generated from the accepted prototype by `scripts/build-glp1-release-candidate.py`. It adds the shared account entry, a canonical public route and a real PDF download. Author-only image recommendations remain in the authoring preview, rather than the public classroom.
 - The two-page Client Conversation Guide PDF is generated from the existing 12-section HTML guide by `scripts/build-glp1-client-conversation-guide.py`. All 542 words and 35 source blocks were verified. Both pages were visually inspected. The editable HTML guide remains available. The PDF build is reproducible and requires no network access.
 - The Head Spa Launch Accelerator has a shared local plan store, accurate session-only fallback when browser storage fails, corrected scope completion, reliable export/clipboard behavior, and exact public copies of its two approved teaching images. Original paid media remain protected.
-- Both courses use the same contact/return-link implementation, separate optional marketing consent, no-contact preview mode, and honest delivery/storage feedback. Course answers and plans remain in the learner's browser.
+- Both courses now use the existing Supabase identity and shared My AIMT home. Preview does not create accounts or send email. Account signup does not subscribe a learner to marketing. Original course-specific receipt links remain limited compatibility paths. Course answers and plans remain in the learner's browser.
 - The free-tools hub, course catalog and sitemap include both courses. Six exact page routes and two retired pilot redirects are integrated with current main's default-deny boundary. The rule count remains below Cloudflare's limit; there is no broad public assets exemption.
 - The candidate includes main's December 8 educator and certification controls. The integration uses current main plus reviewed feature changes; it does not restore files removed during the paid-content cutover.
 
@@ -28,9 +28,12 @@ The course continues one Renée consultation through the hair cycle, GLP-1 evide
 
 ## Remaining release steps
 
-1. Complete the recorded editorial/source-register acceptance against the authoritative course package. Review the final two-course preview and privacy copy.
-2. Approve the exact reviewed release. Follow [the shared access runbook](../../FREE-COURSE-ACCESS-RELEASE.md): additive database migration first, then deployment with registration disabled, then explicitly approved production registration and return-link checks.
-3. Verify one approved recipient's actual email delivery before increasing the disabled-by-default email caps. Provider acceptance alone is not inbox verification. The course also supports immediate access and a copyable return link when email is disabled.
-4. Record the deployed commit, migration, configuration and production check outcomes before marking either course launched.
+Follow the **current shared-account** section of [the access runbook](../../FREE-COURSE-ACCESS-RELEASE.md), not its retained legacy contact-gate section.
 
-No production database migration, real contact submission, email send, main merge or marketing activation was performed during this preparation. The scientific review, live delivery and release decisions remain explicit; they are not inferred from passing tests.
+1. Retrieve and reconcile existing authoritative source-register/reviewer decisions against the final course; resolve actual outstanding findings without duplicating completed review.
+2. Inspect the hosted email-confirmation settings, canonical callback allowlist and actual confirmation template.
+3. Obtain approval for the exact release candidate and a bounded real-recipient/account check. Release through the existing AIMT deployment process; no new schema migration or legacy contact-email flags are needed.
+4. Verify the actual inbox/account journey, access to both courses, existing paid enrollment/progress, public discovery and guide downloads. Record safe results and the exact deployment before calling the release verified.
+
+No production database migration, real contact submission, email send, main merge or marketing activation is asserted by these preparation receipts. The scientific review, live delivery and release outcomes are not inferred from passing automated tests.
+

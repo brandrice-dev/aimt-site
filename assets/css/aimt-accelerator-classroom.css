@@ -1,32 +1,68 @@
 /* Dedicated AIMT Head Spa Accelerator learning environment, preview only. */
+.lj-classroom{
+ --lj-paper:var(--aimt-color-light-bg,#faf8f5);
+ --lj-ink:var(--aimt-color-light-text,#262626);
+ --lj-muted:#62584f;
+ --lj-line:#d8d0c6;
+ --lj-practice:#f0ede8;
+ --lj-reading-pad:clamp(22px,3.5vw,38px);
+}
 .lj-classroom .lj-top{position:sticky;top:0;z-index:20;background:#171411}
 .lj-classroom .lj-course{padding-top:38px}
 .lj-classroom .lj-rail{top:94px}
-.lj-classroom-intro{border-bottom:1px solid rgba(255,255,255,.11);background:#211c1a;padding:30px 0}
+.lj-classroom-intro{border-bottom:1px solid var(--aimt-learning-border,rgba(255,255,255,.1));background-color:var(--aimt-color-bg-primary,#1a1814);background-image:var(--aimt-learning-surface);background-position:center;background-size:cover;color:var(--aimt-learning-ink,#faf8f5);padding:30px 0}
 .lj-classroom-intro-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
 .lj-classroom-intro h1{font:700 clamp(22px,3.1vw,36px)/1.15 var(--aimt-font-mont,Montserrat,sans-serif);letter-spacing:-.03em;text-transform:uppercase;margin:12px 0}
-.lj-classroom-intro p{color:rgba(250,248,245,.69);max-width:650px;font-size:14px;line-height:1.65;margin:0}
-.lj-classroom-access{font:700 9px var(--aimt-font-mont,Montserrat,sans-serif);color:#ceb2aa;letter-spacing:.14em;line-height:1.8;white-space:nowrap}
+.lj-classroom-intro p{color:var(--aimt-learning-muted,#e1d8d0);max-width:650px;font-size:15px;line-height:1.65;margin:0}
+.lj-classroom-access{font:500 11px/1.8 var(--aimt-font-mono,monospace);color:var(--aimt-learning-label,#ddd2ca);letter-spacing:.08em;white-space:nowrap}
 .lj-classroom .lj-rail-overview{margin-top:15px;width:100%;text-align:center}
 .lj-classroom .lj-rail #clearPlan{width:100%}
-.lj-lesson-bridge{border-top:1px solid rgba(250,248,245,.21);border-bottom:1px solid rgba(250,248,245,.11);margin:24px 0 32px;padding:20px 0}
-.lj-bridge-label{display:block;font:700 10px var(--aimt-font-mont,Montserrat,sans-serif);letter-spacing:.16em;color:#ccaea7;margin-bottom:8px}
-.lj-lesson-bridge p{font-size:15px;line-height:1.7;margin:0;color:rgba(250,248,245,.8)}
-.lj-practice-case{padding:clamp(20px,3.5vw,33px);margin:35px 0;border:1px solid rgba(250,248,245,.23);border-radius:14px;background:#28221f}
+
+/* The approved shared texture marks lesson openings; cream carries the reading. */
+.lj-classroom .lj-lesson{min-width:0;padding:0 var(--lj-reading-pad) 28px;background:var(--lj-paper);color:var(--lj-ink);font-weight:400;border:1px solid var(--lj-line);border-radius:var(--aimt-radius-card,18px)}
+.lj-classroom .lj-lesson-head{margin:0 calc(-1 * var(--lj-reading-pad)) 28px;padding:clamp(28px,4vw,40px) var(--lj-reading-pad);border:0;border-radius:var(--aimt-radius-card,18px) var(--aimt-radius-card,18px) 0 0;background-color:var(--aimt-color-bg-primary,#1a1814);background-image:var(--aimt-learning-surface);background-position:center;background-size:cover;color:var(--aimt-learning-ink,#faf8f5)}
+.lj-classroom :is(.lj-classroom-intro,.lj-lesson-head) .lj-lesson-index{font:500 11px/1.7 var(--aimt-font-mono,monospace);letter-spacing:.08em;color:var(--aimt-learning-label,#ddd2ca)}
+.lj-classroom .lj-lesson-head h2{font-size:clamp(28px,3.7vw,44px);line-height:1.14;letter-spacing:-.035em;color:var(--aimt-learning-ink,#faf8f5);overflow-wrap:break-word}
+.lj-classroom .lj-lesson-head .lj-lead{font:italic 400 clamp(18px,2vw,22px)/1.65 var(--aimt-font-serif,Georgia,serif);color:var(--aimt-learning-muted,#e1d8d0);max-width:58ch}
+.lj-classroom .lj-lesson>p,.lj-classroom .lj-lesson-section p{color:var(--lj-muted)}
+.lj-classroom .lj-lesson-section strong{color:var(--lj-ink)}
+.lj-classroom .lj-lesson-section h3{font-size:clamp(20px,2.2vw,24px);line-height:1.35}
+.lj-classroom .lj-lesson-media{border-color:var(--lj-line);background:#fff}
+.lj-classroom .lj-lesson-media figcaption{color:var(--lj-muted);font-size:13px;line-height:1.65}
+.lj-classroom .lj-lesson-media figcaption span{color:#5a4b3f;font:500 11px/1.6 var(--aimt-font-mono,monospace);letter-spacing:.06em}
+.lj-classroom .lj-teach{border-left-color:#a3968d;background:var(--lj-practice)}
+.lj-classroom .lj-teach>strong{color:#5a4b3f;font:500 11px/1.6 var(--aimt-font-mono,monospace);letter-spacing:.08em}
+.lj-classroom .lj-contrast article{border-color:var(--lj-line);background:#fff}
+.lj-classroom .lj-contrast article small{color:#5a4b3f;font:500 11px/1.6 var(--aimt-font-mono,monospace);letter-spacing:.06em}
+.lj-classroom .lj-contrast article h3{font-size:19px}
+.lj-classroom .lj-tool{border:1px solid var(--lj-line);box-shadow:none}
+.lj-classroom .lj-lesson :is(button,a,input,select,textarea):focus-visible{outline:3px solid #5a4b3f;outline-offset:3px}
+.lj-classroom .lj-next-move :is(button,a):focus-visible,.lj-classroom .lj-keep :is(button,a):focus-visible{outline-color:#faf8f5}
+.lj-classroom .lj-course-nav{border-top-color:var(--lj-line)}
+.lj-classroom .lj-course-nav .lj-small,.lj-classroom .lj-lesson>.lj-small{color:var(--lj-muted)!important}
+.lj-classroom :is(.lj-course-nav,.lj-summary-actions,.lj-practice-case)>.lj-btn{border-color:#a3968d;color:var(--lj-ink);white-space:normal;text-align:center}
+.lj-classroom :is(.lj-course-nav,.lj-summary-actions,.lj-practice-case)>.lj-btn:hover{background:var(--lj-practice)}
+.lj-classroom :is(.lj-course-nav,.lj-summary-actions,.lj-practice-case)>.lj-btn-primary{background:var(--lj-ink);border-color:var(--lj-ink);color:var(--lj-paper)!important}
+.lj-classroom :is(.lj-course-nav,.lj-summary-actions,.lj-practice-case)>.lj-btn-primary:hover{background:#453c35;border-color:#453c35}
+.lj-lesson-bridge{border-top:1px solid var(--lj-line);border-bottom:1px solid var(--lj-line);margin:24px 0 32px;padding:20px 0}
+.lj-bridge-label{display:block;font:500 11px/1.6 var(--aimt-font-mono,monospace);letter-spacing:.08em;color:#5a4b3f;margin-bottom:8px}
+.lj-lesson-bridge p{font-size:15px;line-height:1.7;margin:0;color:var(--lj-muted)}
+.lj-practice-case{padding:clamp(20px,3.5vw,33px);margin:35px 0;border:1px solid var(--lj-line);border-radius:14px;background:var(--lj-practice);color:var(--lj-ink)}
+.lj-practice-case .lj-lesson-index{color:#5a4b3f;font:500 11px/1.6 var(--aimt-font-mono,monospace);letter-spacing:.08em}
 .lj-practice-case h3{font-size:clamp(21px,2.3vw,30px);line-height:1.22;margin:15px 0!important}
-.lj-practice-case>p{font-size:15px;max-width:72ch}
+.lj-practice-case>p{font-size:15px;max-width:72ch;color:var(--lj-muted)}
 .lj-case-choices{border:0;padding:0;margin:23px 0 18px;min-width:0}
-.lj-case-choices legend{font:600 13px var(--aimt-font-mont,Montserrat,sans-serif);line-height:1.5;color:#fff;margin:0 0 12px}
-.lj-case-choices label{display:flex;align-items:flex-start;gap:12px;padding:15px;border:1px solid rgba(250,248,245,.2);border-radius:10px;margin:8px 0;background:rgba(250,248,245,.035);cursor:pointer;font-size:14px;line-height:1.6;color:rgba(250,248,245,.86)}
-.lj-case-choices label:has(input:checked){border-color:#d4afa6;background:rgba(197,159,151,.13)}
-.lj-case-choices label:focus-within{outline:2px solid #d8b3b4;outline-offset:2px}
-.lj-case-choices input{width:18px;height:18px;flex-shrink:0;margin:3px 0 0;accent-color:#d0a8a2}
-.lj-case-feedback{border-left:4px solid #a79d94;background:rgba(250,248,245,.075);padding:16px 19px;border-radius:0 8px 8px 0;color:#f9f6f2;font-size:14px;line-height:1.6;margin:18px 0}
+.lj-case-choices legend{font:600 13px var(--aimt-font-mont,Montserrat,sans-serif);line-height:1.5;color:var(--lj-ink);margin:0 0 12px}
+.lj-case-choices label{display:flex;align-items:flex-start;gap:12px;padding:15px;min-height:48px;border:1px solid var(--lj-line);border-radius:10px;margin:8px 0;background:#fff;cursor:pointer;font-size:14px;line-height:1.6;color:var(--lj-ink)}
+.lj-case-choices label:has(input:checked){border-color:#5a4b3f;background:#e8e2db;box-shadow:inset 0 0 0 1px #5a4b3f}
+.lj-case-choices label:focus-within{outline:3px solid #5a4b3f;outline-offset:2px}
+.lj-case-choices input{width:18px;height:18px;flex-shrink:0;margin:3px 0 0;accent-color:#5a4b3f}
+.lj-case-feedback{border-left:4px solid #a3968d;background:#fff;padding:16px 19px;border-radius:0 8px 8px 0;color:var(--lj-ink);font-size:14px;line-height:1.6;margin:18px 0}
 .lj-case-feedback[hidden]{display:none}
-.lj-case-feedback strong{display:block;color:#fff;font-size:15px;margin-bottom:7px}
-.lj-case-feedback.is-good{border-left-color:#8eaa8e;background:#253828}
-.lj-case-feedback.is-review{border-left-color:#c08c8c;background:#392626}
-.lj-practice-case .lj-case-note{font-size:11px;line-height:1.6;color:rgba(250,248,245,.56);margin:20px 0 0}
+.lj-classroom .lj-case-feedback strong{display:block;color:inherit;font-size:15px;margin-bottom:7px}
+.lj-case-feedback.is-good{border-left-color:var(--aimt-success,#3a5a3a);background:var(--aimt-success-light,#e8ede8);color:var(--aimt-success,#3a5a3a)}
+.lj-case-feedback.is-review{border-left-color:var(--aimt-error,#7a3030);background:var(--aimt-error-light,#f0e8e8);color:var(--aimt-error,#7a3030)}
+.lj-practice-case .lj-case-note{font-size:12px;line-height:1.6;color:var(--lj-muted);margin:20px 0 0}
 .lj-classroom .lj-next-move-top p{max-width:76ch}
 @media(max-width:800px){
  .lj-classroom-intro-inner{align-items:flex-start;flex-direction:column;gap:14px}
@@ -34,11 +70,15 @@
  .lj-classroom .lj-top{position:relative}
 }
 @media(max-width:600px){
+ .lj-classroom{--lj-reading-pad:16px}
  .lj-classroom-intro{padding:25px 0}
  .lj-classroom-intro h1{font-size:25px}
  .lj-classroom-access{white-space:normal}
  .lj-practice-case{padding:18px}
- .lj-case-choices label{font-size:13px}
+ .lj-case-choices label{font-size:14px}
+ .lj-classroom .lj-lesson-head{padding-top:26px;padding-bottom:26px}
+ .lj-classroom .lj-lesson-head h2{font-size:28px}
+ .lj-classroom .lj-tool{padding:18px 14px}
 }
 
 /* Phone-first lesson navigation: readable labels, consistent touch targets,
@@ -97,3 +137,9 @@
 .lj-top .lj-brand-group{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .lj-top .lj-brand-group .aimt-public-nav-mark{width:28px;height:28px;flex-shrink:0}
 .lj-top .lj-brand-group .aimt-public-nav-wordmark{display:flex;align-items:center}
+
+@media print{
+ .lj-classroom .lj-lesson{padding:0;border:0;border-radius:0;background:#fff}
+ .lj-classroom .lj-lesson-head{margin:0 0 20px;padding:0;background:none;color:#222}
+ .lj-classroom .lj-lesson-head :is(h2,.lj-lead,.lj-lesson-index){color:#222}
+}

@@ -37,3 +37,12 @@ jobs:
           else
             CHROME_BIN="$(command -v chromium)" node tests/aimt-accelerator-browser-smoke.mjs
           fi
+      - name: Upload responsive reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: aimt-accelerator-responsive-preview
+          path: artifacts/aimt-accelerator-browser-smoke/
+          if-no-files-found: error
+          retention-days: 7
+
