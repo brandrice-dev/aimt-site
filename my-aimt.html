@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="assets/css/aimt-supporting-pages.css">
 <link rel="stylesheet" href="assets/css/aimt-metric-ring.css">
 <link rel="stylesheet" href="/assets/css/aimt-learning-surfaces.css">
-<link rel="stylesheet" href="/assets/css/aimt-free-learning-home.css?v=balance1">
+<link rel="stylesheet" href="/assets/css/aimt-free-learning-home.css?v=studio2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/aimt-course-resources.js?v=cards1"></script>
 <script src="assets/js/aimt-metric-ring.js"></script>
@@ -31,11 +31,6 @@
 
   .page-head { padding: 2.25rem 0 1.75rem; }
   .page-head .aimt-sp-eyebrow { margin-bottom: 0.85rem; }
-  /* Keep the suds photograph on just one of two adjacent panels. */
-  #studentModeRoot:has(#coursesArea .course-hero) .fl-welcome {
-    background-image: var(--aimt-learning-surface);
-    background-position: center;
-  }
 
   h1 {
     font-family: var(--aimt-font-mont, 'Montserrat', sans-serif);
@@ -52,25 +47,17 @@
     margin: 2.75rem 0 1.1rem;
   }
   #previewModeRoot .section-label:first-of-type { margin-top: 0; }
-  #paidCoursesLabel { margin-top: clamp(1.5rem, 3vw, 2rem); }
   .section-num { color: rgba(163,150,141,0.38); }
 
-  /* Primary course hero — one dominant, dimensional focal surface. The
-     wrap used to carry a decorative radial-glow ::before for ambient
-     lift, but that pseudo-element was a plain unrounded rectangle sitting
-     behind the rounded card — once the card gained its own full-bleed
-     photo background, that rectangle's top-left corner started showing
-     as a visible hard edge outside the card's radius. Removed rather than
-     patched: the photo + overlay now supplies all the surface's depth, so
-     the wrap needs no background of its own — the rounded course-hero is
-     the only visible container. */
+  /* Continue learning */
   .course-hero {
     position: relative; z-index: 1; overflow: hidden;
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.25rem;
+    background: #211b17; color: var(--aimt-learning-ink);
     border: 0.5px solid rgba(255,255,255,0.1);
     border-radius: var(--aimt-radius-panel, 16px);
     padding: 2.15rem 2.25rem;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    box-shadow: 0 6px 18px rgba(42,31,21,.09);
   }
   /* Full-card atmospheric background: the real head-spa texture photo sits
      on ::before (its own layer, so cover-sizing never fights the card's
@@ -94,8 +81,8 @@
   .chero-left { flex: 1 1 300px; min-width: 0; }
   .chero-tag {
     font-family: var(--aimt-font-mono, monospace);
-    font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase;
-    color: rgba(163,150,141,0.75); margin-bottom: 0.8rem; display: block;
+    font-size: .68rem; letter-spacing: .13em; text-transform: uppercase;
+    color: #e8dcd0; margin-bottom: .8rem; display: block;
   }
   .chero-left h2 {
     font-family: var(--aimt-font-mont, 'Montserrat', sans-serif);
@@ -104,22 +91,18 @@
   .chero-next { margin-top: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
   .chero-next-label {
     font-family: var(--aimt-font-mono, monospace);
-    font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
+    font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+    color: #e8dcd0;
   }
   .chero-next-value {
     font-family: var(--aimt-font-mont, 'Montserrat', sans-serif);
     font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em;
     color: rgba(255,255,255,0.94);
   }
-  /* Dynamic progress message — AIMT quietly noting real forward movement.
-     Brighter than muted metadata (0.5-0.6 elsewhere) but still clearly
-     secondary to the course title and Next Up value; no pill, no card,
-     no icon. See progressMessageFor() for the stage copy this holds. */
-  .chero-progress-msg { margin-top: 0.6rem; color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.6; }
+  .chero-progress-msg { margin-top: 0.6rem; color: #e5ddd5; font-size: .92rem; line-height: 1.6; }
 
   .chero-right { flex: 0 1 220px; min-width: 200px; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
-  .chero-ring-support { font-family: var(--aimt-font-sans); font-size: 0.8rem; color: rgba(255,255,255,0.5); text-align: center; }
+  .chero-ring-support { font-family: var(--aimt-font-sans); font-size: .86rem; color: #e8ded5; text-align: center; }
   .chero-right .btn { width: 100%; }
 
   .btn {
@@ -164,8 +147,7 @@
   .cert-badge { width: 76px; height: 76px; flex-shrink: 0; }
   .cert-certified-body { flex: 1 1 auto; min-width: 0; }
 
-  /* Practitioner tools — editorial row with a quiet product icon, not a
-     card grid. Future tools reuse the same row. */
+  /* Locked tools in the readiness preview */
   .tool-list { border-top: 0.5px solid rgba(255,255,255,0.07); }
   .tool-row {
     display: flex; align-items: center; gap: 1.25rem;
@@ -184,39 +166,6 @@
   .tool-row-copy h3 { font-family: var(--aimt-font-mont, 'Montserrat', sans-serif); font-weight: 600; font-size: 0.98rem; margin-bottom: 0.35rem; }
   .tool-row-copy p { color: rgba(255,255,255,0.6); font-size: 0.86rem; line-height: 1.6; max-width: 50ch; }
 
-  /* Student downloads. Each file keeps its module context when the grid wraps. */
-  #resourcesCard {
-    display: grid; gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  }
-  #resourcesCard .empty-row { grid-column: 1 / -1; }
-  .resource-card {
-    display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere;
-    padding: clamp(1.25rem, 2.2vw, 1.65rem);
-    background-image: linear-gradient(155deg, rgba(31,27,23,.25), rgba(25,22,19,.9) 80%), var(--aimt-learning-surface);
-    background-size: cover; background-position: center;
-  }
-  .resource-meta {
-    display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
-    padding-bottom: .9rem; border-bottom: .5px solid var(--aimt-learning-border);
-    font: 400 .68rem/1.5 var(--aimt-font-mono); letter-spacing: .1em; text-transform: uppercase;
-    color: var(--aimt-learning-label);
-  }
-  .resource-format { display: inline-flex; align-items: center; gap: .45rem; }
-  .resource-card h3 {
-    margin: 1.15rem 0 .6rem; text-wrap: balance; color: var(--aimt-learning-ink);
-    font: 700 clamp(1.08rem, 1.7vw, 1.25rem)/1.24 var(--aimt-font-mont); letter-spacing: -.025em;
-  }
-  .resource-card p {
-    margin-bottom: 1.4rem; color: var(--aimt-learning-muted);
-    font-size: .94rem; line-height: 1.55; text-wrap: pretty;
-  }
-  .resource-card .dl { margin-top: auto; align-self: flex-start; color: var(--aimt-learning-ink); font-size: .68rem; }
-  .resource-card .dl::after { content: '↓'; font-size: 1rem; line-height: 1; }
-  .resource-card .dl:hover, .resource-card .dl:focus-visible { background: var(--aimt-learning-ink); color: var(--aimt-color-bg-primary); }
-  .resource-card .dl:focus-visible { outline: 2px solid var(--aimt-learning-ink); outline-offset: 3px; }
-  .resource-card .dl[data-downloading="1"] { cursor: progress; }
-
   /* Locked rows in the readiness preview */
   .resource-item { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; gap: 1rem; border-bottom: 0.5px solid rgba(255,255,255,0.06); }
   .resource-item:last-child { border-bottom: none; }
@@ -229,35 +178,25 @@
   .empty-card .meta { color: rgba(255,255,255,0.62); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
   .empty-row { color: rgba(255,255,255,0.44); font-size: 0.9rem; line-height: 1.6; padding: 0.5rem 0; }
 
-  /* Account — quiet row, no card */
-  .account-row {
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-    padding-top: 1.25rem; border-top: 0.5px solid rgba(255,255,255,0.07);
-  }
-  .account-row .meta { color: rgba(255,255,255,0.6); font-size: 0.88rem; }
-  .account-row-actions { display: flex; align-items: center; gap: 1.4rem; }
-
   .loading { color: rgba(255,255,255,0.44); font-size: 0.9rem; padding: 3rem 0; }
 
   @media (max-width: 700px) {
-    .course-hero { padding: 1.6rem 1.4rem; flex-direction: column; }
-    .course-hero::after {
-      background:
-        linear-gradient(180deg, rgba(20,17,13,0.88) 0%, rgba(20,17,13,0.6) 55%, rgba(20,17,13,0.88) 100%),
-        rgba(20,17,13,0.45);
-    }
+    .course-hero { padding: 1.35rem; flex-direction: column; gap: 1.15rem; }
+    .course-hero::after { background: linear-gradient(105deg, rgba(20,17,13,.89), rgba(20,17,13,.55)); }
     .chero-left, .chero-right { flex-basis: auto; }
-    .chero-right { width: 100%; }
-    /* Mobile stack order: course info, then the CTA, then the ring last —
-       the ring is a supporting metric here, not the first thing reached. */
-    .chero-right .btn { order: -1; }
+    .chero-progress-msg { display: none; }
+    .chero-right { display: grid; width: 100%; min-width: 0; grid-template-columns: auto 1fr; gap: .85rem; }
+    .chero-right .aimt-metric-ring { width: 68px; height: 68px; }
+    .chero-right .aimt-metric-ring-value { font-size: 1.02rem; }
+    .chero-right .aimt-metric-ring-label { display: none; }
+    .chero-ring-support { text-align: left; line-height: 1.45; max-width: 22ch; }
+    .chero-right .btn { grid-column: 1 / -1; }
     .cert-certified-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
     .cert-badge { width: 60px; height: 60px; }
     .tool-row { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+    .tool-row-copy { flex-basis: auto; }
     .tool-row .btn { width: 100%; }
     .resource-item { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
-    .resource-card .dl { width: 100%; }
-    .account-row-actions { width: 100%; justify-content: space-between; }
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -427,7 +366,7 @@
   <div class="page-head fl-welcome aimt-learning-surface">
     <span class="aimt-sp-eyebrow">My AIMT</span>
     <h1 id="greetingTitle">Welcome back.</h1>
-    <p class="greeting-sub" id="greetingSubtitle">Your free courses and enrolled programs, together in one place.</p>
+    <p class="greeting-sub" id="greetingSubtitle"></p>
   </div>
 
   <aside class="fl-preview" id="freeLearningPreviewNote" hidden aria-label="Preview information">
@@ -438,65 +377,65 @@
   <div id="loading" class="loading">Loading your studies…</div>
 
   <div id="dashboard" style="display:none">
-    <span class="section-label" id="paidCoursesLabel"><span class="section-num">01</span>Your Enrolled Programs</span>
+    <h2 class="section-label" id="paidCoursesLabel">Your enrolled programs</h2>
     <div class="course-hero-wrap" id="coursesArea"></div>
 
-    <section class="fl-home aimt-learning-surface" id="freeLearningArea" hidden aria-labelledby="freeLearningTitle">
+    <h2 class="section-label" id="toolsLabel">Practitioner tools</h2>
+    <div id="toolsArea" role="region" aria-labelledby="toolsLabel"></div>
+
+    <h2 class="section-label" id="certLabel">Certification</h2>
+    <div id="certArea"></div>
+    <div id="founderReviewArea" hidden style="margin:1.5rem 0"></div>
+
+    <h2 class="section-label" id="resourcesLabel">Resource library</h2>
+    <div id="resourcesCard" role="region" aria-labelledby="resourcesLabel"></div>
+
+    <h2 class="section-label" id="researchLabel">Research library</h2>
+    <div class="empty-card" id="researchArea">
+      <p class="meta">Search verified findings and read the studies behind them. Access continues after your course with a valid AIMT certification.</p>
+      <a class="btn" href="/my-aimt/research">Open Research Library →</a>
+    </div>
+
+    <section class="fl-home" id="freeLearningArea" hidden aria-labelledby="freeLearningTitle">
       <div class="fl-heading">
-        <h2 class="section-title" id="freeLearningTitle">Your free courses</h2>
+        <h2 class="section-label" id="freeLearningTitle">Your free courses</h2>
         <p id="freeLearningAccessCopy">Included with your AIMT account.</p>
       </div>
       <div class="fl-grid">
         <article class="fl-course aimt-learning-panel" aria-labelledby="freeGlpTitle">
           <span class="fl-course-kicker">Hair &amp; scalp science <span>Four modules</span></span>
           <h3 id="freeGlpTitle">The GLP-1 Hair Shift</h3>
-          <p class="fl-course-intro">When your client asks, “Could it be my medication?”</p>
-          <p>Follow Renée’s consultation. Connect the hair cycle, medication history and everyday observations with clearer questions and thoughtful client support.</p>
+          <p>Follow Renée’s consultation and practice answering a client who asks, “Could my medication be affecting my hair?”</p>
           <p class="fl-course-resource"><span>Your takeaway</span>Client Conversation Guide</p>
           <a class="btn" href="/glp1-hair-shift" data-free-course-link>Open course <span aria-hidden="true">→</span></a>
         </article>
         <article class="fl-course aimt-learning-panel" aria-labelledby="freeAcceleratorTitle">
           <span class="fl-course-kicker">Head spa practice <span>Five lessons</span></span>
           <h3 id="freeAcceleratorTitle">Head Spa Launch Accelerator</h3>
-          <p class="fl-course-intro">Turn “Where do I start?” into a plan you can use.</p>
-          <p>Work through scope, service design, equipment and scalp observation. Turn the decisions ahead of you into a practical plan for your head spa service.</p>
+          <p>Plan your first head spa service. Work through scope, equipment choices and what to look for during a scalp observation.</p>
           <p class="fl-course-resource"><span>Your takeaway</span>Head Spa Launch Plan</p>
           <a class="btn" href="/head-spa-accelerator-classroom" data-free-course-link>Open course <span aria-hidden="true">→</span></a>
         </article>
       </div>
-      <p class="fl-local-note">Your free-course progress, practice answers and plans stay in the browser where you enter them. Your account opens both courses on another device; it does not transfer this learning work. Free courses do not award certification.</p>
+      <p class="fl-local-note">Progress, answers and plans stay in this browser. Signing in elsewhere opens both courses but does not transfer this learning work. Free courses do not award certification.</p>
       <div class="fl-open-tools">
-        <div><h3>Have one question to work through?</h3><p>The Service Cost Worksheet, First-Service Blueprint and Education Library are open without an account.</p></div>
-        <div class="fl-open-links"><a href="/head-spa-service-cost">Service Cost Worksheet</a><a href="/first-service-blueprint">First-Service Blueprint</a><a href="/education">Education Library</a></div>
+        <h3>Quick links</h3>
+        <div class="fl-open-links">
+          <a href="/head-spa-service-cost">Service Cost Worksheet <span aria-hidden="true">→</span></a>
+          <a href="/first-service-blueprint">First-Service Blueprint <span aria-hidden="true">→</span></a>
+          <a href="/education">Education Library <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
     <section class="empty-card aimt-learning-panel" id="paidCourseInvitation" hidden aria-labelledby="paidInvitationTitle">
-      <h2 id="paidInvitationTitle">Build on what you’re learning.</h2>
-      <p class="meta">When you’re ready for structured professional training and assessment, explore AIMT’s certification course. Your enrolled programs will appear here under the same account.</p>
+      <h2 id="paidInvitationTitle">Head Spa Certification</h2>
+      <p class="meta">Explore the full program, practical coursework and final assessment. You can enroll with this account.</p>
       <a class="btn ghost" href="/courses">Explore AIMT training <span aria-hidden="true">→</span></a>
       <p class="fl-local-note" id="paidEnrollmentHelp">Already enrolled? Check the account email below against the email you used at checkout.</p>
     </section>
 
-    <span class="section-label" id="certLabel"><span class="section-num">02</span>Certification</span>
-    <div id="certArea"></div>
-
-    <span class="section-label" id="toolsLabel"><span class="section-num">03</span>Practitioner Tools</span>
-    <div class="tool-list" id="toolsArea"></div>
-
-    <div id="founderReviewArea" hidden style="margin:1.5rem 0"></div>
-
-    <span class="section-label" id="resourcesLabel"><span class="section-num">04</span>Resource Library</span>
-    <div id="resourcesCard" role="region" aria-labelledby="resourcesLabel"></div>
-
-    <span class="section-label" id="researchLabel"><span class="section-num">05</span>Research Library</span>
-    <div class="empty-card" id="researchArea">
-      <h3>AIMT Research Library</h3>
-      <p class="meta">Search verified scientific findings and explore the studies behind them. Included with active course enrollment and continued with a valid, non-revoked AIMT certification.</p>
-      <a class="btn" href="/my-aimt/research">Open Research Library →</a>
-    </div>
-
-    <span class="section-label" id="accountLabel"><span class="section-num">06</span>Account</span>
+    <h2 class="section-label" id="accountLabel">Account</h2>
     <div class="account-row" id="accountArea">
       <div class="meta">Signed in as <span id="accountEmail"></span></div>
       <div class="account-row-actions">
@@ -736,16 +675,25 @@ function progressMessageFor(state, progress) {
   return 'You’re in the final stretch. Keep sharpening the details.';
 }
 
-/* Display-only copy for the Practitioner Tools row: the resources
-   registry's description is written for the Resource Library list; this
-   section wants its own scope-grounded wording and a quiet product icon
-   for the same entry. Does not touch the registry or its entitlement
-   behavior. Future tools add an entry here and pick up the same row. */
+/* Presentation only. The registry owns tool availability, titles and URLs.
+   The dial illustrates the Core format and never starts a timer here. */
 const TOOL_DISPLAY = {
+  'First-Service Blueprint': {
+    eyebrow: 'Service planning',
+    description: 'Outline your service, estimate costs and check your setup. Save your draft in this browser.',
+    cta: 'Open Blueprint',
+    icon: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 5h20v9M10 5H6v33h24v-5M12 13h10m-10 6h7m-7 6h3m7 0 13-13 4 4-13 13-6 2zM32 15l4 4"/></svg>'
+  },
   'Smart Service Sidekick': {
-    eyebrow: 'Practitioner Tool',
-    description: 'Your live service guide: step instructions, pacing, upcoming transitions, and short answers to client questions. Core 60-minute and Extended 90-minute reference formats.',
-    cta: 'Open Smart Service Sidekick →',
+    featured: true,
+    eyebrow: 'Service timer',
+    description: 'Follow a 60- or 90-minute service with a countdown for each step, transition prompts and cues for client questions.',
+    cta: 'Open service timer',
+    dial: '<svg class="timer-dial" aria-hidden="true" viewBox="0 0 160 160" fill="none" stroke="currentColor">' +
+      '<circle cx="80" cy="80" r="77" opacity=".24"/><circle cx="80" cy="80" r="68" pathLength="60" stroke-width="5" stroke-dasharray=".15 .85" opacity=".55"/>' +
+      '<circle cx="80" cy="80" r="66" pathLength="12" stroke-width="10" stroke-dasharray=".05 .95"/><circle cx="80" cy="80" r="55" opacity=".3"/>' +
+      '<g stroke="none" fill="currentColor" text-anchor="middle"><text x="80" y="84" font-size="27" font-weight="600" font-family="Montserrat, sans-serif">60:00</text>' +
+      '<text x="81" y="102" font-size="9" letter-spacing="2" font-family="monospace">CORE</text></g></svg>',
     icon: '<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="19" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><path d="M22 22 L22 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M22 22 L29 26" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="22" cy="22" r="1.6" fill="currentColor"/></svg>'
   }
 };
@@ -1143,8 +1091,8 @@ function renderCertification(slugs, progressBySlug, certBySlug) {
 
     return '<div class="cert-panel">' +
       '<span class="cert-status-label">In Progress</span>' +
-      '<h3>Your certification path is in progress.</h3>' +
-      '<p class="meta">Complete the required course work to reach the Final Certification Assessment.</p>' +
+      '<h3>Final Certification Assessment</h3>' +
+      '<p class="meta">Complete the required coursework to unlock your assessment.</p>' +
       '</div>';
   }).join('');
 }
@@ -1172,16 +1120,19 @@ async function loadResources(entitledSlugs) {
     });
   });
 
+  const priority = item => TOOL_DISPLAY[item.title]?.featured ? 1 : 0;
+  toolItems.sort((a, b) => priority(b) - priority(a));
   toolsArea.innerHTML = toolItems.length
     ? toolItems.map(r => {
         const display = TOOL_DISPLAY[r.title] || {};
-        return '<div class="tool-row">' +
-          (display.icon ? '<div class="tool-row-icon" aria-hidden="true">' + display.icon + '</div>' : '') +
-          '<div class="tool-row-copy">' +
-          (display.eyebrow ? '<span class="tool-row-eyebrow">' + display.eyebrow + '</span>' : '') +
+        return '<article class="tool-feature' + (display.featured ? ' tool-feature--timer' : '') + '">' +
+          (display.dial || '') +
+          '<div class="tool-heading">' +
+          (display.icon ? '<span aria-hidden="true">' + display.icon + '</span>' : '') +
+          (display.eyebrow || 'Practitioner tool') + '</div>' +
           '<h3>' + r.title + '</h3>' +
-          '<p>' + (display.description || r.description) + '</p></div>' +
-          '<a class="btn ghost" href="' + r.href + '">' + (display.cta || 'Open →') + '</a></div>';
+          '<p>' + (display.description || r.description) + '</p>' +
+          '<a class="btn" href="' + r.href + '">' + (display.cta || 'Open') + ' <span aria-hidden="true">→</span></a></article>';
       }).join('')
     : '<div class="empty-row">No practitioner tools are available for this course yet.</div>';
 

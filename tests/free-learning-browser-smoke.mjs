@@ -11,12 +11,14 @@ mkdirSync(artifacts, { recursive: true });
 const server = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: process.cwd(), stdio: 'ignore' });
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const failures = [];
+const viewports = [[320, 844], [390, 844], [430, 932], [768, 1024], [1200, 900]];
 const cases = [
-  [320, 844], [390, 844], [768, 1024], [1200, 900],
-  [390, 1500, 'account'], [1200, 1000, 'account'],
+  ...viewports,
+  [390, 844, 'signin'], [1200, 900, 'signin'],
+  [390, 844, 'account'], [1200, 900, 'account'],
   [390, 844, 'invitation'], [1200, 900, 'invitation'],
-  [390, 810, 'enrolled'], [1200, 665, 'enrolled'],
-  [320, 844, 'resources'], [390, 1750, 'resources'], [768, 1024, 'resources'], [1200, 770, 'resources']
+  [390, 844, 'free'], [1200, 900, 'free'],
+  ...viewports.map(([width, height]) => [width, height, 'enrolled'])
 ];
 try {
   let ready = false;
@@ -25,15 +27,17 @@ try {
     await pause(100);
   }
   assert.ok(ready, 'Local free-learning server did not start');
-  for (const [width, height, capture] of cases) {
+  for (const [width, height, capture, fullPage] of cases) {
     const label = `${width}x${height}${capture ? '-' + capture : ''}`, profile = mkdtempSync(join(tmpdir(), 'aimt-free-home-smoke-'));
     try {
+      const measure = !fullPage && (capture === 'enrolled' || capture === 'free') && (width === 390 || width === 1200);
       const flags = ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
         '--disable-background-networking', '--no-first-run', '--disable-features=Translate,MediaRouter',
         '--host-resolver-rules=MAP *.supabase.co ~NOTFOUND, MAP api.resend.com ~NOTFOUND',
-        '--force-device-scale-factor=1', `--user-data-dir=${profile}`, `--window-size=${width},${height + 87}`,
+        '--force-device-scale-factor=1', `--user-data-dir=${profile}`, `--window-size=${width},${height}`,
         '--virtual-time-budget=15000', '--dump-dom'];
-      if (width === 390 || width === 1200) flags.push(`--screenshot=${join(artifacts, `${label}.png`)}`);
+      if (capture) flags.push('--hide-scrollbars');
+      if (!measure && (width === 390 || width === 1200)) flags.push(`--screenshot=${join(artifacts, `${label}.png`)}`);
       flags.push(`${origin}/tests/free-learning-browser-smoke.html?width=${width}&height=${height}${capture ? '&capture=' + capture : ''}`);
       const output = execFileSync(process.env.CHROME_BIN || 'google-chrome', flags,
         { encoding: 'utf8', timeout: 45000, maxBuffer: 6 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
@@ -43,6 +47,13 @@ try {
       writeFileSync(join(artifacts, `${label}.txt`), report);
       console.log(`FREE LEARNING ${label}: ${status}`);
       if (status !== 'PASS') { failures.push(label); console.error(report.slice(0, 12000)); }
+      // Keep normal viewport assertions, then capture the entire dashboard
+      // at the measured height. At most four extra Chrome launches.
+      if (measure && status !== 'TIMEOUT') {
+        const { pageHeight } = JSON.parse(report);
+        if (pageHeight > height && pageHeight <= 12000) cases.push([width, pageHeight, capture, true]);
+        else if (status === 'PASS') assert.fail('Unexpected dashboard height: ' + pageHeight);
+      }
     } catch (error) {
       failures.push(label); writeFileSync(join(artifacts, `${label}.txt`), String(error)); console.error(`FREE LEARNING ${label}: ${error.message}`);
     } finally { rmSync(profile, { recursive: true, force: true }); }

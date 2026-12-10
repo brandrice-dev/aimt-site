@@ -1,208 +1,219 @@
-/* Account entry brings back the existing suds photograph beside a quiet form.
-   Presentation only: hidden states and account handlers stay intact. */
+/* Student access. Keep the photograph and a single greeting, then go straight
+   to the active form. The shared sign-in, recovery and preview states own
+   control visibility through their existing hidden and display attributes. */
 .aimt-learning-access {
   --muted: var(--aimt-learning-muted);
+  --access-ink: var(--aimt-color-light-text, #262626);
+  --access-muted: #5d544e;
+  --access-wine: #59262c;
   background: var(--aimt-color-bg-primary, #1a1814);
 }
 
 .aimt-learning-access .wrap {
-  padding: clamp(1.25rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
   background-image: none;
 }
 
 .aimt-learning-access .card {
-  width: min(100%, 1120px);
+  width: min(100%, 980px);
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   padding: 0;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, .18);
+  box-shadow: var(--aimt-shadow-card-featured);
   backdrop-filter: none;
 }
 
 .aimt-learning-access .card-identity {
   min-width: 0;
-  padding: clamp(2rem, 4.5vw, 3.5rem);
-  background: linear-gradient(180deg, rgba(18,15,12,.62), rgba(18,15,12,.86)), url('/assets/images/marketing/public/student-access-suds.webp') 62% center / cover no-repeat;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  background: linear-gradient(105deg, rgba(18,15,12,.83), rgba(18,15,12,.36)),
+              url('/assets/images/marketing/public/student-access-suds.webp') 62% center / cover no-repeat;
   align-items: flex-start;
 }
 
-.aimt-learning-access .card-form-col {
-  min-width: 0;
-  padding: clamp(2rem, 4vw, 3.25rem);
-  background: rgba(18, 15, 12, .62);
-  border-left: .5px solid var(--aimt-learning-border);
-}
-
-.aimt-learning-access .eyebrow,
-.aimt-learning-access .setup-label {
+.aimt-learning-access .card-identity .eyebrow {
   color: var(--aimt-learning-label);
   font-size: .7rem;
-  line-height: 1.6;
   letter-spacing: .18em;
-}
-
-.aimt-learning-access .card-identity .eyebrow {
-  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
 }
 
 .aimt-learning-access .headline {
-  max-width: 9ch;
-  margin-bottom: 1.5rem;
-  font-family: var(--aimt-font-mont);
-  font-size: clamp(2.5rem, 4.8vw, 4.25rem);
-  font-weight: 700;
-  line-height: .98;
-  letter-spacing: -.035em;
-  text-transform: uppercase;
-  color: var(--aimt-learning-ink);
-}
-
-.aimt-learning-access .card-identity .lead {
-  max-width: 32ch;
-  font-family: var(--aimt-font-sans);
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: var(--aimt-learning-muted);
-}
-
-.aimt-learning-access .account-benefits {
-  align-self: stretch;
-  margin-top: 2.25rem;
-  padding: 0;
-  list-style: none;
-}
-
-.aimt-learning-access .account-benefits li {
+  max-width: 10ch;
   margin: 0;
-  padding: .9rem 0;
-  border-top: .5px solid rgba(255, 255, 255, .15);
-  font-family: var(--aimt-font-sans);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.5;
+  font-size: clamp(2.4rem, 4.75vw, 3.75rem);
+  letter-spacing: -.035em;
+  line-height: 1.02;
+  text-wrap: balance;
   color: var(--aimt-learning-ink);
 }
 
-.aimt-learning-access .account-benefits li:last-child {
-  padding-bottom: 0;
-  color: var(--aimt-learning-label);
-  font-size: .9rem;
-  font-weight: 400;
+/* The warm paper side uses dark ink throughout, including form feedback,
+   the password toggle and the preview-only controls. */
+.aimt-learning-access .card-form-col {
+  min-width: 0;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  border: 0;
+  background: var(--aimt-color-light-bg, #faf8f5);
+  color: var(--access-ink);
+  overflow-wrap: anywhere;
 }
 
 .aimt-learning-access .setup-title {
-  max-width: 20ch;
-  font-family: var(--aimt-font-mont);
-  font-size: clamp(1.4rem, 2.15vw, 1.8rem);
+  font-size: clamp(1.35rem, 2.15vw, 1.7rem);
   font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -.02em;
-  text-transform: uppercase;
-  color: var(--aimt-learning-ink);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  color: inherit;
+  margin: 0 0 1.5rem;
+  text-wrap: balance;
 }
 
 .aimt-learning-access .setup-copy {
-  margin-top: .8rem;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--aimt-learning-muted);
+  margin: -.9rem 0 1.4rem;
+  color: var(--access-muted);
+  font-size: .96rem;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
+.aimt-learning-access .setup-copy:empty,
+.aimt-learning-access .password-hint:empty,
+.aimt-learning-access .setup:has(#submitBtn[hidden]) > :is(#accountModeTitle, #accountModeCopy),
+.aimt-learning-access #signInForm:has(#submitBtn[hidden]) :is(.actions, .helper) {
+  display: none;
+}
+
+.aimt-learning-access #recoveryPanel {
+  padding: 0;
+  border: 0;
+}
+
+.aimt-learning-access .form-grid { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 .aimt-learning-access .field-label {
-  color: var(--aimt-learning-label);
   font-size: .7rem;
-  line-height: 1.5;
+  line-height: 1.45;
+  letter-spacing: .12em;
+  color: var(--access-muted);
 }
 
 .aimt-learning-access .field-input {
+  min-width: 0;
   min-height: 50px;
-  border: 1px solid rgba(255, 255, 255, .2);
-  background: rgba(255, 255, 255, .055);
+  border: 1px solid #978d83;
+  background: white;
   font-size: 1rem;
   font-weight: 400;
-  color: var(--aimt-learning-ink);
+  color: var(--access-ink);
 }
 
-.aimt-learning-access .field-input:focus {
-  border-color: var(--aimt-learning-label);
-  background: rgba(255, 255, 255, .08);
+.aimt-learning-access .field-input:focus { border-color: var(--access-wine); }
+.aimt-learning-access .card-form-col :is(a, button, input):focus-visible {
+  outline: 2px solid var(--access-wine);
+  outline-offset: 3px;
 }
 
 .aimt-learning-access .password-toggle {
-  min-height: 44px;
-  min-width: 44px;
-  color: var(--aimt-learning-muted);
+  color: var(--access-wine);
+  font-size: .7rem;
+  line-height: 1.5;
+  letter-spacing: .05em;
 }
 
-.aimt-learning-access .password-hint:not(.is-valid):not(.is-error),
 .aimt-learning-access .helper,
-.aimt-learning-access .account-terms {
-  color: var(--aimt-learning-muted);
+.aimt-learning-access .account-terms,
+.aimt-learning-access .password-hint {
+  color: var(--access-muted);
   font-size: .85rem;
-  line-height: 1.65;
+  line-height: 1.5;
 }
+.aimt-learning-access .password-hint.is-error { color: #92282d; }
+.aimt-learning-access .password-hint.is-valid { color: #315d41; }
+
+.aimt-learning-access .actions { margin-top: 1.35rem; gap: .65rem; }
+.aimt-learning-access .actions > .btn {
+  width: 100%;
+  font-size: .73rem;
+  line-height: 1.45;
+  letter-spacing: .085em;
+  border: 1px solid var(--access-wine);
+}
+.aimt-learning-access .btn-primary { background: var(--access-wine); color: white; }
+.aimt-learning-access .btn-primary:hover { background: #421c21; }
+.aimt-learning-access .btn-secondary { background: transparent; color: var(--access-wine); }
+.aimt-learning-access .btn-secondary:hover { background: #eee5de; }
+.aimt-learning-access button:disabled { opacity: .68; cursor: wait; }
+
+.aimt-learning-access .helper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 .75rem;
+  margin-top: .55rem;
+  font-size: .9rem;
+}
+.aimt-learning-access :is(.account-switch, .forgot, .account-preview a) {
+  min-height: 44px;
+  color: var(--access-wine);
+  text-underline-offset: .25em;
+}
+.aimt-learning-access .forgot { color: var(--access-muted); }
+.aimt-learning-access .account-switch { font-weight: 500; }
 
 .aimt-learning-access .notice,
 .aimt-learning-access .account-preview {
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: rgba(255, 255, 255, .035);
-  color: var(--aimt-learning-ink);
-}
-
-.aimt-learning-access .account-preview p {
-  color: var(--aimt-learning-muted);
-}
-
-.aimt-learning-access .actions > .btn {
-  flex: 1 1 100%;
-  min-height: 48px;
-  font-size: .74rem;
+  border: 1px solid #d5c7bb;
+  background: #f1ebe4;
+  color: var(--access-ink);
+  font-size: .9rem;
+  font-weight: 400;
   line-height: 1.5;
-  letter-spacing: .08em;
 }
-
-.aimt-learning-access .btn-secondary {
-  border-color: rgba(255, 255, 255, .3);
-  background: transparent;
-  color: var(--aimt-learning-ink);
+.aimt-learning-access .account-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 .5rem;
+  margin-bottom: 1.25rem;
+  padding: .35rem .75rem;
+  border-radius: var(--aimt-radius-md);
 }
-
-.aimt-learning-access :is(.account-switch, .forgot) {
-  max-width: 100%;
-  min-height: 44px;
-  white-space: normal;
-  text-align: left;
-  color: var(--aimt-learning-ink);
-}
-
-.aimt-learning-access button:disabled {
-  opacity: .65;
-  cursor: wait;
-}
-
+.aimt-learning-access .account-preview a,
 .aimt-learning-access footer a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: .75rem;
 }
+.aimt-learning-access footer { padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom)); }
+.aimt-learning-access footer a { font-size: .75rem; }
 
 @media (max-width: 860px) {
-  .aimt-learning-access .card { grid-template-columns: minmax(0, 1fr); }
-  .aimt-learning-access .card-identity,
-  .aimt-learning-access .card-form-col { padding: clamp(1.5rem, 5vw, 2.5rem); }
-  .aimt-learning-access .card-form-col {
-    border-left: 0;
-    border-top: .5px solid var(--aimt-learning-border);
+  .aimt-learning-access .wrap {
+    align-items: flex-start;
+    min-height: auto;
+    padding: clamp(1rem, 4vw, 2.25rem) clamp(.75rem, 4vw, 2rem) 0;
   }
-  .aimt-learning-access .headline { max-width: 14ch; }
-  .aimt-learning-access .card-identity .lead { max-width: 42ch; }
-  .aimt-learning-access .account-benefits { margin-top: 1.5rem; }
+  .aimt-learning-access .card {
+    --access-inset: clamp(1.15rem, 5.5vw, 2rem);
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 33rem;
+  }
+  .aimt-learning-access .card-identity {
+    padding: var(--access-inset);
+    background-position: center, 62% 47%;
+  }
+  .aimt-learning-access .card-identity .eyebrow { margin-bottom: .5rem; font-size: .66rem; }
+  .aimt-learning-access .headline { max-width: none; font-size: clamp(1.35rem, 6.75vw, 2rem); line-height: 1.1; }
+  .aimt-learning-access .card-form-col { padding: var(--access-inset) var(--access-inset) 1rem; }
+  .aimt-learning-access .setup-title { margin-bottom: 1.25rem; }
+  .aimt-learning-access .setup-copy { margin: -.75rem 0 1rem; }
+  .aimt-learning-access .form-grid { gap: .95rem; }
+  .aimt-learning-access .actions { margin-top: 1.15rem; }
+  .aimt-learning-access .helper { font-size: .86rem; }
 }
 
-@media (max-width: 420px) {
-  .aimt-learning-access .wrap { padding: 1rem .75rem 1.5rem; }
-  .aimt-learning-access .card-identity,
-  .aimt-learning-access .card-form-col { padding: 1.5rem 1.25rem; }
-  .aimt-learning-access .headline { font-size: 2.25rem; }
-  .aimt-learning-access .card-identity .lead { font-size: 1rem; }
+@media (max-width: 360px) {
+  .aimt-learning-access .helper { flex-direction: column; }
 }
