@@ -126,6 +126,14 @@
         const gaps = tools.map(item => rect(item.querySelector('.btn')).top - rect(item.querySelector('p')).bottom);
         check('mobile tool actions stay close to their descriptions', gaps.every(g => g >= 0 && g <= 36), 'gaps=' + gaps);
       }
+      const dial = tools[0].querySelector('.timer-dial');
+      const dialBox = rect(dial), titleBox = rect(tools[0].querySelector('h3'));
+      check('timer face stays clear of title and description', visible(w, dial) &&
+        dialBox.left >= titleBox.right - 1 &&
+        (dialBox.bottom <= rect(tools[0].querySelector('p')).top + 1 ||
+         dialBox.left >= rect(tools[0].querySelector('p')).right - 1));
+      check('timer and course use neutral primary actions', [tools[0], get('coursesArea')].every(el =>
+        w.getComputedStyle(el.querySelector('.btn')).backgroundColor === 'rgb(255, 255, 255)'));
       inspectOpenLinks(w, d, true);
       const cards = [...d.querySelectorAll('#resourcesCard .resource-card')];
       const files = w.AIMT_COURSE_RESOURCES[slug].filter(item => item.type === 'download').sort((a, b) => a.module - b.module);
@@ -160,6 +168,9 @@
       if (/preview/i.test(notice.textContent)) notice.style.display = 'none';
       const submit = d.getElementById('submitBtn');
       check('preview messages are excluded from live layout capture', !visible(w, preview) && !visible(w, notice));
+      check('sign-in uses light text on dark fields and a neutral primary action',
+        w.getComputedStyle(d.getElementById('password')).color === 'rgb(250, 248, 245)' &&
+        w.getComputedStyle(submit).backgroundColor === 'rgb(255, 255, 255)');
       check('correct account mode', visible(w, d.getElementById('firstNameField')) === (capture === 'account'));
       check('submit action is visible in the first screen', visible(w, submit) && rect(submit).bottom <= height, 'bottom=' + rect(submit).bottom);
       inspect(capture + ' visual capture', w, d, '#submitBtn,#accountModeSwitch,#forgotLink');

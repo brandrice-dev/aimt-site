@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="assets/css/aimt-supporting-pages.css">
 <link rel="stylesheet" href="assets/css/aimt-metric-ring.css">
 <link rel="stylesheet" href="/assets/css/aimt-learning-surfaces.css">
-<link rel="stylesheet" href="/assets/css/aimt-free-learning-home.css?v=studio2">
+<link rel="stylesheet" href="/assets/css/aimt-free-learning-home.css?v=graphite3">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/aimt-course-resources.js?v=cards1"></script>
 <script src="assets/js/aimt-metric-ring.js"></script>
@@ -54,10 +54,10 @@
     position: relative; z-index: 1; overflow: hidden;
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.25rem;
     background: #211b17; color: var(--aimt-learning-ink);
-    border: 0.5px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,.18);
     border-radius: var(--aimt-radius-panel, 16px);
     padding: 2.15rem 2.25rem;
-    box-shadow: 0 6px 18px rgba(42,31,21,.09);
+    box-shadow: var(--aimt-shadow-card-featured);
   }
   /* Full-card atmospheric background: the real head-spa texture photo sits
      on ::before (its own layer, so cover-sizing never fights the card's
@@ -698,8 +698,8 @@ const TOOL_DISPLAY = {
     dial: '<svg class="timer-dial" aria-hidden="true" viewBox="0 0 160 160" fill="none" stroke="currentColor">' +
       '<circle cx="80" cy="80" r="77" opacity=".24"/><circle cx="80" cy="80" r="68" pathLength="60" stroke-width="5" stroke-dasharray=".15 .85" opacity=".55"/>' +
       '<circle cx="80" cy="80" r="66" pathLength="12" stroke-width="10" stroke-dasharray=".05 .95"/><circle cx="80" cy="80" r="55" opacity=".3"/>' +
-      '<g stroke="none" fill="currentColor" text-anchor="middle"><text x="80" y="84" font-size="27" font-weight="600" font-family="Montserrat, sans-serif">60:00</text>' +
-      '<text x="81" y="102" font-size="9" letter-spacing="2" font-family="monospace">CORE</text></g></svg>',
+      '<g stroke="none" fill="currentColor" text-anchor="middle"><text x="80" y="84" font-size="29" font-weight="600" font-family="Montserrat, sans-serif">60:00</text>' +
+      '<text x="81" y="102" font-size="11" letter-spacing="2" font-family="monospace">CORE</text></g></svg>',
     icon: '<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="19" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><path d="M22 22 L22 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M22 22 L29 26" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="22" cy="22" r="1.6" fill="currentColor"/></svg>'
   }
 };

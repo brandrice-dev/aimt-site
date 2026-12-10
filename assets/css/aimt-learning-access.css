@@ -3,21 +3,22 @@
    control visibility through their existing hidden and display attributes. */
 .aimt-learning-access {
   --muted: var(--aimt-learning-muted);
-  --access-ink: var(--aimt-color-light-text, #262626);
-  --access-muted: #5d544e;
-  --access-wine: #59262c;
+  --access-ink: var(--aimt-learning-ink);
+  --access-muted: var(--aimt-learning-muted);
+  color-scheme: dark;
   background: var(--aimt-color-bg-primary, #1a1814);
 }
 
 .aimt-learning-access .wrap {
   padding: clamp(1.25rem, 4vw, 3rem);
-  background-image: none;
+  background: radial-gradient(ellipse at 30% 32%, #292622, var(--aimt-color-bg-primary) 68%);
 }
 
 .aimt-learning-access .card {
   width: min(100%, 980px);
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   padding: 0;
+  border-color: rgba(255,255,255,.17);
   box-shadow: var(--aimt-shadow-card-featured);
   backdrop-filter: none;
 }
@@ -48,19 +49,19 @@
   color: var(--aimt-learning-ink);
 }
 
-/* The warm paper side uses dark ink throughout, including form feedback,
-   the password toggle and the preview-only controls. */
+/* Match the graphite cards and neutral controls on My AIMT. */
 .aimt-learning-access .card-form-col {
   min-width: 0;
   padding: clamp(2rem, 4vw, 3.25rem);
-  border: 0;
-  background: var(--aimt-color-light-bg, #faf8f5);
+  border-color: rgba(255,255,255,.14);
+  background: linear-gradient(120deg, #302d29, #22201e);
   color: var(--access-ink);
   overflow-wrap: anywhere;
 }
 
 .aimt-learning-access .setup-title {
-  font-size: clamp(1.35rem, 2.15vw, 1.7rem);
+  font-size: clamp(1.16rem, 2vw, 1.5rem);
+  text-transform: uppercase;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -.025em;
@@ -100,22 +101,22 @@
 .aimt-learning-access .field-input {
   min-width: 0;
   min-height: 50px;
-  border: 1px solid #978d83;
-  background: white;
+  border: 1px solid rgba(255,255,255,.32);
+  background: rgba(255,255,255,.05);
   font-size: 1rem;
   font-weight: 400;
   color: var(--access-ink);
 }
 
-.aimt-learning-access .field-input:focus { border-color: var(--access-wine); }
+.aimt-learning-access .field-input:focus { border-color: var(--access-ink); }
 .aimt-learning-access .card-form-col :is(a, button, input):focus-visible {
-  outline: 2px solid var(--access-wine);
+  outline: 2px solid var(--access-ink);
   outline-offset: 3px;
 }
 
 .aimt-learning-access .password-toggle {
   min-width: 44px; min-height: 44px;
-  color: var(--access-wine);
+  color: var(--access-ink);
   font-size: .7rem;
   line-height: 1.5;
   letter-spacing: .05em;
@@ -128,8 +129,8 @@
   font-size: .85rem;
   line-height: 1.5;
 }
-.aimt-learning-access .password-hint.is-error { color: #92282d; }
-.aimt-learning-access .password-hint.is-valid { color: #315d41; }
+.aimt-learning-access .password-hint.is-error { color: #ffc8be; }
+.aimt-learning-access .password-hint.is-valid { color: #cae6c9; }
 
 .aimt-learning-access .actions { margin-top: 1.35rem; gap: .65rem; }
 .aimt-learning-access .actions > .btn {
@@ -137,12 +138,13 @@
   font-size: .73rem;
   line-height: 1.45;
   letter-spacing: .085em;
-  border: 1px solid var(--access-wine);
+  min-height: 48px;
+  border: 1px solid rgba(255,255,255,.3);
 }
-.aimt-learning-access .btn-primary { background: var(--access-wine); color: white; }
-.aimt-learning-access .btn-primary:hover { background: #421c21; }
-.aimt-learning-access .btn-secondary { background: transparent; color: var(--access-wine); }
-.aimt-learning-access .btn-secondary:hover { background: #eee5de; }
+.aimt-learning-access .btn-primary { background: white; color: var(--aimt-color-bg-primary); }
+.aimt-learning-access .btn-primary:hover { background: #e9e5e0; }
+.aimt-learning-access .btn-secondary { background: transparent; color: var(--access-ink); }
+.aimt-learning-access .btn-secondary:hover { background: rgba(255,255,255,.09); }
 .aimt-learning-access button:disabled { opacity: .68; cursor: wait; }
 
 .aimt-learning-access .helper {
@@ -156,7 +158,7 @@
 }
 .aimt-learning-access :is(.account-switch, .forgot, .account-preview a) {
   min-height: 44px;
-  color: var(--access-wine);
+  color: var(--access-ink);
   text-underline-offset: .25em;
 }
 .aimt-learning-access .forgot { color: var(--access-muted); }
@@ -164,8 +166,8 @@
 
 .aimt-learning-access .notice,
 .aimt-learning-access .account-preview {
-  border: 1px solid #d5c7bb;
-  background: #f1ebe4;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.045);
   color: var(--access-ink);
   font-size: .9rem;
   font-weight: 400;
