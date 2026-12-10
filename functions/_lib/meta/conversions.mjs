@@ -14,7 +14,10 @@ export function buildMetaPurchase(session, env, now = Date.now()) {
   const currency = String(session && session.currency || '').toUpperCase();
   const agent = String(m.aimt_meta_user_agent || '').slice(0, 500);
   if (!/^\d{6,25}$/.test(pixel) || !env.META_ACCESS_TOKEN) return null;
-  if (m.aimt_meta_consent !== '1' || !session || !session.id || !/^cs_(?:live|test)_[A-Za-z0-9_]+$/.test(session.id)) return null;
+  if (m.aimt_meta_consent !== '1' || !session) return null;
+  // Meta Test Events is diagnostic, not a sandbox: events with a test code
+  // can still affect ad measurement. Never send Stripe test purchases.
+  if (session.livemode !== true || !/^cs_live_[A-Za-z0-9_]+$/.test(String(session.id || ''))) return null;
   if (!(session.payment_status === 'paid' && Number.isInteger(amount) && amount > 0)) return null;
   if (!/^[A-Z]{3}$/.test(currency) || !agent) return null;
   const userData = { client_user_agent: agent };
@@ -49,3 +52,4 @@ export async function sendMetaPurchase(env, session) {
   if (!response.ok) throw new Error('meta_http_' + response.status);
   return { sent: true, eventId: session.id };
 }
+

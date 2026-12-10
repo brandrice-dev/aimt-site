@@ -6,6 +6,7 @@ import { buildMetaPurchase, sendMetaPurchase } from '../functions/_lib/meta/conv
 const settings = { META_PIXEL_ID: '123456789012345', META_ACCESS_TOKEN: 'fake_unit_test_token', META_TRACKING_ENABLED: 'true' };
 const paid = () => ({
   id: 'cs_live_meta_purchase_1',
+  livemode: true,
   payment_status: 'paid',
   amount_total: 69700,
   currency: 'usd',
@@ -56,6 +57,33 @@ test('CAPI Purchase matches browser Stripe-session eventID and reports verified 
   for (const privateField of ['email', 'first_name', 'Cadence', 'answers', 'checkout_session_id']) {
     assert.equal(string.includes(privateField), false);
   }
+});
+
+test('CAPI rejects Stripe test purchases even when Meta Test Events is configured', () => {
+  const session = { ...paid(), id: 'cs_test_meta_purchase_1', livemode: false };
+  for (const env of [settings, { ...settings, META_TEST_EVENT_CODE: 'TEST12345', META_PREVIEW_TRACKING_ENABLED: 'true' }]) {
+    assert.equal(buildMetaPurchase(session, env), null);
+  }
+});
+
+test('CAPI fails closed when Stripe livemode is missing, nonboolean or inconsistent with the session id', () => {
+  for (const livemode of [undefined, null, false, 'true', 1]) {
+    assert.equal(buildMetaPurchase({ ...paid(), livemode }, settings), null, String(livemode));
+  }
+  assert.equal(buildMetaPurchase({ ...paid(), id: 'cs_test_meta_purchase_1' }, settings), null);
+  assert.equal(buildMetaPurchase({ ...paid(), id: 'not_a_stripe_session' }, settings), null);
+});
+
+test('Rejected Stripe test and missing-mode purchases never contact Meta', async t => {
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async input => { requests.push(input); throw new Error('Unexpected Meta request'); });
+  for (const session of [
+    { ...paid(), id: 'cs_test_meta_purchase_1', livemode: false },
+    { ...paid(), livemode: undefined }
+  ]) {
+    assert.equal((await sendMetaPurchase(settings, session)).sent, false);
+  }
+  assert.equal(requests.length, 0);
 });
 
 test('CAPI is strictly opt-in and paid-only, with a valid browser identity and secrets', () => {
@@ -109,7 +137,7 @@ test('calculator and founder review safeguards remain in the public course page'
 
 // Synthetic browser proof: no Meta request without permission, and each
 // permitted standard event is emitted once. No browser or Meta API required.
-test('browser Pixel is opt-in and fires PageView, ViewContent, Checkout and Purchase once', async () => {
+test('browser Pixel is opt-in and fires eligible live events once', async t => {
   const { readFileSync } = await import('node:fs');
   const vm = await import('node:vm');
   const js = readFileSync(new URL('../assets/js/aimt-meta.js', import.meta.url), 'utf8');
@@ -167,12 +195,21 @@ test('browser Pixel is opt-in and fires PageView, ViewContent, Checkout and Purc
   assert.equal(blocked.api.checkoutPayload(), null);
   assert.equal(blocked.loaded.length, 0);
 
+  await t.test('test checkout and purchase ids never emit revenue events after consent', async () => {
+    const sandbox = await makeBrowser({ allow: true });
+    sandbox.api.checkoutCreated('cs_test_purchase_123');
+    sandbox.api.paidPurchase('cs_test_purchase_123', { amount_total: 69700, currency: 'usd' });
+    sandbox.api.paidPurchase('', { amount_total: 69700, currency: 'usd' });
+    sandbox.api.paidPurchase('unknown_123', { amount_total: 69700, currency: 'usd' });
+    assert.equal(sandbox.events().filter(parts => ['InitiateCheckout', 'Purchase'].includes(parts[1])).length, 0);
+  });
+
   const allowed = await makeBrowser({ allow: true });
   assert.equal(allowed.loaded.filter(v => v === 'https://connect.facebook.net/en_US/fbevents.js').length, 1);
-  allowed.api.checkoutCreated('cs_test_purchase_123');
-  allowed.api.checkoutCreated('cs_test_purchase_123');
-  allowed.api.paidPurchase('cs_test_purchase_123', { amount_total: 69700, currency: 'usd' });
-  allowed.api.paidPurchase('cs_test_purchase_123', { amount_total: 69700, currency: 'usd' });
+  allowed.api.checkoutCreated('cs_live_purchase_123');
+  allowed.api.checkoutCreated('cs_live_purchase_123');
+  allowed.api.paidPurchase('cs_live_purchase_123', { amount_total: 69700, currency: 'usd' });
+  allowed.api.paidPurchase('cs_live_purchase_123', { amount_total: 69700, currency: 'usd' });
   const events = allowed.events();
   const count = name => events.filter(parts => parts[0] === 'track' && parts[1] === name).length;
   for (const name of ['PageView', 'ViewContent', 'InitiateCheckout', 'Purchase']) {
@@ -181,5 +218,6 @@ test('browser Pixel is opt-in and fires PageView, ViewContent, Checkout and Purc
   assert.ok(decodeURIComponent(allowed.cookieJar.get('_fbc')).startsWith('fb.1.'));
   const purchase = events.find(parts => parts[1] === 'Purchase');
   assert.equal(purchase[2].value, 697);
-  assert.equal(purchase[3].eventID, 'cs_test_purchase_123');
+  assert.equal(purchase[3].eventID, 'cs_live_purchase_123');
 });
+
