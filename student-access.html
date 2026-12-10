@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Access — AIMT</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Sign in to your AIMT student account to access courses, progress, resources and credentials.">
+<meta name="description" content="Create one free AIMT account or sign in to access your free courses and enrolled programs.">
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/aimt-design-system.css">
@@ -281,10 +281,42 @@ body {
   .btn { font-size: 0.58rem; letter-spacing: 0.08em; padding: 0.82rem 0.95rem; }
   .helper { font-size: 0.78rem; line-height: 1.62; }
 }
+[hidden] { display: none !important; }
+.field-input { font-size: 1rem; min-height: 48px; }
+.field-label { font-size: 0.7rem; color: #c8beb6; }
+.eyebrow, .setup-label { color: #b9aaa0; }
+.lead, .setup-copy, .helper, .password-hint { color: #c4bfba; }
+.password-toggle { min-height: 44px; min-width: 44px; color: #ded9d5; }
+.btn { min-height: 48px; font-size: 0.72rem; }
+.btn-secondary { color: #ded9d5; }
+.account-switch, .forgot {
+  display: inline-flex; align-items: center; min-height: 44px;
+  border: 0; padding: 0.35rem 0; background: none; color: #f5f1ec;
+  font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer;
+}
+.account-terms { margin-top: 1rem; font-size: 0.82rem; line-height: 1.65; color: #c4bfba; }
+.account-terms a { color: inherit; text-underline-offset: 0.2em; }
+.account-preview { margin-bottom: 1.2rem; padding: 1rem; border: 1px solid #6e655d; border-radius: var(--aimt-radius-md); }
+.account-preview p { font-size: 0.9rem; line-height: 1.6; color: #ded9d5; }
+.account-preview .actions { margin-top: 0.75rem; }
+.account-benefits { margin-top: 1.4rem; padding-left: 1.1rem; color: #d4cec8; font-size: 0.95rem; line-height: 1.65; }
+.account-benefits li + li { margin-top: 0.55rem; }
+:is(a, button, input):focus-visible { outline: 2px solid #e4d3c0; outline-offset: 4px; }
+@media (max-width: 860px) {
+  .card { padding: 0; }
+  .card-identity, .card-form-col { padding: 1.5rem; }
+  .card-identity { padding-bottom: 1.25rem; }
+}
+@media (max-width: 420px) {
+  .card-identity, .card-form-col { padding: 1.25rem; }
+  .field-input { font-size: 1rem; }
+}
 </style>
 <link rel="stylesheet" href="/assets/css/aimt-public-polish.css?v=1">
+<link rel="stylesheet" href="/assets/css/aimt-learning-surfaces.css">
+<link rel="stylesheet" href="/assets/css/aimt-learning-access.css">
 </head>
-<body>
+<body class="aimt-learning-access">
 <!-- ══ CANONICAL AIMT BRAND MARK ══
      Single source of truth for the orbital circular mark + surrounding dots.
      Every AIMT mark on this page (nav, footer, decorative reuse) renders via
@@ -337,44 +369,63 @@ body {
   <div class="aimt-public-nav-mobile-menu" id="navMobileMenu" aria-hidden="true">
     <a href="courses.html" class="aimt-public-nav-mobile-link">Certifications</a>
   </div>
-  <main class="wrap">
-    <section class="card">
+  <main class="wrap aimt-learning-surface">
+    <section class="card aimt-learning-panel">
       <div class="card-identity">
         <div class="eyebrow">Student Access</div>
-        <h1 class="headline">Welcome back.</h1>
-        <p class="lead">Continue your AIMT training. Sign in with the email connected to your AIMT account.</p>
+        <h1 class="headline" id="accessHeadline">Welcome back.</h1>
+        <p class="lead" id="accessLead">One AIMT account brings your free courses and enrolled programs together.</p>
+        <ul class="account-benefits" role="list">
+          <li>The GLP-1 Hair Shift</li>
+          <li>Head Spa Launch Accelerator</li>
+          <li>The same account when you continue into paid training</li>
+        </ul>
       </div>
 
       <div class="card-form-col">
       <div class="setup">
         <div class="setup-label">Enter My AIMT</div>
-        <div class="setup-title">Sign in to continue.</div>
-        <p class="setup-copy">Returning students start here. New purchases should complete account creation on the confirmation page first, then return here for future access.</p>
+        <h2 class="setup-title" id="accountModeTitle">Sign in to continue.</h2>
+        <p class="setup-copy" id="accountModeCopy">Use your existing AIMT email and password. New here? Create a free account below.</p>
+
+        <div class="account-preview" id="accountPreview" hidden>
+          <p><strong>Design preview.</strong> These forms do not create accounts, sign anyone in or send email here.</p>
+          <div class="actions"><a class="btn btn-secondary" href="/my-aimt.html?preview=free">Preview My AIMT</a></div>
+        </div>
 
         <form id="signInForm" novalidate>
-          <div class="form-grid">
+          <div class="form-grid" id="accountFields">
+            <div class="field" id="firstNameField" hidden>
+              <label class="field-label" for="firstName">First name</label>
+              <input class="field-input" id="firstName" name="first_name" autocomplete="given-name" maxlength="80" disabled>
+            </div>
             <div class="field">
               <label class="field-label" for="email">Email</label>
-              <input class="field-input" id="email" name="email" type="email" autocomplete="email" required>
+              <input class="field-input" id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
             </div>
             <div class="field">
               <label class="field-label" for="password">Password</label>
               <div class="field-input-wrap">
-                <input class="field-input has-toggle" id="password" name="password" type="password" autocomplete="current-password" required>
+                <input class="field-input has-toggle" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="signInPasswordHint" required>
                 <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password" data-password-toggle data-target="password">Show</button>
               </div>
-              <div class="password-hint" id="signInPasswordHint">For new account creation/reset: at least 8 characters, including a letter and a number.</div>
+              <div class="password-hint" id="signInPasswordHint">Use the password for your existing AIMT account.</div>
             </div>
           </div>
 
-          <div class="notice" id="notice"></div>
+          <div class="notice" id="notice" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
 
           <div class="actions">
-            <button type="submit" class="btn btn-primary" id="submitBtn">Continue Your Training →</button>
-            <a href="courses.html" class="btn btn-secondary">View AIMT Certifications →</a>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Sign in</button>
+            <a href="my-aimt.html" class="btn btn-secondary" id="accountNextStep" hidden>Open My AIMT</a>
           </div>
 
-          <div class="helper">Forgot your password? <span class="forgot" id="forgotLink">Reset it here</span><br>Just enrolled and still need to create your account? Return to your enrollment confirmation page to finish setup.</div>
+          <p class="account-terms" id="signupTerms" hidden>Creating an account gives you access to free AIMT courses. No payment is required. You agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a>. This does not subscribe you to marketing emails.</p>
+          <div class="helper">
+            <button type="button" class="account-switch" id="accountModeSwitch">New to AIMT? Create a free account</button><br>
+            <button type="button" class="forgot" id="forgotLink">Reset password</button>
+            <button type="button" class="account-switch" id="useDifferentAccount" hidden>Use a different account</button>
+          </div>
         </form>
 
         <div class="setup" id="recoveryPanel" style="display:none; margin-top:1.25rem;">
@@ -408,10 +459,14 @@ body {
     </section>
   </main>
 
-  <script>
+  <script id="aimt-account-access">
     const SUPABASE_URL = 'https://epcnkncyxqgscrejinwr.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwY25rbmN5eHFnc2NyZWppbndyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2NTc5MDcsImV4cCI6MjA5MjIzMzkwN30.jB6JIr9sYwOAYQz7k1nJj2XVGp3q1kQU-jbfy4Z3mH0';
-    const { createClient } = supabase;
+    const { createClient } = window.supabase || {};
+    const LIVE_ACCOUNT_HOST = window.location.protocol === 'https:' && !window.location.port &&
+      ['aimtrichology.com', 'www.aimtrichology.com'].includes(window.location.hostname);
+    // Capture callback intent before Supabase removes tokens from the URL.
+    const initialAuthCallback = parseRecoveryParams();
     function createSessionAuthStorage() {
       const memoryStore = {};
       return {
@@ -438,13 +493,13 @@ body {
         }
       };
     }
-    const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    const supabaseClient = LIVE_ACCOUNT_HOST && typeof createClient === 'function' ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true
       }
-    });
+    }) : null;
     const COURSE_ENTITLEMENTS_TABLE = 'course_entitlements';
     const HEADSPA_COURSE_SLUG = 'headspa-mastery';
     const COURSE_ENTRY_URL = 'head-spa-certification?enter=1';
@@ -452,16 +507,14 @@ body {
     const ACCESS_FLOW_HANDOFF_KEY = 'aimt_headspa_access_flow_handoff';
     const AIMT_LOGS_TABLE = 'aimt_logs';
     const DEFAULT_POST_LOGIN_ROUTE = 'my-aimt.html';
-    // Known-safe, same-origin, AIMT-relative destinations a ?next= param is
-    // allowed to send a signed-in student to after login -- exact match
-    // only (see isSafeNextRoute() below). Grepped confirmed the only
-    // current sender is the Service Timer's access gate, which redirects
-    // here as student-access.html?next=aimt-service-timer.html when a
-    // signed-out visitor lands on aimt-service-timer.html. Extend this
-    // list only when another real page starts sending ?next= here.
+    // Exact destinations only. Account access never implies paid enrollment.
     const SAFE_NEXT_ROUTES = new Set([
       'aimt-service-timer.html',
-      DEFAULT_POST_LOGIN_ROUTE
+      DEFAULT_POST_LOGIN_ROUTE,
+      'glp1-hair-shift',
+      'glp1-hair-shift.html',
+      'head-spa-accelerator-classroom',
+      'head-spa-accelerator-classroom.html'
     ]);
     let existingAuthorizedSession = null;
 
@@ -477,7 +530,15 @@ body {
     const recoveryPasswordHint = document.getElementById('recoveryPasswordHint');
     const recoveryConfirmPasswordInput = document.getElementById('recoveryConfirmPassword');
     const recoveryConfirmHint = document.getElementById('recoveryConfirmHint');
+    const modeSwitch = document.getElementById('accountModeSwitch');
+    const differentAccount = document.getElementById('useDifferentAccount');
+    const firstNameInput = document.getElementById('firstName');
+    const accountFields = document.getElementById('accountFields');
+    const accountNextStep = document.getElementById('accountNextStep');
+    let accountMode = new URLSearchParams(window.location.search).get('mode') === 'signup' ? 'signup' : 'signin';
+    let accountBusy = false;
     let recoveryMode = false;
+    let authCallbackRejected = false;
 
     function normalizeAccessEmail(email) {
       return String(email || '').trim().toLowerCase();
@@ -498,6 +559,7 @@ body {
     }
 
     async function logAimtEvent(type, payload) {
+      if (!supabaseClient) return;
       const normalizedEmail = normalizeAccessEmail(payload && payload.email);
       const row = {
         event_type: String(type || 'unknown_event'),
@@ -553,13 +615,17 @@ body {
     }
 
     function updateSignInPasswordHint() {
+      if (accountMode !== 'signup') {
+        setHintState(signInPasswordHint, 'Use the password for your existing AIMT account.');
+        return;
+      }
       const value = signInPasswordInput ? signInPasswordInput.value : '';
       if (!value) {
-        setHintState(signInPasswordHint, 'For new account creation/reset: at least 8 characters, including a letter and a number.');
+        setHintState(signInPasswordHint, 'Use at least 8 characters with a letter and a number.');
         return;
       }
       const result = getPasswordRequirementMessage(value);
-      setHintState(signInPasswordHint, result.ok ? '✓ Meets password requirements.' : result.message, result.ok ? 'valid' : 'error');
+      setHintState(signInPasswordHint, result.ok ? 'Password meets requirements.' : result.message, result.ok ? 'valid' : 'error');
     }
 
     function updateRecoveryPasswordHints() {
@@ -610,8 +676,71 @@ body {
     }
 
     function setLoading(isLoading, label) {
+      accountBusy = isLoading;
       submitBtn.disabled = isLoading;
-      submitBtn.textContent = isLoading ? (label || 'Checking access...') : 'Continue Your Training →';
+      modeSwitch.disabled = isLoading;
+      differentAccount.disabled = isLoading;
+      forgotLink.disabled = isLoading;
+      submitBtn.textContent = isLoading ? (label || 'Checking your account…')
+        : existingAuthorizedSession ? 'Continue to learning'
+          : accountMode === 'signup' ? 'Create my free account' : 'Sign in';
+    }
+
+    function setAccountMode(mode) {
+      accountMode = mode === 'signup' ? 'signup' : 'signin';
+      const signup = accountMode === 'signup';
+      document.getElementById('firstNameField').hidden = !signup;
+      firstNameInput.disabled = !signup;
+      firstNameInput.required = signup;
+      signInPasswordInput.autocomplete = signup ? 'new-password' : 'current-password';
+      document.getElementById('accessHeadline').textContent = signup ? 'Start learning.' : 'Welcome back.';
+      document.getElementById('accountModeTitle').textContent = signup ? 'Create your free account.' : 'Sign in to continue.';
+      document.getElementById('accountModeCopy').textContent = signup
+        ? 'Sign up once for both free courses. Return to My AIMT whenever you are ready to continue.'
+        : 'Use your existing AIMT email and password. Your free courses and enrolled programs use the same account.';
+      document.getElementById('signupTerms').hidden = !signup;
+      modeSwitch.textContent = signup ? 'Already have an account? Sign in' : 'New to AIMT? Create a free account';
+      updateSignInPasswordHint();
+      setLoading(accountBusy);
+    }
+
+    function showAccountSession(user) {
+      existingAuthorizedSession = user;
+      accountFields.hidden = true;
+      modeSwitch.hidden = true;
+      document.getElementById('signupTerms').hidden = true;
+      differentAccount.hidden = false;
+      document.getElementById('accountModeTitle').textContent = 'Your AIMT account is ready.';
+      document.getElementById('accountModeCopy').textContent = 'Continue with this account to access your free courses and enrolled programs.';
+      setLoading(accountBusy);
+    }
+
+    function clearAccountSession() {
+      existingAuthorizedSession = null;
+      recoveryMode = false;
+      accountFields.hidden = false;
+      modeSwitch.hidden = false;
+      differentAccount.hidden = true;
+      accountNextStep.hidden = true;
+      recoveryPanel.style.display = 'none';
+      submitBtn.hidden = false;
+      forgotLink.hidden = false;
+      signInPasswordInput.value = '';
+      setAccountMode('signin');
+    }
+
+    function showPreviewNotice() {
+      document.getElementById('accountPreview').hidden = false;
+      showNotice('This is a design preview. No account is created and no email is sent. Use Preview My AIMT to review the shared learning area.');
+    }
+
+    function accountProviderReady() {
+      if (!LIVE_ACCOUNT_HOST) { showPreviewNotice(); return false; }
+      if (!supabaseClient) {
+        showNotice('Account access could not load. Refresh the page and try again.');
+        return false;
+      }
+      return true;
     }
 
     function setRecoveryLoading(isLoading, label) {
@@ -622,79 +751,93 @@ body {
 
     function parseRecoveryParams() {
       const searchParams = new URLSearchParams(window.location.search);
-      const hash = String(window.location.hash || '').replace(/^#/, '');
-      const hashParams = new URLSearchParams(hash);
-      const type = searchParams.get('type') || hashParams.get('type') || '';
-      const tokenHash = searchParams.get('token_hash') || hashParams.get('token_hash') || '';
-      const code = searchParams.get('code') || hashParams.get('code') || '';
-      const accessToken = hashParams.get('access_token') || '';
-      const refreshToken = hashParams.get('refresh_token') || '';
-      return { type, tokenHash, code, accessToken, refreshToken };
+      const hashParams = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+      return {
+        type: searchParams.get('type') || hashParams.get('type') || '',
+        flow: searchParams.get('auth') || '',
+        tokenHash: searchParams.get('token_hash') || hashParams.get('token_hash') || '',
+        code: searchParams.get('code') || hashParams.get('code') || '',
+        accessToken: hashParams.get('access_token') || '',
+        refreshToken: hashParams.get('refresh_token') || '',
+        error: searchParams.get('error') || hashParams.get('error') ||
+          searchParams.get('error_description') || hashParams.get('error_description') || ''
+      };
     }
 
     function hasRecoverySignal(params) {
-      return !!(
-        params.type === 'recovery' ||
-        params.tokenHash ||
-        params.code ||
-        params.accessToken ||
-        params.refreshToken
-      );
+      // A confirmation code or token alone is never a password-reset request.
+      return params.type === 'recovery' || params.flow === 'recovery';
+    }
+
+    function hasCallbackMaterial(params) {
+      return !!(params.tokenHash || params.code || params.accessToken || params.refreshToken);
     }
 
     function clearRecoveryUrlParams() {
-      const params = new URLSearchParams(window.location.search);
-      ['type', 'token_hash', 'code', 'redirect_to'].forEach((k) => params.delete(k));
-      const nextQuery = params.toString();
-      const nextUrl = nextQuery ? `${window.location.pathname}?${nextQuery}` : window.location.pathname;
-      window.history.replaceState({}, '', nextUrl);
+      const next = getSafeNextRoute();
+      const query = next === DEFAULT_POST_LOGIN_ROUTE ? '' : '?next=' + encodeURIComponent(next);
+      window.history.replaceState({}, '', window.location.pathname + query);
+    }
+
+    async function verifiedAccount() {
+      if (!supabaseClient) return null;
+      const { data, error } = await supabaseClient.auth.getUser();
+      const user = data && data.user;
+      return !error && user && user.id && user.email && user.email_confirmed_at && !user.is_anonymous ? user : null;
     }
 
     function enableRecoveryMode(message) {
       recoveryMode = true;
-      if (recoveryPanel) recoveryPanel.style.display = 'block';
+      existingAuthorizedSession = null;
+      accountFields.hidden = true;
+      modeSwitch.hidden = true;
+      differentAccount.hidden = true;
+      document.getElementById('signupTerms').hidden = true;
+      submitBtn.hidden = true;
+      forgotLink.hidden = true;
+      recoveryPanel.style.display = 'block';
       if (message) showNotice(message);
       setLoading(false);
     }
 
+    async function resolveAuthCallback(callback, kind) {
+      if (!hasCallbackMaterial(callback) || callback.error) throw new Error('invalid_callback');
+      let callbackUserId = null;
+      // Supabase already consumes supported implicit/PKCE URLs during initialize().
+      // Only exchange a code here if it is still present, avoiding a second use.
+      if (callback.tokenHash) {
+        if (kind !== 'signup' && kind !== 'recovery') throw new Error('invalid_callback');
+        const otpType = kind === 'recovery' ? 'recovery' : callback.type === 'email' ? 'email' : 'signup';
+        const { data, error } = await supabaseClient.auth.verifyOtp({ type: otpType, token_hash: callback.tokenHash });
+        callbackUserId = data && data.session && data.session.user && data.session.user.id;
+        if (error || !callbackUserId) throw new Error('invalid_callback');
+      } else if (callback.code && parseRecoveryParams().code === callback.code) {
+        const { data, error } = await supabaseClient.auth.exchangeCodeForSession(callback.code);
+        callbackUserId = data && data.session && data.session.user && data.session.user.id;
+        if (error || !callbackUserId) throw new Error('invalid_callback');
+      } else if (!!callback.accessToken !== !!callback.refreshToken) {
+        throw new Error('invalid_callback');
+      }
+      if (callback.accessToken && parseRecoveryParams().accessToken === callback.accessToken) throw new Error('invalid_callback');
+      const user = await verifiedAccount();
+      if (!user || (callbackUserId && user.id !== callbackUserId)) throw new Error('invalid_callback');
+      return user;
+    }
+
     async function initializeRecoveryMode() {
-      const recovery = parseRecoveryParams();
-      if (!hasRecoverySignal(recovery)) return false;
-
-      if (recovery.code) {
-        const { error } = await supabaseClient.auth.exchangeCodeForSession(recovery.code);
-        if (error) {
-          showNotice(error.message || 'This recovery link is invalid or expired. Request a new reset email.');
-          return false;
-        }
-      }
-
-      if (recovery.tokenHash) {
-        const { error } = await supabaseClient.auth.verifyOtp({
-          type: 'recovery',
-          token_hash: recovery.tokenHash
-        });
-        if (error) {
-          showNotice(error.message || 'This recovery link is invalid or expired. Request a new reset email.');
-          return false;
-        }
-      }
-
-      let hasSession = false;
-      for (let attempt = 0; attempt < 8; attempt += 1) {
-        const { data } = await supabaseClient.auth.getSession();
-        hasSession = !!(data && data.session && data.session.user);
-        if (hasSession) break;
-        await new Promise((resolve) => setTimeout(resolve, 100));
-      }
-
-      if (!hasSession && !recovery.accessToken && !recovery.refreshToken) {
-        showNotice('This recovery link is invalid or expired. Request a new reset email.');
+      if (!hasRecoverySignal(initialAuthCallback)) return false;
+      try {
+        await resolveAuthCallback(initialAuthCallback, 'recovery');
+        clearRecoveryUrlParams();
+        enableRecoveryMode('Your recovery link is verified. Set your new password below.');
+        return true;
+      } catch (_) {
+        authCallbackRejected = true;
+        clearRecoveryUrlParams();
+        clearAccountSession();
+        showNotice('This recovery link is invalid or expired. Enter your email and request a new password reset.');
         return false;
       }
-
-      enableRecoveryMode('Recovery link verified. Set your new password below.');
-      return true;
     }
 
     function setAccessFlowHandoff(source) {
@@ -893,71 +1036,79 @@ body {
       return allowlistedStaff || entitledPurchaser;
     }
 
-    async function createFirstTimeStaffAccount(email, password) {
-      const normalizedEmail = normalizeAccessEmail(email);
-      return { ok: false }; // staff access now via entitlement rows (see 20260706 migration)
+    async function continueWithAccount(user) {
+      // Validate against Auth, not editable profile metadata or a local flag.
+      if (!user || !(await ensureSessionReady(user.id))) {
+        showNotice('Your session is not ready yet. Please sign in again.');
+        return false;
+      }
+      showAccountSession(user);
+      if (getSafeNextRoute() === 'aimt-service-timer.html') {
+        if (!(await canAccessCourse(user))) {
+          accountNextStep.hidden = false;
+          showNotice('You are signed in. The Service Timer is included with Head Spa Certification enrollment. Open My AIMT for your free courses and enrolled programs.');
+          return false;
+        }
+      } else if (getPendingCheckoutSessionId()) {
+        // Keep the existing paid checkout claim path, without making it a
+        // prerequisite for the free catalog or signing an unpaid learner out.
+        await canAccessCourse(user);
+      }
+      redirectToCourse();
+      return true;
+    }
+
+    async function createFreeAccount(email, password) {
+      const firstName = firstNameInput.value.trim();
+      if (!firstName) { showNotice('Enter your first name to create an account.'); firstNameInput.focus(); return; }
       const passwordCheck = getPasswordRequirementMessage(password);
-      if (!passwordCheck.ok) {
-        return { ok: false, error: passwordCheck.message };
-      }
-
-      const signUpResult = await supabaseClient.auth.signUp({ email: normalizedEmail, password });
-      const signUpError = signUpResult && signUpResult.error;
-      const signUpData = signUpResult && signUpResult.data;
-      const signUpUser = signUpData && signUpData.user;
-      const signUpSession = signUpData && signUpData.session;
-
-      if (signUpError) {
-        const msg = String(signUpError.message || '').toLowerCase();
-        if (!(msg.includes('already') || msg.includes('registered') || msg.includes('exists'))) {
-          return { ok: false, error: signUpError.message || 'Unable to create staff account right now.' };
+      if (!passwordCheck.ok) { showNotice(passwordCheck.message); signInPasswordInput.focus(); return; }
+      const callbackUrl = window.location.origin + '/student-access.html?auth=signup&next=' + encodeURIComponent(getSafeNextRoute());
+      const { data, error } = await supabaseClient.auth.signUp({
+        email: normalizeAccessEmail(email), password,
+        options: { data: { first_name: firstName }, emailRedirectTo: callbackUrl }
+      });
+      const existing = data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0;
+      if (error || existing) {
+        const message = String(error && error.message || '').toLowerCase();
+        if (existing || /already|registered|exists/.test(message)) {
+          setAccountMode('signin');
+          showNotice('If you already have an AIMT account, sign in with the same email or use Reset password.');
+        } else if (error && (error.status === 429 || /rate|too many/.test(message))) {
+          showNotice('Please wait a few minutes before trying again. You can sign in if you already have an account.');
+        } else {
+          showNotice('We could not create your account. Check your email address and password, then try again.');
         }
+        return;
       }
-
-      if (signUpSession && signUpUser) {
-        return { ok: true, user: signUpUser };
+      signInPasswordInput.value = '';
+      if (data && data.session) {
+        // A new email signup must require confirmation. An immediate session
+        // indicates an unsupported auto-confirm setup; never count it as proof
+        // of email ownership. Production Auth settings are a separate release gate.
+        await supabaseClient.auth.signOut({ scope: 'local' });
+        clearAccountSession();
+        showNotice('Email confirmation is required before this account can be opened. Please contact AIMT support if no confirmation email arrives.');
+        return;
       }
-
-      const signInRetry = await supabaseClient.auth.signInWithPassword({ email: normalizedEmail, password });
-      if (signInRetry && signInRetry.error) {
-        const retryMsg = String(signInRetry.error.message || '').toLowerCase();
-        if (retryMsg.includes('email not confirmed')) {
-          return { ok: false, error: 'Staff account created. Confirm your email, then sign in.' };
-        }
-        return { ok: false, error: signInRetry.error.message || 'Unable to sign in after creating your staff account.' };
+      if (!data || !data.user) {
+        showNotice('We could not confirm the signup request. Please try again or sign in if you already have an account.');
+        return;
       }
-
-      const retryData = signInRetry && signInRetry.data;
-      const retryUser = retryData && retryData.user;
-      if (!retryUser) {
-        if (signUpUser) {
-          return { ok: false, error: 'Staff account created. If sign-in does not complete yet, try again in a moment.' };
-        }
-        return { ok: false, error: 'Unable to create staff account right now.' };
-      }
-
-      return { ok: true, user: retryUser };
+      setAccountMode('signin');
+      showNotice('Check your email for a confirmation link. After confirming, you can open both free courses with this account. If you already have an account, sign in or use Reset password.');
     }
 
     async function handleExistingSession() {
-      if (recoveryMode) return;
-      setLoading(true, 'Checking access...');
+      if (recoveryMode || authCallbackRejected || !supabaseClient) return;
+      setLoading(true, 'Checking your account…');
       try {
-        const { data, error } = await supabaseClient.auth.getSession();
-        if (error || !data || !data.session || !data.session.user) return;
-
-        if (await canAccessCourse(data.session.user)) {
-          existingAuthorizedSession = data.session.user;
-          showNotice('You already have an active AIMT session. Click "Continue Your Training →" to continue.');
-          return;
-        }
-
-        await supabaseClient.auth.signOut();
-        showNotice(getPendingCheckoutSessionId()
-          ? 'Your payment may be complete, but access has not synced yet. Please return to your confirmation page and try again.'
-          : 'This account does not currently have access to the Head Spa Certification Course.');
+        const user = await verifiedAccount();
+        if (!user) return;
+        showAccountSession(user);
+        showNotice('You are already signed in. Continue to your learning, or choose a different account.');
       } catch (_) {
-        showNotice('Unable to verify access right now. Please try again in a moment.');
+        showNotice('Unable to check your account right now. Please try again.');
       } finally {
         setLoading(false);
       }
@@ -965,129 +1116,87 @@ body {
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (accountBusy) return;
       clearNotice();
-      if (recoveryMode) {
-        showNotice('Use the password recovery form below to set a new password.');
-        return;
-      }
-
-      if (existingAuthorizedSession) {
-        redirectToCourse();
-        return;
-      }
-
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-      if (!email || !password) {
-        showNotice('Enter your email and password to continue.');
-        return;
-      }
-
-      setLoading(true, 'Signing in...');
-
+      if (!accountProviderReady()) return;
+      if (recoveryMode) { showNotice('Use the recovery form below to set your new password.'); return; }
+      setLoading(true, existingAuthorizedSession ? 'Opening your learning…' : accountMode === 'signup' ? 'Creating your account…' : 'Signing in…');
       try {
+        if (existingAuthorizedSession) {
+          const user = await verifiedAccount();
+          if (!user) { clearAccountSession(); showNotice('Your session has ended. Sign in again to continue.'); return; }
+          await continueWithAccount(user);
+          return;
+        }
+        if (!form.reportValidity()) return;
+        const email = document.getElementById('email').value.trim();
+        const password = signInPasswordInput.value;
+        if (!email || !password) { showNotice('Enter your email and password to continue.'); return; }
+        if (accountMode === 'signup') { await createFreeAccount(email, password); return; }
         const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error || !data || !data.user) {
-          void logAimtEvent('student_access_signin_failure', {
-            email,
-            message: error?.message || 'sign_in_failed'
-          });
-          if (false) { // staff access now via entitlement rows (see 20260706 migration)
-            const passwordCheck = getPasswordRequirementMessage(password);
-            if (!passwordCheck.ok) {
-              showNotice(passwordCheck.message);
-              return;
-            }
-            void logAimtEvent('student_access_staff_autosignup_triggered', {
-              email,
-              message: 'sign_in_failed_allowlisted_retry_with_signup'
-            });
-            setLoading(true, 'Creating staff account...');
-            const created = await createFirstTimeStaffAccount(email, password);
-            if (!created.ok || !created.user) {
-              showNotice(created.error || error?.message || 'Unable to sign in right now.');
-              return;
-            }
-            if (!(await canAccessCourse(created.user))) {
-              showNotice('Unable to verify staff access right now. Please try again.');
-              return;
-            }
-            if (!(await ensureSessionReady(created.user.id))) {
-              showNotice('Staff account created. Your session is still initializing. Tap "Continue Your Training →" once more.');
-              existingAuthorizedSession = created.user;
-              return;
-            }
-            void logAimtEvent('student_access_signin_success', {
-              email: created.user.email,
-              user_id: created.user.id || null,
-              message: 'staff_autosignup_path'
-            });
-            redirectToCourse();
-            return;
-          }
-          showNotice(error?.message || 'Unable to sign in right now.');
+          const unconfirmed = String(error && error.message || '').toLowerCase().includes('email not confirmed');
+          showNotice(unconfirmed ? 'Confirm your email using the link in your inbox, then sign in.' : 'We could not sign you in. Check your email and password, or use Reset password.');
           return;
         }
-
-        if (!(await canAccessCourse(data.user))) {
-          await supabaseClient.auth.signOut();
-          showNotice(getPendingCheckoutSessionId()
-            ? 'Your payment may be complete, but access has not synced yet. Please return to your confirmation page and try again.'
-            : 'This account does not currently have access to the Head Spa Certification Course.');
+        const user = await verifiedAccount();
+        if (!user) {
+          await supabaseClient.auth.signOut({ scope: 'local' });
+          showNotice('Confirm your email before opening your AIMT account.');
           return;
         }
-
-        if (!(await ensureSessionReady(data.user.id))) {
-          showNotice('You are signed in, but your session is still initializing. Tap "Continue Your Training →" once more.');
-          existingAuthorizedSession = data.user;
-          return;
-        }
-
-        void logAimtEvent('student_access_signin_success', {
-          email: data.user.email,
-          user_id: data.user.id || null
-        });
-        redirectToCourse();
+        void logAimtEvent('student_access_signin_success', { user_id: user.id });
+        await continueWithAccount(user);
       } catch (_) {
-        void logAimtEvent('student_access_signin_failure', {
-          email,
-          message: 'sign_in_exception'
-        });
-        showNotice('Unable to sign in right now.');
+        showNotice('Account access is unavailable right now. Please try again.');
       } finally {
         setLoading(false);
       }
     });
 
-    forgotLink.addEventListener('click', async () => {
+    modeSwitch.addEventListener('click', () => {
+      if (accountBusy || recoveryMode) return;
       clearNotice();
-      const email = document.getElementById('email').value.trim();
+      setAccountMode(accountMode === 'signup' ? 'signin' : 'signup');
+      (accountMode === 'signup' ? firstNameInput : document.getElementById('email')).focus();
+    });
+
+    differentAccount.addEventListener('click', async () => {
+      if (accountBusy || !accountProviderReady()) return;
+      setLoading(true, 'Signing out…');
+      try {
+        const { error } = await supabaseClient.auth.signOut({ scope: 'local' });
+        if (error) throw error;
+        clearAccountSession();
+        showNotice('You are signed out. Sign in with the account you want to use.');
+        document.getElementById('email').focus();
+      } catch (_) { showNotice('We could not sign out. Please try again.'); }
+      finally { setLoading(false); }
+    });
+
+    forgotLink.addEventListener('click', async () => {
+      if (accountBusy || !accountProviderReady()) return;
+      clearNotice();
+      const email = document.getElementById('email').value.trim() || (existingAuthorizedSession && existingAuthorizedSession.email) || '';
       if (!email) {
         showNotice('Enter your email address first.');
         return;
       }
 
+      setLoading(true, 'Requesting reset…');
       try {
         const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/student-access.html`
+          redirectTo: window.location.origin + '/student-access.html?auth=recovery&next=' + encodeURIComponent(getSafeNextRoute())
         });
-        void logAimtEvent('student_access_password_reset_requested', {
-          email,
-          message: error ? (error.message || 'request_failed') : 'request_sent'
-        });
-        showNotice(error ? (error.message || 'Unable to send reset email.') : 'Password reset email sent.');
+        showNotice(error ? 'We could not request a reset email. Please try again shortly.' : 'If this email has an AIMT account, a password reset link will arrive in your inbox.');
       } catch (_) {
-        void logAimtEvent('student_access_password_reset_requested', {
-          email,
-          message: 'request_exception'
-        });
-        showNotice('Unable to send reset email.');
-      }
+        showNotice('Unable to request a reset email. Please try again.');
+      } finally { setLoading(false); }
     });
 
     recoverySubmitBtn.addEventListener('click', async () => {
       clearNotice();
-      if (!recoveryMode) return;
+      if (!recoveryMode || !accountProviderReady() || recoverySubmitBtn.disabled) return;
 
       const nextPassword = document.getElementById('recoveryPassword').value;
       const confirmPassword = document.getElementById('recoveryConfirmPassword').value;
@@ -1124,6 +1233,9 @@ body {
         showNotice('Password updated. Sign in with your new password.');
         if (recoveryPanel) recoveryPanel.style.display = 'none';
         recoveryMode = false;
+        submitBtn.hidden = false;
+        forgotLink.hidden = false;
+        clearAccountSession();
       } catch (_) {
         void logAimtEvent('student_access_password_reset_completed', {
           message: 'update_exception'
@@ -1134,11 +1246,45 @@ body {
       }
     });
 
-    supabaseClient.auth.onAuthStateChange((event) => {
-      if (event === 'PASSWORD_RECOVERY') {
-        enableRecoveryMode('Recovery link verified. Set your new password below.');
+    if (supabaseClient) supabaseClient.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY' && !authCallbackRejected) {
+        enableRecoveryMode('Your recovery link is verified. Set your new password below.');
       }
+      if (event === 'SIGNED_OUT') clearAccountSession();
     });
+
+    async function initializeAccountAccess() {
+      setAccountMode(accountMode);
+      if (!LIVE_ACCOUNT_HOST) {
+        if (hasCallbackMaterial(initialAuthCallback) || initialAuthCallback.error) clearRecoveryUrlParams();
+        showPreviewNotice();
+        return;
+      }
+      if (!accountProviderReady()) return;
+      setLoading(true, 'Checking your account…');
+      try {
+        const { error } = await supabaseClient.auth.initialize();
+        if (error || initialAuthCallback.error) throw new Error('invalid_callback');
+        if (hasRecoverySignal(initialAuthCallback)) {
+          await initializeRecoveryMode();
+          return;
+        }
+        if (hasCallbackMaterial(initialAuthCallback)) {
+          const kind = initialAuthCallback.flow === 'signup' || ['signup', 'email'].includes(initialAuthCallback.type) ? 'signup' : 'signin';
+          const user = await resolveAuthCallback(initialAuthCallback, kind);
+          clearRecoveryUrlParams();
+          setAccountMode('signin');
+          await continueWithAccount(user);
+          return;
+        }
+        await handleExistingSession();
+      } catch (_) {
+        authCallbackRejected = true;
+        clearRecoveryUrlParams();
+        clearAccountSession();
+        showNotice('This account link could not be verified. Sign in with your email and password, or request a new password reset if needed.');
+      } finally { setLoading(false); }
+    }
 
     setupPasswordToggles();
     if (signInPasswordInput) {
@@ -1153,9 +1299,7 @@ body {
     }
     updateRecoveryPasswordHints();
 
-    initializeRecoveryMode().finally(() => {
-      handleExistingSession();
-    });
+    const accountAccessReady = initializeAccountAccess();
   </script>
 
   <footer style="text-align: center; padding: 2rem 1rem; font-family: var(--aimt-font-mono); font-size: 0.65rem; letter-spacing: 0.05em; color: var(--muted);">

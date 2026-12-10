@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/assets/js/aimt-free-course-boot.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>The GLP-1 Hair Shift · Free Course | AIMT</title>
+<meta name="description" content="A free AIMT course connecting GLP-1 treatment, shedding and the client consultation. Four modules, practical activities and a printable conversation guide.">
+<link rel="canonical" href="https://aimtrichology.com/glp1-hair-shift">
+<link rel="stylesheet" href="/assets/css/aimt-design-system.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Learner component source: headspa-mastery.html at main 7a7faf747a0ad752b3e6add8acb1199b57ff5ae4.
+   The private learner snapshot uses the same stylesheet. Keep these primitives aligned. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  /* --aimt-container-max is authoritative from assets/css/aimt-design-system.css
+     (loaded above, same value) — not redeclared here. Owner Correction Pass. */
+  --bg: #faf8f5;
+  --white: #ffffff;
+  --surface: #f0ede8;
+  --stone: #dfdacf;
+  --ash: #cdc8bc;
+  --border: rgba(0,0,0,0.06);
+  --border2: rgba(0,0,0,0.09);
+  --text: #262626;
+  --muted: #a3968d;
+  --muted2: #c4bdb5;
+  --accent: #262626;
+  --accent2: #4d403a;
+  --accent-light: #dfdacf;
+  --teal: #a3968d;
+  --teal2: #4d403a;
+  --teal-light: #dfdacf;
+  --success: #3a5a3a;
+  --success-light: #e8ede8;
+  --warn-light: #f5f3ee;
+  /* Shared semantic states (course-audit color normalization, Modules 0–4) —
+     success/error values are Module 1's own approved correct/accepted
+     (.neutral-icon/.neutral-badge) and incorrect/prohibited
+     (.sensitive-icon/.sensitive-badge) colors — Module 1 is the baseline. */
+  --aimt-success: #3a5a3a;
+  --aimt-success-light: #e8ede8;
+  --aimt-error: #7a3030;
+  --aimt-error-light: #f0e8e8;
+  --aimt-warning: #8b5e00;
+  --aimt-warning-light: #fff4e8;
+  --aimt-neutral: var(--accent2);
+  --aimt-charcoal: #2B2B2B;
+  --aimt-walnut: #5A4B3F;
+  --hero-bg: #262626;
+  --hero-bg2: #1a1814;
+  --nav-h: 56px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--aimt-font-sans); background: var(--bg); color: var(--text); min-height: 100dvh; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+.lesson-nav {
+  position: sticky; top: 0; z-index: 100; height: var(--nav-h);
+  background: rgba(248,248,248,0.92); backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border); padding: 0 1.25rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.ln-back { background: none; border: none; font-size: 0.82rem; color: #262626; font-family: var(--aimt-font-sans); cursor: pointer; white-space: nowrap; }
+.ln-title { font-size: 0.82rem; font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.ln-prog { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.prog-track { width: 50px; height: 3px; background: var(--surface); border-radius: 2px; }
+.prog-fill { height: 3px; background: #262626; border-radius: 2px; transition: width 0.5s; }
+.ln-pct { font-size: 0.66rem; color: var(--muted); white-space: nowrap; }
+.ln-dash { font-size: 0.72rem; color: var(--muted); text-decoration: none; font-family: var(--aimt-font-sans); white-space: nowrap; flex-shrink: 0; }
+.ln-dash:hover { color: var(--text); }
+
+.lesson-wrap, .haw-wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1.5rem 8rem; }
+
+.mod-opener { background: #0a0a0a; border-radius: 16px; padding: 2rem 1.5rem 1.75rem; color: white; margin-bottom: 2rem; position: relative; overflow: hidden; }
+.mod-opener::after { content: ''; position: absolute; bottom: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%); }
+.mo-opener-video { position: relative; margin-bottom: 1.5rem; }
+.mo-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.6rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 10px; }
+.mo-title { font-family: var(--aimt-font-mont); font-size: clamp(1.4rem, 5.5vw, 2rem); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; font-weight: 700; text-transform: uppercase; }
+.mo-tagline { font-family: var(--aimt-font-serif); font-size: 1.05rem; line-height: 1.5; font-style: italic; color: rgba(255,255,255,0.85); margin-bottom: 14px; }
+.mo-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.7; letter-spacing: 0.01em; margin-bottom: 1.5rem; max-width: 52ch; }
+.mo-section { border-top: 0.5px solid rgba(255,255,255,0.12); padding-top: 1.25rem; margin-bottom: 1.25rem; }
+.mo-section-label { font-family: var(--aimt-font-mono); font-size: 0.62rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.85rem; }
+.mo-section-label .mo-plus { color: rgba(255,255,255,0.35); margin-right: 4px; }
+.mo-list { list-style: none; margin: 0; padding: 0; }
+.mo-list li { font-size: 0.82rem; color: rgba(255,255,255,0.82); font-weight: 300; line-height: 1.6; padding: 0.5rem 0; border-bottom: 0.5px solid rgba(255,255,255,0.08); }
+.mo-list li:last-child { border-bottom: none; }
+.mo-attention { border-top: 0.5px solid rgba(255,255,255,0.12); padding-top: 1.25rem; margin-bottom: 1.5rem; }
+.mo-attention-label { font-family: var(--aimt-font-mono); font-size: 0.62rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; }
+.mo-attention-text { font-size: 0.85rem; color: rgba(255,255,255,0.7); font-weight: 300; line-height: 1.65; max-width: 56ch; }
+.mo-footer { border-top: 0.5px solid rgba(255,255,255,0.12); padding-top: 1.15rem; }
+.mo-footer-note{font-size:0.74rem;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.5;margin-top:0.65rem;}
+.mo-footer-note:empty{display:none;}
+.mo-footer-soon{font-size:0.78rem;color:rgba(255,255,255,0.45);font-weight:300;letter-spacing:0.02em;}
+
+/* Typography */
+.sec-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.6rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8078; margin-bottom: 6px; }
+.sec-title { font-family: var(--aimt-font-mont); font-size: clamp(1.08rem, 3.8vw, 1.32rem); letter-spacing: -0.018em; line-height: 1.28; margin-bottom: 0.95rem; font-weight: 600; max-width: 34ch; }
+.body-text { font-size: 0.94rem; line-height: 1.84; color: var(--text); font-weight: 300; margin-bottom: 1.15rem; max-width: 66ch; }
+.body-text strong { font-weight: 500; }
+/* Course-content hyperlinks — AIMT Walnut in place of browser-default blue
+   (course-audit-build, final approved Cadence Check design, item 8).
+   Scoped to the light-surface prose containers only, so it never touches
+   .lc-btn/.lc-btn-ghost/.format-card/.m11-ai-fullsize-link or any
+   nav/button/semantic-status anchor, all of which already carry their
+   own color rule. */
+.body-text a, .kp-text a, .cn2-text a, .cc-body a, .cp-res a {
+  color: var(--aimt-walnut); text-decoration: underline; text-underline-offset: 2px;
+}
+.body-text a:hover, .kp-text a:hover, .cn2-text a:hover, .cc-body a:hover, .cp-res a:hover,
+.body-text a:focus-visible, .kp-text a:focus-visible, .cn2-text a:focus-visible, .cc-body a:focus-visible, .cp-res a:focus-visible {
+  color: var(--aimt-charcoal);
+}
+hr.divider { border: none; border-top: 0.5px solid var(--border); margin: 2.85rem 0 2.35rem; }
+
+/* Info card */
+.info-card { background: rgba(255,255,255,0.65); backdrop-filter: blur(10px); border: 0.5px solid var(--border2); border-radius: 14px; padding: 1.25rem 1.4rem; margin: 1.5rem 0; }
+.ic-title { font-size: 0.78rem; font-weight: 500; margin-bottom: 10px; letter-spacing: 0.02em; }
+/* Light-theme sibling of .mo-list (the opener's own divider-list pattern,
+   used in every module opener's "In this module" list) -- same list-style/
+   divider structure, expressed in the light-content-area token set so it
+   can sit inside .info-card instead of the dark .mod-opener. */
+.ref-list { list-style: none; margin: 0; padding: 0; }
+.ref-list li { font-size: 0.82rem; color: var(--text); font-weight: 300; line-height: 1.5; padding: 0.55rem 0; border-bottom: 0.5px solid var(--border2); }
+.ref-list li:last-child { border-bottom: none; }
+
+.practice-interaction { margin: 1.25rem 0; }
+.practice-option {
+  display: block; width: 100%; text-align: left; font-family: var(--aimt-font-sans);
+  background: rgba(255,255,255,0.65); backdrop-filter: blur(10px);
+  border: 0.5px solid var(--border2); border-radius: 14px;
+  padding: 1.1rem 1.25rem; margin-bottom: 0.75rem; cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.practice-option:hover { border-color: var(--muted); }
+.practice-option:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+.practice-option.selected { border-color: var(--muted2); background: rgba(255,255,255,0.85); }
+.practice-option.selected.is-correct { border-color: var(--aimt-success); }
+.practice-option-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.practice-option-text { font-size: 0.875rem; line-height: 1.6; font-weight: 300; color: var(--text); }
+.practice-feedback { display: none; font-size: 0.875rem; line-height: 1.7; font-weight: 300; color: var(--text); background: var(--surface); border-radius: 12px; padding: 1rem 1.1rem; margin-top: 0.5rem; }
+.practice-feedback.show { display: block; }
+.practice-feedback .practice-anchor { margin-top: 0.6rem; color: var(--muted); font-style: italic; }
+
+/* Ungraded classify-scenario practice interaction */
+.practice-scenario { background: rgba(255,255,255,0.65); backdrop-filter: blur(10px); border: 0.5px solid var(--border2); border-radius: 14px; padding: 1.1rem 1.25rem; margin-bottom: 0.9rem; }
+.practice-scenario-text { font-size: 0.875rem; line-height: 1.6; font-weight: 300; font-style: italic; color: var(--text); margin-bottom: 0.85rem; }
+.practice-choice-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.practice-choice {
+  font-family: var(--aimt-font-sans); font-size: 0.78rem; font-weight: 500;
+  padding: 0.55rem 1rem; border-radius: 980px; border: 0.5px solid var(--border2);
+  background: rgba(255,255,255,0.5); color: var(--text); cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.practice-choice:hover { border-color: var(--muted); }
+.practice-choice:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+.practice-choice.selected { background: #262626; color: #fff; border-color: #262626; }
+.practice-choice.selected.is-correct { background: var(--aimt-success); border-color: var(--aimt-success); }
+.practice-choice.selected.is-incorrect { background: var(--aimt-error); border-color: var(--aimt-error); }
+
+.key-point { background: var(--warn-light); border: 0.5px solid rgba(160,104,48,0.2); border-radius: 14px; padding: 1.1rem 1.25rem; margin: 1.5rem 0; display: flex; gap: 10px; }
+.kp-icon { font-size: 0.9rem; flex-shrink: 0; margin-top: 2px; }
+
+.key-point:not(.kp-warn):not(.kp-success) { align-items: center; }
+.key-point:not(.kp-warn):not(.kp-success) .kp-icon {
+  margin-top: 0; display: flex; align-items: center; justify-content: center;
+}
+.kp-icon svg { width: 18px; height: 18px; display: block; }
+.kp-text { font-size: 0.875rem; line-height: 1.7; font-weight: 300; }
+.kp-text strong { font-weight: 500; }
+.kp-body { flex: 1; min-width: 0; }
+.kp-eyebrow { font-family: var(--aimt-font-mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--aimt-neutral); margin-bottom: 4px; }
+
+/* Anatomy diagram SVG wrapper */
+.diagram-wrap { margin: 1.75rem 0; }
+.diagram-label { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+/* Break quiz */
+.break-quiz { margin:1.25rem 0; }
+.bq-options { display:flex; flex-direction:column; gap:8px; }
+.bq-opt {
+  background:rgba(255,255,255,0.65); border:0.5px solid var(--border2);
+  border-radius: var(--aimt-radius-sm); padding:0.85rem 1rem; font-family:var(--aimt-font-sans);
+  font-size:0.85rem; font-weight:300; color:var(--text);
+  text-align:left; cursor:pointer; transition:all 0.2s; line-height:1.5;
+}
+.bq-opt:hover { background:rgba(255,255,255,0.9); border-color:var(--ash); }
+.bq-opt:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+.bq-opt.correct { background:var(--aimt-success-light); border-color:var(--aimt-success); color:var(--aimt-success); }
+.bq-opt.wrong { background:var(--aimt-error-light); border-color:var(--aimt-error); color:var(--aimt-error); }
+.bq-tag { display:block; margin-top:4px; font-size:0.68rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; }
+.bq-feedback { margin-top:1rem; padding:1rem 1.1rem; background:var(--hero-bg); border-radius: var(--aimt-radius-sm); font-size:0.85rem; line-height:1.7; color:rgba(255,255,255,0.78); font-weight:300; }
+
+/* Script builder */
+.script-card { background:var(--hero-bg); border-radius: var(--aimt-radius-md); padding:1.1rem 1.25rem; margin:1.25rem 0; }
+.sc-label { font-family:var(--aimt-font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:#cdc8bc; margin-bottom:8px; }
+.sc-text { font-family:var(--aimt-font-serif); font-style:italic; font-size:0.95rem; color:rgba(255,255,255,0.82); line-height:1.7; }
+.script-build { margin:1.25rem 0; }
+.sb-label { font-family:var(--aimt-font-mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.sb-input { width:100%; background:rgba(255,255,255,0.65); border:0.5px solid var(--border2); border-radius: var(--aimt-radius-sm); padding:0.85rem 1rem; font-family:var(--aimt-font-sans); font-size:0.875rem; font-weight:300; color:var(--text); resize:none; outline:none; line-height:1.65; }
+.sb-input:focus { background:white; border-color:var(--text); }
+.sb-btn { margin-top:8px; background:var(--hero-bg); color:white; border:none; border-radius:980px; padding:0.55rem 1.1rem; font-family:var(--aimt-font-sans); font-size:0.8rem; font-weight:500; cursor:pointer; transition:opacity 0.2s; }
+.sb-btn:hover { opacity:0.8; }
+.sb-feedback { margin-top:0.85rem; font-size:0.85rem; line-height:1.7; color:var(--text); font-weight:300; min-height:0; }
+
+/* ── LESSON COMPLETE card ── */
+.lesson-complete { background:var(--hero-bg); border-radius: var(--aimt-radius-lg); padding:1.75rem 1.45rem; margin:2.4rem 0 0; color:white; text-align:center; }
+.lc-check { font-size:1.5rem; margin-bottom:0.75rem; }
+.lc-gold { font-size:1.1rem; margin-bottom:0.55rem; color:rgba(205,200,188,0.78); }
+.lc-title { font-family:var(--aimt-font-serif); font-size:1.38rem; letter-spacing:-0.018em; margin-bottom:0.42rem; font-weight:400; text-transform:none; }
+.lc-body { font-size:0.86rem; color:rgba(255,255,255,0.6); font-weight:300; line-height:1.7; margin-bottom:1.35rem; max-width:400px; margin-left:auto; margin-right:auto; }
+.lc-sub { font-size:0.84rem; color:rgba(255,255,255,0.58); font-weight:300; line-height:1.68; margin-bottom:1.15rem; max-width:29rem; margin-left:auto; margin-right:auto; }
+.lc-next { background:rgba(255,255,255,0.055); border:0.5px solid rgba(255,255,255,0.09); border-radius: var(--aimt-radius-md); padding:0.95rem 1rem; margin:0 auto 1.1rem; text-align:left; max-width:25rem; }
+.lc-next-label { font-family:var(--aimt-font-mono); font-size:0.54rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.42); margin-bottom:6px; }
+.lc-next-text { font-size:0.8rem; color:rgba(255,255,255,0.63); font-weight:300; line-height:1.62; }
+/* Visible module recap -- same card treatment as .lc-next, so the spoken
+   closing recap (the "three things to remember" every module's Listen
+   Mode narration lands on) has a matching on-screen counterpart in the
+   same order, not just an audio-only mention. */
+.lc-recap { background:rgba(255,255,255,0.055); border:0.5px solid rgba(255,255,255,0.09); border-radius: var(--aimt-radius-md); padding:0.95rem 1rem; margin:0 auto 1.1rem; text-align:left; max-width:25rem; }
+.lc-recap-list { list-style:none; margin:0.5rem 0 0; padding:0; }
+.lc-recap-list li { font-size:0.8rem; color:rgba(255,255,255,0.63); font-weight:300; line-height:1.55; padding:0.4rem 0 0.4rem 1.1rem; position:relative; }
+.lc-recap-list li::before { content:'·'; position:absolute; left:0.2rem; color:rgba(255,255,255,0.4); }
+.lc-btn { width:100%; background:rgba(255,255,255,0.1); color:white; border:0.5px solid rgba(255,255,255,0.16); border-radius: var(--aimt-radius-md); padding:0.78rem; font-size:0.85rem; font-weight:500; font-family:var(--aimt-font-sans); cursor:pointer; transition:all 0.2s; margin:0 auto 0.45rem; max-width:19rem; }
+.lc-btn:hover { background:rgba(255,255,255,0.2); }
+.lc-btn-ghost { width:100%; background:none; border:none; color:rgba(255,255,255,0.35); font-size:0.78rem; font-family:var(--aimt-font-sans); cursor:pointer; padding:0.4rem; max-width:19rem; margin:0 auto; }
+
+@media (min-width: 768px) { .lesson-wrap { padding: 2.5rem 2rem 8rem; } }
+
+@media (max-width: 390px) { .lesson-wrap { padding: 1.5rem 1.1rem 7rem; } }
+
+/* GLP-1-only layout: inherits the learner primitives above. No alternate theme. */
+:root {
+  color-scheme: light;
+}
+html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
+/* Existing course navigation inset; preserve its usable height on a notched display. */
+.lesson-nav { padding-top: max(0.85rem, env(safe-area-inset-top, 0.85rem)); min-height: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); }
+button, input, textarea { font-family: var(--aimt-font-sans); }
+button { touch-action: manipulation; }
+a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent2); outline-offset: 2px;
+}
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+.skip-link { position: fixed; top: -100px; left: 1rem; z-index: 200; padding: .75rem 1rem; background: var(--white); color: var(--text); }
+.skip-link:focus { top: .5rem; }
+.ln-back { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.ln-dash { color: var(--accent2); }
+.mo-list a { display: block; color: inherit; text-decoration: none; padding: .25rem 0; }
+.mo-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mo-list a:focus-visible { outline-color: white; }
+.mo-section:last-child { margin-bottom: 0; }
+.terms { padding-left: 1.2rem; }
+.terms li + li { margin-top: .75rem; }
+.term { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px dotted var(--muted); padding: 0; cursor: help; }
+.ref { font-family: var(--aimt-font-mono); font-size: .58rem; color: var(--accent2); margin-left: 2px; }
+.script-card { quotes: none; }
+.diagram-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.el-tag { display: none; font-family: var(--aimt-font-mono); font-size: .58rem; color: var(--accent2); }
+.show-ids .el-tag { display: inline; }
+figure.info-card { margin-top: 0; }
+figcaption { font-size: .75rem; line-height: 1.6; font-weight: 300; color: var(--accent2); margin-top: 1rem; }
+.cycle-image { display: block; width: 100%; height: auto; border-radius: var(--aimt-radius-media); }
+.cycle-full-size { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; }
+.review-tools input { accent-color: var(--accent2); width: 16px; height: 16px; }
+.text-btn { font-family: var(--aimt-font-mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; border: none; background: transparent; color: var(--accent2); cursor: pointer; min-height: 44px; padding: .4rem 0; }
+.text-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tl { position: relative; list-style: none; display: flex; flex-direction: column; gap: 1rem; padding-left: 1.5rem; }
+.tl::before { content: ''; position: absolute; left: 4px; top: 7px; bottom: 2rem; width: 1px; background: var(--border2); }
+.tl li { position: relative; }
+.tl li:not(.gap-row)::after { content: ''; position: absolute; left: -24px; top: 5px; width: 9px; height: 9px; border: 1px solid var(--accent2); border-radius: 50%; background: var(--bg); }
+.tl li.today::after { background: var(--accent2); }
+.tl li.span::after { width: 5px; height: 20px; left: -22px; border: none; border-radius: 3px; background: var(--stone); }
+.tl .axis { display: none; }
+.tl .when { display: block; font-family: var(--aimt-font-mono); font-size: .58rem; letter-spacing: .07em; text-transform: uppercase; color: var(--accent2); margin-bottom: 3px; }
+.tl .what { display: block; font-size: .875rem; font-weight: 300; line-height: 1.6; }
+.tl .gap-row { border-left: 1px dashed var(--accent2); margin-left: -20px; padding-left: 20px; }
+.gap-note { color: var(--accent2); font-family: var(--aimt-font-serif); font-size: .95rem; font-style: italic; line-height: 1.65; }
+.input-hint { display: block; margin: .4rem 0 .6rem; font-family: var(--aimt-font-sans); font-size: .75rem; font-weight: 300; letter-spacing: normal; text-transform: none; color: var(--accent2); line-height: 1.6; }
+.script-build .sb-input { resize: vertical; min-height: 140px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.row .sb-btn { min-height: 44px; margin-top: 0; }
+.saved { font-size: .72rem; line-height: 1.6; color: var(--accent2); margin-top: .4rem; }
+.practice-feedback p + p { margin-top: .65rem; }
+.practice-feedback .script-card { margin: .85rem 0; }
+.quiz-summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin: 1.25rem 0; padding-bottom: .7rem; border-bottom: .5px solid var(--border2); }
+.quiz-summary p { margin: 0; }
+.quiz-summary span { font-size: .72rem; color: var(--accent2); }
+.break-quiz + .break-quiz { margin-top: 2rem; padding-top: 1.5rem; border-top: .5px solid var(--border2); }
+.bq-feedback strong { font-weight: 500; color: white; display: block; margin-bottom: .3rem; }
+.feedback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; margin-top: .4rem; font-size: .75rem; color: var(--accent2); }
+.quiz-close { margin-top: 1.5rem; }
+.sources { margin-top: 2rem; overflow-wrap: anywhere; }
+.sources ol { padding-left: 1.3rem; }
+.sources li { margin-bottom: .65rem; font-size: .75rem; font-weight: 300; line-height: 1.65; }
+.sources a { color: var(--aimt-walnut); text-underline-offset: 2px; }
+.review-tools { border-top: .5px solid var(--border2); margin-top: 1.5rem; padding-top: 1rem; font-size: .75rem; color: var(--accent2); }
+.review-tools summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.review-tools label { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+#tip { position: absolute; z-index: 150; pointer-events: none; max-width: min(320px,calc(100vw - 32px)); background: var(--hero-bg); color: rgba(255,255,255,.88); font-size: .85rem; font-weight: 300; line-height: 1.7; padding: 1rem 1.1rem; border-radius: var(--aimt-radius-sm); }
+#tip b { display: block; font-family: var(--aimt-font-mono); font-weight: 400; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #cdc8bc; margin-bottom: 5px; }
+@media (max-width: 600px) {
+  .ln-dash { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+</style>
+
+<style>
+/* Four-module classroom. All teaching and feedback primitives above remain the AIMT foundation. */
+html { scroll-behavior: auto; }
+.course-menu { margin: 0 0 1.5rem; padding: 0; }
+.course-menu > summary { display: flex; justify-content: space-between; gap: .75rem; padding: .95rem 1.1rem; cursor: pointer; font-size: .78rem; font-weight: 400; line-height: 1.5; }
+.course-menu > summary::after { content: '+'; font-size: 1rem; color: var(--accent2); }
+.course-menu[open] > summary::after { content: '−'; }
+.course-menu-title { flex: 1; }
+.course-menu-count { font-size: .68rem; font-weight: 300; color: var(--accent2); }
+.course-outline { list-style: none; padding: 0 1.1rem 1rem; }
+.course-outline li { border-top: .5px solid var(--border2); }
+.course-outline a { display: grid; grid-template-columns: 1.3rem 1fr auto; gap: .65rem; align-items: start; color: var(--text); text-decoration: none; padding: .85rem 0; font-size: .83rem; font-weight: 300; line-height: 1.5; min-height: 44px; }
+.course-outline a[aria-current] { font-weight: 500; }
+.outline-number, .outline-state { color: var(--accent2); font-family: var(--aimt-font-mono); font-size: .58rem; line-height: 2.15; text-transform: uppercase; }
+.course-menu .saved { padding: 0 1.1rem 1rem; margin: 0; }
+.module-view, .completion-view, .guide-view { min-width: 0; }
+.module-view > h1:focus, .module-view h2:focus, .module-view h3:focus, .completion-view h1:focus, .guide-view h1:focus { outline: none; }
+.course-activity { margin: 1.8rem 0; }
+.course-activity > .body-text { margin-bottom: .75rem; }
+.course-activity .break-quiz[hidden] + .break-quiz { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
+.activity-pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; border-top: .5px solid var(--border2); padding-top: .8rem; margin-top: 1.2rem; }
+.activity-pager .sb-btn { min-height: 44px; margin: 0; }
+button:disabled { opacity: .45; cursor: default; }
+.bq-opt.is-selected { border-color: var(--accent2); background: var(--surface); }
+.bq-feedback p + p { margin-top: .65rem; }
+.feedback-item + .feedback-item { margin-top: 1rem; padding-top: .8rem; border-top: .5px solid rgba(255,255,255,.15); }
+.bq-feedback .feedback-choice { color: white; font-weight: 500; }
+.bq-feedback .feedback-choice + p { margin-top: .25rem; }
+.bq-feedback:focus { outline: 2px solid var(--accent2); outline-offset: 3px; }
+.course-activity .quiz-summary { margin-top: 1rem; }
+.table-scroll, .course-table-wrap, .table-wrap { width: 100%; overflow-x: auto; margin: 1.35rem 0; border: .5px solid var(--border2); border-radius: 14px; background: rgba(255,255,255,.65); }
+.course-table, .lesson-table { border-collapse: collapse; width: 100%; text-align: left; font-size: .8rem; font-weight: 300; line-height: 1.65; }
+.course-table th, .lesson-table th { font-weight: 500; }
+.course-table th, .course-table td, .lesson-table th, .lesson-table td { padding: .9rem .8rem; vertical-align: top; border-bottom: .5px solid var(--border2); }
+.course-table thead, .lesson-table thead { background: var(--surface); }
+.course-table tbody tr:last-child > *, .lesson-table tbody tr:last-child > * { border-bottom: 0; }
+.course-table strong, .lesson-table strong { font-weight: 500; }
+.pathway-list { list-style: none; counter-reset: pathway; }
+.pathway-step { counter-increment: pathway; position: relative; padding: .15rem 0 1.35rem 2.35rem; font-size: .875rem; line-height: 1.7; font-weight: 300; }
+.pathway-step::before { content: counter(pathway, decimal-leading-zero); position: absolute; left: 0; top: .32rem; font-family: var(--aimt-font-mono); font-size: .65rem; color: var(--accent2); }
+.pathway-step:not(:last-child)::after { content: ''; position: absolute; left: .4rem; top: 1.5rem; bottom: .3rem; width: 1px; background: var(--stone); }
+.pathway-step:last-child { padding-bottom: 0; }
+.pathway-step strong { font-weight: 500; }
+.comparison-grid, .photo-setup-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.comparison-grid > div + div { border-left: .5px solid var(--border2); padding-left: 1rem; }
+.strand-panel .body-text { font-size: .8rem; line-height: 1.65; margin-bottom: 0; }
+.photo-setup-panel svg { display: block; width: 100%; height: auto; color: var(--accent2); }
+.photo-setup-panel .sec-eyebrow { margin-bottom: .75rem; }
+.lesson-details { margin: 1.5rem 0; border-top: .5px solid var(--border2); border-bottom: .5px solid var(--border2); }
+.lesson-details > summary { padding: 1rem .25rem; font-size: .85rem; font-weight: 400; cursor: pointer; line-height: 1.65; }
+.lesson-details[open] > summary { border-bottom: .5px solid var(--border2); }
+.conversation-transcript { padding: .5rem 0; }
+.conversation-turn { padding: 1rem 0; border-bottom: .5px solid var(--border2); }
+.conversation-turn:last-child { border-bottom: 0; }
+.conversation-turn .sc-label { color: var(--accent2); }
+.conversation-turn .sc-text, .conversation-turn .body-text { color: var(--text); font-family: var(--aimt-font-sans); font-style: normal; font-size: .94rem; font-weight: 300; line-height: 1.84; margin-bottom: 0; }
+.case-comparison-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.case-comparison-grid dt { font-size: .76rem; font-weight: 500; margin-bottom: .4rem; }
+.case-comparison-grid dd { font-size: .84rem; line-height: 1.7; font-weight: 300; }
+.module-footer .lc-btn, .module-footer .lc-btn-ghost, .completion-view .lc-btn { display: block; text-decoration: none; }
+.module-footer .lc-btn-ghost { color: rgba(255,255,255,.68); min-height: 44px; }
+.module-sources summary { cursor: pointer; padding: .85rem 0; min-height: 44px; }
+.module-sources ol { margin-top: .75rem; }
+.ref a { color: inherit; text-decoration: none; }
+.ref a:hover, .ref a:focus-visible { text-decoration: underline; }
+.guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; margin-bottom: 1.5rem; }
+.guide-actions .sb-btn { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; margin: 0; }
+.guide-section { border-top: .5px solid var(--border2); padding-top: 1.25rem; margin-top: 1.25rem; }
+.guide-section .sec-title { font-size: 1rem; }
+.guide-table { width: 100%; border-collapse: collapse; font-size: .8rem; line-height: 1.7; font-weight: 300; }
+.guide-table td, .guide-table th { padding: .6rem; border: .5px solid var(--border2); text-align: left; vertical-align: top; }
+.guide-table th { font-weight: 500; }
+.review-tools .body-text { font-size: .8rem; }
+.review-image-list { padding-left: 1.2rem; }
+.review-image-list li { margin: .9rem 0; line-height: 1.7; }
+.review-image-list strong { font-weight: 500; }
+@media (max-width: 600px) {
+  .course-menu > summary { flex-wrap: wrap; }
+  .course-menu-count { flex-basis: 100%; order: 3; }
+  .course-table thead, .lesson-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .course-table, .course-table tbody, .lesson-table, .lesson-table tbody { display: block; }
+  .course-table tbody tr, .lesson-table tbody tr { display: block; padding: .3rem 1rem .6rem; border-bottom: .5px solid var(--border2); }
+  .course-table tbody tr:last-child, .lesson-table tbody tr:last-child { border-bottom: 0; }
+  .course-table tbody th, .course-table tbody td, .lesson-table tbody th, .lesson-table tbody td { display: block; width: 100%; padding: .55rem 0; border: 0; }
+  .course-table tbody th, .lesson-table tbody th { font-size: .87rem; padding-top: .85rem; }
+  .course-table td[data-label]::before, .lesson-table td[data-label]::before { content: attr(data-label); display: block; font-size: .65rem; font-weight: 500; line-height: 1.5; color: var(--accent2); margin-bottom: .25rem; }
+  .photo-setup-grid, .case-comparison-grid { grid-template-columns: 1fr; }
+  .photo-setup-panel + .photo-setup-panel { padding-top: .75rem; border-top: .5px solid var(--border2); }
+  .comparison-grid { gap: .7rem; }
+  .comparison-grid > div + div { padding-left: .7rem; }
+  .strand-panel .ic-title { font-size: .72rem; }
+  .guide-table { font-size: .72rem; }
+  .guide-table th, .guide-table td { padding: .35rem; }
+}
+@media print {
+  @page { size: A4; margin: 16mm; }
+  body { background: white; color: #222; font-size: 10pt; }
+  .lesson-nav, .skip-link, .course-menu, .module-view, .completion-view, .review-tools, .guide-actions, #tip, noscript { display: none !important; }
+  .guide-view, .guide-view[hidden] { display: block !important; }
+  .lesson-wrap { max-width: none; padding: 0; margin: 0; }
+  .guide-section { break-inside: avoid; }
+  .guide-view .body-text { font-size: 10pt; line-height: 1.5; max-width: none; }
+  .guide-view .sec-title { font-size: 12pt; }
+  .guide-view .mo-title { color: #222; font-size: 22pt; }
+  .guide-view .mod-opener { color: #222; background: white; padding: 0; }
+  .guide-view .mo-eyebrow, .guide-view .mo-tagline { color: #444; }
+  a { color: inherit; }
+}
+
+</style>
+<link rel="stylesheet" href="/assets/css/aimt-learning-surfaces.css">
+<link rel="stylesheet" href="/assets/css/aimt-free-course-access.css">
+<link rel="stylesheet" href="/assets/css/aimt-course-classroom-preview.css">
+</head>
+<body class="fc-course-locked aimt-classroom">
+<section class="fc-gate" id="freeCourseGate" data-course="glp1-hair-shift" aria-labelledby="freeCourseTitle">
+  <a class="fc-home" href="/free-tools">AIMT</a>
+  <p class="fc-eyebrow">Free education · Four connected modules</p>
+  <h1 id="freeCourseTitle">The GLP-1 Hair Shift</h1>
+  <p class="fc-intro">Understand the hair changes your clients are asking about. Follow one consultation from the first question to a thoughtful, practical plan.</p>
+  <p class="fc-status" id="freeCourseStatus" role="status" aria-live="polite"></p>
+  <div class="fc-preview-actions">
+    <button class="fc-button" id="freeCoursePreview" type="button" hidden>Preview the course</button>
+    <a class="fc-preview-home" id="freeCoursePreviewHome" href="/my-aimt.html?preview=free" hidden>Preview the shared learning area</a>
+  </div>
+  <div class="fc-account-entry" id="freeCourseAccountEntry">
+    <p class="fc-account-promise">One free AIMT account. All your free courses.</p>
+    <div class="fc-account-actions">
+      <a class="fc-button" id="freeCourseSignUp" href="/student-access.html?mode=signup&amp;next=glp1-hair-shift">Create your free account</a>
+      <a class="fc-button fc-button-secondary" id="freeCourseSignIn" href="/student-access.html?next=glp1-hair-shift">Sign in</a>
+    </div>
+    <p class="fc-small">Already an AIMT student? Use your existing account. You can find this course and the rest of your free learning in My AIMT. No payment is needed.</p>
+  </div>
+  <button class="fc-button fc-button-secondary" id="freeCourseRetry" type="button" hidden>Check access again</button>
+  <noscript><p class="fc-status">Please enable JavaScript and reload to open the course and use the activities.</p></noscript>
+</section>
+<div id="freeCourseContent" hidden>
+  <aside class="fc-access-note" id="freeCourseAccessNote" hidden aria-label="Course access">
+    <p id="freeCourseAccessMessage" role="status"></p>
+    <div class="fc-account-links">
+      <a id="freeCourseMyAimt" href="/my-aimt.html">My AIMT</a>
+      <a id="freeCourseJoin" href="/student-access.html?mode=signup&amp;next=glp1-hair-shift" hidden>Create a free account</a>
+      <button type="button" id="freeCourseSignOut" hidden>Sign out</button>
+    </div>
+    <button type="button" id="freeCourseCopyLink" hidden>Copy my return link</button>
+    <input type="text" id="freeCourseReturnLink" aria-label="Your personal course return link" readonly hidden>
+  </aside>
+<a class="skip-link" href="#lesson">Skip to lesson</a>
+<header class="ac-header">
+  <div class="ac-header-inner">
+    <a class="ac-brand" href="/" aria-label="AIMT homepage">
+      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.75" opacity="0.6"/>
+        <circle cx="22" cy="22" r="13.5" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="22" cy="22" r="7" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+        <circle cx="22" cy="22" r="2" fill="currentColor"/>
+        <circle cx="22" cy="2" r="1.5" fill="currentColor" opacity="0.75"/>
+        <circle cx="36.1" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/>
+        <circle cx="42" cy="22" r="1.5" fill="currentColor" opacity="0.75"/>
+        <circle cx="36.1" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/>
+        <circle cx="22" cy="42" r="1.5" fill="currentColor" opacity="0.75"/>
+        <circle cx="7.9" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"/>
+        <circle cx="2" cy="22" r="1.5" fill="currentColor" opacity="0.75"/>
+        <circle cx="7.9" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"/>
+      </svg>
+      <span class="ac-brand-name">AIMT</span>
+    </a>
+    <div class="ac-header-course">
+      <span class="ac-header-eyebrow">Free education · Classroom</span>
+      <span class="ac-header-title">The GLP-1 Hair Shift</span>
+    </div>
+    <a class="ac-library-link" data-free-learning-home href="/my-aimt.html">My AIMT <span aria-hidden="true">↗</span></a>
+    <a class="ac-contents-link" href="#course-menu">Course contents</a>
+  </div>
+</header>
+<div class="ac-workspace">
+  <aside class="ac-sidebar" aria-label="Course contents and progress">
+    <div class="ac-rail-intro">
+      <p class="ac-eyebrow">Your learning path</p>
+      <p class="ac-rail-title">The GLP-1<br>Hair Shift</p>
+      <p class="ac-rail-meta">Four connected modules.<br>One thoughtful consultation.</p>
+    </div>
+    <details class="info-card course-menu" id="course-menu"><summary><span class="course-menu-title">Course contents</span><span class="course-menu-count" data-progress-count>0 of 4 modules marked complete</span></summary><div class="ac-progress"><p class="ac-progress-label" data-progress-count>0 of 4 modules marked complete</p><div class="ac-progress-track" aria-hidden="true"><span id="classroom-progress"></span></div></div><ol class="course-outline"><li><a href="#module-1" data-module-link="1"><span class="outline-number">01</span><span>Why Shedding Shows Up Later</span><span class="outline-state">Open</span></a></li><li><a href="#module-2" data-module-link="2"><span class="outline-number">02</span><span>“Is It My Medication?”</span><span class="outline-state">Open</span></a></li><li><a href="#module-3" data-module-link="3"><span class="outline-number">03</span><span>What the Hair Can Tell You</span><span class="outline-state">Open</span></a></li><li><a href="#module-4" data-module-link="4"><span class="outline-number">04</span><span>The Whole Conversation</span><span class="outline-state">Open</span></a></li><li><a href="#course-complete"><span class="outline-number">→</span><span>Your guide &amp; next steps</span></a></li></ol><p class="saved" id="course-storage-status" role="status">Your place and practice drafts stay in this browser when storage is available.</p></details>
+  </aside>
+  <main class="lesson-wrap" id="lesson">
+    <div class="ac-lesson-topline">
+      <span class="ac-course-label">AIMT · Free short course</span>
+      <span id="course-position">Module 1 of 4</span>
+    </div>
+<noscript><style>.module-view[hidden],.guide-view[hidden]{display:block!important}.module-footer,.guide-actions{display:none!important}</style><p class="body-text">You can read the lessons below. Turn on JavaScript to use the practice, save your place and download your guide.</p></noscript><section class="module-view" id="module-1" data-module="1"><header class="mod-opener" id="module-start">
+    <p class="mo-eyebrow">AIMT · Free short course · Module 1</p>
+    <h1 class="mo-title">Why Shedding Shows Up Later</h1>
+    <p class="mo-tagline">Understand the cycle before trying to explain the change.</p>
+    <nav class="mo-section" aria-label="In this module">
+      <p class="mo-section-label">In this module</p>
+      <ul class="mo-list">
+        <li><a href="#hair-cycle">The hair cycle</a></li>
+        <li><a href="#renee-timeline">Renée’s timeline</a></li>
+        <li><a href="#practice-1">Put it into practice</a></li>
+        <li><a href="#knowledge-check">Check your understanding</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+<div>
+    <p class="body-text">You’ve been seeing Renée every six weeks for two years. You know how she wears her relaxed hair and what she usually needs from an appointment. Today, before you begin her shampoo and style, she brings up something that’s worrying her.</p>
+    <p class="body-text"><em>“There’s so much more hair in my shower lately.”</em></p>
+    <p class="body-text">She’s noticing it during detangling too. She started a weekly weight-loss medication four months ago and has lost weight quickly. The extra shedding began in the past few weeks.</p>
+    <p class="body-text"><em>“Is the medication making my hair fall out?”</em></p>
+    <p class="body-text">Start by giving her concern some room:</p>
+    <blockquote class="script-card"><p class="sc-text">“I’m glad you mentioned it. Let’s look at when you noticed the change and what was happening before it started.”</p></blockquote>
+    <p class="body-text">The first useful piece of science is this: <strong>a hair can stop growing well before it falls out.</strong><sup class="ref"><a href="#m1-source-S1" aria-label="Source 1">S1</a></sup> That gap explains why the timing can feel so confusing.</p>
+
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.1</p>
+    <h2 class="sec-title">Every follicle keeps its own schedule</h2>
+    <p class="body-text">The hairs you work with share a scalp, but their follicles aren’t all doing the same thing at once. Each one moves through its own cycle, on its own schedule.<sup class="ref"><a href="#m1-source-S1" aria-label="Source 1">S1</a>, <a href="#m1-source-S20" aria-label="Source 20">S20</a></sup></p>
+    <p class="body-text">There are a few terms worth getting comfortable with. Tap any dotted term for a quick reminder.</p>
+    <ul class="terms body-text">
+      <li><strong><button type="button" class="term" data-term="anagen">Anagen</button> is the growing phase.</strong> The follicle produces the hair shaft. On the scalp, this phase usually lasts years.</li>
+      <li><strong><button type="button" class="term" data-term="catagen">Catagen</button> is the transition.</strong> Hair production stops, and the lower part of the follicle becomes smaller.</li>
+      <li><strong><button type="button" class="term" data-term="telogen">Telogen</button> is the resting phase.</strong> The follicle rests, and the old hair may still be held in place.<sup class="ref"><a href="#m1-source-S1" aria-label="Source 1">S1</a></sup></li>
+    </ul>
+    <p class="body-text">The release of an old hair is called <button type="button" class="term" data-term="exogen"><strong>exogen</strong></button>. Release can overlap with other activity in the cycle. It isn’t a fixed final step that has to finish before growth starts again.<sup class="ref"><a href="#m1-source-S1" aria-label="Source 1">S1</a></sup></p>
+
+    <div class="diagram-wrap">
+      <div class="diagram-head"><p class="diagram-label">The hair cycle</p><span class="el-tag">Image 1-A</span></div>
+      <figure class="cycle-figure" id="hair-cycle">
+        <img class="cycle-image" src="/assets/images/education/glp1-hair-life-cycle.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Simplified scalp cross-sections showing anagen (growth, 2–6 years), catagen (transition, 2–3 weeks), telogen (resting, 3–4 months) and exogen (shedding).">
+        <figcaption>Each follicle follows its own schedule. The phase lengths shown are approximate. Exogen is release and can overlap with new growth.</figcaption>
+        <a class="text-btn cycle-full-size" href="/assets/images/education/glp1-hair-life-cycle.png" target="_blank" rel="noopener" aria-label="View the hair life-cycle illustration at full size (opens in a new tab)">View full-size image <span aria-hidden="true">↗</span></a>
+      </figure>
+    </div>
+
+    <p class="body-text">Because every follicle keeps its own schedule, a small share of hairs is always resting and on its way out. That’s why everyone sheds some hair every day.<sup class="ref"><a href="#m1-source-S20" aria-label="Source 20">S20</a></sup></p>
+    <p class="body-text">For Renée’s question, hold on to one distinction: <strong>ending growth</strong> and <strong>releasing the hair</strong> happen at different points.</p>
+
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.2</p>
+    <h2 class="sec-title">Why a big change can stop growth early</h2>
+    <p class="body-text">Hair follicles are busy, and their work depends on what’s happening in the rest of the body. When the body goes through a significant change, signals such as stress, hormones or not getting enough nutrition can push growing follicles into the transition phase earlier than usual.<sup class="ref"><a href="#m1-source-S20" aria-label="Source 20">S20</a></sup></p>
+    <p class="body-text">Rapid weight loss and inadequate protein intake are among the changes that can come before this kind of shedding. So are a high fever, major surgery and childbirth.<sup class="ref"><a href="#m1-source-S1" aria-label="Source 1">S1</a>, <a href="#m1-source-S2" aria-label="Source 2">S2</a></sup></p>
+    <aside class="key-point"><span class="kp-icon" aria-hidden="true"><svg viewbox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.75" opacity="0.6"></circle><circle cx="22" cy="22" r="13.5" stroke="currentColor" stroke-width="0.5" opacity="0.3"></circle><circle cx="22" cy="22" r="7" stroke="currentColor" stroke-width="0.5" opacity="0.2"></circle><circle cx="22" cy="22" r="2" fill="currentColor"></circle><circle cx="22" cy="2" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="36.1" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="42" cy="22" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="36.1" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="22" cy="42" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="7.9" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="2" cy="22" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="7.9" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"></circle></svg></span><div class="kp-body"><p class="kp-eyebrow">Think of it like this</p><p class="kp-text">Think of a fire drill. On an ordinary day, people in a building come and go on their own schedules. When the alarm sounds, many of them stop what they’re doing at the same moment. A significant change in the body can work like that alarm: many follicles that would have kept growing stop together.</p></div></aside>
+    <p class="body-text">It doesn’t take many. Even a few percent more follicles resting than usual can produce shedding that a client notices.<sup class="ref"><a href="#m1-source-S20" aria-label="Source 20">S20</a></sup></p>
+
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.3</p>
+    <h2 class="sec-title">Why the shedding shows up later</h2>
+    <p class="body-text">The hairs that stop growing don’t fall out straight away. They move through the transition and the resting phase first, so the extra shedding may only become noticeable a few months later. The timing varies between people and circumstances.<sup class="ref"><a href="#m1-source-S2" aria-label="Source 2">S2</a></sup></p>
+    <p class="body-text"><button type="button" class="term" data-term="te"><strong>Telogen effluvium</strong></button>, often shortened to <strong>TE</strong>, is the clinical term for this form of increased shedding linked to altered cycling. It’s typically <em>diffuse</em>, meaning spread across the scalp.<sup class="ref"><a href="#m1-source-S2" aria-label="Source 2">S2</a>, <a href="#m1-source-S3" aria-label="Source 3">S3</a></sup></p>
+    <aside class="key-point"><span class="kp-icon" aria-hidden="true"><svg viewbox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.75" opacity="0.6"></circle><circle cx="22" cy="22" r="13.5" stroke="currentColor" stroke-width="0.5" opacity="0.3"></circle><circle cx="22" cy="22" r="7" stroke="currentColor" stroke-width="0.5" opacity="0.2"></circle><circle cx="22" cy="22" r="2" fill="currentColor"></circle><circle cx="22" cy="2" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="36.1" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="42" cy="22" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="36.1" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="22" cy="42" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="7.9" cy="36.1" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="2" cy="22" r="1.5" fill="currentColor" opacity="0.75"></circle><circle cx="7.9" cy="7.9" r="1.5" fill="currentColor" opacity="0.75"></circle></svg></span><div class="kp-body"><p class="kp-eyebrow">Think of it like this</p><p class="kp-text">Think of lightning and thunder. The flash comes first, and the sound reaches you later. Here, the gap can be months. The comparison helps you remember the delay. It doesn’t tell you what caused the original change.</p></div></aside>
+  </div>
+
+
+  
+<div>
+    <p class="body-text">For Renée, the start of her medication, her weight change and her recent shedding all belong on the same timeline. That gives you a reason to look at how they relate.</p>
+
+    <div class="diagram-wrap">
+      <div class="diagram-head"><p class="diagram-label">Renée’s timeline</p><span class="el-tag">Image 1-B</span></div>
+      <figure class="info-card" id="renee-timeline">
+        <ol class="tl" aria-label="Renée’s timeline">
+          <li class="axis" aria-hidden="true">
+          <li class="pt start"><span class="when">About four months ago</span><span class="what">Started a weekly medication</span></li>
+          <li class="span"><span class="bar" aria-hidden="true"></span><span class="when">Since then</span><span class="what">Weight came off quickly</span></li>
+          <li class="pt shed"><span class="when">Past few weeks</span><span class="what">Extra shedding noticed</span></li>
+          <li class="pt today"><span class="when">Today</span><span class="what">Her appointment</span></li>
+          <li class="gap-row"><span class="gap-note">The gap you’re explaining</span></li>
+        </ol>
+        <figcaption>These times come from what Renée told you. They aren’t a general schedule for any medication.</figcaption>
+      </figure>
+    </div>
+
+    <hr class="divider">
+    <p class="sec-eyebrow">Section 1.4</p>
+    <h2 class="sec-title">Start with what’s different for her</h2>
+    <p class="body-text">You may have heard <strong>50–100 hairs a day</strong> given as a broad guide to ordinary shedding.<sup class="ref"><a href="#m1-source-S3" aria-label="Source 3">S3</a></sup> It’s a rule of thumb, not a line between normal and abnormal. What matters more is change from this client’s own usual.</p>
+    <p class="body-text">Ask what she’s finding when she washes or detangles, and when it started to feel different from usual. Then ask whether she’s noticed any change in her part, hairline or overall fullness.</p>
+    <p class="body-text">Keep two kinds of information separate. “Renée reports more hair during detangling” is her experience. “Her part looks wider than in an earlier photograph” would be your observation, if you actually had that comparison. Both can matter.</p>
+    <p class="body-text">Suppose she said her part had been widening long before the recent shedding. That would raise another question, because increased shedding can happen alongside another hair-loss process.<sup class="ref"><a href="#m1-source-S3" aria-label="Source 3">S3</a></sup> It’s a little like low tide uncovering rocks that were there all along. In this consultation, Renée hasn’t reported a widening part. Treat it as an example of how one more detail could change your thinking.</p>
+
+    <hr class="divider">
+    <section data-practice="p1" id="practice-1"></section>
+
+    <hr class="divider">
+    <div id="knowledge-check" data-activity="m1-quiz"></div>
+
+    <hr class="divider">
+    <div>
+      <p class="body-text">You now have a way to explain the timing. <strong>Reading where a change is happening, and what the scalp shows, adds another layer of hair and scalp expertise.</strong> That’s where deeper training starts to expand what you can notice.</p>
+    </div>
+    <p class="body-text">Renée considers your explanation.</p>
+    <p class="body-text"><em>“Okay, that helps me understand why I’m noticing it now. But can the medication be connected?”</em></p>
+
+    
+</div><details class="sources module-sources"><summary class="sec-eyebrow">Sources for Module 1</summary><ol><li id="m1-source-S1" value="1">Natarelli N, Gahoonia N, Sivamani RK. <em>Integrative and Mechanistic Approach to the Hair Growth Cycle and Hair Loss.</em> J Clin Med. 2023;12:893. <a href="https://doi.org/10.3390/jcm12030893">Original publication</a>.</li>
+<li id="m1-source-S2" value="2">Shrivastava SB. <em>Diffuse hair loss in an adult female: approach to diagnosis and management.</em> Indian J Dermatol Venereol Leprol. 2009;75:20–27. <a href="https://doi.org/10.4103/0378-6323.45215">Publication</a>. General TE timing and course; not a medication-specific clock.</li>
+<li id="m1-source-S3" value="3">American Academy of Dermatology. <em>Do you have hair loss or hair shedding?</em> <a href="https://www.aad.org/public/diseases/hair-loss/insider/shedding">Official guidance</a>.</li>
+<li id="m1-source-S20" value="20">Oh JW, et al. <em>A Guide to Studying Human Hair Follicle Cycling In Vivo.</em> J Invest Dermatol. 2016. <a href="https://doi.org/10.1038/jid.2015.354">Original publication</a>. Independent (mosaic) cycling; early transition triggered by hormones, stress or malnutrition; a small rise in resting follicles can produce substantial shedding.</li></ol></details><section class="lesson-complete module-footer" aria-labelledby="m1-next-title">
+      <p class="lc-title">Carry the conversation forward.</p>
+      <div class="lc-next"><p class="lc-next-label">Next · Module 2</p><h2 class="lc-next-text" id="m1-next-title">“Is It My Medication?”</h2></div>
+      <p class="lc-sub">Mark this module complete when you’re ready. You can return to any lesson or practice.</p>
+      <button type="button" class="lc-btn" data-complete="1">Mark complete &amp; continue</button>
+    </section></section>
+<section class="module-view" id="module-2" data-module="2" hidden><header class="mod-opener" id="m2-start">
+  <p class="mo-eyebrow">AIMT · Free short course · Module 2</p>
+  <h1 class="mo-title">“Is It My Medication?”</h1>
+  <p class="mo-tagline">Connect the research to the body, then back to the cycle you just learned.</p>
+  <nav class="mo-section" aria-label="In Module 2">
+    <p class="mo-section-label">In this module</p>
+    <ul class="mo-list">
+      <li><a href="#m2-evidence">What the evidence shows</a></li>
+      <li><a href="#m2-pathway">A possible pathway</a></li>
+      <li><a href="#m2-renee">Back to Renée</a></li>
+      <li><a href="#practice-2">Put it into practice</a></li>
+      <li><a href="#m2-knowledge-check">Check your understanding</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<p class="body-text">Renée has asked a reasonable question. Hair loss has been reported during treatment with some medicines used for weight reduction. You can explain that evidence clearly, then show her how treatment and hair could be connected.<sup class="ref"><a href="#m2-source-S4" aria-label="Source 4">S4</a>, <a href="#m2-source-S5" aria-label="Source 5">S5</a>, <a href="#m2-source-S6" aria-label="Source 6">S6</a></sup></p>
+
+<p class="body-text">By the end of this module, you should be able to describe what the research has observed, explain a plausible pathway from the body to the hair and answer her question in ordinary language.</p>
+
+
+<hr class="divider">
+
+<section id="m2-evidence" aria-labelledby="m2-evidence-title">
+  <p class="sec-eyebrow">Section 2.1</p>
+  <h2 class="sec-title" id="m2-evidence-title">Start with what has been observed</h2>
+  <p class="body-text">Here are two examples from the manufacturers’ U.S. prescribing information. The figures come from adults in weight-reduction trials of the specified weekly injections.</p>
+  <div class="table-scroll" role="region" aria-label="Hair-loss reports from separate adult trial programs" tabindex="0">
+    <table class="course-table" role="table">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Treatment studied</th><th scope="col" role="columnheader">Hair loss reported with treatment</th><th scope="col" role="columnheader">Placebo comparison</th><th scope="col" role="columnheader">Treatment period</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader"><strong>Wegovy: semaglutide 2.4 mg</strong>, three pooled adult trials</th><td data-label="Hair loss reported with treatment" role="cell"><strong>3.3%</strong></td><td data-label="Placebo comparison" role="cell"><strong>1%</strong></td><td data-label="Treatment period" role="cell">Up to 68 weeks</td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><strong>Zepbound: tirzepatide 5, 10 or 15 mg</strong>, two pooled adult trials</th><td data-label="Hair loss reported with treatment" role="cell"><strong>5%, 4% and 5%</strong>, respectively</td><td data-label="Placebo comparison" role="cell"><strong>1%</strong></td><td data-label="Treatment period" role="cell">Up to 72 weeks</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="body-text">Sources: Wegovy prescribing information, revised June 2026; Zepbound prescribing information, revised November 2026.<sup class="ref"><a href="#m2-source-S4" aria-label="Source 4">S4</a>, <a href="#m2-source-S5" aria-label="Source 5">S5</a></sup> These are the doses studied, not dosing advice.</p>
+  <p class="body-text">The finding that matters is that hair loss was reported more often in the treatment groups than with <button type="button" class="term" data-term="placebo">placebo</button>. Both labels describe these events as associated with weight reduction. The two trial programs were separate, so they can’t tell you which medicine is better for hair. Their figures don’t establish Renée’s personal risk or what type of hair change she has.<sup class="ref"><a href="#m2-source-S4" aria-label="Source 4">S4</a>, <a href="#m2-source-S5" aria-label="Source 5">S5</a></sup></p>
+  <p class="body-text">Larger studies of medical records point the same way. People using these medicines were diagnosed with hair loss somewhat more often than similar people who weren’t, although the absolute risk was low.<sup class="ref"><a href="#m2-source-S21" aria-label="Source 21">S21</a>, <a href="#m2-source-S22" aria-label="Source 22">S22</a></sup> That kind of finding is an <strong><button type="button" class="term" data-term="association">association</button></strong>: two things showing up together more often than you’d expect by chance. On its own, an association can’t tell you whether the medicine, the weight loss or something else explains one person’s change. One of these studies had no information on how much weight people lost.<sup class="ref"><a href="#m2-source-S22" aria-label="Source 22">S22</a></sup></p>
+  <p class="body-text">The category reported was <strong>hair loss</strong>. That doesn’t mean every event was diagnosed as TE. Where reports did classify the type, TE and pattern hair loss were the most common. Many reports didn’t classify it at all.<sup class="ref"><a href="#m2-source-S6" aria-label="Source 6">S6</a></sup></p>
+  <div data-activity="m2-evidence-sort"></div>
+</section>
+
+
+<hr class="divider">
+
+<section id="m2-pathway" aria-labelledby="m2-pathway-title">
+  <p class="sec-eyebrow">Section 2.2</p>
+  <h2 class="sec-title" id="m2-pathway-title">How could treatment connect to the hair cycle?</h2>
+  <p class="body-text">Semaglutide acts on GLP-1 receptors. Tirzepatide acts on both GIP and GLP-1 receptors. Their effects include changes in appetite and lower calorie intake.<sup class="ref"><a href="#m2-source-S4" aria-label="Source 4">S4</a>, <a href="#m2-source-S5" aria-label="Source 5">S5</a></sup> You don’t need to teach Renée receptor biology to explain the next part.</p>
+  <p class="body-text">During treatment, someone may feel less hungry and eat less. For some people, digestive side effects also make their usual meals harder to manage. Big changes in how much someone eats can make it harder to meet their nutritional needs.<sup class="ref"><a href="#m2-source-S7" aria-label="Source 7">S7</a></sup></p>
+  <p class="body-text">Now connect that to Module 1. Substantial weight loss and inadequate intake are exactly the kinds of change that can matter to the follicle. If more follicles leave the growing phase earlier than usual, the extra hairs may be released later.<sup class="ref"><a href="#m2-source-S1" aria-label="Source 1">S1</a>, <a href="#m2-source-S2" aria-label="Source 2">S2</a>, <a href="#m2-source-S6" aria-label="Source 6">S6</a>, <a href="#m2-source-S20" aria-label="Source 20">S20</a></sup></p>
+  <div class="diagram-wrap">
+    <div class="diagram-head"><p class="diagram-label" id="m2-pathway-figure-title">One plausible sequence</p><span class="el-tag">Image 2-B</span></div>
+    <figure class="info-card" aria-labelledby="m2-pathway-figure-title">
+      <ol class="pathway-list">
+        <li class="pathway-step"><strong>Treatment changes appetite or the experience of eating.</strong></li>
+        <li class="pathway-step"><strong>Food intake and weight change.</strong> In some people, intake becomes inadequate.</li>
+        <li class="pathway-step"><strong>That change in the body contributes to altered follicle cycling.</strong></li>
+        <li class="pathway-step"><strong>The extra shedding becomes visible after the delay you already understand.</strong></li>
+      </ol>
+      <figcaption>One plausible route from treatment to shedding.</figcaption>
+    </figure>
+  </div>
+  <p class="body-text">This shows how treatment and hair could be connected through changes in the body, without the medicine having to damage a follicle directly. A direct drug effect hasn’t been established as the explanation for every case. How much weight change, intake and other factors each contribute is still unresolved.<sup class="ref"><a href="#m2-source-S6" aria-label="Source 6">S6</a></sup></p>
+  <p class="body-text">It also explains why the same connection can matter during weight loss for other reasons. Keep each medicine’s trial figures attached to that medicine. The broader question is what changed for this person, and how that might affect cycling.<sup class="ref"><a href="#m2-source-S2" aria-label="Source 2">S2</a>, <a href="#m2-source-S6" aria-label="Source 6">S6</a></sup></p>
+</section>
+
+
+<hr class="divider">
+
+<section id="m2-renee" aria-labelledby="m2-renee-title">
+  <p class="sec-eyebrow">Section 2.3</p>
+  <h2 class="sec-title" id="m2-renee-title">Bring the explanation back to Renée</h2>
+  <p class="body-text">You already know she lost weight quickly. One focused question connects the explanation to her experience:</p>
+  <blockquote class="script-card"><p class="sc-text">“Since you started treatment, have you noticed a change in your appetite, or in how easy it is to eat your usual foods?”</p></blockquote>
+  <p class="body-text"><em>“I’m just not as hungry,” she says. “My meals are smaller, and sometimes I skip lunch.”</em></p>
+  <p class="body-text">Her answer makes the possible pathway relevant to her history. Now you can explain why those details matter:</p>
+  <blockquote class="script-card"><p class="sc-text">“Yes, treatment could be connected. Hair loss has been reported in studies of some of these medicines. One possible link is the change in appetite, eating and weight during treatment. Those changes can affect the growing cycle, which brings us back to why the shedding may show up later.”</p></blockquote>
+  <p class="body-text">That answers her original question and gives her something she can understand. There’s still more to learn about her particular hair change. Decisions about her medication belong with her prescriber. Your job here is to explain the connection and help clarify what has changed.</p>
+</section>
+
+
+<hr class="divider">
+
+<section data-practice="p2" id="practice-2"></section>
+
+
+<hr class="divider">
+
+<div id="m2-knowledge-check" data-activity="m2-quiz"></div>
+
+
+<hr class="divider">
+
+<p class="body-text">You’ve moved from recognizing a symptom to explaining a relationship. <strong>Broader hair and scalp education develops this kind of reasoning across other histories and patterns.</strong> It’s a skill you build, not a script you memorize.</p>
+
+<p class="body-text">Renée has another question.</p>
+
+<p class="body-text"><em>“It also feels rougher when I wash it. Does that tell us anything? Am I missing something?”</em></p>
+<details class="sources module-sources"><summary class="sec-eyebrow">Sources for Module 2</summary><ol><li id="m2-source-S1" value="1">Natarelli N, Gahoonia N, Sivamani RK. <em>Integrative and Mechanistic Approach to the Hair Growth Cycle and Hair Loss.</em> J Clin Med. 2023;12:893. <a href="https://doi.org/10.3390/jcm12030893">Original publication</a>.</li>
+<li id="m2-source-S2" value="2">Shrivastava SB. <em>Diffuse hair loss in an adult female: approach to diagnosis and management.</em> Indian J Dermatol Venereol Leprol. 2009;75:20–27. <a href="https://doi.org/10.4103/0378-6323.45215">Publication</a>. General TE timing and course; not a medication-specific clock.</li>
+<li id="m2-source-S4" value="4">Novo Nordisk. <em>Wegovy U.S. Prescribing Information</em>, revised June 2026. <a href="https://www.novo-pi.com/wegovy.pdf">Manufacturer PDF</a>. Sections 6.1 and 12.1–12.2; adult weekly 2.4 mg subcutaneous, pooled Studies 2–4.</li>
+<li id="m2-source-S5" value="5">Eli Lilly. <em>Zepbound U.S. Prescribing Information</em>, revised November 2026. <a href="https://pi.lilly.com/us/zepbound-uspi.pdf">Manufacturer PDF</a>. Sections 6.1/Table 1 and 12.1–12.2; adult weekly 5/10/15 mg, pooled Studies 1–2.</li>
+<li id="m2-source-S6" value="6">Gupta AK, et al. <em>GLP-1 therapies and hair loss: A systematic review of current evidence and implications for counseling.</em> Science Progress. 2026. <a href="https://doi.org/10.1177/00368504261444578">Original publication</a>.</li>
+<li id="m2-source-S7" value="7">Mozaffarian D, et al. <em>Nutritional priorities to support GLP-1 therapy for obesity: a joint Advisory.</em> Am J Clin Nutr. 2025;122:344–367. <a href="https://pubmed.ncbi.nlm.nih.gov/40450457/">Publication record</a>.</li>
+<li id="m2-source-S20" value="20">Oh JW, et al. <em>A Guide to Studying Human Hair Follicle Cycling In Vivo.</em> J Invest Dermatol. 2016. <a href="https://doi.org/10.1038/jid.2015.354">Original publication</a>. Independent (mosaic) cycling; early transition triggered by hormones, stress or malnutrition; a small rise in resting follicles can produce substantial shedding.</li>
+<li id="m2-source-S21" value="21">Tang et al. <em>Risk of hair loss associated with glucagon-like peptide-1 receptor agonists in adults with type 2 diabetes: target trial emulation.</em> 2026. <a href="https://doi.org/10.1136/bmj-2026-100077">Publication</a>. Type 2 diabetes population; low absolute risk.</li>
+<li id="m2-source-S22" value="22">Vidal et al. <em>Increased risk of hair loss with GLP-1 receptor agonists: A real-world multicenter TriNetX cohort study.</em> JAAD International. 2026. <a href="https://doi.org/10.1016/j.jdin.2026.01.014">Publication</a>. Diagnosis codes; no weight-change data.</li></ol></details><section class="lesson-complete module-footer" aria-labelledby="m2-next-title">
+      <p class="lc-title">Carry the conversation forward.</p>
+      <div class="lc-next"><p class="lc-next-label">Next · Module 3</p><h2 class="lc-next-text" id="m2-next-title">What the Hair Can Tell You</h2></div>
+      <p class="lc-sub">Mark this module complete when you’re ready. You can return to any lesson or practice.</p>
+      <button type="button" class="lc-btn" data-complete="2">Mark complete &amp; continue</button><a class="lc-btn-ghost" href="#module-1">Back to Module 1</a>
+    </section></section>
+<section class="module-view" id="module-3" data-module="3" hidden><header class="mod-opener" id="m3-start">
+  <p class="mo-eyebrow">AIMT · Free short course · Module 3</p>
+  <h1 class="mo-title">What the Hair Can Tell You</h1>
+  <p class="mo-tagline">Give a change a useful name, then consider what might connect to it.</p>
+  <nav class="mo-section" aria-label="In Module 3">
+    <p class="mo-section-label">In this module</p>
+    <ul class="mo-list">
+      <li><a href="#m3-shedding-breakage">Shedding and breakage</a></li>
+      <li><a href="#m3-nutrients">Nutrients and everyday connections</a></li>
+      <li><a href="#m3-useful-questions">Questions that help</a></li>
+      <li><a href="#practice-3">Put it into practice</a></li>
+      <li><a href="#m3-knowledge-check">Check your understanding</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<p class="body-text">Renée has described two things: extra shedding, and a rougher feel when she washes her hair. They belong in the same conversation, but they tell you different things.</p>
+
+
+<hr class="divider">
+
+<p class="sec-eyebrow">Section 3.1</p>
+
+<h2 class="sec-title" id="m3-shedding-breakage">Shedding and breakage aren’t the same thing</h2>
+
+
+<p class="body-text">Start with a distinction that shapes the rest of this module.</p>
+
+
+<ul class="body-text terms"><li><strong>Shedding</strong> is a whole hair released from the follicle. It’s the process you learned about in Module 1.</li><li><strong><button type="button" class="term" data-term="breakage">Breakage</button></strong> is a hair snapping somewhere along its length.</li></ul>
+
+
+<div class="diagram-wrap">
+  <div class="diagram-head"><p class="diagram-label">Whole strand or short piece?</p><span class="el-tag">Image 3-A</span></div>
+  <figure id="m3-strands" class="info-card">
+    <div class="comparison-grid">
+      <div class="strand-panel">
+        <p class="ic-title">Shed: a whole hair</p>
+        <svg viewbox="0 0 260 120" width="260" height="120" style="display:block;width:100%;height:auto" role="img" aria-labelledby="m3-shed-title" xmlns="http://www.w3.org/2000/svg">
+          <title id="m3-shed-title">One continuous hair strand, shown as a simplified line.</title>
+          <path d="M18 88 C68 95 76 25 129 36 S196 92 242 31" fill="none" stroke="#705746" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+        <p class="body-text">Released from the follicle.</p>
+      </div>
+      <div class="strand-panel">
+        <p class="ic-title">Broken: shorter pieces</p>
+        <svg viewbox="0 0 260 120" width="260" height="120" style="display:block;width:100%;height:auto" role="img" aria-labelledby="m3-broken-title" xmlns="http://www.w3.org/2000/svg">
+          <title id="m3-broken-title">Three separate short hair pieces, shown as simplified lines.</title>
+          <path d="M22 78 C38 78 53 66 67 49 M97 42 C114 40 131 46 144 57 M175 83 C198 89 218 71 238 49" fill="none" stroke="#705746" stroke-width="3" stroke-linecap="butt"></path>
+        </svg>
+        <p class="body-text">Snapped along the length.</p>
+      </div>
+    </div>
+    <figcaption>Whole strands or short pieces? It’s the first question that tells these apart. A rough feel alone doesn’t prove breakage. Simplified strand shapes; relative length only.</figcaption>
+  </figure>
+</div>
+
+
+<p class="body-text">A client who is shedding can also lose hair to breakage, and the two have different histories. The cycle explains shedding. Breakage is about what the lengths have been through. When a client says her hair is “coming out,” it could be either, so it’s worth clarifying. And a rough feel on its own doesn’t prove the hair is breaking.<sup class="ref"><a href="#m3-source-S1" aria-label="Source 1">S1</a>, <a href="#m3-source-S13" aria-label="Source 13">S13</a></sup></p>
+
+
+<p class="body-text">So make “rougher” more precise:</p>
+
+
+<blockquote class="script-card"><p class="sc-text">“Do you notice it mainly through the ends, along the lengths or close to the scalp? And are you finding more whole strands, short pieces, or both?”</p></blockquote>
+
+
+<p class="body-text">You’re learning to describe a change well enough to investigate it. That’s the practical value of a more informed eye and touch.</p>
+
+
+<hr class="divider">
+
+<p class="sec-eyebrow">Section 3.2</p>
+
+<h2 class="sec-title" id="m3-reading-a-change">What kind of change are you describing?</h2>
+
+
+<div class="course-table-wrap" role="region" aria-label="Observations and useful questions" tabindex="0"><table class="course-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Observation</th><th scope="col" role="columnheader">What it helps you explore</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><strong>More hairs coming away during washing or detangling</strong></th><td data-label="What it helps you explore" role="cell">Go back to the timeline. Clarify how this differs from her usual experience, and whether the amount is still changing.</td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Short broken pieces, splitting or fragile lengths</strong></th><td data-label="What it helps you explore" role="cell">Look at the hair’s service and handling history. Chemical processing, heat and mechanical stress can all contribute to breakage.<sup class="ref"><a href="#m3-source-S13" aria-label="Source 13">S13</a></sup></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Roughness or tangling in particular areas</strong></th><td data-label="What it helps you explore" role="cell">Locate the change and ask what those lengths have been through. Compare with this client’s usual texture.</td></tr><tr role="row"><th scope="row" role="rowheader"><strong>A gradually changing part, or one area of thinning</strong></th><td data-label="What it helps you explore" role="cell">Ask whether it began before the recent shedding. Where a change sits can raise another question alongside the cycle explanation.<sup class="ref"><a href="#m3-source-S3" aria-label="Source 3">S3</a></sup></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>New scalp discomfort or visible inflammation</strong></th><td data-label="What it helps you explore" role="cell">Treat the scalp finding as its own concern and arrange appropriate assessment, rather than folding everything into the medication story.<sup class="ref"><a href="#m3-source-S17" aria-label="Source 17">S17</a></sup></td></tr></tbody></table></div>
+
+
+<p class="body-text">With Renée’s permission, you examine her lengths. The rougher feel is most noticeable through her processed ends. Now you have an observation to record alongside what she’s told you about extra shedding.</p>
+
+
+<p class="body-text">That gives you two changes to explore: how much hair is coming away, and the condition of the lengths she has. Their histories may overlap, but each deserves attention. The other rows in the table are examples, not findings in Renée. Naturally coarse or tightly coiled hair isn’t a sign of poor nutrition.</p>
+
+
+<div id="m3-clue-question" data-activity="m3-clue-question"></div>
+
+
+<hr class="divider">
+
+<p class="sec-eyebrow">Section 3.3</p>
+
+<h2 class="sec-title" id="m3-nutrients">Why nutrients belong in a hair conversation</h2>
+
+
+<p class="body-text">Growing hair depends on active cells inside the follicle. Dietary protein supplies amino acids, and keratins are structural proteins in the hair shaft.<sup class="ref"><a href="#m3-source-S16" aria-label="Source 16">S16</a></sup> Nutritional problems can affect hair growth, and sometimes the structure of the hair being produced.<sup class="ref"><a href="#m3-source-S8" aria-label="Source 8">S8</a></sup></p>
+
+
+<p class="body-text">That gives Renée’s reduced appetite a real connection to her hair. Here are four relationships worth understanding in this consultation:</p>
+
+
+<div class="course-table-wrap" role="region" aria-label="Nutrient connections and familiar foods" tabindex="0"><table class="course-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Nutrient connection</th><th scope="col" role="columnheader">What it means for the hair conversation</th><th scope="col" role="columnheader">Familiar examples</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><strong>Energy and protein</strong></th><td data-label="What it means for the hair conversation" role="cell">Substantial restriction or low protein intake can be relevant to delayed shedding. Protein also supplies the building blocks for hair proteins.<sup class="ref"><a href="#m3-source-S1" aria-label="Source 1">S1</a>, <a href="#m3-source-S8" aria-label="Source 8">S8</a>, <a href="#m3-source-S16" aria-label="Source 16">S16</a></sup></td><td data-label="Familiar examples" role="cell">Eggs, yogurt, fish, tofu, beans or lentils make “protein” easier to picture.</td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Iron</strong></th><td data-label="What it means for the hair conversation" role="cell">Iron supports functions including oxygen transport. Iron deficiency can come with hair loss, but no particular texture identifies it.<sup class="ref"><a href="#m3-source-S8" aria-label="Source 8">S8</a>, <a href="#m3-source-S9" aria-label="Source 9">S9</a></sup></td><td data-label="Familiar examples" role="cell">Meat, beans, lentils and iron-fortified cereals.</td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Zinc</strong></th><td data-label="What it means for the hair conversation" role="cell">Zinc supports protein production and cell division. Established deficiency can include shedding and brittle hair.<sup class="ref"><a href="#m3-source-S8" aria-label="Source 8">S8</a>, <a href="#m3-source-S10" aria-label="Source 10">S10</a></sup></td><td data-label="Familiar examples" role="cell">Meat, seafood, dairy, beans and nuts.</td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Vitamin C</strong></th><td data-label="What it means for the hair conversation" role="cell">One useful connection: it helps the body absorb iron from plant foods.<sup class="ref"><a href="#m3-source-S11" aria-label="Source 11">S11</a></sup></td><td data-label="Familiar examples" role="cell">Peppers, citrus fruit, strawberries or broccoli alongside a plant source of iron.</td></tr></tbody></table></div>
+
+
+<p class="body-text">Notice what the zinc example teaches. Brittleness can occur with deficiency, but it can also follow heat or chemical damage.<sup class="ref"><a href="#m3-source-S8" aria-label="Source 8">S8</a>, <a href="#m3-source-S13" aria-label="Source 13">S13</a></sup> An observation becomes useful when you place it beside the timeline, where the change is and the client’s daily life. Touch can’t test for a nutrient.</p>
+
+
+<p class="body-text">For Renée, you might ask:</p>
+
+
+<blockquote class="script-card"><p class="sc-text">“Has the lower appetite made some of your usual foods harder to manage? And has anything changed in how you wash, process or style your hair?”</p></blockquote>
+
+
+<p class="body-text">These questions help connect her history. They don’t ask you to assess her whole diet.</p>
+
+
+<hr class="divider">
+
+<p class="sec-eyebrow">Section 3.4</p>
+
+<h2 class="sec-title" id="m3-everyday-connections">Make the connection easy to use</h2>
+
+
+<p class="body-text">If Renée asks what this means day to day, keep the explanation familiar and low-pressure:</p>
+
+
+<blockquote class="script-card"><p class="sc-text">“It can help to think about foods you already enjoy and can manage comfortably. Eggs, yogurt, tofu or beans are examples of protein foods. Lentils provide iron, and having peppers with them adds vitamin C, which helps with absorption. It’s just a way to understand what foods contribute, so you can notice what’s changed for you.”<sup class="ref"><a href="#m3-source-S9" aria-label="Source 9">S9</a>, <a href="#m3-source-S11" aria-label="Source 11">S11</a>, <a href="#m3-source-S16" aria-label="Source 16">S16</a></sup></p></blockquote>
+
+
+<p class="body-text">An egg added to a familiar meal, yogurt as an easy snack or beans in a usual soup can make the idea concrete. Choose examples that suit the client’s preferences and allergies. If eating enough has become difficult, that’s worth raising with the prescribing team, who can help.<sup class="ref"><a href="#m3-source-S7" aria-label="Source 7">S7</a></sup></p>
+
+
+<p class="body-text"><strong>What about “hair vitamins”?</strong> Vitamin D has been studied in relation to follicle biology and hair-loss conditions, but that doesn’t mean low vitamin D explains this client’s shedding.<sup class="ref"><a href="#m3-source-S18" aria-label="Source 18">S18</a></sup> Biotin deficiency is rare in people eating a normal diet. There’s no good evidence that extra biotin improves hair in healthy people.<sup class="ref"><a href="#m3-source-S12" aria-label="Source 12">S12</a></sup> High-dose biotin, common in hair, skin and nail products, can also interfere with some blood tests, including thyroid tests, and give misleading results. A client who takes it should tell their clinician before any blood work.<sup class="ref"><a href="#m3-source-S12" aria-label="Source 12">S12</a>, <a href="#m3-source-S31" aria-label="Source 31">S31</a></sup></p>
+
+
+<p class="body-text">The useful question is what this person’s history and findings justify looking into. A product marketed for hair can’t answer that for you.</p>
+
+
+<hr class="divider">
+
+<p class="sec-eyebrow">Section 3.5</p>
+
+<h2 class="sec-title" id="m3-useful-questions">Help her ask a better medical question</h2>
+
+
+<p class="body-text">Renée can ask for an assessment whenever she wants help working out the cause. Help her bring a clear account of what changed, along with questions that have a purpose:</p>
+
+
+<ol class="body-text terms"><li><strong>“Does this look like temporary shedding, breakage, another hair-loss process or a combination?”</strong> This asks for an explanation that fits the actual pattern.</li><li><strong>“Given my weight change, appetite and history, would checking iron or any other nutrients be useful? Which tests would answer that?”</strong> This invites targeted testing rather than guessing at a deficiency.</li><li><strong>“Could my reduced appetite or other treatment effects be making it hard to meet my needs, and how can we address that while supporting my treatment goals?”</strong> This takes the practical issue to the prescribing team.</li><li><strong>“When should we review progress, and what changes should bring me back sooner?”</strong> This makes follow-up clear.</li></ol>
+
+
+<p class="body-text">A clinician combines the history and an examination with tests when they’re needed. No single “hair vitamin panel” answers every hair-loss question.<sup class="ref"><a href="#m3-source-S8" aria-label="Source 8">S8</a>, <a href="#m3-source-S19" aria-label="Source 19">S19</a></sup></p>
+
+
+<p class="body-text">Some signs make a prompt assessment more important. Raise these whenever you see them or the client mentions them:</p>
+
+
+<ul class="body-text terms"><li>pain, burning or itching where hair is being lost;</li><li>redness, scaling, pustules or crusting on the scalp;</li><li>smooth, shiny patches where the follicle openings seem to have disappeared;</li><li>patchy loss rather than shedding from all over;</li><li>rapid worsening, or shedding that keeps going without easing (around six months is a common point for a closer look, but nobody needs to wait that long if something concerns them);</li><li>significant distress, or your own uncertainty about what you’re seeing.</li></ul>
+
+
+<p class="body-text">Some of these can be signs of a scarring process, and hair lost to scarring doesn’t come back. That’s why a prompt look matters.<sup class="ref"><a href="#m3-source-S17" aria-label="Source 17">S17</a>, <a href="#m3-source-S29" aria-label="Source 29">S29</a>, <a href="#m3-source-S32" aria-label="Source 32">S32</a></sup></p>
+
+
+<hr class="divider">
+
+<section data-practice="p3" id="practice-3"></section>
+
+
+<div id="m3-knowledge-check" data-activity="m3-quiz"></div>
+
+
+<p class="body-text">You’ve learned to connect a clue with a question. <strong>Closer scalp observation, differences in hair diameter and overlapping patterns of loss open a much larger field of study.</strong> Hair Loss &amp; Scalp Certification is being developed as the next AIMT pathway for that broader education.</p>
+
+
+<p class="body-text">Renée looks relieved to have something more specific to work with.</p>
+
+
+<p class="body-text">“Okay. Can you put all of that together for me? What can you do today? And will my hair grow back?”</p>
+
+
+<p class="body-text"><strong>Next: the whole consultation, what you can do in the service, and a clear next step.</strong></p>
+<details class="sources module-sources"><summary class="sec-eyebrow">Sources for Module 3</summary><ol><li id="m3-source-S1" value="1">Natarelli N, Gahoonia N, Sivamani RK. <em>Integrative and Mechanistic Approach to the Hair Growth Cycle and Hair Loss.</em> J Clin Med. 2023;12:893. <a href="https://doi.org/10.3390/jcm12030893">Original publication</a>.</li>
+<li id="m3-source-S3" value="3">American Academy of Dermatology. <em>Do you have hair loss or hair shedding?</em> <a href="https://www.aad.org/public/diseases/hair-loss/insider/shedding">Official guidance</a>.</li>
+<li id="m3-source-S7" value="7">Mozaffarian D, et al. <em>Nutritional priorities to support GLP-1 therapy for obesity: a joint Advisory.</em> Am J Clin Nutr. 2025;122:344–367. <a href="https://pubmed.ncbi.nlm.nih.gov/40450457/">Publication record</a>.</li>
+<li id="m3-source-S8" value="8">Guo EL, Katta R. <em>Diet and hair loss: effects of nutrient deficiency and supplement use.</em> Dermatol Pract Concept. 2017;7(1):1–10. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5315033/">Full text</a>.</li>
+<li id="m3-source-S9" value="9">NIH Office of Dietary Supplements. <em>Iron — Fact Sheet for Health Professionals.</em> <a href="https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/">Official reference</a>.</li>
+<li id="m3-source-S10" value="10">NIH Office of Dietary Supplements. <em>Zinc — Fact Sheet for Health Professionals.</em> <a href="https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/">Official reference</a>.</li>
+<li id="m3-source-S11" value="11">NIH Office of Dietary Supplements. <em>Vitamin C — Fact Sheet for Health Professionals.</em> <a href="https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/">Official reference</a>.</li>
+<li id="m3-source-S12" value="12">NIH Office of Dietary Supplements. <em>Biotin — Fact Sheet for Health Professionals.</em> <a href="https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/">Official reference</a>. Also: Yelich et al. <em>Biotin for Hair Loss: Teasing Out the Evidence.</em> 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11324195/">Full text</a>.</li>
+<li id="m3-source-S13" value="13">MedlinePlus. <em>Trichorrhexis nodosa.</em> <a href="https://medlineplus.gov/ency/article/001449.htm">Clinical reference</a>. Renée isn’t diagnosed with this disorder.</li>
+<li id="m3-source-S16" value="16">MedlinePlus. <em>Protein in diet</em> (<a href="https://medlineplus.gov/ency/article/002467.htm">nutrition reference</a>) and <em>KRT83 — Normal function</em> (<a href="https://medlineplus.gov/genetics/gene/krt83/">structural reference</a>).</li>
+<li id="m3-source-S17" value="17">American Academy of Dermatology. <em>Hair loss: Signs and symptoms.</em> <a href="https://www.aad.org/public/diseases/hair-loss/insider/begin">Official guidance</a>.</li>
+<li id="m3-source-S18" value="18">Almohanna HM, et al. <em>The Role of Vitamins and Minerals in Hair Loss: A Review.</em> Dermatol Ther (Heidelb). 2019;9:51–70. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6380979/">Full text</a>.</li>
+<li id="m3-source-S19" value="19">American Academy of Dermatology. <em>Hair loss: Diagnosis and treatment.</em> <a href="https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat">Official guidance</a>.</li>
+<li id="m3-source-S29" value="29">Primary Care Dermatology Society. <em>Alopecia — an overview.</em> <a href="https://www.pcds.org.uk/clinical-guidance/alopecia-an-overview">Clinical guidance</a>.</li>
+<li id="m3-source-S31" value="31">U.S. FDA. <em>The FDA Warns that Biotin May Interfere with Lab Tests</em> (2019 update). <a href="https://downloads.regulations.gov/FDA-2019-D-1876-0015/content.pdf">Safety communication</a>.</li>
+<li id="m3-source-S32" value="32">Liyanage D, Sinclair R. <em>Telogen Effluvium.</em> Cosmetics. 2016. <a href="https://doi.org/10.3390/cosmetics3020013">Publication</a>. Includes when persistent shedding needs evaluation.</li></ol></details><section class="lesson-complete module-footer" aria-labelledby="m3-next-title">
+      <p class="lc-title">Carry the conversation forward.</p>
+      <div class="lc-next"><p class="lc-next-label">Next · Module 4</p><h2 class="lc-next-text" id="m3-next-title">The Whole Conversation</h2></div>
+      <p class="lc-sub">Mark this module complete when you’re ready. You can return to any lesson or practice.</p>
+      <button type="button" class="lc-btn" data-complete="3">Mark complete &amp; continue</button><a class="lc-btn-ghost" href="#module-2">Back to Module 2</a>
+    </section></section>
+<section class="module-view" id="module-4" data-module="4" hidden><header class="mod-opener" id="m4-start">
+  <p class="mo-eyebrow">AIMT · Free short course · Module 4</p>
+  <h1 class="mo-title">The Whole Conversation</h1>
+  <p class="mo-tagline">Let the client feel the benefit of what you know.</p>
+  <nav class="mo-section" aria-label="In Module 4">
+    <p class="mo-section-label">In this module</p>
+    <ul class="mo-list">
+      <li><a href="#m4-listen">Listen and put the pieces together</a></li>
+      <li><a href="#m4-service">What you can do in the service</a></li>
+      <li><a href="#m4-conversation">The whole consultation</a></li>
+      <li><a href="#m4-next-steps">Agree on the next step</a></li>
+      <li><a href="#m4-practice">Put it into practice</a></li>
+      <li><a href="#m4-follow-up">Twelve weeks later</a></li>
+      <li><a href="#m4-course-check">Bring it together</a></li>
+    </ul>
+  </nav>
+</header>
+
+<p class="body-text">You now understand the timing, the evidence and the connections worth exploring. The final skill is bringing them together without making Renée feel examined, blamed or overwhelmed.</p>
+
+<hr class="divider">
+
+<section id="m4-listen" aria-labelledby="m4-listen-title">
+<p class="sec-eyebrow">Section 4.1</p>
+<h2 class="sec-title" id="m4-listen-title">Listen for what it means to her</h2>
+<p class="body-text">It’s tempting to judge how worried someone should be by how much hair you can see. That doesn’t work well. How much hair loss bothers a person often doesn’t match how severe it looks to someone else. People going through this kind of shedding also tend to report more stress and worry.<sup class="ref"><a href="#m4-source-S23" aria-label="Source 23">S23</a>, <a href="#m4-source-S24" aria-label="Source 24">S24</a></sup></p>
+<p class="body-text">So ask her directly: <strong>“What worries you most about it?”</strong> Then let her finish before you add another question. Her answer might be about how her hair looks, whether the shedding will stop, or a fear that something is wrong. Ask permission before you look closely or take a photograph. Explain one idea at a time, then check what she’s understood. Her treatment and her weight don’t need your approval. Her concern deserves your attention.</p>
+<div data-activity="m4-case-sort"></div>
+<p class="body-text">As the conversation unfolds, keep three columns in your head:</p>
+<div class="table-wrap"><table class="lesson-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What she reports</th><th scope="col" role="columnheader">What you observe</th><th scope="col" role="columnheader">What’s still to work out</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="What she reports" role="cell">More hair in the shower and during detangling for a few weeks; weekly medication for four months; rapid weight loss; smaller meals and skipped lunches; a rougher feel when washing</td><td data-label="What you observe" role="cell">Roughness most noticeable through her processed ends</td><td data-label="What’s still to work out" role="cell">The cause, or combination of causes; whether another hair-loss process is also present; exactly how her hair will change from here</td></tr></tbody></table></div>
+<p class="body-text">The first two columns are things you can write down with confidence. The third guides your next questions, and it’s where an assessment can help if she wants one. Keeping them separate lets you be fully useful without guessing.</p>
+</section>
+
+<hr class="divider">
+
+<section id="m4-patience" aria-labelledby="m4-patience-title">
+<p class="sec-eyebrow">Section 4.2</p>
+<h2 class="sec-title" id="m4-patience-title">Give patience a scientific reason</h2>
+<p class="body-text">Renée’s question about regrowth deserves an answer. With temporary TE, regrowth often follows once the trigger has passed or been dealt with. Getting back visible fullness takes time.<sup class="ref"><a href="#m4-source-S2" aria-label="Source 2">S2</a>, <a href="#m4-source-S3" aria-label="Source 3">S3</a>, <a href="#m4-source-S14" aria-label="Source 14">S14</a></sup></p>
+<p class="body-text">Go back to the cycle. The hair she can see today reflects earlier activity in the follicle. A helpful change today won’t instantly change all the hairs already moving through that cycle. Less shedding and a return of fullness are two different changes to watch for.<sup class="ref"><a href="#m4-source-S2" aria-label="Source 2">S2</a>, <a href="#m4-source-S14" aria-label="Source 14">S14</a></sup></p>
+<p class="body-text">That gives you a reason to encourage patience while staying attentive. If an earlier thinning pattern or another cause is present, it needs its own explanation. Shedding that persists or worsens, or any concerning change, deserves another look. Patience should come with a plan.<sup class="ref"><a href="#m4-source-S3" aria-label="Source 3">S3</a>, <a href="#m4-source-S14" aria-label="Source 14">S14</a></sup></p>
+</section>
+
+<hr class="divider">
+
+<section id="m4-service" aria-labelledby="m4-service-title">
+<p class="sec-eyebrow">Section 4.3</p>
+<h2 class="sec-title" id="m4-service-title">What you can do in the service</h2>
+<p class="body-text">You can’t stop shedding that’s coming from the follicle. You can protect the hair she has, help it look its best and make her appointment calm and careful. That’s real help, and it’s squarely your expertise.</p>
+<!-- Image 4-A: add the recommended ends-first detangling photograph when available. -->
+<p class="body-text"><strong>Handle wet hair with care.</strong> Water softens the hair’s structure, so wet hair stretches more easily and breaks under less force. Most breakage during combing comes from tangles and snags catching and snapping hairs, not from a single straight pull.<sup class="ref"><a href="#m4-source-S25" aria-label="Source 25">S25</a></sup> Think of a tangled necklace chain. Yank it and a link snaps. Work it loose from the end and it comes free. So use conditioner, which reduced combing breakage in lab testing.<sup class="ref"><a href="#m4-source-S25" aria-label="Source 25">S25</a></sup> Work from the ends up, in small sections, with your fingers or a wide-tooth comb, and slow down. Tightly coiled hair is more prone to grooming damage than straighter hair, so for those clients, patient sectioned detangling is the core of the service.<sup class="ref"><a href="#m4-source-S25" aria-label="Source 25">S25</a></sup> Timing depends on the hair in front of you. Thick curly hair is often best detangled while it’s wet and well conditioned, while straighter hair may comb more easily once it has dried a little. No single wet-or-dry rule fits every client.<sup class="ref"><a href="#m4-source-S33" aria-label="Source 33">S33</a></sup></p>
+<p class="body-text"><strong>Go easier on heat.</strong> Heat on wet or damp hair does more internal damage than heat on dry hair, because the water inside turns to steam. Damage also rises steeply with temperature.<sup class="ref"><a href="#m4-source-S26" aria-label="Source 26">S26</a></sup> If a flat iron is right for the style, use it only on dry hair, at the lowest setting that gets the result, with a heat protectant. In lab tests, leave-on protectants reduced at least some heat damage, though results varied by product.<sup class="ref"><a href="#m4-source-S26" aria-label="Source 26">S26</a>, <a href="#m4-source-S34" aria-label="Source 34">S34</a></sup></p>
+<p class="body-text"><strong>Style for fullness, with low tension.</strong> Choose styles that don’t pull hard at the scalp or hairline. A cut that keeps weight where hair looks fullest, a part change or root lift can help hair look fuller. These choices change how hair looks today. They don’t change what the follicles are doing.<sup class="ref"><a href="#m4-source-S15" aria-label="Source 15">S15</a></sup></p>
+<p class="body-text"><strong>Offer cosmetic options honestly.</strong> If a client wants her thinning to show less while she waits, fibers, root-color sprays or powders and toppers can help. Keep one line in mind. A product is a cosmetic when its job is to change how something looks. Once it claims to restore hair growth, it’s making a drug claim.<sup class="ref"><a href="#m4-source-S27" aria-label="Source 27">S27</a></sup> So recommend a product for what it actually does: “This helps the scalp show through less,” not “This will grow your hair back.”</p>
+<p class="body-text"><strong>Keep scalp services gentle, and present them as comfort.</strong> A calm scalp service can be welcome for a client who’s anxious about her hair. Studies of scalp massage have found short-term relaxation effects, not regrowth. In one reported case, long, vigorous daily massage was followed by breakage. A gentle service doesn’t need force to feel good.<sup class="ref"><a href="#m4-source-S28" aria-label="Source 28">S28</a></sup></p>
+</section>
+
+<hr class="divider">
+
+<section id="m4-conversation" aria-labelledby="m4-conversation-title">
+<p class="sec-eyebrow">Section 4.4</p>
+<h2 class="sec-title" id="m4-conversation-title">Hear the consultation from beginning to end</h2>
+<p class="body-text">This is the same appointment you’ve followed through the course. Read the exchange as a model of how the pieces fit together, then use your own words when you practice it.</p>
+<div data-activity="m4-response"></div>
+<details class="lesson-details conversation-model" id="m4-model-dialogue" open><summary>Read the whole consultation</summary><ol class="conversation-transcript" aria-label="The full conversation between Renée and the practitioner"><li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“There’s so much more hair in my shower lately. Is the medication making it fall out?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“I’m glad you told me. What worries you most about it?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“That it’ll keep getting thinner, and I won’t be able to get it back.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“I can understand why that’s on your mind. Let’s put the changes in order. When did you first notice the extra shedding?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“A few weeks ago. I started the weekly medication about four months ago, and the weight came off quickly.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“That timing is useful. A hair can stop growing before it actually sheds, so some kinds of shedding show up months after a change in the body. Think of the gap between lightning and thunder: the earlier change and what you notice don’t have to happen together.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“So the medication could be connected?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“It could. Hair loss has been reported in studies of some of these medicines. One possible connection is what changes during treatment: appetite, eating and weight. Those changes can affect the growing cycle, and the shedding shows up later. Has your appetite changed?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“I’m not as hungry. My meals are smaller, and sometimes I skip lunch.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“That helps explain why the eating side is worth talking about. Growing hair depends on the body having what it needs, including protein and nutrients like iron and zinc. Has the lower appetite made some of your usual foods hard to manage?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“Sometimes. I hadn’t connected that with my hair. It also feels rougher when I wash it.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“May I take a closer look at the lengths?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“Of course.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner, after examining her hair</p><p class="body-text">“The roughness is most noticeable through your processed ends. That gives us something specific to look at alongside the shedding. Have you changed any products, heat styling or chemical services?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“I’ll have to think about that. Does it mean I’m missing vitamins?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“The way it feels tells us there’s a change to look into, but it can’t tell us whether a vitamin is missing. Nutrition can affect hair, and the hair’s own care history matters too. We can look at both.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“What would that mean for food?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“Familiar examples help. Eggs, yogurt, tofu or beans give you protein. Lentils have iron, and the vitamin C in something like peppers helps your body absorb it. If foods you used to rely on have become hard to manage, that’s worth mentioning to your prescribing team. They can help with the appetite side while supporting your treatment.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“I feel like I should have known.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“These connections aren’t obvious. I’m glad you brought it up. We can use what you’ve noticed to work out the next step.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“Will it grow back?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“With temporary shedding, regrowth is common once whatever set it off has settled or been dealt with, but fullness takes time. We also want to be clear whether this is all recent shedding, or whether another change was already there. I can help you keep track of what you’re noticing.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“What can we do here today?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“Quite a bit. I’ll detangle gently with plenty of conditioner, working up from the ends. If we use any heat today, your hair will be dry first, and I’ll keep the setting low and use a protectant, so we’re protecting those processed ends. We’ll choose a style that doesn’t pull at your hairline. And if you’d like your part to look fuller while we keep an eye on things, we can talk about styling or a root product for that.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Renée</p><p class="body-text">“Should I have someone check it?”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“That’s a reasonable next step if you want to find out the cause. We can put your timeline and what we’ve noticed into clear notes. Good questions to ask are whether this looks like temporary shedding, whether any tests would help given your history, and how to deal with the appetite change. Your prescriber can talk with you about the treatment, and a dermatologist can look at your hair and scalp. If anything gets worse, turns patchy or feels sore, bring it up promptly.”</p></li>
+<li class="conversation-turn"><p class="sc-label">Practitioner</p><p class="body-text">“What still feels unclear, and which next step would help you most?”</p></li></ol></details>
+<p class="body-text">This exchange applies the science from Modules 1–3. Renée’s dialogue is fictional. It doesn’t establish a diagnosis or a confirmed deficiency.</p>
+</section>
+
+<hr class="divider">
+
+<section id="m4-next-steps" aria-labelledby="m4-next-steps-title">
+<p class="sec-eyebrow">Section 4.5</p>
+<h2 class="sec-title" id="m4-next-steps-title">Agree on what happens next</h2>
+<p class="body-text">Before you start the service, bring the conversation down to a manageable plan:</p>
+<ul class="body-text terms"><li><strong>Record the useful details, with her permission:</strong> her timeline, what she’s reported and what you’ve actually observed. If she’s comfortable with it, a photo taken in the same spot and the same light each visit will make later comparisons meaningful.</li><li><strong>Choose care that fits:</strong> adapt handling, heat and tension to the hair and scalp in front of you. Explain that protecting her existing lengths does a different job from addressing a change in the follicle cycle.<sup class="ref"><a href="#m4-source-S15" aria-label="Source 15">S15</a></sup></li><li><strong>Make the follow-up specific:</strong> note any questions she wants to take to her clinician, and agree when you’ll compare observations again. Encourage an earlier assessment if things worsen or a concerning sign appears.<sup class="ref"><a href="#m4-source-S14" aria-label="Source 14">S14</a>, <a href="#m4-source-S17" aria-label="Source 17">S17</a></sup></li></ul>
+<p class="body-text">She should leave knowing what you’ve understood, what still needs to be assessed and what happens next. That clarity is part of the service.</p>
+<div class="diagram-wrap" id="m4-photo-setup">
+  <div class="diagram-head"><p class="diagram-label">Same spot, same light</p><span class="el-tag">Image 4-B</span></div>
+  <figure class="info-card">
+    <div class="photo-setup-grid"><section class="photo-setup-panel" aria-labelledby="m4-photo-first-label">
+  <h3 class="sec-eyebrow" id="m4-photo-first-label">Visit 1</h3>
+  <svg viewbox="0 0 260 240" role="img" aria-labelledby="m4-photo-first-svg-title m4-photo-first-svg-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="m4-photo-first-svg-title">Same photo setup, visit 1</title>
+    <desc id="m4-photo-first-svg-desc">Top view of a chair and the head, with a centered part, a camera at the same marked position and a light on the left.</desc>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M82 147v18q0 13 13 13h70q13 0 13-13v-18"></path>
+      <path d="M82 157H70v-26M178 157h12v-26"></path>
+      <ellipse cx="130" cy="120" rx="31" ry="38" fill="var(--bg)"></ellipse>
+      <path d="M130 84v63" stroke-width="2.5"></path>
+      <rect x="118" y="16" width="24" height="39" rx="4"></rect>
+      <circle cx="130" cy="23" r="2"></circle>
+      <path d="M130 60v18" stroke-dasharray="3 4"></path>
+      <path d="M110 54v28M106 54h8M106 82h8" opacity=".6"></path>
+      <circle cx="29" cy="120" r="11"></circle>
+      <path d="M29 101v-7M29 139v7M10 120H3M48 120h7M16 107l-5-5M42 107l5-5M16 133l-5 5M42 133l5 5"></path>
+      <path d="M57 120h32" stroke-dasharray="4 4"></path>
+    </g>
+    <g fill="currentColor" font-family="var(--aimt-font-sans)" font-size="11" font-weight="300">
+      <text x="154" y="35">Camera:</text>
+      <text x="154" y="49">same position</text>
+      <text x="25" y="169">Same light</text>
+      <text x="130" y="201" text-anchor="middle">Same chair · same part</text>
+      <text x="130" y="222" text-anchor="middle">Same distance and angle</text>
+    </g>
+  </svg>
+</section><section class="photo-setup-panel" aria-labelledby="m4-photo-third-label">
+  <h3 class="sec-eyebrow" id="m4-photo-third-label">Visit 3</h3>
+  <svg viewbox="0 0 260 240" role="img" aria-labelledby="m4-photo-third-svg-title m4-photo-third-svg-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="m4-photo-third-svg-title">Same photo setup, visit 3</title>
+    <desc id="m4-photo-third-svg-desc">Top view of a chair and the head, with a centered part, a camera at the same marked position and a light on the left.</desc>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M82 147v18q0 13 13 13h70q13 0 13-13v-18"></path>
+      <path d="M82 157H70v-26M178 157h12v-26"></path>
+      <ellipse cx="130" cy="120" rx="31" ry="38" fill="var(--bg)"></ellipse>
+      <path d="M130 84v63" stroke-width="2.5"></path>
+      <rect x="118" y="16" width="24" height="39" rx="4"></rect>
+      <circle cx="130" cy="23" r="2"></circle>
+      <path d="M130 60v18" stroke-dasharray="3 4"></path>
+      <path d="M110 54v28M106 54h8M106 82h8" opacity=".6"></path>
+      <circle cx="29" cy="120" r="11"></circle>
+      <path d="M29 101v-7M29 139v7M10 120H3M48 120h7M16 107l-5-5M42 107l5-5M16 133l-5 5M42 133l5 5"></path>
+      <path d="M57 120h32" stroke-dasharray="4 4"></path>
+    </g>
+    <g fill="currentColor" font-family="var(--aimt-font-sans)" font-size="11" font-weight="300">
+      <text x="154" y="35">Camera:</text>
+      <text x="154" y="49">same position</text>
+      <text x="25" y="169">Same light</text>
+      <text x="130" y="201" text-anchor="middle">Same chair · same part</text>
+      <text x="130" y="222" text-anchor="middle">Same distance and angle</text>
+    </g>
+  </svg>
+</section></div>
+    <figcaption>Comparison photos only help when they’re taken the same way each time, and only with permission.</figcaption>
+  </figure>
+</div>
+</section>
+
+<hr class="divider">
+
+<section id="m4-practice" aria-labelledby="m4-practice-title">
+<p class="sec-eyebrow">In the chair · Practice</p>
+<h2 class="sec-title" id="m4-practice-title">Put it into practice</h2>
+<p class="body-text"><strong>Part A · Rewrite it.</strong> A stylist trying to help says this to a client who mentions shedding:</p>
+<blockquote class="script-card"><p class="sc-text">“Oh, that’s definitely the medication. My other client stopped taking hers and her hair came right back. You should try biotin.”</p></blockquote>
+<div data-activity="m4-spot-problems"></div>
+<section data-practice="p4a" id="practice-4a"></section>
+<section data-practice="p4b" id="practice-4b"></section>
+</section>
+
+<hr class="divider">
+
+<section id="m4-follow-up" aria-labelledby="m4-follow-up-title">
+<p class="sec-eyebrow">Final check · A later appointment</p>
+<h2 class="sec-title" id="m4-follow-up-title">Twelve weeks later</h2>
+<p class="body-text"><em>One more visit, to show why the notes and photos matter.</em></p>
+<p class="body-text">This part looks ahead to a later appointment, so the details below are new. Two visits have passed since the consultation you’ve just practiced. At that first visit, Renée agreed to comparison photos. Since then you’ve kept notes each time and photographed her part in the same spot and the same light.</p>
+<p class="body-text">Today she sits down and gets straight to it:</p>
+<p class="body-text">“The shedding hasn’t really let up. And honestly, I think my part is getting wider. I haven’t seen anyone about it yet.”</p>
+<p class="body-text">You put today’s photo next to the one from her first visit. Her part does look wider.</p>
+<aside class="info-card case-comparison" aria-labelledby="m4-comparison-title">
+  <p class="sec-eyebrow" id="m4-comparison-title">From the fictional follow-up</p>
+  <dl class="case-comparison-grid">
+    <div><dt>First visit</dt><dd>Renée agreed to comparison photos.</dd></div>
+    <div><dt>Today</dt><dd>Her part looks wider in the photograph taken the same way.</dd></div>
+  </dl>
+</aside>
+<section data-practice="pf1" id="practice-follow-up-1"></section>
+<section data-practice="pf2" id="practice-follow-up-2"></section>
+<section data-practice="pf3" id="practice-follow-up-3"></section>
+<p class="body-text">Your notes have just done something important. They turned “I think it’s getting wider” into a comparison a clinician can use. That’s the kind of observation, documentation and follow-up that hair and scalp expertise is built on.</p>
+</section>
+
+<hr class="divider">
+
+<section id="m4-course-check" aria-label="Course check"><div data-activity="m4-course-check"></div></section>
+<details class="sources module-sources"><summary class="sec-eyebrow">Sources for Module 4</summary><ol><li id="m4-source-S2" value="2">Shrivastava SB. <em>Diffuse hair loss in an adult female: approach to diagnosis and management.</em> Indian J Dermatol Venereol Leprol. 2009;75:20–27. <a href="https://doi.org/10.4103/0378-6323.45215">Publication</a>. General TE timing and course; not a medication-specific clock.</li>
+<li id="m4-source-S3" value="3">American Academy of Dermatology. <em>Do you have hair loss or hair shedding?</em> <a href="https://www.aad.org/public/diseases/hair-loss/insider/shedding">Official guidance</a>.</li>
+<li id="m4-source-S14" value="14">British Association of Dermatologists. <em>Telogen effluvium</em>, updated October 2025. <a href="https://www.bad.org.uk/pils/telogen-effluvium">Official guidance</a>.</li>
+<li id="m4-source-S15" value="15">American Academy of Dermatology. <em>Hair loss: Tips for managing.</em> <a href="https://www.aad.org/public/diseases/hair-loss/treatment/tips">Official guidance</a>.</li>
+<li id="m4-source-S17" value="17">American Academy of Dermatology. <em>Hair loss: Signs and symptoms.</em> <a href="https://www.aad.org/public/diseases/hair-loss/insider/begin">Official guidance</a>.</li>
+<li id="m4-source-S23" value="23">Reid EE, et al. <em>Clinical severity does not reliably predict quality of life in women with alopecia areata, telogen effluvium, or androgenic alopecia.</em> J Am Acad Dermatol. 2012;66(3):e97–e102. <a href="https://doi.org/10.1016/j.jaad.2010.11.042">Publication</a>.</li>
+<li id="m4-source-S24" value="24">Fişek İzci N, et al. <em>Significant impact of telogen effluvium on quality of life, depression, anxiety and stress: a prospective case-control study.</em> Eur J Dermatol. 2025. <a href="https://doi.org/10.1684/ejd.2025.4931">Publication</a>.</li>
+<li id="m4-source-S25" value="25">Hair mechanics: Robbins CR. <em>Hair breakage during combing. I. Pathways of breakage.</em> J Cosmet Sci. 2006. <a href="https://pubmed.ncbi.nlm.nih.gov/16832574/">Record</a>. Robbins C, Kamath Y. <em>Hair breakage during combing. III. The effects of bleaching and conditioning on short and long segment breakage by wet and dry combing of tresses.</em> J Cosmet Sci. 2007;58(4):477–484. <a href="https://pubmed.ncbi.nlm.nih.gov/17728947/">Record</a>. Khumalo NP, et al. <em>What is normal black African hair?</em> J Am Acad Dermatol. 2000. <a href="https://doi.org/10.1067/mjd.2000.107958">Publication</a>.</li>
+<li id="m4-source-S26" value="26">Heat styling: Christian P, et al. <em>The effects of water on heat-styling damage.</em> J Cosmet Sci. 2011. <a href="https://pubmed.ncbi.nlm.nih.gov/21443842/">Record</a>. Zhou Y, et al. <em>The effect of various cosmetic pretreatments on protecting hair from thermal damage by hot flat ironing.</em> J Cosmet Sci. 2011. <a href="https://pubmed.ncbi.nlm.nih.gov/21635854/">Record</a>. Harper D, Qi JC, Kaplan P. <em>Thermal styling: efficacy, convenience, damage tradeoffs.</em> J Cosmet Sci. 2011;62(2):139–147. <a href="https://pubmed.ncbi.nlm.nih.gov/21635843/">Record</a>.</li>
+<li id="m4-source-S27" value="27">U.S. Food and Drug Administration. <em>Cosmetics &amp; U.S. Law</em> (<a href="https://www.fda.gov/cosmetics/cosmetics-laws-regulations/cosmetics-us-law">FDA</a>).</li>
+<li id="m4-source-S28" value="28">Mannari et al. <em>Effects of Basic Massage Techniques in Head Spa on Mind and Body.</em> 2018. <a href="https://doi.org/10.5107/sccj.52.187">Publication</a>. Koyama T, et al. <em>Standardized Scalp Massage Results in Increased Hair Thickness…</em> 2016. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4740347/">Full text</a>. Chen et al. <em>Acquired Trichorrhexis Nodosa Caused by Massage of the Scalp After Topical Minoxidil.</em> 2025. <a href="https://doi.org/10.1111/jocd.70258">Publication</a> (single case).</li>
+<li id="m4-source-S33" value="33">American Academy of Dermatology. <em>Tips for healthy hair.</em> <a href="https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips">Official guidance</a>. Conditioning, ends-first detangling and texture-sensitive timing; not a universal protocol.</li>
+<li id="m4-source-S34" value="34">American Academy of Dermatology. <em>Hair styling without damage.</em> <a href="https://www.aad.org/public/diseases/hair-loss/hair-care/styling">Official guidance</a>. Flat iron on dry hair; restrained heat and tension.</li></ol></details><section class="lesson-complete module-footer" aria-labelledby="m4-next-title">
+      <p class="lc-title">Put your learning to work.</p>
+      <div class="lc-next"><p class="lc-next-label">Course close</p><h2 class="lc-next-text" id="m4-next-title">Your guide and next steps</h2></div>
+      <p class="lc-sub">Mark this module complete when you’re ready. You can return to any lesson or practice.</p>
+      <button type="button" class="lc-btn" data-complete="4">Mark complete &amp; finish</button><a class="lc-btn-ghost" href="#module-3">Back to Module 3</a>
+    </section></section><section class="completion-view" id="course-complete" data-module="complete" hidden>
+<header class="mod-opener"><p class="mo-eyebrow">AIMT · The GLP-1 Hair Shift</p><h1 class="mo-title" id="completion-title">Keep the conversation going.</h1><p class="mo-tagline">Make what you’ve learned part of the next conversation.</p></header>
+<p class="body-text" id="completion-progress"></p>
+<p class="sec-eyebrow">What you can do now</p><h2 class="sec-title">Knowledge you can use in the chair.</h2>
+<ul class="body-text terms"><li><strong>Explain the delay.</strong> You can say why growth can stop early, and why the shedding shows up months later.</li><li><strong>Explain the evidence.</strong> You know what the trials and record studies observed, and you can explain a plausible pathway from treatment, appetite and weight change to the hair cycle.</li><li><strong>Read the hair.</strong> You can tell shedding from breakage, describe a change precisely and connect nutrients to hair through familiar foods.</li><li><strong>Have the whole conversation.</strong> That means listening, keeping three columns, answering the regrowth question, protecting the hair in the service and agreeing on a clear next step.</li></ul>
+<section class="lesson-complete"><p class="lc-title">Your Client Conversation Guide</p><p class="lc-sub">Keep the sequence and questions you’ve practiced close at hand. Read it here, print it, or download a copy.</p><a class="lc-btn" href="#conversation-guide">Open your guide</a></section>
+<hr class="divider"><p class="sec-eyebrow">Where this skill can take you</p><h2 class="sec-title">There’s more to notice.</h2>
+<p class="body-text">You’ve worked through one consultation: a client with new shedding during weight-loss treatment. You can explain a plausible connection, use your observations well and help her move forward with more understanding.</p>
+<p class="body-text">Now think about what would change if the thinning were gradual, concentrated in one area, came with scalp inflammation or was combined with breakage. What would closer observation add? How would you compare the pattern over time?</p>
+<p class="body-text"><strong>Hair Loss &amp; Scalp Certification, now in development, is the next AIMT pathway for broader study of these questions.</strong> Further learning can lead toward deeper trichology education as your knowledge and professional responsibilities grow.</p>
+<p class="body-text">If this consultation has changed what you notice in the chair, there’s much more to learn about the hair and scalp in front of you.</p>
+<p class="body-text"><a href="/courses">Explore AIMT courses</a></p><p class="saved">Module completion records your own progress through this free course. It is not a credential or assessed qualification.</p>
+<a class="text-btn" href="#module-4">Return to Module 4</a></section><section class="guide-view" id="conversation-guide" data-module="guide" hidden><header class="mod-opener"><p class="mo-eyebrow">AIMT · Practitioner reference</p><h1 class="mo-title">GLP-1 &amp; Hair</h1><p class="mo-tagline">Your Client Conversation Guide</p></header><div class="guide-actions"><a class="sb-btn" href="/assets/downloads/free-courses/glp1-client-conversation-guide.pdf" download>Download guide (PDF)</a><button type="button" class="sb-btn" id="print-guide">Print / save as PDF</button><a class="text-btn" id="download-guide" download="AIMT-GLP1-Client-Conversation-Guide.html">Download guide (HTML)</a><a class="text-btn" href="#course-complete">Back to course close</a></div><p class="body-text"><em>A quick reference for stylists, cosmetologists and barbers. This isn’t a clinical handout for clients.</em></p><section class="guide-section"><h2 class="sec-title">1 · Open the conversation</h2><p class="body-text">“I’m glad you mentioned it.” · “What worries you most about it?” · “When did you first notice it?” · “What was happening in the months before?”</p></section><section class="guide-section"><h2 class="sec-title">2 · Keep three columns</h2><table class="guide-table"><thead><tr><th scope="col">What they report</th><th scope="col">What you observe</th><th scope="col">What’s still to work out</th></tr></thead><tbody><tr><td>Their words, with the date</td><td>What you can see or feel, compared with their usual</td><td>The cause · whether more than one thing is going on · what happens next</td></tr></tbody></table></section><section class="guide-section"><h2 class="sec-title">3 · Explain the delay</h2><p class="body-text">“A hair can stop growing before it sheds, so some shedding shows up a few months after a change in the body. It’s like lightning and thunder.”</p></section><section class="guide-section"><h2 class="sec-title">4 · Explain the possible link</h2><p class="body-text">“Hair loss has been reported in studies of some of these medicines. One possible link is the change in appetite, eating and weight during treatment.”</p></section><section class="guide-section"><h2 class="sec-title">5 · Read the hair</h2><p class="body-text">Whole strands or short pieces? Ends, lengths or near the scalp? Changed from their usual? · Shedding = released from the follicle. Breakage = snapped along the length. Roughness alone doesn’t prove breakage. · Texture can’t identify a missing nutrient. · A slow change in one area (temples, part) needs its own history.</p></section><section class="guide-section"><h2 class="sec-title">6 · Food, not prescriptions</h2><p class="body-text">Protein: eggs, yogurt, fish, tofu, beans · Iron: meat, beans, lentils, fortified cereal · Vitamin C helps plant iron absorb: peppers, citrus · If eating has become hard → mention it to the prescribing team.</p></section><section class="guide-section"><h2 class="sec-title">7 · Biotin</h2><p class="body-text">No good evidence that it helps hair in healthy people. High doses can throw off some blood tests, so tell the clinician before blood work.</p></section><section class="guide-section"><h2 class="sec-title">8 · In the service</h2><p class="body-text">Conditioner, ends-first, small sections · detangling timing to suit the texture (thick curly hair often wet and conditioned) · flat iron only on dry hair, lowest setting, protectant · low-tension styles · cut and style for fullness · cosmetics offered as appearance, not regrowth · scalp services gentle, as comfort.</p></section><section class="guide-section"><h2 class="sec-title">9 · Questions worth taking to a clinician</h2><p class="body-text">Shedding, breakage, another process or a combination? · Would any tests help, given my history? · How can we address my appetite while supporting my treatment? · When should we review, and what should bring me back sooner?<br>Medication → <strong>prescriber</strong>. Hair and scalp → <strong>dermatologist</strong>.</p></section><section class="guide-section"><h2 class="sec-title">10 · Prompt assessment for</h2><p class="body-text">Pain, burning or itch · redness, scaling, pustules or crusts · smooth, shiny patches · patchy loss · rapid worsening · shedding that keeps going without easing (around six months is a common checkpoint; no need to wait for it) · significant distress · your own uncertainty.</p></section><section class="guide-section"><h2 class="sec-title">11 · Avoid</h2><p class="body-text">Naming a cause · advice to stop, lower or switch a medication · recommending a supplement · promising regrowth · “It’s nothing, everyone sheds.”</p></section><section class="guide-section"><h2 class="sec-title">12 · Notes, with consent</h2><p class="body-text">Date · what they report · what you observe · services done · photos only with permission, in the same spot and light each time.</p></section><p class="body-text guide-footnote"><em>AIMT · The GLP-1 Hair Shift (free short course). Educational reference only. It isn’t medical advice and it isn’t a credential.</em></p></section></main></div><div id="tip" role="tooltip" hidden></div></div>
+<script type="application/json" id="course-data">{"activities":{"m1-quiz":{"title":"Check your understanding.","eyebrow":"Module 1 · Knowledge check","intro":"Choose a response and explore the reasoning. You can try another response whenever you need to.","questions":[{"stem":"Renée started her medication four months ago, but the extra shedding began only in the past few weeks. Which explanation fits what you’ve learned?","opts":[["Hairs that stopped growing earlier are being released now.",true,"Right. Growth can stop months before a hair is released, so shedding can show up well after the change that set it off."],["The medicine takes about four months to reach the follicles.",false,"It sounds plausible, but it isn’t what the course teaches or what the evidence shows. The delay comes from the hair cycle, not from a medication schedule."],["The timing proves the medication caused it.",false,"Timing puts events on the same timeline, which is a good reason to look at how they relate. On its own, it can’t prove a cause."],["Shedding this late means a nutrient deficiency has set in.",false,"The delay is a feature of the cycle. It doesn’t point to any one cause."]],"topic":"The delay"},{"stem":"A client says she’s losing “way more than 100 hairs a day.” What’s the most useful way to think about that number?","opts":[["Over 100 a day means she has TE.",false,"The number is only a rough guide. It can’t diagnose anything."],["50–100 is a rough guide. Change from her own usual matters more.",true,"Yes. Ask what she’s finding now compared with before, and when it changed."],["If it were under 100, there’d be nothing to discuss.",false,"A change from her usual is worth discussing whatever the count."]],"topic":"A client’s usual"},{"stem":"Which detail would most change your next question?","opts":[["She’s noticing more hair when she detangles.",false,"This fits the timeline you’re already building. It’s useful, but it doesn’t change your direction."],["She started the medication four months ago.",false,"This is already part of the timeline. It’s the reason you’re asking about the months before."],["Her temples have been slowly receding for years, since before the shedding started.",true,"Right. That’s a different pattern with its own history. Increased shedding can happen alongside another process, so ask about it separately."]],"topic":"A different pattern"}]},"m2-evidence-sort":{"title":"What the studies show","eyebrow":"Read the evidence · Practice","intro":"Sort each statement: is it something the studies show, or something they don't show?","questions":[{"stem":"Hair loss was reported more often with treatment than with placebo.","topic":"Evidence statement","opts":[["Show",true,"This is the core trial finding."],["Don’t show",false,"This is the core trial finding."]]},{"stem":"In medical-record studies, the absolute risk was low.","topic":"Evidence statement","opts":[["Show",true,"Somewhat more often, but still uncommon."],["Don’t show",false,"Somewhat more often, but still uncommon."]]},{"stem":"Where the type of hair loss was classified, TE and pattern hair loss were most common.","topic":"Evidence statement","opts":[["Show",true,"Yes, and many reports didn't classify it at all."],["Don’t show",false,"Yes, and many reports didn't classify it at all."]]},{"stem":"Renée's personal risk is 3.3%.","topic":"Evidence statement","opts":[["Show",false,"A trial figure describes a group. It can't tell you one person's risk."],["Don’t show",true,"A trial figure describes a group. It can't tell you one person's risk."]]},{"stem":"Every reported case was TE.","topic":"Evidence statement","opts":[["Show",false,"The category was 'hair loss'. Many reports didn't classify the type."],["Don’t show",true,"The category was 'hair loss'. Many reports didn't classify the type."]]},{"stem":"The medicine damages follicles directly.","topic":"Evidence statement","opts":[["Show",false,"A direct effect hasn't been established as the explanation."],["Don’t show",true,"A direct effect hasn't been established as the explanation."]]},{"stem":"One of these medicines is better for hair than the other.","topic":"Evidence statement","opts":[["Show",false,"The trial programs were separate, so they can't be compared that way."],["Don’t show",true,"The trial programs were separate, so they can't be compared that way."]]}],"layout":"stepper"},"m2-quiz":{"title":"Check your understanding.","eyebrow":"Module 2 · Knowledge check","intro":"Choose a response and explore the reasoning. You can try another response whenever you need to.","questions":[{"stem":"Renée asks, “So the study proves the medicine is damaging my hair?” Which reply is best?","topic":"Explain the evidence","opts":[["“No. The studies show it’s the weight loss, not the medicine.”",false,"This overclaims in the other direction. How much weight change, eating and other factors each contribute is still unresolved."],["“The studies found hair loss reported more often with treatment than placebo. They don’t show the medicine directly damages follicles. One possible route is the change in appetite, eating and weight, which can affect the cycle.”",true,"Yes. It separates what was reported from one possible explanation, then links back to the cycle."],["“Yes. About 3 in 100 people lose hair on it, so it’s a known effect.”",false,"This turns a group figure into a cause and into her personal risk. The studies support neither."],["“We can’t know anything until you see a doctor.”",false,"A clinician can help establish her cause, but this leaves her with nothing. You can explain the evidence and the pathway now."]]},{"stem":"In the four-step pathway, which link is the least settled?","topic":"A plausible pathway","opts":[["Treatment can change appetite.",false,"This one is described in the prescribing information."],["Eating much less can make nutritional needs harder to meet.",false,"Nutrition guidance on these treatments describes this."],["How much those body changes, versus other factors, drive altered cycling in a given person.",true,"Right. This is the part still being worked out. It’s why the course calls the pathway plausible, not proven."]]}]},"m3-clue-question":{"title":"Clue → question","eyebrow":"In the chair · Connect the clues","intro":"Match each clue to the question that helps most. Choose a question for each clue.","questions":[{"stem":"Extra hair during washing or detangling","topic":"Clue 1","opts":[["Are you finding whole strands, short pieces, or both?",true,"This sorts shedding from breakage."],["Where is it most noticeable, and what have those lengths been through?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"],["Did that begin before the recent shedding?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"],["Have some of your usual foods become harder to manage?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"]]},{"stem":"A rougher feel","topic":"Clue 2","opts":[["Are you finding whole strands, short pieces, or both?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"],["Where is it most noticeable, and what have those lengths been through?",true,"Location and care history come before any other explanation."],["Did that begin before the recent shedding?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"],["Have some of your usual foods become harder to manage?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"]]},{"stem":"A part that’s been changing gradually","topic":"Clue 3","opts":[["Are you finding whole strands, short pieces, or both?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"],["Where is it most noticeable, and what have those lengths been through?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"],["Did that begin before the recent shedding?",true,"A separate history can mean a separate process."],["Have some of your usual foods become harder to manage?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"]]},{"stem":"A smaller appetite","topic":"Clue 4","opts":[["Are you finding whole strands, short pieces, or both?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"],["Where is it most noticeable, and what have those lengths been through?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"],["Did that begin before the recent shedding?",false,"Go back to what the client has noticed. Which question helps you clarify that particular change?"],["Have some of your usual foods become harder to manage?",true,"It links eating to the hair without assessing her whole diet."]]}],"layout":"stepper"},"m3-quiz":{"title":"Check your understanding.","eyebrow":"Module 3 · Knowledge check","intro":"Choose a response and explore the reasoning. For the second question, choose all that apply.","questions":[{"stem":"You find that the roughness is mainly at Renée’s processed ends. What does that tell you?","topic":"The processed ends","opts":[["She’s probably low in zinc.",false,"Brittleness can occur with deficiency, but also with heat or chemical damage. Touch can’t test for a nutrient."],["There’s a change in her lengths to explore alongside the shedding, including their care history.",true,"Yes. It’s a real observation to record and explain, without assuming one cause covers everything."],["The hair is definitely breaking.",false,"Roughness alone doesn’t prove breakage. Ask about whole strands or short pieces."],["It’s unrelated to her concern and can be left alone.",false,"It’s part of what she noticed, and it gives today’s service a focus."]]},{"stem":"Which of these call for a prompt assessment?","topic":"When to act promptly","multi":true,"feedback":"Some of these can signal a scarring process, and hair lost to scarring doesn’t come back. That’s why a prompt look matters.","opts":[["Burning or itching where hair is being lost.",true,"Some of these can signal a scarring process, and hair lost to scarring doesn’t come back. That’s why a prompt look matters."],["Smooth, shiny patches where the follicle openings seem to have gone.",true,"Some of these can signal a scarring process, and hair lost to scarring doesn’t come back. That’s why a prompt look matters."],["Patchy loss rather than shedding from all over.",true,"Some of these can signal a scarring process, and hair lost to scarring doesn’t come back. That’s why a prompt look matters."],["More hair than usual in her brush, first noticed a few weeks ago.",false,"On its own, this is worth discussing and tracking rather than a prompt-assessment sign. She can still seek an assessment whenever she wants one."]]},{"stem":"A client mentions she takes a high-dose biotin product and has blood work next week. What’s most useful to say?","topic":"A useful connection","opts":[["“Stop taking it before your blood work.”",false,"Deciding what she stops, and when, belongs with her clinician."],["“Let your clinician know you’re taking it before the blood work, because it can affect some test results.”",true,"Yes. It’s useful, accurate and within your role."],["“Good choice. Biotin is the best vitamin for hair.”",false,"There’s no good evidence that extra biotin helps hair in healthy people."],["Say nothing, since supplements aren’t your area.",false,"You know something that could protect her test results. Sharing it simply is part of helping."]]}]},"m4-case-sort":{"title":"Renée’s file","eyebrow":"In the chair · Sort the evidence","intro":"Sort what you know about Renée into three columns: What she reports · What you observe · What’s still to work out.","questions":[{"stem":"More hair in the shower for a few weeks","topic":"Card 1","opts":[["What she reports",true,"Her experience, in her words."],["What you observe",false,"Her experience, in her words."],["What's still to work out",false,"Her experience, in her words."]]},{"stem":"Started a weekly medication four months ago","topic":"Card 2","opts":[["What she reports",true,"Part of her history, as she told it."],["What you observe",false,"Part of her history, as she told it."],["What's still to work out",false,"Part of her history, as she told it."]]},{"stem":"Smaller meals; sometimes skips lunch","topic":"Card 3","opts":[["What she reports",true,"What she told you about her appetite."],["What you observe",false,"What she told you about her appetite."],["What's still to work out",false,"What she told you about her appetite."]]},{"stem":"Her hair feels rougher when she washes it","topic":"Card 4","opts":[["What she reports",true,"This is how it feels to her. Your own finding is a separate card."],["What you observe",false,"This is how it feels to her. Your own finding is a separate card."],["What's still to work out",false,"This is how it feels to her. Your own finding is a separate card."]]},{"stem":"Roughness most noticeable through the processed ends","topic":"Card 5","opts":[["What she reports",false,"You found this yourself, with her permission."],["What you observe",true,"You found this yourself, with her permission."],["What's still to work out",false,"You found this yourself, with her permission."]]},{"stem":"What's causing the shedding","topic":"Card 6","opts":[["What she reports",false,"Timing and history suggest a possible link. They don't establish it."],["What you observe",false,"Timing and history suggest a possible link. They don't establish it."],["What's still to work out",true,"Timing and history suggest a possible link. They don't establish it."]]},{"stem":"Whether another hair-loss process is also present","topic":"Card 7","opts":[["What she reports",false,"Keep this open, especially if the pattern changes."],["What you observe",false,"Keep this open, especially if the pattern changes."],["What's still to work out",true,"Keep this open, especially if the pattern changes."]]},{"stem":"Her part is wider than before","topic":"Card 8","opts":[["What she reports",false,"You don't have an earlier photo to compare at this visit, so this isn't an observation yet. In the Final check, it becomes one."],["What you observe",false,"You don't have an earlier photo to compare at this visit, so this isn't an observation yet. In the Final check, it becomes one."],["What's still to work out",true,"You don't have an earlier photo to compare at this visit, so this isn't an observation yet. In the Final check, it becomes one."]]},{"stem":"How her hair will change from here","topic":"Card 9","opts":[["What she reports",false,"You can explain what's common, but not promise what will happen."],["What you observe",false,"You can explain what's common, but not promise what will happen."],["What's still to work out",true,"You can explain what's common, but not promise what will happen."]]}],"layout":"stepper"},"m4-response":{"title":"Choose your response","eyebrow":"In the chair · Three moments","intro":"Before you read the whole conversation, try three moments from it.","questions":[{"stem":"Renée: “There’s so much more hair in my shower lately. Is the medication making it fall out?”","topic":"Make room for her concern","opts":[["Don’t worry, everyone sheds a bit.",false,"It’s kindly meant, but it dismisses what she’s noticed. It’s on the guide’s avoid list."],["I’m glad you told me. What worries you most about it?",true,"Yes. It makes room for her concern before you explain anything."],["That’s really common with those shots.",false,"This names a cause nobody has established."],["You should ask your doctor about that.",false,"It may become a useful next step, but said now, it ends the conversation before you’ve helped."]]},{"stem":"Renée: “Does it mean I’m missing vitamins?”","topic":"Explain what the clue means","opts":[["Probably. Rough hair usually means low iron.",false,"No particular texture identifies a deficiency."],["It tells us there’s a change to look into, but it can’t tell us whether a vitamin is missing. Nutrition and the hair’s care history both matter, so we can look at both.",true,"Yes. It’s honest and specific, and it keeps both explanations open."],["Not at all. It’s just from your relaxer.",false,"This names a cause and dismisses a real connection to nutrition."]]},{"stem":"Renée: “What can we do here today?”","topic":"Make your contribution clear","opts":[["Not much until you’ve seen a dermatologist.",false,"This undersells you. Protecting her lengths is real help, today."],["We’ll detangle gently with plenty of conditioner from the ends, use heat only on dry hair and keep it low, and choose a style that doesn’t pull. We’ll also note what we’ve seen so we can compare next time.",true,"Yes. These are concrete steps, and each one has a reason."],["I can do a scalp treatment that will help it grow back.",false,"A regrowth promise is a drug claim, and it isn’t supported. Offer scalp services as comfort."]]}],"layout":"stepper"},"m4-spot-problems":{"title":"Spot the three problems","eyebrow":"In the chair · Read the reply","intro":"Select the three parts of this answer that could mislead her.","questions":[{"stem":"Which parts of the reply cause problems? Select all that apply.","topic":"Keep the warmth; change the claim","multi":true,"opts":[["Oh,",false,"That part’s fine. Look for what could mislead her."],["that’s definitely the medication",true,"Names a cause nobody has established."],["My other client stopped taking hers and her hair came right back",true,"Medication advice wrapped in a story. One client’s experience can’t predict another’s."],["You should try biotin",true,"Recommends a supplement the evidence doesn’t support."]]}]},"m4-course-check":{"title":"Bring it together","eyebrow":"Course check · New situations","intro":"Six new situations. There’s no pass mark, and this isn’t a credential. It’s a chance to see what’s stuck.","questions":[{"stem":"A client has been on a weight-loss medication for two months. She says the extra shedding started this week. What’s your best first move?","topic":"Modules 1–2 · The timeline","opts":[["Tell her it’s TE and it should stop in about three months.",false,"This is a diagnosis plus an invented timeline. Neither is yours to give."],["Suggest she ask her prescriber about lowering the dose.",false,"Medication decisions are for her and her prescriber. Start by understanding her timeline."],["Ask when it started to feel different and what changed in the months before.",true,"Yes. The timeline comes first."],["Tell her it’s too early for the medication to be involved.",false,"There’s no established onset rule for these medicines, so don’t invent one in either direction."]]},{"stem":"A client says, “My friend lost loads of hair on the same medicine. Will I?”","topic":"Module 2 · Group evidence","opts":[["Studies report hair loss in a small share of people, but they can’t predict what will happen for you. We can keep an eye on it together.",true,"Yes. It’s honest about the evidence, and it offers to follow things with her."],["Probably. It’s a known side effect.",false,"This turns a group figure into a personal prediction."],["No, that’s too rare to worry about.",false,"It dismisses her, and it overstates what the evidence can rule out."]]},{"stem":"Which of these is an observation rather than something the client reports?","topic":"Modules 1, 3 and 4 · Observation","opts":[["She says her ponytail feels thinner.",false,"Her experience. It’s useful, but it’s a report."],["She thinks it started after a fever in the spring.",false,"Her history, as she tells it."],["Her part looks wider than in the photo from her March visit, taken the same way.",true,"Yes. You saw it, with a real comparison."],["She’s been under more stress at work.",false,"Her report. It’s worth noting on the timeline."]]},{"stem":"A client has short broken pieces, mostly at the ends, and she had a lightening service six weeks ago. Where do you look first?","topic":"Module 3 · The lengths","opts":[["Iron deficiency.",false,"No texture identifies a deficiency, and this pattern points somewhere more specific."],["The service and handling history of those lengths: likely breakage.",true,"Yes. Short pieces at processed ends point to the shaft’s history."],["Delayed shedding from the cycle.",false,"Shedding releases whole strands from the follicle. These are short pieces."],["Pattern hair loss.",false,"That’s a gradual pattern of thinning, not short pieces at the ends."]]},{"stem":"Renée’s shedding has eased, but her hair doesn’t look fuller yet. What’s the best explanation to give her?","topic":"Module 4 · Regrowth and fullness","opts":[["Less shedding comes first. Getting back visible fullness takes longer.",true,"Yes. They’re two different changes to watch for, on different timelines."],["The regrowth hasn’t worked.",false,"Fullness lagging behind is expected. Keep following it, and reassess if it worsens or doesn’t improve."],["She needs a hair supplement to finish the job.",false,"Nothing in her history points to that, and no supplement is the answer here."]]},{"stem":"Which of these is an honest way to describe a product?","topic":"Module 4 · Cosmetic options","opts":[["This serum will regrow what you’ve lost.",false,"This is a regrowth claim, and that makes it a drug claim."],["This scalp massage will restart your growth cycle.",false,"Massage studies found relaxation effects, not regrowth."],["These fibers help the scalp show through less.",true,"Yes. It says what the product does: change how hair looks."],["This shampoo stops shedding.",false,"A shampoo can’t stop shedding that’s coming from the follicle."]]}]}},"practices":{"p1":{"title":"Find your own words.","promptHtml":"<p class=\"body-text\">Explain why Renée might notice shedding now, even though her medication and weight change began earlier. Then think about a second client. Her temples have slowly receded over several years, and she hasn’t noticed any extra shedding. How would your next question be different?<\/p>\n      ","feedbackHtml":"<p><strong>Think it through:<\/strong> A useful answer links the delay to Renée’s history without naming a cause from the timing alone.<\/p>\n        <blockquote class=\"script-card\"><p class=\"sc-text\">“Some kinds of shedding show up a few months after a change in the body. That’s why I’m asking about the months before you noticed it. When did the extra shedding first start to feel different for you?”<\/p><\/blockquote>\n        <p>For the second client, start with the slow change itself: “When did you first notice it at your temples, and has it been changing steadily?” A different history calls for a different question. The cycle explanation is useful, but it shouldn’t be forced onto every client.<\/p>\n      "},"p2":{"title":"Find your own words.","promptHtml":"<p class=\"body-text\">Renée asks, “So the study proves the medication is damaging my hair?” Give a two- or three-sentence answer that uses the evidence and the possible pathway.<\/p>","feedbackHtml":"<p><strong>Think it through:<\/strong> Separate what a study reported from what is happening in one person. Then link back to the cycle, so you don’t end on uncertainty.<\/p><blockquote class=\"script-card\"><p class=\"sc-text\">“The studies tell us hair loss was reported during treatment, more often than with placebo. They don’t tell us the medicine directly damaged everyone’s follicles. Changes in appetite, eating and weight are one possible route to a change in the cycle, and to the delayed shedding we just talked about.”<\/p><\/blockquote>"},"p3":{"title":"Find your own words.","promptHtml":"<p class=\"body-text\">Explain one useful link between a nutrient and hair. Describe what the observation at Renée’s ends adds to your thinking. Then choose one question she could take to a clinician if she wants an assessment.<\/p>","feedbackHtml":"<p class=\"body-text\">The change in her appetite gives nutrition a place in her history. The roughness you found at her processed ends gives her lengths and their care history a place too. You can look into both without deciding that one explanation covers everything.<\/p>\n\n<blockquote class=\"script-card\"><p class=\"sc-text\">“Protein provides building blocks for hair, so changes in eating can matter to how hair grows. The roughness we’ve noticed is clearest at your processed ends, so it’s worth looking at their care history too. If you have this checked, a useful question is whether the pattern fits shedding, breakage or both, and whether your history makes any nutrient tests worthwhile.”<\/p><\/blockquote>"},"p4a":{"title":"Rewrite it in your own words.","promptHtml":"<p class=\"body-text\">Before you read on, rewrite it in your own words. Keep it warm, and use what you’ve learned in this course.<\/p>","feedbackHtml":"<p class=\"body-text\">There are three problems packed into three sentences. The first names a cause nobody has established. The second is medication advice wrapped in a story, and one client’s experience can’t predict another’s. The third recommends a supplement the evidence doesn’t support. A better version keeps the warmth and drops all three. It also adds what was missing: a question about timing, a real explanation and a next step.<\/p>\n<blockquote class=\"script-card\"><p class=\"sc-text\">“I’m really glad you told me. When did you first notice it? Some shedding shows up a few months after a big change in the body, like fast weight loss or eating much less, so it’s worth looking at what’s been happening. I can make some notes on what I’m seeing, and if you want to find out the cause, your prescriber or a dermatologist are the right people to ask.”<\/p><\/blockquote>"},"p4b":{"title":"The whole consultation.","promptHtml":"<p class=\"body-text\"><strong>Pause before the feedback.<\/strong> Give a brief consultation in your own words. Include the timeline, a plain-language explanation of the possible link to treatment, one observation question, one thing you’ll do in the service and a practical next step. Answer her worry about regrowth, and make space for how she feels.<\/p>","feedbackHtml":"<p class=\"body-text\"><strong>Check your response:<\/strong><\/p>\n<ul class=\"body-text terms\"><li>Did you connect each explanation to something Renée actually said?<\/li><li>Did your questions help tell possibilities apart?<\/li><li>Did you offer hope along with a realistic plan?<\/li><li>Would she feel comfortable telling you she was worried, confused or struggling with her appetite?<\/li><\/ul>\n<p class=\"body-text\">If your answer turned into a lecture, shorten the explanation and ask what she’d like clarified. If it became only reassurance, add the reason behind the next step. The aim is a conversation she can follow and a professional contribution she can recognize.<\/p>"},"pf1":{"title":"Sort what you know.","promptHtml":"<p class=\"body-text\">What does she report, what do you observe, and what still has to be established?<\/p>","feedbackHtml":"<ul class=\"body-text terms\"><li><strong>She reports<\/strong> that the shedding hasn’t eased since her first visit. She feels her part is getting wider, and she hasn’t been assessed.<\/li><li><strong>You observe<\/strong> that her part looks wider in today’s photo than in the first one, taken the same way.<\/li><li><strong>Still to be established:<\/strong> whether another hair-loss process is present alongside the shedding (remember the low tide from Module 1); what’s driving each change; and what her hair will do next.<\/li><\/ul>\n<p class=\"body-text\">Shedding that hasn’t eased, together with a widening part, changes the picture. It’s no longer only a question of timing.<\/p>"},"pf2":{"title":"Say it with care.","promptHtml":"<p class=\"body-text\">Give her a response of about 30 seconds.<\/p>","feedbackHtml":"<p class=\"body-text\">Stay warm, and be clearer and a little more direct than before. Describe what you see without diagnosing it, and make the next step specific and sooner.<\/p>\n<blockquote class=\"script-card\"><p class=\"sc-text\">“I’m glad you mentioned it, because I’m seeing it too. Your part looks wider than it did in the photo from your first visit. Shedding that hasn’t eased, together with a change in your part, is worth having a dermatologist look at soon. There may be more than one thing going on. I’ll put my notes and both photos together for you to bring.”<\/p><\/blockquote>"},"pf3":{"title":"Plan the service and next step.","promptHtml":"<p class=\"body-text\">What do you do in today’s service, and what’s the next step?<\/p>","feedbackHtml":"<p class=\"body-text\">Keep the care from Module 4: gentle handling, low heat with a protectant and low-tension styling. A part change, root lift or a fiber or root-color product are honest cosmetic options if she wants her part to look less obvious for now. The next step is a dermatology appointment, made soon, with your notes and photos. Questions about her medication go to her prescriber. Keep documenting the same way at each visit.<\/p>"}},"glossary":{"anagen":["Anagen","The growing phase. On the scalp it usually lasts years."],"catagen":["Catagen","The transition, when growth stops and the lower follicle becomes smaller."],"telogen":["Telogen","The resting phase. The old hair may still be held in place."],"exogen":["Exogen","The release of an old hair. It can overlap with new growth."],"te":["Telogen effluvium (TE)","Increased shedding linked to altered cycling, usually spread across the scalp."],"association":["Association","Two things occurring together more often; this alone does not establish the cause."],"breakage":["Breakage","Hair snapping somewhere along its length, rather than being released from the follicle."],"placebo":["Placebo","An inactive comparison treatment in a trial."]}}</script>
+<script type="text/plain" id="guide-document"><!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GLP-1 &amp; Hair — Client Conversation Guide | AIMT</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Outfit:wght@300;400;500&amp;family=Playfair+Display:ital,wght@1,400&amp;display=swap"><style>*{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#262626;font-family:'Outfit',Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65}.guide-document{max-width:760px;margin:auto;padding:36px 28px}.mod-opener{padding-bottom:18px;border-bottom:1px solid #d8d2ca}.mo-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5a4b3f}.mo-title{font-family:'Montserrat',Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:32px;line-height:1.15;margin:10px 0}.mo-tagline{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-style:italic;margin:10px 0}.body-text{font-weight:400}.sec-title{font-family:'Montserrat',Arial,sans-serif;font-weight:600;font-size:17px;line-height:1.4}.guide-section{margin-top:20px;padding-top:5px;border-top:1px solid #ded9d1;break-inside:avoid}table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:8px;border:1px solid #ded9d1;text-align:left;vertical-align:top}a{color:#5a4b3f}.guide-footnote,.source-note{font-size:12px;margin-top:24px}.print-button{padding:10px 18px;border:0;border-radius:8px;background:#262626;color:white;cursor:pointer}@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10pt;line-height:1.5}.guide-document{padding:0;max-width:none}.guide-section{margin-top:12px}.sec-title{font-size:12pt}.print-button{display:none}a{color:inherit;text-decoration:none}}</style></head><body><main class="guide-document"><header class="mod-opener"><p class="mo-eyebrow">AIMT · Practitioner reference</p><h1 class="mo-title">GLP-1 &amp; Hair</h1><p class="mo-tagline">Your Client Conversation Guide</p></header><p class="body-text"><em>A quick reference for stylists, cosmetologists and barbers. This isn’t a clinical handout for clients.</em></p><section class="guide-section"><h2 class="sec-title">1 · Open the conversation</h2><p class="body-text">“I’m glad you mentioned it.” · “What worries you most about it?” · “When did you first notice it?” · “What was happening in the months before?”</p></section><section class="guide-section"><h2 class="sec-title">2 · Keep three columns</h2><table class="guide-table"><thead><tr><th scope="col">What they report</th><th scope="col">What you observe</th><th scope="col">What’s still to work out</th></tr></thead><tbody><tr><td>Their words, with the date</td><td>What you can see or feel, compared with their usual</td><td>The cause · whether more than one thing is going on · what happens next</td></tr></tbody></table></section><section class="guide-section"><h2 class="sec-title">3 · Explain the delay</h2><p class="body-text">“A hair can stop growing before it sheds, so some shedding shows up a few months after a change in the body. It’s like lightning and thunder.”</p></section><section class="guide-section"><h2 class="sec-title">4 · Explain the possible link</h2><p class="body-text">“Hair loss has been reported in studies of some of these medicines. One possible link is the change in appetite, eating and weight during treatment.”</p></section><section class="guide-section"><h2 class="sec-title">5 · Read the hair</h2><p class="body-text">Whole strands or short pieces? Ends, lengths or near the scalp? Changed from their usual? · Shedding = released from the follicle. Breakage = snapped along the length. Roughness alone doesn’t prove breakage. · Texture can’t identify a missing nutrient. · A slow change in one area (temples, part) needs its own history.</p></section><section class="guide-section"><h2 class="sec-title">6 · Food, not prescriptions</h2><p class="body-text">Protein: eggs, yogurt, fish, tofu, beans · Iron: meat, beans, lentils, fortified cereal · Vitamin C helps plant iron absorb: peppers, citrus · If eating has become hard → mention it to the prescribing team.</p></section><section class="guide-section"><h2 class="sec-title">7 · Biotin</h2><p class="body-text">No good evidence that it helps hair in healthy people. High doses can throw off some blood tests, so tell the clinician before blood work.</p></section><section class="guide-section"><h2 class="sec-title">8 · In the service</h2><p class="body-text">Conditioner, ends-first, small sections · detangling timing to suit the texture (thick curly hair often wet and conditioned) · flat iron only on dry hair, lowest setting, protectant · low-tension styles · cut and style for fullness · cosmetics offered as appearance, not regrowth · scalp services gentle, as comfort.</p></section><section class="guide-section"><h2 class="sec-title">9 · Questions worth taking to a clinician</h2><p class="body-text">Shedding, breakage, another process or a combination? · Would any tests help, given my history? · How can we address my appetite while supporting my treatment? · When should we review, and what should bring me back sooner?<br>Medication → <strong>prescriber</strong>. Hair and scalp → <strong>dermatologist</strong>.</p></section><section class="guide-section"><h2 class="sec-title">10 · Prompt assessment for</h2><p class="body-text">Pain, burning or itch · redness, scaling, pustules or crusts · smooth, shiny patches · patchy loss · rapid worsening · shedding that keeps going without easing (around six months is a common checkpoint; no need to wait for it) · significant distress · your own uncertainty.</p></section><section class="guide-section"><h2 class="sec-title">11 · Avoid</h2><p class="body-text">Naming a cause · advice to stop, lower or switch a medication · recommending a supplement · promising regrowth · “It’s nothing, everyone sheds.”</p></section><section class="guide-section"><h2 class="sec-title">12 · Notes, with consent</h2><p class="body-text">Date · what they report · what you observe · services done · photos only with permission, in the same spot and light each time.</p></section><p class="body-text guide-footnote"><em>AIMT · The GLP-1 Hair Shift (free short course). Educational reference only. It isn’t medical advice and it isn’t a credential.</em></p><p class="source-note">Working course reference. <a href="https://aimtrichology.com/glp1-hair-shift">Open the course and its source references</a>.</p></main></body></html></script>
+<script id="course-runtime">
+(function () {
+  'use strict';
+  var STORAGE_KEY = 'aimt-glp1-course-v1';
+  var LEGACY_KEY = 'glp1-proto-p1';
+  function emptyCourseState() {
+    return { version: 1, current: '1', completed: [], drafts: {}, reveals: {}, answers: {}, cursors: {} };
+  }
+  function normalizeCourseState(raw, data) {
+    var state = emptyCourseState();
+    if (!raw || raw.version !== 1 || typeof raw !== 'object') return state;
+    if (['1', '2', '3', '4', 'complete', 'guide'].indexOf(String(raw.current)) !== -1) state.current = String(raw.current);
+    if (Array.isArray(raw.completed)) state.completed = [1, 2, 3, 4].filter(function (n) { return raw.completed.indexOf(n) !== -1; });
+    Object.keys(data.practices).forEach(function (id) {
+      if (raw.drafts && typeof raw.drafts[id] === 'string') state.drafts[id] = raw.drafts[id].slice(0, 12000);
+      if (raw.reveals && raw.reveals[id] === true) state.reveals[id] = true;
+    });
+    Object.keys(data.activities).forEach(function (id) {
+      var activity = data.activities[id];
+      if (raw.cursors && Number.isInteger(raw.cursors[id]) && raw.cursors[id] >= 0 && raw.cursors[id] < activity.questions.length) state.cursors[id] = raw.cursors[id];
+      activity.questions.forEach(function (q, qi) {
+        var key = id + ':' + qi, a = raw.answers && raw.answers[key];
+        if (!a || !Array.isArray(a.selected)) return;
+        var selected = q.opts.map(function (_, i) { return i; }).filter(function (i) { return a.selected.indexOf(i) !== -1; });
+        if (!q.multi) selected = selected.slice(0, 1);
+        state.answers[key] = { selected: selected, checked: a.checked === true && selected.length > 0, explored: a.explored === true, revealed: a.revealed === true };
+      });
+    });
+    return state;
+  }
+  function createCourseStore(getStorage, data) {
+    var storage = null, state = emptyCourseState(), available = true;
+    try {
+      storage = getStorage();
+      var raw = storage.getItem(STORAGE_KEY);
+      if (raw !== null) { try { state = normalizeCourseState(JSON.parse(raw), data); } catch (_) { state = emptyCourseState(); } }
+      if (raw === null) {
+        var legacy = storage.getItem(LEGACY_KEY);
+        if (legacy) state.drafts.p1 = legacy.slice(0, 12000);
+      }
+    } catch (_) { available = false; }
+    return {
+      state: state,
+      available: function () { return available; },
+      save: function () {
+        try { if (!storage) throw new Error('Unavailable'); storage.setItem(STORAGE_KEY, JSON.stringify(state)); available = true; return true; }
+        catch (_) { available = false; return false; }
+      },
+      clearLegacy: function () { try { if (storage) storage.removeItem(LEGACY_KEY); } catch (_) {} }
+    };
+  }
+
+  /* Browser integration. The pure state functions above are checked separately. */
+  var DATA = JSON.parse(document.getElementById('course-data').textContent);
+  var store = createCourseStore(function () { return window.localStorage; }, DATA);
+  var state = store.state;
+  var tip = document.getElementById('tip'), tipFor = null;
+  var moduleViews = Array.from(document.querySelectorAll('[data-module]'));
+  var status = document.getElementById('course-storage-status');
+  function save() {
+    var ok = store.save();
+    status.textContent = ok ? 'Your place, progress and practice drafts stay in this browser. They are not sent to AIMT.' : 'Saving is unavailable. You can keep learning, but your place and drafts may be lost when you leave this page.';
+    return ok;
+  }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function btn(cls, text) { var node = el('button', cls, text); node.type = 'button'; return node; }
+  function focusTarget(target) {
+    if (!target) return;
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start', behavior: 'auto' });
+  }
+  function hideTip() {
+    tip.hidden = true;
+    if (tipFor) tipFor.setAttribute('aria-expanded', 'false');
+    tipFor = null;
+  }
+  function updateProgress() {
+    var count = state.completed.length;
+    document.querySelectorAll('[data-progress-count]').forEach(function (node) { node.textContent = count + ' of 4 modules marked complete'; });
+    document.querySelectorAll('[data-module-link]').forEach(function (a) {
+      var n = a.dataset.moduleLink;
+      if (n === state.current) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+      var marker = a.querySelector('.outline-state');
+      marker.textContent = state.completed.indexOf(Number(n)) !== -1 ? 'Complete' : n === state.current ? 'Current' : 'Open';
+    });
+    document.getElementById('course-position').textContent = /^[1-4]$/.test(state.current) ? 'Module ' + state.current + ' of 4' : state.current === 'guide' ? 'Your guide' : 'Your next steps';
+    document.getElementById('completion-title').textContent = count === 4 ? 'You’ve completed the four modules.' : 'Keep the conversation going.';
+    document.getElementById('completion-progress').textContent = count === 4 ? 'You’ve marked all four modules complete. Keep your guide close and return to any lesson when you need a reminder.' : 'You’ve marked ' + count + ' of 4 modules complete. You can revisit any module from the course contents.';
+  }
+  function route(hash, push, shouldFocus) {
+    var id;
+    try { id = decodeURIComponent((hash || '').replace(/^#/, '')); } catch (_) { id = ''; }
+    var target = id ? document.getElementById(id) : null;
+    var view = target && target.closest('[data-module]');
+    if (!view) {
+      var viewId = state.current === 'guide' ? 'conversation-guide' : state.current === 'complete' ? 'course-complete' : 'module-' + state.current;
+      view = document.getElementById(viewId);
+      if (!target || id === 'lesson') target = view;
+    }
+    state.current = view.dataset.module;
+    moduleViews.forEach(function (v) { v.hidden = v !== view; });
+    hideTip();
+    var ancestor = target;
+    while (ancestor && ancestor !== document.body) { if (ancestor.tagName === 'DETAILS') ancestor.open = true; ancestor = ancestor.parentElement; }
+    var nextHash = '#' + (target.id || view.id);
+    if (push && window.location.hash !== nextHash) history.pushState(null, '', nextHash);
+    updateProgress(); save();
+    if (shouldFocus) {
+      if (target === view) {
+        var title = view.querySelector('h1, h2');
+        if (title) { title.setAttribute('tabindex', '-1'); title.focus({ preventScroll: true }); }
+        view.scrollIntoView({ block: 'start', behavior: 'auto' });
+      } else focusTarget(target);
+    }
+  }
+  document.addEventListener('click', function (event) {
+    var a = event.target.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (href.length < 2) return;
+    var target;
+    try { target = document.getElementById(decodeURIComponent(href.slice(1))); } catch (_) { return; }
+    if (!target) return;
+    event.preventDefault();
+    if (a.closest('.course-menu')) document.getElementById('course-menu').open = false;
+    route(href, true, true);
+  });
+  window.addEventListener('popstate', function () { route(location.hash, false, true); });
+  window.addEventListener('hashchange', function () { route(location.hash, false, true); });
+  document.querySelectorAll('[data-complete]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var n = Number(button.dataset.complete);
+      if (state.completed.indexOf(n) === -1) state.completed.push(n);
+      route(n < 4 ? '#module-' + (n + 1) : '#course-complete', true, true);
+    });
+  });
+
+  /* Optional written practice. Authored HTML is trusted course text; user text stays in textarea values. */
+  document.querySelectorAll('[data-practice]').forEach(function (host) {
+    var id = host.dataset.practice, p = DATA.practices[id];
+    if (!p) return;
+    host.classList.add('practice-interaction');
+    host.setAttribute('aria-labelledby', id + '-title');
+    host.innerHTML = '<p class="sec-eyebrow">In the chair · Practice</p><h2 class="sec-title" id="' + id + '-title"></h2><div class="practice-prompt"></div><div class="script-build"><label class="sb-label" for="' + id + '-answer">Your response<span class="input-hint" id="' + id + '-hint">Optional. Saved in this browser when storage is available. Anyone using this browser could see it.</span></label><textarea class="sb-input" id="' + id + '-answer" aria-describedby="' + id + '-hint" maxlength="12000" placeholder="Write a few sentences, the way you’d say it in the chair…"></textarea><div class="row"><button type="button" class="sb-btn" id="' + id + '-reveal" aria-expanded="false" aria-controls="' + id + '-feedback">Compare with feedback</button><button type="button" class="text-btn" id="' + id + '-clear">Clear my draft</button></div><p class="saved" id="' + id + '-saved" role="status" aria-live="polite"></p></div><div class="practice-feedback show" id="' + id + '-feedback" role="region" aria-labelledby="' + id + '-feedback-title" hidden><p class="sb-label" id="' + id + '-feedback-title">A way to approach it</p><div class="practice-model"></div></div>';
+    host.querySelector('h2').textContent = p.title;
+    host.querySelector('.practice-prompt').innerHTML = p.promptHtml;
+    host.querySelector('.practice-model').innerHTML = p.feedbackHtml;
+    var ta = document.getElementById(id + '-answer'), saved = document.getElementById(id + '-saved');
+    var reveal = document.getElementById(id + '-reveal'), feedback = document.getElementById(id + '-feedback');
+    ta.value = state.drafts[id] || '';
+    if (ta.value) saved.textContent = 'Saved draft restored';
+    function setReveal(open) {
+      feedback.hidden = !open; reveal.setAttribute('aria-expanded', String(open));
+      reveal.textContent = open ? 'Hide feedback' : 'Compare with feedback';
+    }
+    setReveal(!!state.reveals[id]);
+    ta.addEventListener('input', function () {
+      state.drafts[id] = ta.value;
+      saved.textContent = save() ? (ta.value ? 'Saved in this browser' : 'Draft cleared') : 'Not saved. Keep this page open to retain your response.';
+    });
+    document.getElementById(id + '-clear').addEventListener('click', function () {
+      ta.value = ''; state.drafts[id] = '';
+      if (id === 'p1') store.clearLegacy();
+      saved.textContent = save() ? 'Draft cleared from this browser' : 'Response cleared from this page';
+      ta.focus();
+    });
+    reveal.addEventListener('click', function () {
+      var open = feedback.hidden; state.reveals[id] = open; setReveal(open); save();
+      saved.textContent = open ? 'Feedback is below. Your response remains editable.' : 'Feedback hidden.';
+    });
+  });
+
+  /* Same AIMT question/answer component for knowledge checks and applied practice. */
+  document.querySelectorAll('[data-activity]').forEach(function (host) {
+    var id = host.dataset.activity, activity = DATA.activities[id];
+    if (!activity) return;
+    host.classList.add('course-activity'); host.setAttribute('role', 'region'); host.setAttribute('aria-labelledby', id + '-title');
+    var eyebrow = el('p', 'sec-eyebrow', activity.eyebrow), heading = el('h2', 'sec-title', activity.title); heading.id = id + '-title';
+    var intro = el('p', 'body-text', activity.intro);
+    var summary = el('div', 'quiz-summary'), progress = el('p', 'sec-eyebrow'); progress.setAttribute('role', 'status');
+    summary.append(progress, el('span', '', 'Practice · No pass mark')); host.append(eyebrow, heading, intro, summary);
+    var items = [], cursor = state.cursors[id] || 0;
+    function updateExplored() {
+      var total = activity.questions.filter(function (_, qi) { var a = state.answers[id + ':' + qi]; return a && a.explored; }).length;
+      progress.textContent = total + ' of ' + activity.questions.length + ' questions explored';
+    }
+    activity.questions.forEach(function (q, qi) {
+      var key = id + ':' + qi, savedAnswer = state.answers[key];
+      var selected = new Set(savedAnswer ? savedAnswer.selected : []);
+      var box = el('section', 'break-quiz'), n = el('p', 'sec-eyebrow', (activity.layout === 'stepper' ? 'Situation ' : 'Question ') + (qi + 1) + ' of ' + activity.questions.length + (q.topic ? ' · ' + q.topic : ''));
+      var stem = el('h3', 'body-text', q.stem); stem.id = id + '-q' + qi + '-stem'; box.setAttribute('aria-labelledby', stem.id); box.append(n, stem);
+      if (q.multi) box.appendChild(el('p', 'input-hint', 'Choose all that apply, then check your response.'));
+      var opts = el('div', 'bq-options'); opts.setAttribute('role', 'group'); opts.setAttribute('aria-labelledby', stem.id);
+      var feedback = el('div', 'bq-feedback'); feedback.hidden = true; feedback.id = id + '-q' + qi + '-feedback'; feedback.setAttribute('aria-live', 'polite'); feedback.setAttribute('aria-atomic', 'true');
+      var actions = el('div', 'feedback-actions'); actions.hidden = true;
+      var buttons = q.opts.map(function (option, oi) {
+        var button = btn('bq-opt', option[0]); button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', function () {
+          if (q.multi) {
+            if (selected.has(oi)) selected.delete(oi); else selected.add(oi);
+            remember(false, false); paint(false); feedback.hidden = true; actions.hidden = true;
+          } else { selected = new Set([oi]); check(false, false); }
+        });
+        opts.appendChild(button); return button;
+      });
+      function remember(checked, revealed) {
+        var prior = state.answers[key];
+        state.answers[key] = { selected: Array.from(selected), checked: checked, explored: checked || !!(prior && prior.explored), revealed: revealed };
+        updateExplored(); save();
+      }
+      function paint(checked) {
+        buttons.forEach(function (button, oi) {
+          var on = selected.has(oi);
+          button.setAttribute('aria-pressed', String(on));
+          button.classList.remove('correct', 'wrong', 'is-selected'); button.removeAttribute('aria-describedby');
+          var oldTag = button.querySelector('.bq-tag'); if (oldTag) oldTag.remove();
+          if (on) {
+            button.classList.add(checked ? (q.opts[oi][1] ? 'correct' : 'wrong') : 'is-selected');
+            button.appendChild(el('span', 'bq-tag', checked ? (q.opts[oi][1] ? 'Correct answer' : 'Not quite') : 'Selected'));
+            if (checked) button.setAttribute('aria-describedby', feedback.id);
+          }
+        });
+      }
+      function check(revealed, restoring) {
+        if (!selected.size) {
+          feedback.replaceChildren(el('p', '', 'Choose at least one response before checking.')); feedback.hidden = false; return;
+        }
+        if (!restoring) remember(true, revealed);
+        paint(true); feedback.replaceChildren(); feedback.hidden = false;
+        var correct = q.opts.every(function (o, oi) { return selected.has(oi) === !!o[1]; });
+        feedback.appendChild(el('strong', '', revealed ? 'Answers revealed' : correct ? 'Correct — here’s why.' : q.multi ? 'Review your selection.' : 'Consider this.'));
+        if (q.multi && !q.feedback) {
+          selected.forEach(function (oi) {
+            var item = el('div', 'feedback-item');
+            item.append(el('p', 'feedback-choice', q.opts[oi][0]), el('p', '', q.opts[oi][2]));
+            feedback.appendChild(item);
+          });
+        } else {
+          var messages = [];
+          selected.forEach(function (oi) { var message = q.opts[oi][2].replace(/^(Right|Yes)\.\s*/, ''); if (messages.indexOf(message) === -1) messages.push(message); });
+          if (q.feedback && messages.indexOf(q.feedback) === -1) messages.push(q.feedback);
+          messages.forEach(function (message) { feedback.appendChild(el('p', '', message)); });
+        }
+        if (q.multi && !correct && q.opts.some(function (o, oi) { return o[1] && !selected.has(oi); })) feedback.appendChild(el('p', '', 'There is more to include. Revisit the remaining options, then check again.'));
+        actions.replaceChildren(); actions.hidden = correct;
+        if (!correct) {
+          actions.appendChild(el('span', '', q.multi ? 'Adjust your choices above, or' : 'Choose another response above, or'));
+          var answer = btn('text-btn', q.multi ? 'Show answers' : 'Show answer');
+          answer.addEventListener('click', function () { selected = new Set(q.opts.map(function (o, oi) { return o[1] ? oi : -1; }).filter(function (oi) { return oi >= 0; })); check(true, false); focusTarget(feedback); });
+          actions.appendChild(answer);
+        }
+      }
+      box.appendChild(opts);
+      if (q.multi) { var checkButton = btn('sb-btn', 'Check my response'); checkButton.addEventListener('click', function () { check(false, false); }); box.appendChild(checkButton); }
+      box.append(feedback, actions); host.appendChild(box); items.push({ box: box, stem: stem });
+      if (savedAnswer && savedAnswer.checked && selected.size) check(savedAnswer.revealed, true); else paint(false);
+    });
+    if (activity.layout === 'stepper') {
+      var pager = el('div', 'activity-pager'), previous = btn('text-btn', 'Previous situation'), next = btn('sb-btn', 'Next situation'), position = el('span', 'saved');
+      function showQuestion(shouldFocus) {
+        items.forEach(function (item, i) { item.box.hidden = i !== cursor; });
+        previous.disabled = cursor === 0; next.disabled = cursor === items.length - 1;
+        position.textContent = (cursor + 1) + ' of ' + items.length;
+        if (shouldFocus) { state.cursors[id] = cursor; save(); focusTarget(items[cursor].stem); }
+      }
+      previous.addEventListener('click', function () { if (cursor > 0) { cursor--; showQuestion(true); } });
+      next.addEventListener('click', function () { if (cursor < items.length - 1) { cursor++; showQuestion(true); } });
+      pager.append(previous, position, next); host.appendChild(pager); showQuestion(false);
+    }
+    updateExplored();
+  });
+
+  var GLOSS = DATA.glossary;
+  document.querySelectorAll('.term').forEach(function (button) {
+    button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-describedby', 'tip');
+    button.addEventListener('click', function (event) {
+      event.stopPropagation();
+      if (tipFor === button) { hideTip(); return; }
+      var entry = GLOSS[button.dataset.term]; if (!entry) return;
+      hideTip(); tip.replaceChildren(el('b', '', entry[0]), document.createTextNode(entry[1])); tip.hidden = false;
+      var rect = button.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(16, rect.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 16) + 'px';
+      tip.style.top = rect.bottom + window.scrollY + 8 + 'px';
+      tipFor = button; button.setAttribute('aria-expanded', 'true');
+    });
+  });
+  document.addEventListener('click', function (event) { if (!tip.contains(event.target)) hideTip(); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape') hideTip(); });
+  window.addEventListener('resize', hideTip);
+  var idBox = document.getElementById('show-ids');
+  if (idBox) idBox.addEventListener('change', function () { document.body.classList.toggle('show-ids', idBox.checked); });
+
+  document.getElementById('print-guide').addEventListener('click', function () { window.print(); });
+  var download = document.getElementById('download-guide');
+  var guideFile = document.getElementById('guide-document').textContent;
+  var guideUrl = URL.createObjectURL(new Blob([guideFile], { type: 'text/html;charset=utf-8' }));
+  download.href = guideUrl;
+  window.addEventListener('pagehide', function () { URL.revokeObjectURL(guideUrl); });
+  window.addEventListener('pageshow', function (event) { if (event.persisted) { guideUrl = URL.createObjectURL(new Blob([guideFile], { type: 'text/html;charset=utf-8' })); download.href = guideUrl; } });
+
+  route(location.hash, false, false);
+  if (location.hash) setTimeout(function () { route(location.hash, false, true); }, 0);
+})();
+
+</script>
+<script src="/assets/js/aimt-course-classroom-preview.js"></script>
+<script type="module" src="/assets/js/aimt-free-course-access.mjs"></script>
+</body></html>

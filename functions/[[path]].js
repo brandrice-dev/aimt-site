@@ -1,3 +1,5 @@
+import { servePublicFreeCourse } from './_lib/free-courses/public-pages.mjs';
+
 /* ═══════════════════════════════════════════════════════════════
    Default-deny for the public deployment surface.
 
@@ -7,7 +9,8 @@
    downloadable from aimtrichology.com.
 
    _routes.json sends every request to Functions EXCEPT an explicit
-   allowlist of public paths (site pages, /assets/*, /education/*, …),
+   allowlist of public paths (site pages, approved asset subdirectories,
+   /education/*, …),
    which stay ordinary static requests — so _redirects, _headers, clean
    URLs, and free static serving are unchanged for them. Anything not on
    that allowlist reaches Functions; the specific /api/* and /.well-known/*
@@ -16,7 +19,9 @@
 
    Adding a new public root page? Add "/<page>", "/<page>.html" and
    "/<page>/" to the exclude list in _routes.json — until then it 404s
-   (fail closed). tests/public-deployment-surface.test.mjs enforces this.
+   (fail closed). Free-education pages instead use the exact-path allowlist in
+   _lib/free-courses/public-pages.mjs to stay within the 100-rule limit.
+   tests/public-deployment-surface.test.mjs enforces this.
    ═══════════════════════════════════════════════════════════════ */
 
 const FALLBACK_404 = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Page not found — AIMT</title></head><body><h1>Page not found</h1><p><a href="/">Return to AIMT</a></p></body></html>';
@@ -27,6 +32,8 @@ export async function onRequest({ request, env }) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD', 'Cache-Control': 'no-store' } });
   }
+  const freeCourse = await servePublicFreeCourse(request, env);
+  if (freeCourse) return freeCourse;
   let body = FALLBACK_404;
   try {
     const page = await env.ASSETS.fetch(new URL('/404', request.url));
@@ -43,3 +50,4 @@ export async function onRequest({ request, env }) {
     },
   });
 }
+

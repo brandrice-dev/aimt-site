@@ -1,0 +1,53 @@
+/* Shared free-learning home. Uses the existing AIMT catalog surface. */
+.fl-home[hidden], .fl-preview[hidden], #paidCourseInvitation[hidden] { display: none; }
+.page-head.fl-welcome { margin: 2rem 0 0; padding: clamp(1.6rem, 4.4vw, 3.5rem); border: .5px solid var(--aimt-learning-border); border-radius: var(--aimt-radius-panel, 16px); background-position: 45% 45%; }
+.fl-welcome .aimt-sp-eyebrow { color: var(--aimt-learning-label); font-size: .72rem; margin-bottom: 1.2rem; }
+.fl-welcome h1 { max-width: 18ch; margin-bottom: 1.1rem; font: 700 clamp(2rem, 4.7vw, 3.5rem)/1.06 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: -.035em; text-transform: uppercase; color: var(--aimt-learning-ink); overflow-wrap: break-word; }
+.fl-welcome .greeting-sub { max-width: 55ch; color: var(--aimt-learning-muted); font-size: 1.05rem; line-height: 1.65; }
+.fl-preview { display: flex; align-items: baseline; gap: .65rem 1.5rem; padding: 1rem 0; margin: 0; border-bottom: .5px solid rgba(255,255,255,.12); }
+.fl-preview strong { flex: 0 0 auto; font: 500 .7rem/1.6 var(--aimt-font-mono, monospace); text-transform: uppercase; letter-spacing: .08em; color: var(--aimt-learning-label); }
+.fl-preview p { color: var(--aimt-learning-muted); font-size: .88rem; line-height: 1.65; }
+.fl-preview a { color: var(--aimt-learning-ink); text-underline-offset: .25em; }
+.fl-home { margin: 2rem 0; padding: clamp(1.25rem, 3.5vw, 2.75rem); border: .5px solid var(--aimt-learning-border); border-radius: var(--aimt-radius-panel, 16px); background-position: center; }
+.fl-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .65rem 1.5rem; margin-bottom: 1.6rem; }
+.fl-heading .section-title { margin: 0; font: 700 clamp(1.35rem, 2.6vw, 1.8rem)/1.15 var(--aimt-font-mont, 'Montserrat', sans-serif); text-transform: uppercase; letter-spacing: -.03em; color: var(--aimt-learning-ink); }
+.fl-heading p { color: var(--aimt-learning-muted); font-size: .92rem; line-height: 1.65; }
+.fl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.fl-course { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; padding: clamp(1.3rem, 3vw, 2.5rem); color: var(--aimt-learning-ink); }
+.fl-course-kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; color: var(--aimt-learning-label); font: 400 .68rem/1.65 var(--aimt-font-mono, monospace); letter-spacing: .09em; text-transform: uppercase; border-bottom: .5px solid var(--aimt-learning-border); padding-bottom: 1rem; }
+.fl-course-kicker > span { color: var(--aimt-learning-muted); }
+.fl-course h3 { margin: .15rem 0 0; max-width: 20ch; font: 700 clamp(1.45rem, 2.6vw, 1.9rem)/1.15 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: -.025em; text-transform: uppercase; color: var(--aimt-learning-ink); overflow-wrap: break-word; }
+.fl-course p { color: var(--aimt-learning-muted); font-size: 1rem; line-height: 1.72; }
+.fl-course .fl-course-intro { margin: 0; font: italic 400 1.2rem/1.55 var(--aimt-font-serif, 'Playfair Display', Georgia, serif); color: #f0e8e1; }
+.fl-course .fl-course-resource { margin-top: auto; padding-top: 1.25rem; color: var(--aimt-learning-ink); font-size: .94rem; }
+.fl-course-resource > span { display: block; margin-bottom: .35rem; font: 400 .68rem/1.5 var(--aimt-font-mono, monospace); color: var(--aimt-learning-label); letter-spacing: .1em; text-transform: uppercase; }
+.fl-course .btn { align-self: flex-start; min-height: 48px; margin-top: .25rem; padding: .9rem 1.4rem; font-size: .78rem; font-weight: 600; letter-spacing: .04em; color: #1a1814; background: #faf8f5; border: 1px solid #faf8f5; border-radius: var(--aimt-radius-pill, 980px); }
+.fl-course .btn:hover { background: #e9e1d9; border-color: #e9e1d9; }
+.fl-home a:focus-visible, .fl-preview a:focus-visible, #paidCourseInvitation a:focus-visible { outline: 3px solid #faf8f5; outline-offset: 4px; }
+.fl-local-note { margin-top: 1.35rem; max-width: 85ch; color: var(--aimt-learning-muted); font-size: .87rem; line-height: 1.7; }
+.fl-open-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1rem 1.5rem; margin-top: 1.7rem; padding-top: 1.5rem; border-top: .5px solid rgba(255,255,255,.18); }
+.fl-open-tools h3 { color: var(--aimt-learning-ink); font: 600 1.05rem/1.4 var(--aimt-font-mont, 'Montserrat', sans-serif); margin-bottom: .45rem; }
+.fl-open-tools p { color: var(--aimt-learning-muted); font-size: .94rem; line-height: 1.65; max-width: 58ch; }
+.fl-open-links { display: flex; flex-wrap: wrap; gap: .5rem .75rem; }
+.fl-open-links a { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem .8rem; border: .5px solid rgba(255,255,255,.25); border-radius: 8px; color: #faf8f5; font-size: .9rem; line-height: 1.5; text-decoration: none; }
+.fl-open-links a:hover { background: rgba(255,255,255,.06); }
+#paidCourseInvitation { margin: 2.25rem 0; }
+#paidCourseInvitation h2 { font: 700 1.2rem/1.4 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: -.02em; text-transform: uppercase; margin-bottom: .6rem; }
+#paidCourseInvitation .btn { font-size: .75rem; text-transform: none; letter-spacing: .025em; }
+@media (max-width: 700px) {
+  .page-head.fl-welcome { margin-top: 1rem; }
+  .fl-welcome .greeting-sub { font-size: 1rem; }
+  .fl-preview { display: block; padding: 1rem .2rem; }
+  .fl-preview strong { display: block; margin-bottom: .35rem; }
+  .fl-grid { grid-template-columns: 1fr; }
+  .fl-home { margin: 1.5rem 0; }
+  .fl-heading { margin-bottom: 1.25rem; }
+  .fl-course .btn { width: 100%; }
+  .fl-open-links { width: 100%; }
+}
+@media print {
+  .fl-home, .page-head.fl-welcome { background: white; color: #222; border-color: #aaa; }
+  .fl-home *, .page-head.fl-welcome * { color: #222 !important; }
+  .fl-course { background: white; border-color: #aaa; }
+  .fl-preview { display: none; }
+}

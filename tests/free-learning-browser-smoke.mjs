@@ -1,0 +1,45 @@
+// Real localhost browser checks; no account creation, email or live sessions.
+import assert from 'node:assert/strict';
+import { spawn, execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const port = 8774, origin = `http://127.0.0.1:${port}`;
+const artifacts = resolve('artifacts/free-learning-preview');
+mkdirSync(artifacts, { recursive: true });
+const server = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: process.cwd(), stdio: 'ignore' });
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+const failures = [];
+try {
+  let ready = false;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    try { if ((await fetch(`${origin}/my-aimt.html`)).ok) { ready = true; break; } } catch {}
+    await pause(100);
+  }
+  assert.ok(ready, 'Local free-learning server did not start');
+  for (const [width, height] of [[320, 844], [390, 844], [768, 1024], [1200, 900]]) {
+    const label = `${width}x${height}`, profile = mkdtempSync(join(tmpdir(), 'aimt-free-home-smoke-'));
+    try {
+      const flags = ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
+        '--disable-background-networking', '--no-first-run', '--disable-features=Translate,MediaRouter',
+        '--host-resolver-rules=MAP *.supabase.co ~NOTFOUND, MAP api.resend.com ~NOTFOUND',
+        '--force-device-scale-factor=1', `--user-data-dir=${profile}`, `--window-size=${width},${height + 87}`,
+        '--virtual-time-budget=15000', '--dump-dom'];
+      if (width === 390 || width === 1200) flags.push(`--screenshot=${join(artifacts, `${label}.png`)}`);
+      flags.push(`${origin}/tests/free-learning-browser-smoke.html?width=${width}&height=${height}`);
+      const output = execFileSync(process.env.CHROME_BIN || 'google-chrome', flags,
+        { encoding: 'utf8', timeout: 45000, maxBuffer: 6 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+      const status = output.match(/<html[^>]*data-smoke="(PASS|FAIL)"/i)?.[1] || 'TIMEOUT';
+      const report = output.match(/<pre\b[^>]*id="report"[^>]*>([\s\S]*?)<\/pre>/i)?.[1]
+        ?.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') || 'No browser results';
+      writeFileSync(join(artifacts, `${label}.txt`), report);
+      console.log(`FREE LEARNING ${label}: ${status}`);
+      if (status !== 'PASS') { failures.push(label); console.error(report.slice(0, 12000)); }
+    } catch (error) {
+      failures.push(label); writeFileSync(join(artifacts, `${label}.txt`), String(error)); console.error(`FREE LEARNING ${label}: ${error.message}`);
+    } finally { rmSync(profile, { recursive: true, force: true }); }
+  }
+  assert.deepEqual(failures, [], 'One or more free-learning browser cases failed');
+  console.log('Four viewport cases passed: shared free home, public calculation and local Blueprint restoration.');
+} finally { server.kill('SIGTERM'); }

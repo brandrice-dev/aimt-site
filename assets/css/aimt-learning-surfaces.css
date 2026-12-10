@@ -1,0 +1,24 @@
+/* Shared learning surface, reused from the AIMT course catalog.
+   Opt in only on the reviewed free-learning/account pages. */
+:root {
+  --aimt-learning-surface: linear-gradient(rgba(18,15,12,.28), rgba(18,15,12,.28)), url('/assets/images/marketing/public/graphite-burgundy-texture.webp');
+  --aimt-learning-panel: rgba(18,15,12,.26);
+  --aimt-learning-border: rgba(255,255,255,.1);
+  --aimt-learning-ink: #faf8f5;
+  --aimt-learning-muted: #e1d8d0;
+  --aimt-learning-label: #ddd2ca;
+}
+.aimt-learning-surface {
+  background-image: var(--aimt-learning-surface);
+  background-color: var(--aimt-color-bg-primary, #1a1814);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: var(--aimt-learning-ink);
+}
+.aimt-learning-panel {
+  background: var(--aimt-learning-panel);
+  border: .5px solid var(--aimt-learning-border);
+  border-radius: var(--aimt-radius-panel, 16px);
+}
+

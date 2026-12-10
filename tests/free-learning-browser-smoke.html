@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free learning responsive smoke · Development only</title>
+<style>html,body{margin:0;background:#1a1814}iframe{display:block;border:0}pre{display:none}</style></head>
+<body><iframe id="surface" title="AIMT free learning under test"></iframe><pre id="report">Waiting for preview</pre>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const width = Number(params.get('width')) || 390, height = Number(params.get('height')) || 844;
+  const iframe = document.getElementById('surface');
+  iframe.style.width = width + 'px'; iframe.style.height = height + 'px';
+  const checks = [], failures = [];
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+  function check(name, ok, detail = '') { checks.push({ name, ok: !!ok, detail }); if (!ok) failures.push(name + ': ' + detail); }
+  async function open(path) {
+    await new Promise(resolve => { iframe.addEventListener('load', resolve, { once: true }); iframe.src = path; });
+    const w = iframe.contentWindow, d = w.document;
+    await Promise.race([d.fonts.ready, pause(1000)]);
+    await pause(60);
+    return { w, d };
+  }
+  function visible(w, element) { return !!element && element.getClientRects().length > 0 && w.getComputedStyle(element).visibility !== 'hidden'; }
+  function inspect(name, w, d, selector) {
+    const controls = [...d.querySelectorAll(selector)].filter(el => visible(w, el));
+    const outside = controls.filter(el => { const b = el.getBoundingClientRect(); return b.left < -2 || b.right > width + 2; });
+    const overflow = [...d.body.querySelectorAll('*')].filter(el => visible(w, el)).map(el => {
+      const box = el.getBoundingClientRect();
+      return { node: el.id || el.tagName.toLowerCase() + '.' + String(el.className || '').trim().replace(/\s+/g, '.'), left: Math.round(box.left), right: Math.round(box.right), width: Math.round(box.width) };
+    }).filter(box => box.left < -2 || box.right > d.documentElement.clientWidth + 2).sort((a, b) => b.right - a.right).slice(0, 8);
+    check(name + ' uses requested viewport', w.innerWidth === width && w.innerHeight === height);
+    check(name + ' fits viewport', d.documentElement.scrollWidth <= width + 2 && outside.length === 0,
+      'scroll=' + d.documentElement.scrollWidth + '; contentWidth=' + d.documentElement.clientWidth + '; outside=' + outside.map(el => el.id || el.textContent.trim()).join('|') + '; overflow=' + JSON.stringify(overflow));
+    check(name + ' usable primary controls', controls.length > 0 && controls.every(el => el.getBoundingClientRect().height >= 43.5));
+    const authRequests = w.performance.getEntriesByType('resource').filter(entry => /\.supabase\.co\/(?:auth|rest|functions)\/|\/api\/free-tools\/submit|\/api\/readiness\/submit/.test(entry.name));
+    check(name + ' makes no account or contact API requests', authRequests.length === 0, authRequests.map(x => x.name).join('|'));
+  }
+  try {
+    let { w, d } = await open('/student-access.html?mode=signup&next=glp1-hair-shift');
+    check('signup preview is explicitly identified', visible(w, d.getElementById('accountPreview')));
+    check('signup fields have visible labels and the right password autocomplete', visible(w, d.getElementById('firstNameField')) && d.querySelector('label[for="firstName"]') && d.getElementById('password').autocomplete === 'new-password');
+    check('account fields are readable on mobile', [...d.querySelectorAll('#accountFields input')].filter(el => visible(w, el)).every(el => parseFloat(w.getComputedStyle(el).fontSize) >= 16));
+    d.getElementById('firstName').value = 'Preview';
+    d.getElementById('email').value = 'preview@example.test';
+    d.getElementById('password').value = 'Preview1234';
+    d.getElementById('submitBtn').click();
+    await pause(20);
+    check('signup preview never reports a real created account', /preview/i.test(d.getElementById('notice').textContent) && !/check your email/i.test(d.getElementById('notice').textContent));
+    inspect('Account signup preview', w, d, '#submitBtn,#accountModeSwitch,#forgotLink');
+    d.getElementById('accountModeSwitch').click();
+    check('the same form supports existing AIMT accounts', !visible(w, d.getElementById('firstNameField')) && d.getElementById('password').autocomplete === 'current-password');
+    d.getElementById('submitBtn').click();
+    d.getElementById('forgotLink').click();
+    await pause(20);
+    inspect('Account sign-in preview', w, d, '#submitBtn,#accountModeSwitch,#forgotLink');
+    await new Promise(resolve => { iframe.addEventListener('load', resolve, { once: true }); d.querySelector('#accountPreview a').click(); });
+    w = iframe.contentWindow; d = w.document;
+    await Promise.race([d.fonts.ready, pause(1000)]);
+    check('account preview link reaches the shared home', w.location.pathname === '/my-aimt.html' && w.location.search === '?preview=free');
+    check('preview opens without sign-in', visible(w, d.getElementById('freeLearningArea')));
+    check('preview is explicitly identified', visible(w, d.getElementById('freeLearningPreviewNote')) && /does not create an account/.test(d.getElementById('freeLearningPreviewNote').textContent));
+    check('preview has no account controls or simulated identity', !visible(w, d.getElementById('accountArea')) && !visible(w, d.getElementById('studentNav')) && d.getElementById('accountEmail').textContent === '');
+    check('preview does not expose paid resource or research panels', !visible(w, d.getElementById('resourcesCard')) && !visible(w, d.getElementById('researchArea')) && !visible(w, d.getElementById('certArea')));
+    const links = [...d.querySelectorAll('[data-free-course-link]')];
+    check('both real classroom destinations are present', links.length === 2 && links[0].getAttribute('href') === '/glp1-hair-shift' && links[1].getAttribute('href') === '/head-spa-accelerator-classroom');
+    check('learning work is described as browser-local', /does not transfer this learning work/.test(d.querySelector('.fl-local-note').textContent));
+    links[0].focus();
+    check('course link receives keyboard focus', d.activeElement === links[0]);
+    inspect('Free learning home', w, d, '[data-free-course-link],.fl-open-links a,#paidCourseInvitation .btn');
+    const cards = d.querySelectorAll('.fl-course');
+    check('course cards adapt to the viewport', width <= 700
+      ? cards[1].getBoundingClientRect().top > cards[0].getBoundingClientRect().bottom
+      : Math.abs(cards[0].getBoundingClientRect().top - cards[1].getBoundingClientRect().top) < 2);
+
+    ({ w, d } = await open('/head-spa-service-cost.html'));
+    check('cost worksheet opens without a contact gate', visible(w, d.getElementById('costWorksheet')) && !d.getElementById('freeToolContact'));
+    const values = { consultMinutes: '15', serviceMinutes: '60', prepMinutes: '10', resetMinutes: '15', adminMinutes: '5', products: '12.50', supplies: '2.50', overhead: '9.75', laborHourly: '24', menuPrice: '150' };
+    const form = d.getElementById('costWorksheet');
+    for (const [key, value] of Object.entries(values)) form.elements[key].value = value;
+    form.querySelector('button[type="submit"]').click();
+    check('actual calculation succeeds without submitting contact details', d.getElementById('resultTime').textContent === '105 min' && d.getElementById('resultCost').textContent.includes('66.75') && d.getElementById('resultDifference').textContent.includes('83.25'));
+    const support = d.querySelector('.ft-support-inner'), supportBox = support.getBoundingClientRect(), supportStyle = w.getComputedStyle(support);
+    check('cost next-step links stay inside the padded support card', [...support.querySelectorAll('.ft-pill-link')].every(link => {
+      const box = link.getBoundingClientRect();
+      return box.left >= supportBox.left + parseFloat(supportStyle.paddingLeft) - 2 && box.right <= supportBox.right - parseFloat(supportStyle.paddingRight) + 2;
+    }));
+    inspect('Public cost worksheet', w, d, '#costWorksheet button,#costPrint,.ft-support .ft-pill-link');
+
+    ({ w, d } = await open('/first-service-blueprint.html'));
+    check('Blueprint opens without a contact gate', visible(w, d.getElementById('bpForm')) && !d.getElementById('freeToolContact'));
+    const practice = d.getElementById('bpForm').elements.practice;
+    practice.value = 'Preview service plan';
+    practice.dispatchEvent(new w.Event('input', { bubbles: true }));
+    check('Blueprint still saves only in this browser', /Draft saved in this browser/.test(d.getElementById('bpStatus').textContent) && w.localStorage.getItem('aimt-first-service-blueprint-draft-v1').includes('Preview service plan'));
+    inspect('Public Blueprint', w, d, '#bpExport,#bpPrint,label[for="bpImport"],#bpClear');
+    ({ w, d } = await open('/first-service-blueprint.html'));
+    check('Blueprint draft restores on reload', d.getElementById('bpForm').elements.practice.value === 'Preview service plan');
+
+    // End on the home so screenshot artifacts show the actual student UI.
+    ({ w, d } = await open('/my-aimt.html'));
+    check('default My AIMT route is also a provider-free preview', visible(w, d.getElementById('freeLearningPreviewNote')));
+    inspect('Default My AIMT preview', w, d, '[data-free-course-link]');
+    w.scrollTo(0, 0);
+    await pause(100);
+  } catch (error) { failures.push(String(error.stack || error)); }
+  document.getElementById('report').textContent = JSON.stringify({ width, height, checks, failures }, null, 2);
+  document.documentElement.dataset.smoke = failures.length ? 'FAIL' : 'PASS';
+})();
+</script></body></html>

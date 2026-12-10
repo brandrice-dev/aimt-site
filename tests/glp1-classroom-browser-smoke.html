@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLP-1 classroom responsive smoke · Development only</title>
+<style>html,body{margin:0;background:#1a1814}iframe{display:block;border:0}pre{display:none}</style>
+</head>
+<body>
+<iframe id="classroom" title="GLP-1 classroom under test"></iframe><pre id="report">Waiting for classroom</pre>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const width = Number(params.get('width')) || 390;
+  const height = Number(params.get('height')) || 844;
+  const iframe = document.getElementById('classroom');
+  iframe.style.width = width + 'px'; iframe.style.height = height + 'px';
+  iframe.addEventListener('load', async function () {
+    const w = iframe.contentWindow, d = w.document, checks = [], failures = [];
+    const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+    function check(name, ok, detail = '') { checks.push({ name, ok: !!ok, detail }); if (!ok) failures.push(name + ': ' + detail); }
+    const visible = element => element && element.getClientRects().length > 0 && w.getComputedStyle(element).visibility !== 'hidden';
+    function inspect(name) {
+      const outside = [...d.querySelectorAll('.bq-opt,.sb-btn,.text-btn,.lc-btn,.ac-brand,.ac-contents-link,.course-outline a')]
+        .filter(visible).map(element => ({ element, box: element.getBoundingClientRect() }))
+        .filter(({ box }) => box.left < -2 || box.right > width + 2);
+      check(name + ' fits viewport', d.documentElement.scrollWidth <= width + 2 && outside.length === 0,
+        'width=' + w.innerWidth + '; scroll=' + d.documentElement.scrollWidth + '; outside=' + outside.map(x => x.element.textContent.trim().slice(0, 50)).join('|'));
+      const controls = [...d.querySelectorAll('.bq-opt,.sb-btn,.text-btn,.lc-btn,.ac-brand,.ac-contents-link,.course-outline a')].filter(visible);
+      check(name + ' primary control heights', controls.every(element => element.getBoundingClientRect().height >= 43.5));
+      const fields = [...d.querySelectorAll('textarea')].filter(visible);
+      check(name + ' readable inputs', fields.every(element => parseFloat(w.getComputedStyle(element).fontSize) >= 16));
+    }
+    function navigate(id) {
+      const menu = d.getElementById('course-menu');
+      if (!menu.open) menu.querySelector('summary').click();
+      const link = menu.querySelector('a[href="#' + id + '"]');
+      link.click();
+      const view = d.getElementById(id);
+      check(id + ' selected alone', !view.hidden && d.querySelectorAll('[data-module]:not([hidden])').length === 1);
+      const heading = view.querySelector('h1,h2');
+      check(id + ' receives focus', d.activeElement === heading);
+      check(id + ' focus clears header', heading.getBoundingClientRect().top >= d.querySelector('.ac-header').getBoundingClientRect().bottom - 2);
+      check(id + ' contents behavior', menu.open === (width >= 1024));
+    }
+    try {
+      const preview = d.getElementById('freeCoursePreview');
+      for (let i = 0; i < 40 && preview.hidden; i++) await pause(50);
+      check('actual no-contact preview entry', !preview.hidden && !d.getElementById('freeCourseContact') && !!d.getElementById('freeCourseSignUp'));
+      preview.click();
+      check('actual preview unlock', !d.getElementById('freeCourseContent').hidden);
+      check('requested iframe viewport', w.innerWidth === width && w.innerHeight === height, w.innerWidth + 'x' + w.innerHeight);
+      await Promise.race([d.fonts.ready, pause(1200)]);
+      const menu = d.getElementById('course-menu'), summary = menu.querySelector('summary');
+      if (width < 1024) {
+        d.getElementById('knowledge-check').scrollIntoView();
+        const contents = d.querySelector('.ac-contents-link');
+        check('persistent mobile contents link available', visible(contents));
+        contents.click();
+        check('mobile contents opens from deep lesson', menu.open && d.activeElement === menu);
+        const first = menu.querySelector('[data-module-link]');
+        first.focus();
+        first.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        check('Escape closes and returns summary focus', !menu.open && d.activeElement === summary);
+        check('native summary remains keyboard focusable', summary.tabIndex === 0 && visible(summary));
+      } else {
+        check('desktop native outline remains open', menu.open);
+        const rail = d.querySelector('.ac-sidebar');
+        check('desktop rail bounded to viewport', rail.getBoundingClientRect().height <= height - 72);
+        const last = menu.querySelector('.course-outline li:last-child a');
+        last.focus();
+        const box = last.getBoundingClientRect(), railBox = rail.getBoundingClientRect();
+        check('short desktop can reach last course link', box.top >= railBox.top - 2 && box.bottom <= railBox.bottom + 2);
+      }
+      for (const id of ['module-1', 'module-2', 'module-3', 'module-4', 'course-complete']) {
+        navigate(id); inspect(id);
+      }
+      d.querySelector('#course-complete a[href="#conversation-guide"]').click();
+      check('guide opens', !d.getElementById('conversation-guide').hidden);
+      check('all twelve guide sections retained', d.querySelectorAll('.guide-section').length === 12);
+      inspect('conversation guide');
+      navigate('module-2');
+      const activity = d.querySelector('[data-activity="m2-evidence-sort"]');
+      const options = activity.querySelectorAll('.break-quiz:not([hidden]) .bq-opt');
+      options[1].click();
+      check('selected response gives teaching feedback', options[1].classList.contains('wrong') && !activity.querySelector('.bq-feedback').hidden);
+      options[0].click();
+      check('response can be revised', options[0].classList.contains('correct') && options[0].getAttribute('aria-pressed') === 'true');
+      inspect('quiz feedback');
+      // Apply only the course's actual print rules as a final cascade. This
+      // catches hidden-attribute specificity regressions without a print dialog.
+      const printRules = [];
+      for (const sheet of d.styleSheets) {
+        try { for (const rule of sheet.cssRules) if (rule.media?.mediaText === 'print') printRules.push(...[...rule.cssRules].map(item => item.cssText)); } catch {}
+      }
+      check('print rules found', printRules.length > 0);
+      const printStyle = d.createElement('style'); printStyle.textContent = printRules.join('\n'); d.head.appendChild(printStyle);
+      check('print cascade exposes hidden guide', d.getElementById('conversation-guide').hidden && visible(d.getElementById('conversation-guide')));
+      check('print cascade removes classroom chrome', !visible(d.querySelector('.ac-header')) && !visible(d.querySelector('.ac-sidebar')) && !visible(d.getElementById('module-2')));
+      printStyle.remove();
+      // End on the student UI for the two screenshot artifacts.
+      if (width === 390) activity.scrollIntoView({ block: 'start' });
+      else { navigate('module-1'); w.scrollTo(0, 0); }
+      await pause(100);
+    } catch (error) { failures.push(String(error.stack || error)); }
+    document.getElementById('report').textContent = JSON.stringify({ width, height, checks, failures }, null, 2);
+    document.documentElement.dataset.smoke = failures.length ? 'FAIL' : 'PASS';
+  }, { once: true });
+  iframe.src = '/glp1-hair-shift.html';
+})();
+</script>
+</body></html>

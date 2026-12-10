@@ -125,7 +125,7 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
         <div id="readinessLeadsBody" class="card table-wrap"><div class="loading">Open Growth to load leads…</div></div>
       </div>
       <div class="growth-section">
-        <div class="section-head"><div><h2>Free tool leads</h2><p>Private contacts from the Service Cost Worksheet and First-Service Blueprint. Marketing opt-in is separate; these contacts are not enrolled in Readiness follow-ups.</p></div><button class="btn" id="refreshFreeToolLeadsBtn" type="button">Refresh tool leads</button></div>
+        <div class="section-head"><div><h2>Free education contacts</h2><p>Private contacts from the free tools, GLP-1 Hair Shift and Head Spa Launch Accelerator. Marketing opt-in is separate; these contacts are not enrolled in Readiness follow-ups.</p></div><button class="btn" id="refreshFreeToolLeadsBtn" type="button">Refresh tool leads</button></div>
         <div id="freeToolLeadsBody" class="card table-wrap"><div class="loading">Open Growth to load tool leads…</div></div>
       </div>
       <div class="growth-section">
@@ -323,8 +323,8 @@ async function loadFreeToolLeads(){
   target.innerHTML='<div class="loading">Loading tool leads…</div>';
   try{
     const data=await api('/free-tool-leads');
-    if(!Array.isArray(data.leads)||!data.leads.length){target.innerHTML='<div class="loading">No saved free tool contacts yet.</div>';return;}
-    const labels={'service-cost':'Service Cost Worksheet','first-service-blueprint':'First-Service Blueprint'};
+    if(!Array.isArray(data.leads)||!data.leads.length){target.innerHTML='<div class="loading">No saved free education contacts yet.</div>';return;}
+    const labels={'service-cost':'Service Cost Worksheet','first-service-blueprint':'First-Service Blueprint','glp1-hair-shift':'The GLP-1 Hair Shift','head-spa-launch-accelerator':'Head Spa Launch Accelerator'};
     const rows=data.leads.map(l=>'<tr>'
       +'<td><strong>'+esc(l.first_name)+'</strong><span class="sub">'+esc(l.email)+'</span></td>'
       +'<td>'+esc(labels[l.tool]||l.tool)+'</td>'
@@ -463,3 +463,4 @@ $('grantModal').addEventListener('click',e=>{if(e.target===$('grantModal'))close
 <script type="module" src="assets/js/aimt-office.js"></script>
 </body>
 </html>
+

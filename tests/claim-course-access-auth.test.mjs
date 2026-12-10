@@ -334,12 +334,19 @@ await runChecks();
 })();
 
 (function staticClientChecks() {
-  for (const file of ['success.html', 'student-access.html', 'headspa-mastery.html']) {
+  // Claim requests now originate in the account/checkout pages. The public
+  // Head Spa page delegates to the protected loader after the paid cutover.
+  for (const file of ['success.html', 'student-access.html']) {
     const src = readFileSync(path.join(ROOT, file), 'utf8');
     check('STATIC CLIENT', `${file} still calls /api/claim-course-access`, src.includes('/api/claim-course-access'));
     check('STATIC CLIENT', `${file} no longer sends a userId field in the claim request body`, !/userId:\s*(user\.id|userId|data\.session\.user)/.test(src));
     check('STATIC CLIENT', `${file} attaches an Authorization bearer header when claiming`, /headers\.Authorization\s*=\s*`Bearer \$\{accessToken\}`/.test(src));
   }
+  const sales = readFileSync(path.join(ROOT, 'headspa-mastery.html'), 'utf8');
+  const loader = readFileSync(path.join(ROOT, 'assets/js/aimt-paid-course-loader.js'), 'utf8');
+  check('STATIC CLIENT', 'public Head Spa page loads its real protected-course adapter', /src="[^\"]*aimt-paid-course-loader\.js/.test(sales));
+  check('STATIC CLIENT', 'paid loader requires both verified media session and course material responses', loader.includes('/api/course-session') && loader.includes('/api/course-material?resource=course-app') && /if \(!media\.ok\)/.test(loader) && /if \(!course\.ok\)/.test(loader));
+  check('STATIC CLIENT', 'paid loader supplies the authenticated token instead of inventing a paid entitlement', /Authorization: 'Bearer ' \+ session\.access_token/.test(loader) && !loader.includes('/api/claim-course-access'));
 })();
 
 // ---- Report ----

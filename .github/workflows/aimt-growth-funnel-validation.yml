@@ -1,10 +1,56 @@
 name: AIMT Growth Funnel Validation
 on:
   pull_request:
-    branches: [main]
+    branches: [main, docs/glp1-course-authoring, design/glp1-shared-course-preview]
     paths:
       - 'functions/api/readiness/**'
       - 'functions/api/free-tools/**'
+      - 'functions/api/free-courses/**'
+      - 'functions/_lib/free-courses/**'
+      - 'functions/*.js'
+      - 'student-access.html'
+      - 'assets/js/aimt-free-learning-*'
+      - 'assets/css/aimt-free-learning-home.css'
+      - 'assets/css/aimt-learning-*.css'
+      - 'tests/free-learning-*.test.mjs'
+      - 'tests/free-account-auth.test.mjs'
+      - 'tests/service-timer-login-next-route.test.mjs'
+      - 'tests/success-page-student-access-handoff.test.mjs'
+      - 'assets/js/aimt-free-course-*'
+      - 'assets/css/aimt-free-course-access.css'
+      - 'assets/css/aimt-course-classroom-preview.css'
+      - 'assets/js/aimt-course-classroom-preview.js'
+      - 'assets/images/marketing/free-courses/**'
+      - 'tests/free-course-*.test.mjs'
+      - 'tests/free-course-email-reservations.sql'
+      - 'supabase/migrations/*_add_free_course_access.sql'
+      - 'docs/free-courses/shared/**'
+      - 'head-spa-launch-accelerator.html'
+      - 'head-spa-accelerator-classroom.html'
+      - 'head-spa-scope-finder.html'
+      - 'head-spa-equipment-planner.html'
+      - 'scalp-observation-lab.html'
+      - 'head-spa-accelerator-pilot.html'
+      - 'head-spa-scope-finder-pilot.html'
+      - 'assets/js/aimt-launch-journey-*.mjs'
+      - 'assets/js/aimt-launch-accelerator.mjs'
+      - 'assets/js/aimt-scope-evidence.mjs'
+      - 'assets/js/aimt-standalone-tool.mjs'
+      - 'assets/css/aimt-launch-journey.css'
+      - 'assets/css/aimt-accelerator-*.css'
+      - 'assets/css/aimt-scope-finder-status.css'
+      - 'assets/css/aimt-free-tools-hub-expansion.css'
+      - 'tests/aimt-free-journey.test.mjs'
+      - 'tests/aimt-launch-plan-store.test.mjs'
+      - 'tests/free-lead-magnets-pilots.test.mjs'
+      - 'tests/aimt-accelerator-browser-smoke.*'
+      - 'docs/free-courses/glp1-hair-loss/claude-combined/prototype/**'
+      - 'glp1-hair-shift.html'
+      - 'assets/downloads/free-courses/**'
+      - 'scripts/build-glp1*.py'
+      - 'tests/glp1-*.test.mjs'
+      - '_headers'
+      - '_redirects'
       - 'functions/api/admin/free-tool-leads.js'
       - 'assets/js/aimt-free-tool-capture.mjs'
       - 'tests/free-tool-capture.test.mjs'
@@ -104,6 +150,9 @@ jobs:
             tests/readiness-followups.test.mjs \
             tests/aimt-free-tools.test.mjs \
             tests/free-tool-capture.test.mjs \
+            tests/free-course-access.test.mjs \
+            tests/free-course-access-client.test.mjs \
+            tests/free-course-public-pages.test.mjs \
             tests/founder-review.test.mjs \
             tests/founder-review-maintenance.test.mjs \
             tests/founder-review-purchase.test.mjs \
@@ -121,6 +170,39 @@ jobs:
             tests/transactional-email-redesign.test.mjs \
             tests/readiness-sales-prompt.test.mjs
 
+      - name: Verify shared account access and paid enrollment boundaries
+        run: |
+          env -i PATH="$PATH" node --test \
+            tests/free-learning-*.test.mjs \
+            tests/free-account-auth.test.mjs \
+            tests/service-timer-login-next-route.test.mjs \
+            tests/success-page-student-access-handoff.test.mjs \
+            tests/claim-course-access-auth.test.mjs
+
+      - name: Verify Accelerator classroom and storage behavior
+        if: ${{ hashFiles('head-spa-accelerator-classroom.html') != '' }}
+        run: |
+          env -i PATH="$PATH" node --test \
+            tests/aimt-free-journey.test.mjs \
+            tests/aimt-launch-plan-store.test.mjs \
+            tests/free-lead-magnets-pilots.test.mjs
+
+      - name: Verify GLP-1 classroom state
+        if: ${{ hashFiles('docs/free-courses/glp1-hair-loss/claude-combined/prototype/glp1-course-prototype.html') != '' }}
+        run: env -i PATH="$PATH" node --test tests/glp1-course-state.test.mjs
+
+      - name: Verify GLP-1 design-preview boundary
+        if: ${{ hashFiles('functions/glp1-design-preview.js') != '' }}
+        run: env -i PATH="$PATH" node --test tests/glp1-design-preview.test.mjs
+
+      - name: Verify GLP-1 release classroom and guide
+        if: ${{ hashFiles('glp1-hair-shift.html') != '' }}
+        run: env -i PATH="$PATH" node --test tests/glp1-release-candidate.test.mjs
+
+      - name: Verify GLP-1 shared classroom preview
+        if: ${{ hashFiles('tests/glp1-classroom-preview.test.mjs') != '' }}
+        run: env -i PATH="$PATH" node --test tests/glp1-classroom-preview.test.mjs
+
       - name: Verify Preview-only Cadence failure diagnostics and retry rules
         run: |
           node --test tests/cadence-preview-diagnostics.test.mjs
@@ -137,7 +219,7 @@ jobs:
       - name: Validate founder review ledger in isolated PostgreSQL (no hosted database)
         run: |
           npm install --prefix /tmp/aimt-review-sql-test --no-audit --no-fund @electric-sql/pglite@0.5.15
-          PGLITE_MODULE=file:///tmp/aimt-review-sql-test/node_modules/@electric-sql/pglite/dist/index.js node --test tests/founder-review-sql.test.mjs tests/founder-review-flow.test.mjs
+          PGLITE_MODULE=file:///tmp/aimt-review-sql-test/node_modules/@electric-sql/pglite/dist/index.js node --test tests/founder-review-sql.test.mjs tests/founder-review-flow.test.mjs tests/free-course-email-sql.test.mjs
 
   private-course-staging-upload:
     name: Manually stage paid assets in private Supabase Storage
@@ -192,3 +274,4 @@ jobs:
           node-version: 20
       - name: Read-only smoke against Cloudflare branch Preview (no login or secrets)
         run: node scripts/paid-course-preview-smoke.mjs
+
