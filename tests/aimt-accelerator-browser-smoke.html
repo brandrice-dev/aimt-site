@@ -14,7 +14,7 @@
  if(capture){document.body.dataset.capture='true';iframe.style.height=innerHeight+'px';}
  iframe.addEventListener('load', async ()=>{
   const w=iframe.contentWindow,d=w.document;
-  const failures=[],checks=[];
+  const failures=[],checks=[],captureImages=[];
   function check(name,ok,details=''){
    checks.push({name,ok,details});
    if(!ok)failures.push(name+(details?' '+details:''));
@@ -97,16 +97,32 @@
     }
    }
    // Capture a stable, useful review view after the full interaction sweep.
+   // Keep the classroom's real navigation offset, including its sticky header.
    d.querySelector('[data-open-lesson="scope"]').click();
-   await new Promise(resolve=>setTimeout(resolve,100));
-   const opening=d.querySelector('[data-lesson="scope"] .lj-lesson-head');
-   opening.scrollIntoView({behavior:'instant',block:'start'});
-   await new Promise(resolve=>setTimeout(resolve,100));
+   let previousScroll=w.scrollY,stableSamples=0;
+   for(let i=0;i<24&&stableSamples<3;i++){
+    await new Promise(resolve=>setTimeout(resolve,60));
+    stableSamples=Math.abs(w.scrollY-previousScroll)<1?stableSamples+1:0;
+    previousScroll=w.scrollY;
+   }
+   const visibleImages=[...d.querySelectorAll('[data-lesson="scope"] .lj-lesson-media img')].filter(img=>{
+    const rect=img.getBoundingClientRect();
+    return rect.width>0&&rect.height>0&&rect.bottom>0&&rect.top<w.innerHeight;
+   });
+   await Promise.all(visibleImages.map(async img=>{
+    const decoded=await Promise.race([
+     img.decode().then(()=>true,()=>false),
+     new Promise(resolve=>setTimeout(()=>resolve(false),2500))
+    ]);
+    const ready=decoded&&img.complete&&img.naturalWidth>0;
+    captureImages.push({src:img.getAttribute('src'),complete:img.complete,naturalWidth:img.naturalWidth,decoded});
+    check('Lesson 1 visible image ready',ready,img.getAttribute('src')+' complete='+img.complete+' naturalWidth='+img.naturalWidth+' decoded='+decoded);
+   }));
    check('review view returns to Lesson 1',!d.querySelector('[data-lesson="scope"]').hidden);
    inspect('Lesson 1 review');
   } catch(e){failures.push('unhandled '+String(e&&e.stack||e));}
   const passed=failures.length===0;
-  const data={width,passed,checks,failures,captureView:'Lesson 1',captureViewport:{width:innerWidth,height:innerHeight}};
+  const data={width,passed,checks,failures,captureView:'Lesson 1',captureImages,captureViewport:{width:innerWidth,height:innerHeight}};
   document.documentElement.setAttribute('data-smoke',passed?'PASS':'FAIL');
   document.getElementById('report').textContent='AIMT_PHONE_'+(passed?'PASS':'FAIL')+'\n'+JSON.stringify(data,null,2);
  });
