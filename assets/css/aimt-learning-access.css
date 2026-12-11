@@ -41,12 +41,12 @@
 }
 
 .aimt-learning-access .card-identity .eyebrow {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .aimt-learning-access .headline {
   max-width: 9ch;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
   font-family: var(--aimt-font-mont);
   font-size: clamp(2.5rem, 4.8vw, 4.25rem);
   font-weight: 700;
@@ -56,37 +56,13 @@
   color: var(--aimt-learning-ink);
 }
 
-.aimt-learning-access .card-identity .lead {
-  max-width: 32ch;
-  font-family: var(--aimt-font-sans);
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: var(--aimt-learning-muted);
-}
+.aimt-learning-access .setup-title:has(+ .setup-copy:empty) { margin-bottom: 1.4rem; }
+.aimt-learning-access .setup-copy:empty,
+.aimt-learning-access .password-hint:empty { display: none; }
 
-.aimt-learning-access .account-benefits {
-  align-self: stretch;
-  margin-top: 2.25rem;
-  padding: 0;
-  list-style: none;
-}
-
-.aimt-learning-access .account-benefits li {
-  margin: 0;
-  padding: .9rem 0;
-  border-top: .5px solid rgba(255, 255, 255, .15);
-  font-family: var(--aimt-font-sans);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--aimt-learning-ink);
-}
-
-.aimt-learning-access .account-benefits li:last-child {
-  padding-bottom: 0;
-  color: var(--aimt-learning-label);
-  font-size: .9rem;
-  font-weight: 400;
+.aimt-learning-access .helper {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: center; gap: 0 .75rem; margin-top: .65rem;
 }
 
 .aimt-learning-access .setup-title {
@@ -194,15 +170,14 @@
     border-left: 0;
     border-top: .5px solid var(--aimt-learning-border);
   }
-  .aimt-learning-access .headline { max-width: 14ch; }
-  .aimt-learning-access .card-identity .lead { max-width: 42ch; }
-  .aimt-learning-access .account-benefits { margin-top: 1.5rem; }
+  .aimt-learning-access .headline { max-width: none; font-size: 2.25rem; }
+  .aimt-learning-access .card-identity .eyebrow { margin-bottom: .65rem; }
 }
 
 @media (max-width: 420px) {
   .aimt-learning-access .wrap { padding: 1rem .75rem 1.5rem; }
   .aimt-learning-access .card-identity,
   .aimt-learning-access .card-form-col { padding: 1.5rem 1.25rem; }
-  .aimt-learning-access .headline { font-size: 2.25rem; }
-  .aimt-learning-access .card-identity .lead { font-size: 1rem; }
+  .aimt-learning-access .headline { font-size: clamp(1.8rem, 9.2vw, 2.25rem); }
+  .aimt-learning-access .card-identity { padding-block: 1.15rem; }
 }

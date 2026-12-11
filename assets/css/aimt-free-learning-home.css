@@ -14,7 +14,7 @@
 .fl-heading .section-title { margin: 0; font: 700 clamp(1.35rem, 2.6vw, 1.8rem)/1.15 var(--aimt-font-mont, 'Montserrat', sans-serif); text-transform: uppercase; letter-spacing: -.03em; color: var(--aimt-learning-ink); }
 .fl-heading p { color: var(--aimt-learning-muted); font-size: .92rem; line-height: 1.65; }
 .fl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-.fl-course { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; padding: clamp(1.3rem, 3vw, 2.5rem); background-image: var(--aimt-learning-surface); background-position: center; background-size: cover; background-repeat: no-repeat; color: var(--aimt-learning-ink); }
+.fl-course { border-color: rgba(255,255,255,.19); display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; padding: clamp(1.3rem, 3vw, 2.5rem); background-image: var(--aimt-learning-surface); background-position: center; background-size: cover; background-repeat: no-repeat; color: var(--aimt-learning-ink); }
 .fl-course-kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; color: var(--aimt-learning-label); font: 400 .68rem/1.65 var(--aimt-font-mono, monospace); letter-spacing: .09em; text-transform: uppercase; border-bottom: .5px solid var(--aimt-learning-border); padding-bottom: 1rem; }
 .fl-course-kicker > span { color: var(--aimt-learning-muted); }
 .fl-course h3 { margin: .15rem 0 0; max-width: 20ch; font: 700 clamp(1.45rem, 2.6vw, 1.9rem)/1.15 var(--aimt-font-mont, 'Montserrat', sans-serif); letter-spacing: -.025em; text-transform: uppercase; color: var(--aimt-learning-ink); overflow-wrap: break-word; }
@@ -45,7 +45,9 @@
   .fl-home { margin: 1.5rem 0; }
   .fl-heading { margin-bottom: 1.25rem; }
   .fl-course .btn { width: 100%; }
-  .fl-open-links { width: 100%; }
+  .fl-open-links { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .fl-open-links a { justify-content: space-between; }
+  .fl-open-links a::after { content: '→'; color: var(--aimt-learning-label); }
 }
 @media print {
   .fl-home, .page-head.fl-welcome { background: white; color: #222; border-color: #aaa; }

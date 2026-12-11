@@ -299,8 +299,6 @@ body {
 .account-preview { margin-bottom: 1.2rem; padding: 1rem; border: 1px solid #6e655d; border-radius: var(--aimt-radius-md); }
 .account-preview p { font-size: 0.9rem; line-height: 1.6; color: #ded9d5; }
 .account-preview .actions { margin-top: 0.75rem; }
-.account-benefits { margin-top: 1.4rem; padding-left: 1.1rem; color: #d4cec8; font-size: 0.95rem; line-height: 1.65; }
-.account-benefits li + li { margin-top: 0.55rem; }
 :is(a, button, input):focus-visible { outline: 2px solid #e4d3c0; outline-offset: 4px; }
 @media (max-width: 860px) {
   .card { padding: 0; }
@@ -314,7 +312,7 @@ body {
 </style>
 <link rel="stylesheet" href="/assets/css/aimt-public-polish.css?v=1">
 <link rel="stylesheet" href="/assets/css/aimt-learning-surfaces.css">
-<link rel="stylesheet" href="/assets/css/aimt-learning-access.css?v=balance1">
+<link rel="stylesheet" href="/assets/css/aimt-learning-access.css?v=quiet1">
 </head>
 <body class="aimt-learning-access">
 <!-- ══ CANONICAL AIMT BRAND MARK ══
@@ -374,19 +372,12 @@ body {
       <div class="card-identity">
         <div class="eyebrow">Student Access</div>
         <h1 class="headline" id="accessHeadline">Welcome back.</h1>
-        <p class="lead" id="accessLead">One AIMT account brings your free courses and enrolled programs together.</p>
-        <ul class="account-benefits" role="list">
-          <li>The GLP-1 Hair Shift</li>
-          <li>Head Spa Launch Accelerator</li>
-          <li>The same account when you continue into paid training</li>
-        </ul>
       </div>
 
       <div class="card-form-col">
       <div class="setup">
-        <div class="setup-label">Enter My AIMT</div>
         <h2 class="setup-title" id="accountModeTitle">Sign in to continue.</h2>
-        <p class="setup-copy" id="accountModeCopy">Use your existing AIMT email and password. New here? Create a free account below.</p>
+        <p class="setup-copy" id="accountModeCopy"></p>
 
         <div class="account-preview" id="accountPreview" hidden>
           <p><strong>Design preview.</strong> These forms do not create accounts, sign anyone in or send email here.</p>
@@ -409,7 +400,7 @@ body {
                 <input class="field-input has-toggle" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="signInPasswordHint" required>
                 <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password" data-password-toggle data-target="password">Show</button>
               </div>
-              <div class="password-hint" id="signInPasswordHint">Use the password for your existing AIMT account.</div>
+              <div class="password-hint" id="signInPasswordHint"></div>
             </div>
           </div>
 
@@ -422,7 +413,7 @@ body {
 
           <p class="account-terms" id="signupTerms" hidden>Creating an account gives you access to free AIMT courses. No payment is required. You agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a>. This does not subscribe you to marketing emails.</p>
           <div class="helper">
-            <button type="button" class="account-switch" id="accountModeSwitch">New to AIMT? Create a free account</button><br>
+            <button type="button" class="account-switch" id="accountModeSwitch">Create a free account</button>
             <button type="button" class="forgot" id="forgotLink">Reset password</button>
             <button type="button" class="account-switch" id="useDifferentAccount" hidden>Use a different account</button>
           </div>
@@ -616,7 +607,7 @@ body {
 
     function updateSignInPasswordHint() {
       if (accountMode !== 'signup') {
-        setHintState(signInPasswordHint, 'Use the password for your existing AIMT account.');
+        setHintState(signInPasswordHint, '');
         return;
       }
       const value = signInPasswordInput ? signInPasswordInput.value : '';
@@ -696,10 +687,10 @@ body {
       document.getElementById('accessHeadline').textContent = signup ? 'Start learning.' : 'Welcome back.';
       document.getElementById('accountModeTitle').textContent = signup ? 'Create your free account.' : 'Sign in to continue.';
       document.getElementById('accountModeCopy').textContent = signup
-        ? 'Sign up once for both free courses. Return to My AIMT whenever you are ready to continue.'
-        : 'Use your existing AIMT email and password. Your free courses and enrolled programs use the same account.';
+        ? 'Confirm your email to open both free courses.'
+        : '';
       document.getElementById('signupTerms').hidden = !signup;
-      modeSwitch.textContent = signup ? 'Already have an account? Sign in' : 'New to AIMT? Create a free account';
+      modeSwitch.textContent = signup ? 'Already have an account? Sign in' : 'Create a free account';
       updateSignInPasswordHint();
       setLoading(accountBusy);
     }
