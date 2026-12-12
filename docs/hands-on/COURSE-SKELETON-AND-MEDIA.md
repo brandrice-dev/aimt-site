@@ -8,18 +8,44 @@ Create a sophisticated, reviewable shell of the actual training offer using AIMT
 
 The page must distinguish **designed content** from **verified operating promises**. Two days, four attendees, quarterly planning and Lancaster venue are owner-provided. Staffing, live model counts, two complete observed services, dates and practical rubric remain *proposed*, subject to operational confirmation.
 
-## Site/page skeleton
-**Preview route:** /hands-on-intensive-preview.html (draft branch only, noindex, no nav or sitemap promotion).
+## Public-page section audit — December 12, 2026
 
-1. **Hero / Program Identity:** Advanced Hands-On Head Spa Training · "Learn the technique. Refine the judgment. Demonstrate the work." Two-day / maximum four / planned quarterly / Lancaster facts; primary 16:9 real-classroom media slot, no stock claim.
-2. **The Experience:** Explain what is different from the online certification. Small-group practice, live feedback, service-adaptation, clinical-looking equipment handled within cosmetology scope; photo of real hands-on correction and a looping silent demonstration/video slot, not a fake testimonial.
-3. **What students will do:** Six skill tracks: (a) intake + non-diagnostic scalp observation; (b) basin, Halo, steam and water safety; (c) pressure + massage control; (d) product selection + adaptations; (e) 60/90-minute AIMT Core/Extended reference flow (not treatment-menu names); (f) independent live assessment & personalized feedback.
-4. **Two-day curriculum:** Day 1 mechanical demonstration/drills/correction; Day 2 coached complete treatment + individual practical evaluation. No guarantee of exact service count before confirming two qualified assessors, station rotation, eight model bookings and safe turnaround. Agenda tabs static preview.
-5. **Training gallery:** Three slots: instructor correction, scalp assessment, full treatment sequence. Distinct aspect ratios and placements.
-6. **Admissions:** Three situations sharing the same capacity: verified returning AIMT certificate holder ($2,195 preferred rate), qualified outside practitioner passing a short readiness assessment ($2,495), newcomer online Head Spa Certification + hands-on bundle ($2,795). All amounts are proposed and unapproved. Credential must match signed-in student's official active record; ID alone grants no price. Standalone readiness does not confer online certificate.
-7. **Graduate dashboard journey (design concept only):** Locked eligibility → completed AIMT Head Spa credential unlocks access to preferred application/tuition. Example welcome-back and price recognition. Do not fake auth, verify credential in browser, or imply checkout is live.
-8. **Cohorts & visit:** Four students maximum, quarterly date slots TBD (not fabricated), ATRIUM Lancaster location; training space image slot and real prearrival details pending.
-9. **FAQ & closing:** admission, status of separate hands-on credential, practical assessment vs mere attendance, models/kit/accessibility/travel, refund/seat policies pending. No clickable sale/reservation or false countdown.
+The public page should communicate training value and admissions without becoming a fictitious student portal. Reviewed after owner approved the initial design direction and requested a Cady instructor profile.
+
+| Section | Decision | Purpose |
+| --- | --- | --- |
+| Hero / identity | Keep | Program, place, time and capacity. |
+| 01 / Approach | Keep | Explain the value of real supervised practice vs online knowledge. |
+| 02 / Skills | Keep | Show six observable areas of competency. |
+| 03 / Two-day agenda | Keep | Show specific learning outcomes by day. |
+| 04 / Cady — Meet Your Instructor | **New** | Give prospective students an authentic educator and practitioner background. |
+| 05 / Training gallery | Keep | Authentic visual proof when AIMT supplies real class imagery. |
+| 06 / Admissions | Keep | Clearly explain graduate, external professional and combined enrollment routes. |
+| 07 / Dashboard progression mock | Preview-only | Helpful concept for owner's review. Eventually belongs in authenticated My AIMT, not the public sales page. |
+| Removed / Student area promo | **Remove** | Repeated curriculum/FAQ copy and prematurely advertised an unbuilt protected portal. Its functional plan remains in this internal specification. |
+| 08 / Cohorts and venue | Keep | Practical logistics and real cohort size, without fake seat inventory. |
+| 09 / FAQ | Keep | Resolve admission, assessment, inclusion and refund questions. |
+
+## Site/page skeleton
+**Preview route:** /hands-on-intensive-preview.html (draft branch only, noindex, no catalog or sitemap promotion).
+
+1. **Hero:** Advanced Hands-On Head Spa Training · two-day / maximum four / planned quarterly / Lancaster; real classroom imagery slot H01.
+2. **Approach:** Practical correction and educator oversight; authentic coaching image H02.
+3. **Skills:** Six applied areas with short real instructor video slot V01.
+4. **Two-day agenda:** Technique drills and adaptation on Day 1; coached service and practical evaluation on Day 2. Final timings/staffing not confirmed.
+5. **Meet Your Instructor:** Cady Brandt, lead instructor and co-owner of ATRIUM, with real portrait placeholder I01 and source-grounded draft biography.
+6. **Gallery:** Three genuine-image slots H03–H05 for observation, practice and feedback.
+7. **Admissions:** $2,195 graduate, $2,495 outside professional, $2,795 certification+hands-on bundle — *proposed, not approved*.
+8. **Dashboard journey (design concept only):** Locked-to-eligible review toggle; actual credential checking and enrollment must be implemented separately.
+9. **Cohorts:** ATRIUM Lancaster, two days, four students, quarterly dates TBD; no fake availability.
+10. **FAQ:** Separate practical competency, prerequisites, models, inclusions, logistics and unapproved policies.
+
+### Cady Brandt — instructor biography and proof register
+- **Person:** Cady Brandt, lead instructor and co-owner of ATRIUM Head Spa & Wellness (the educational role is owner-directed; final bio is owner-approved only).
+- **Experience:** A public Fig Lancaster feature reports Cady spent 15 years working as a hairstylist before shifting focus to scalp health. Source: https://figlancaster.com/articles/your-step-towards-healthier-hair-starts-with-atrium-head-spa/
+- **ATRIUM practice:** The official spa website describes scalp-centered consultations and intentionally paced treatments: https://www.atriumlanc.com/
+- **Proposed on-page copy:** "Cady has spent more than 15 years working as a hairstylist. As co-owner of ATRIUM in Lancaster, she brings a working head spa perspective shaped by consultation, scalp-focused care, client comfort and the details of a deliberately paced treatment. In this intensive, Cady will lead demonstrations and hands-on correction, helping students understand not only the sequence of a service but how technique, pressure and transitions affect the experience."
+- **To approve:** Owner reviews final wording, provides an authentic portrait (with consent/usage rights), and optionally supplies verified educator qualifications. No invented testimonials, awards or medical credentials.
 
 ## Working instructor program (not yet approved as a finished syllabus)
 
@@ -66,11 +92,11 @@ The page must distinguish **designed content** from **verified operating promise
 
 ## How the owner inserts real media in the page
 
-The standalone preview contains six **stable, named** content slots and the matching media loader:
-- HTML slots in \`hands-on-intensive-preview.html\`: \`H01\` through \`H05\` (photographs), \`V01\` (video).
-- Single mapping file: \`assets/js/aimt-hands-on-media-preview.js\`. Its entries start with empty \`src\`, so wireframe labels remain visible.
-- Place approved files under \`assets/images/marketing/hands-on/\` (not student-protected course assets). Update the matching entry's \`src\` and meaningful \`alt\`.
-- For V01, fill \`src\`, \`poster\`, \`captions\` (.vtt) and \`label\`; video has explicit user controls, no autoplay, and subtitles. The loader refuses incomplete entries.
+The standalone preview contains seven **stable, named** content slots and the matching media loader:
+- HTML slots in `hands-on-intensive-preview.html`: `H01` through `H05` (classroom photographs), `I01` (portrait of Cady), `V01` (video).
+- Single mapping file: `assets/js/aimt-hands-on-media-preview.js`. Its entries start with empty `src`, so wireframe labels remain visible.
+- Place approved files under `assets/images/marketing/hands-on/` (not student-protected course assets). Update the matching entry's `src` and meaningful `alt`.
+- For V01, fill `src`, `poster`, `captions` (.vtt) and `label`; video has explicit user controls, no autoplay, and subtitles. The loader refuses incomplete entries.
 - Once a complete entry is provided, the page replaces **just that one slot**, preserving aspect ratio and surrounding layout. No other layout modification is needed.
 - Do not commit identifiable training imagery without the usage rights and consent documentation. Restrict model/learner feedback and assessment recordings to authorized private student use if consent does not extend to public marketing.
 
@@ -83,6 +109,7 @@ Only use authentic supplied media, with license/consent checked and learner/mode
 | --- | --- | --- | --- | --- | --- |
 | H01 | Photo | hands-on-studio-wide.webp | 16:9 ~1600×900 | Hero | ATRIUM actual training setup, equipment/educators |
 | H02 | Photo | hands-on-technique-coaching.webp | 4:5 ~1000×1250 | Teaching approach | Instructor correcting hands/technique, non-posed |
+| I01 | Photo | cady-brandt-instructor.webp | 4:5 ~1000×1250 | Meet your instructor | Authentic portrait of Cady at ATRIUM; needs image approval and rights. |
 | V01 | Video | hands-on-educator-demo.mp4 | 16:9 1080p, captions | Training preview | 20–45s instructor demonstration; muted-first poster, no autoplay/sound |
 | H03 | Photo | hands-on-scalp-observation.webp | 3:2 ~1200×800 | Curriculum/media gallery | Microscopy or scalp observation; no medical inference |
 | H04 | Photo | hands-on-station-practice.webp | 3:2 | Day 1 | Real learning practice rather than stock massage |
@@ -115,9 +142,9 @@ Authentic videos/photos and releases, final protocol, exact instructor and model
 
 ## Review acceptance for this skeleton
 - [ ] Page renders desktop, tablet and 320–390px phone without clipped content.
-- [ ] Every media slot explicitly says placeholder; no deceptive training images.
-- [ ] Both day sections and three enrollment routes visible; proposed prices distinctly marked.
-- [ ] No working checkout, fake seat counts, verified credential claims or sensitive student content.
+- [ ] All seven media slots explicitly say placeholder; no deceptive training images or fabricated Cady portrait.
+- [ ] Both day sections, Cady instructor biography and three enrollment routes visible; proposed prices distinctly marked.
+- [ ] No working checkout, fake seat counts, verified credential claims or sensitive student content; the premature public student-area block is removed.
 - [ ] Links stay internal to page or point to real existing AIMT pages; no invented route.
 - [ ] No live production pages, auth, Stripe, Supabase, credentials, module curriculum or existing student dashboard modified.
 - [ ] Existing public-deployment-surface tests pass, including any preview-route constraints.
