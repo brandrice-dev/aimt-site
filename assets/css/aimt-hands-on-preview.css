@@ -273,3 +273,33 @@ h1,h2,h3{overflow-wrap:break-word}
 .media-slot.has-real-media::before,.media-slot.has-real-media>.slot-corner,.media-slot.has-real-media>.slot-bottom,.media-slot.has-real-media>.media-glyph,.media-slot.has-real-media>.play-placeholder{display:none}
 .media-slot .real-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .media-slot video.real-media{object-fit:contain;background:#171512}
+
+/* Instructor profile: one real person, one image, no testimonial or
+   invented training-photo proof. Keep separate from the gallery. */
+.instructor-section{color:#f8f2ec;background-position:center 57%}
+.instructor-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.08fr);align-items:center;gap:clamp(34px,7vw,112px)}
+.instructor-portrait{width:100%;min-height:460px;aspect-ratio:4/5;background-color:#2d2524;border-color:rgba(225,203,193,.44)}
+.instructor-portrait .slot-bottom strong{font-size:clamp(1.15rem,2vw,1.75rem)}
+.instructor-copy{max-width:620px;min-width:0}
+.instructor-copy>.kicker{display:block;margin-bottom:15px;color:#d5bbb1}
+.instructor-copy h2{font:700 clamp(1.8rem,3.55vw,3.25rem)/1.12 var(--ho-heading);text-transform:uppercase;letter-spacing:-.035em;max-width:18ch;margin:0 0 36px}
+.instructor-copy h3{font:400 clamp(2.35rem,4.5vw,4.15rem)/1.12 var(--ho-serif);letter-spacing:-.045em;color:#f0e4da;margin:0 0 6px}
+.instructor-role{font:600 .68rem/1.6 var(--ho-heading)!important;letter-spacing:.04em;color:#d9c8bc!important;margin-bottom:25px!important}
+.instructor-copy p:not(.instructor-role):not(.instructor-draft-note){font:300 clamp(.94rem,1.3vw,1.03rem)/1.83 var(--ho-body);color:#e0d3c9;margin:0 0 17px}
+.instructor-foot{border-top:1px solid rgba(255,255,255,.17);margin-top:29px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px}
+.instructor-foot span{font:700 .56rem/1.6 var(--ho-heading);letter-spacing:.08em;color:#c2aa9e}
+.instructor-copy .instructor-draft-note{font:400 .7rem/1.6 var(--ho-body);color:#beaaa0;margin-top:15px}
+@media(max-width:760px){
+ .instructor-grid{grid-template-columns:1fr;gap:34px}
+ .instructor-portrait{width:min(100%,460px);margin:0 auto;min-height:350px}
+ .instructor-copy{max-width:680px}
+ .instructor-copy h2{max-width:22ch;margin-bottom:24px}
+}
+@media(max-width:540px){
+ .instructor-grid{gap:28px}
+ .instructor-portrait{min-height:305px;max-width:390px}
+ .instructor-copy h2{font-size:clamp(1.75rem,8.5vw,2.5rem)}
+ .instructor-copy h3{font-size:clamp(2.2rem,11vw,3.4rem)}
+ .instructor-role{margin-bottom:19px!important}
+ .instructor-foot{display:grid;gap:6px}
+}
