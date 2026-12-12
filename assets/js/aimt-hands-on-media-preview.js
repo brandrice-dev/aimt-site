@@ -19,6 +19,7 @@
     H03: { kind: 'image', src: '', alt: '' }, // Scalp observation
     H04: { kind: 'image', src: '', alt: '' }, // Practical station work
     H05: { kind: 'image', src: '', alt: '' }, // One-to-one feedback
+    I01: { kind: 'image', src: '', alt: '' }, // Real portrait of Cady Brandt, lead instructor
     V01: { kind: 'video', src: '', poster: '', captions: '', label: '' } // Real instructor technique demo
   };
   function safeMediaPath(value, extensions) {
