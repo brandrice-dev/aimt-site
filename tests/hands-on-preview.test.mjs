@@ -27,19 +27,25 @@ test('visual preview is discoverable for review but not indexable, saleable or a
 });
 
 test('all prospective training photos and videos are explicit placeholders, not fabricated proof', () => {
-  for (const slot of ['H01', 'H02', 'H03', 'H04', 'H05', 'V01']) {
+  for (const slot of ['H01', 'H02', 'H03', 'H04', 'H05', 'I01', 'V01']) {
     assert.match(html, new RegExp(slot+' \\/ '));
   }
   assert.match(html, /Authentic close-up/);
+  assert.match(html, /I01 \/ CADY BRANDT PORTRAIT/);
+  assert.match(html, /data-media-slot="I01"/);
   assert.match(html, /Photographs and video will be replaced/);
   assert.doesNotMatch(html, /<video\b|<iframe\b/);
   assert.match(css, /\.media-slot/);
 });
 
 test('draft has both days, all three routes, graduate eligibility and no invented seats or dates', () => {
-  for (const section of ['id="curriculum"', 'id="two-days"', 'id="admissions"', 'id="graduate-path"', 'id="student-area"']) {
+  for (const section of ['id="curriculum"', 'id="two-days"', 'id="instructor"', 'id="admissions"', 'id="graduate-path"']) {
     assert.ok(html.includes(section), section);
   }
+  assert.doesNotMatch(html, /id="student-area"/);
+  assert.match(html, /Cady Brandt/);
+  assert.match(html, /MEET YOUR INSTRUCTOR/);
+  assert.match(html, /Co-owner, ATRIUM Head Spa/);
   for (const price of ['$2,195', '$2,495', '$2,795']) assert.ok(html.includes(price));
   assert.match(html, /Four students maximum/);
   assert.match(html, /Next date/);
