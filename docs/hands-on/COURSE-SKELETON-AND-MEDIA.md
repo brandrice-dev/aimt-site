@@ -64,6 +64,18 @@ The page must distinguish **designed content** from **verified operating promise
 
 **Proposed pass standard:** ≥80 points on a 100-point versioned practical rubric **and no critical safety failures**, with feedback and legitimate remediation. This is *draft*, not an approved grading standard.
 
+## How the owner inserts real media in the page
+
+The standalone preview contains six **stable, named** content slots and the matching media loader:
+- HTML slots in \`hands-on-intensive-preview.html\`: \`H01\` through \`H05\` (photographs), \`V01\` (video).
+- Single mapping file: \`assets/js/aimt-hands-on-media-preview.js\`. Its entries start with empty \`src\`, so wireframe labels remain visible.
+- Place approved files under \`assets/images/marketing/hands-on/\` (not student-protected course assets). Update the matching entry's \`src\` and meaningful \`alt\`.
+- For V01, fill \`src\`, \`poster\`, \`captions\` (.vtt) and \`label\`; video has explicit user controls, no autoplay, and subtitles. The loader refuses incomplete entries.
+- Once a complete entry is provided, the page replaces **just that one slot**, preserving aspect ratio and surrounding layout. No other layout modification is needed.
+- Do not commit identifiable training imagery without the usage rights and consent documentation. Restrict model/learner feedback and assessment recordings to authorized private student use if consent does not extend to public marketing.
+
+This is a **public marketing-preview media manifest**, not an uploader. Actual image/video upload and approval remain a deliberate task after media is supplied.
+
 ## Real-photo and video asset register
 Only use authentic supplied media, with license/consent checked and learner/model privacy protected. All files below are future desired filenames, not files that currently exist.
 
