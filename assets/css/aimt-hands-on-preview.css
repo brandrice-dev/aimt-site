@@ -142,11 +142,6 @@ h1,h2,h3{overflow-wrap:break-word}
 .path-arrow{font-size:28px;color:#bdaca1}
 .path-benefit{font:500 .78rem/1.65 var(--ho-body);border-top:1px solid rgba(255,255,255,.12);margin-top:12px;padding-top:12px;color:#f3ded1}
 .pathway-disclaimer{font:400 .7rem/1.6 var(--ho-body);letter-spacing:.01em;color:#c4b2a8;margin-top:20px}
-.student-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ho-line);border-left:1px solid var(--ho-line)}
-.student-grid>div{border-right:1px solid var(--ho-line);border-bottom:1px solid var(--ho-line);min-height:230px;padding:30px 24px}
-.student-grid span{font:700 .63rem/1.5 var(--ho-heading);color:#988677}
-.student-grid h3{font:700 clamp(1rem,1.4vw,1.2rem)/1.3 var(--ho-heading);text-transform:uppercase;letter-spacing:-.01em;margin:38px 0 12px}
-.student-grid p{font:400 .88rem/1.65 var(--ho-body);color:#655b52}
 .closing-section{background:#211c1a}
 .closing-grid{display:grid;grid-template-columns:1.07fr .8fr;gap:clamp(40px,8vw,125px)}
 .closing-section h2{margin:20px 0 24px}
@@ -178,8 +173,6 @@ h1,h2,h3{overflow-wrap:break-word}
  .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .admissions-grid{grid-template-columns:1fr 1fr}
  .admissions-grid article:last-child{grid-column:1/-1;min-height:0}
- .student-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .student-grid>div{min-height:195px}
 }
 @media(max-width:760px){
  .page-shell{width:min(100% - 36px,1180px)}
@@ -256,9 +249,6 @@ h1,h2,h3{overflow-wrap:break-word}
  .switcher button{font-size:.56rem;padding:11px 8px}
  .path-card{min-height:200px;padding:22px}
  .path-indicator{top:18px;right:18px}
- .student-grid{grid-template-columns:1fr}
- .student-grid>div{min-height:0;padding:24px}
- .student-grid h3{margin:24px 0 10px}
  .closing-rows div{display:grid;gap:6px}
  .closing-rows strong{text-align:left}
  .closing-aside{padding:25px}
